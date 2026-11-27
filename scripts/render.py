@@ -4,7 +4,8 @@
 出力:
   data/YYYY-MM-DD.json     … 収集データ＋要約（今後の影響確認で使う）
   docs/reports/YYYY-MM-DD.md … 日次レポート
-  docs/index.md            … レポート一覧
+  docs/index.md            … ホーム（直近30日の一覧と月別アーカイブへのリンク）
+  docs/archive/YYYY-MM.md  … 月別アーカイブ
 最後に work/seen.next.json を state/seen.json に反映する。
 """
 from __future__ import annotations
@@ -13,6 +14,7 @@ import html
 import json
 import shutil
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +22,9 @@ WORK = ROOT / "work"
 DATA = ROOT / "data"
 DOCS = ROOT / "docs"
 REPORTS = DOCS / "reports"
+ARCHIVE = DOCS / "archive"
+# ホームに表示する日数（それより前は月別アーカイブから辿る）
+INDEX_RECENT_DAYS = 30
 
 SOURCE_LABEL = {"kev": "CISA KEV（悪用確認済み）", "jvn": "JVN iPedia", "ghsa": "GitHub Advisory"}
 SOURCE_SHORT = {"kev": "KEV", "jvn": "JVN", "ghsa": "GHSA"}
@@ -76,7 +81,7 @@ def render_report(date: str, items: list[dict], overview: str | None, new: dict)
         "",
         f"# 脆弱性情報まとめ {date}",
         "",
-        "[← 一覧に戻る](../)",
+        f"[← ホームに戻る](../) ／ [{month_label(date[:7])}の一覧](../archive/{date[:7]}.html)",
         "",
         "| 情報源 | 新着件数 |",
         "|---|---|",
@@ -133,27 +138,85 @@ def render_report(date: str, items: list[dict], overview: str | None, new: dict)
     return "\n".join(lines) + "\n"
 
 
-def render_index() -> str:
-    lines = [
-        "---",
-        "layout: default",
-        'title: "脆弱性情報 日次まとめ"',
-        "---",
-        "",
+def load_summaries_by_day() -> list[dict]:
+    """data/*.json から日ごとの件数を集計する（新しい日付順）。"""
+    days = []
+    for path in sorted(DATA.glob("*.json"), reverse=True):
+        items = (load_json(path) or {}).get("items", [])
+        days.append({
+            "date": path.stem,
+            "total": len(items),
+            "urgent": sum(1 for i in items if i["summary"]["priority"] == "緊急"),
+            "high": sum(1 for i in items if i["summary"]["priority"] == "高"),
+        })
+    return days
+
+
+def day_table(days: list[dict], prefix: str) -> list[str]:
+    lines = ["| 日付 | 件数 | 🔴 緊急 | 🟠 高 |", "|---|---|---|---|"]
+    for d in days:
+        lines.append(f'| [{d["date"]}]({prefix}reports/{d["date"]}.html) | {d["total"]} | {d["urgent"]} | {d["high"]} |')
+    return lines
+
+
+def front_matter(title: str) -> list[str]:
+    return ["---", "layout: default", f'title: "{title}"', "---", ""]
+
+
+def render_index(days: list[dict], months: dict[str, list[dict]]) -> str:
+    """ホーム: 直近 INDEX_RECENT_DAYS 日分の一覧と、月別アーカイブへのリンク。"""
+    if days:
+        latest = date.fromisoformat(days[0]["date"])
+        cutoff = (latest - timedelta(days=INDEX_RECENT_DAYS - 1)).isoformat()
+        recent = [d for d in days if d["date"] >= cutoff]
+    else:
+        recent = []
+    lines = front_matter("脆弱性情報 日次まとめ") + [
         "# 脆弱性情報 日次まとめ",
         "",
         "CISA KEV・JVN iPedia・GitHub Advisory の新着情報を毎日自動で収集し、日本語で要約しています。",
         "",
-        "| 日付 | 件数 | 🔴 緊急 | 🟠 高 |",
-        "|---|---|---|---|",
+        f"## 直近{INDEX_RECENT_DAYS}日",
+        "",
+        *day_table(recent, ""),
+        "",
+        "## 月別アーカイブ",
+        "",
+        "| 月 | レポート数 | 件数 | 🔴 緊急 | 🟠 高 |",
+        "|---|---|---|---|---|",
     ]
-    for path in sorted(DATA.glob("*.json"), reverse=True):
-        d = load_json(path) or {}
-        items = d.get("items", [])
-        urgent = sum(1 for i in items if i["summary"]["priority"] == "緊急")
-        high = sum(1 for i in items if i["summary"]["priority"] == "高")
-        lines.append(f"| [{path.stem}](reports/{path.stem}.html) | {len(items)} | {urgent} | {high} |")
+    for ym, ds in months.items():
+        lines.append(f"| [{month_label(ym)}](archive/{ym}.html) | {len(ds)} | {sum(d['total'] for d in ds)} | "
+                     f"{sum(d['urgent'] for d in ds)} | {sum(d['high'] for d in ds)} |")
     return "\n".join(lines) + "\n"
+
+
+def month_label(ym: str) -> str:
+    y, m = ym.split("-")
+    return f"{y}年{int(m)}月"
+
+
+def render_month(ym: str, days: list[dict]) -> str:
+    lines = front_matter(f"脆弱性情報 {month_label(ym)}") + [
+        f"# 脆弱性情報 {month_label(ym)}",
+        "",
+        "[← ホームに戻る](../)",
+        "",
+        *day_table(days, "../"),
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def render_site() -> None:
+    """ホームと月別アーカイブを data/*.json から作り直す。"""
+    days = load_summaries_by_day()
+    months: dict[str, list[dict]] = {}
+    for d in days:
+        months.setdefault(d["date"][:7], []).append(d)
+    ARCHIVE.mkdir(parents=True, exist_ok=True)
+    for ym, ds in months.items():
+        (ARCHIVE / f"{ym}.md").write_text(render_month(ym, ds), encoding="utf-8")
+    (DOCS / "index.md").write_text(render_index(days, months), encoding="utf-8")
 
 
 def main() -> int:
@@ -189,7 +252,7 @@ def main() -> int:
     else:
         print("[info] 新着なし。レポートは作成しません。")
 
-    (DOCS / "index.md").write_text(render_index(), encoding="utf-8")
+    render_site()
     shutil.copyfile(WORK / "seen.next.json", ROOT / "state" / "seen.json")
     return 0
 
