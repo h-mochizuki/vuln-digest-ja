@@ -48,12 +48,10 @@ claude -p "prompts/summarize.md を読み、その指示に従って work/new_it
 python3 scripts/render.py
 ```
 
-## 今後の拡張: 自分の環境への影響確認
+## 自分の環境への影響確認
 
-`data/YYYY-MM-DD.json` には、製品名・CPE・パッケージ名・影響バージョンが構造化されて保存されています。今後は次のように拡張する予定です。
+環境の情報はリポジトリに置かず、各環境のローカルで照合します。照合には [vuln-check-local](https://github.com/h-mochizuki/vuln-check-local) を使います。
 
-1. 自分が使っている製品・ライブラリの一覧（インベントリ）を用意する
-   - 例: 利用中の OS／ミドルウェア／SaaS の一覧、各アプリの `package-lock.json` や `requirements.txt`、SBOM
-   - このリポジトリは Public なので、**インベントリは別の Private リポジトリに置く**ことを推奨します
-2. 新着データとインベントリを照合する（パッケージ名とバージョン範囲での機械的な照合と、Claude による製品名の曖昧な照合）
-3. 影響がありそうなものを Private リポジトリの Issue として起票する
+```bash
+curl -sSL https://raw.githubusercontent.com/h-mochizuki/vuln-check-local/main/vuln_check.py | python3 - ~/projects
+```
