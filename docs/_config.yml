@@ -1,0 +1,7 @@
+title: 脆弱性情報 日次まとめ
+description: CISA KEV・JVN iPedia・GitHub Advisory の新着を日本語で要約
+lang: ja
+theme: jekyll-theme-primer
+markdown: kramdown
+kramdown:
+  input: GFM
