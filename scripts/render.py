@@ -99,6 +99,13 @@ def render_report(date: str, items: list[dict], overview: str | None, new: dict)
     if overview:
         lines += ["## 今日のポイント", "", esc(overview), ""]
 
+    if not items:
+        msg = ("取得に失敗した情報源（上記）の新着は確認できていません。それ以外の情報源には、対象となる新着はありませんでした。"
+               if new.get("errors")
+               else "前回の実行以降、対象となる新着の脆弱性はありませんでした。")
+        lines += ["## 一覧", "", msg, ""]
+        return "\n".join(lines) + "\n"
+
     lines += ["## 一覧", "", "| 優先度 | ID | 概要 | 情報源 |", "|---|---|---|---|"]
     for i in items:
         s = i["summary"]
@@ -225,32 +232,38 @@ def main() -> int:
         print("[error] work/new_items.json がありません。collect.py を先に実行してください。", file=sys.stderr)
         return 1
 
-    if new["items"]:
-        summaries = load_json(WORK / "summaries.json")
+    date = new["date"]
+    prev_path = DATA / f"{date}.json"
+    prev = load_json(prev_path) if prev_path.exists() else None
+
+    if not new["items"] and prev is not None:
+        # 同じ日に既にレポートがある（先の実行で新着があった、または0件で作成済み）ので残す
+        print(f"[info] 新着なし。{date} のレポートは既にあるため変更しません。")
+    else:
+        summaries = load_json(WORK / "summaries.json") if new["items"] else None
         items = merge(new, summaries)
-        date = new["date"]
-        # 同日に複数回実行した場合は既存分とマージする
-        prev = load_json(DATA / f"{date}.json") if (DATA / f"{date}.json").exists() else None
+        overview = (summaries or {}).get("overview")
+        errors = list(new.get("errors", []))
         if prev:
+            # 同日に複数回実行した場合は既存分とマージする
             ids = {i["id"] for i in items}
             items += [i for i in prev.get("items", []) if i["id"] not in ids]
             items.sort(key=lambda x: (PRIORITY_ORDER[x["summary"]["priority"]], -(x.get("cvss") or 0)))
-            if summaries is not None and prev.get("overview") and summaries.get("overview"):
-                summaries["overview"] = prev["overview"] + "\n\n（追加分）" + summaries["overview"]
+            if prev.get("overview") and overview:
+                overview = prev["overview"] + "\n\n（追加分）" + overview
+            else:
+                overview = prev.get("overview") or overview  # 今回の要約に失敗しても前回のまとめを残す
         DATA.mkdir(exist_ok=True)
         REPORTS.mkdir(parents=True, exist_ok=True)
-        (DATA / f"{date}.json").write_text(json.dumps({
+        prev_path.write_text(json.dumps({
             "date": date,
-            "overview": (summaries or {}).get("overview"),
+            "overview": overview,
             "items": items,
             "overflow": new.get("overflow", {}),
-            "errors": new.get("errors", []),
+            "errors": errors,
         }, ensure_ascii=False, indent=2), encoding="utf-8")
-        (REPORTS / f"{date}.md").write_text(
-            render_report(date, items, (summaries or {}).get("overview"), new), encoding="utf-8")
+        (REPORTS / f"{date}.md").write_text(render_report(date, items, overview, new), encoding="utf-8")
         print(f"[info] report: docs/reports/{date}.md ({len(items)} items)")
-    else:
-        print("[info] 新着なし。レポートは作成しません。")
 
     render_site()
     shutil.copyfile(WORK / "seen.next.json", ROOT / "state" / "seen.json")
