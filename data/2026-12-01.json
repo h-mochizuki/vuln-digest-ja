@@ -1,0 +1,950 @@
+{
+  "date": "2026-12-01",
+  "overview": "CISA KEV に新たに2件が追加され、悪用が確認されています。特に Rejetto HFS (CVE-2026-61500) は認証なしで管理者セッションを偽造しコード実行に至るため、最優先で対応してください（期限 2026-12-03）。TYPO3 CMS (CVE-2026-125160) も悪用が確認された情報漏えいで、期限は 2026-12-14 です。GHSA では Nginx 連携の認証基盤 Tinyauth の認証バイパス (CVSS 9.1) が目立ちます。PyTables の悪意ある .h5 ファイルによるコード実行 (CVSS 9.8、修正版なし)、Pion DTLS の相手なりすまし、NukeViet CMS の複数の脆弱性（XSS、RCE など）にも注意が必要です。",
+  "items": [
+    {
+      "id": "GHSA-vx8c-f5hh-c8pf",
+      "source": "ghsa",
+      "title": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header",
+      "description": "**Summary** Tinyauth's Nginx forward-auth endpoint trusts the client-supplied `X-Original-URL` header when determining which application's access controls to enforce. This allows an attacker to bypass authentication by referencing another application's public path or bypass application-specific access restrictions by referencing an application they are authorized to access. **Who is impacted** Instances using Tinyauth's `/api/auth/nginx` endpoint with Nginx or Nginx Proxy Manager configurations that do not explicitly overwrite or remove the `X-Original-URL` header. Both unauthenticated users and authenticated users with restricted application access may exploit this vulnerability. **Temporary mitigation** Administrators should configure Nginx to remove the client-supplied `X-Original-URL` header before forwarding authorization requests to Tinyauth. Add the following directive inside the Nginx location handling Tinyauth authentication requests: ```nginx proxy_set_header X-Original-URL \"\"; ``` Ensure that the reverse proxy continues to supply the correct `X-Forwarded-Host`, `X-Forwarded-Proto`, and `X-Forwarded-Uri` headers. This mitigation applies to configurations using these forwarded headers rather than those that require a proxy-generated `X-Original-URL`.",
+      "severity": "critical",
+      "cvss": 9.1,
+      "cves": [
+        "CVE-2026-137182"
+      ],
+      "products": [
+        "go:github.com/tinyauthapp/tinyauth"
+      ],
+      "published": "2026-11-30T18:03:20Z",
+      "url": "https://github.com/advisories/GHSA-vx8c-f5hh-c8pf",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "github.com/tinyauthapp/tinyauth",
+            "vulnerable": ">= 1.0.1-0.20260314175615-dc3fa58d2187, < 1.0.1-0.20260825140756-847d8325c70b",
+            "patched": "1.0.1-0.20260825140756-847d8325c70b"
+          }
+        ],
+        "cwes": [
+          "CWE-807"
+        ]
+      },
+      "summary": {
+        "title_ja": "Tinyauth: X-Original-URL 偽装による Nginx 認証バイパス",
+        "summary_ja": "Tinyauth の Nginx 連携エンドポイントが、クライアントから送られた X-Original-URL ヘッダーを信頼しています。攻撃者は別アプリの公開パスを指定して認証を回避できます。認証済みユーザーも、アクセス権のあるアプリを指定して制限を回避できます。",
+        "affected_ja": "go: github.com/tinyauthapp/tinyauth 1.0.1-0.20260314175615-dc3fa58d2187 以上 1.0.1-0.20260825140756-847d8325c70b 未満（/api/auth/nginx を使う構成）",
+        "action_ja": "1.0.1-0.20260825140756-847d8325c70b へ更新してください。暫定対策として、Nginx で proxy_set_header X-Original-URL \"\"; を設定してください。",
+        "priority": "緊急",
+        "generated": true
+      }
+    },
+    {
+      "id": "CVE-2026-61500",
+      "source": "kev",
+      "title": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+      "description": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-61500"
+      ],
+      "products": [
+        "Rejetto HTTP File Server (HFS)"
+      ],
+      "published": "2026-11-30",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-12-03",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-338"
+        ]
+      },
+      "summary": {
+        "title_ja": "Rejetto HFS の弱い乱数による管理者権限奪取（KEV 掲載）",
+        "summary_ja": "Rejetto HTTP File Server (HFS) が暗号論的に弱い乱数生成器を使っています。認証なしのリモート攻撃者は、ログイン応答の予測可能な値からセッション Cookie の署名鍵を復元し、管理者の Cookie を偽造できます。さらに server_code 設定機能で任意のコードを実行できます。CISA により実際の悪用が確認されています。",
+        "affected_ja": "Rejetto HTTP File Server (HFS)（影響バージョンは不明）",
+        "action_ja": "ベンダーの指示に従って直ちに緩和策・更新を適用してください。CISA KEV の対応期限は 2026-12-03 です。",
+        "priority": "緊急",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-3r7g-mq96-7hhc",
+      "source": "ghsa",
+      "title": "PyTables: Remote code execution via auto-unpickled HDF5 attributes",
+      "description": "### Summary PyTables stores non-primitive Python objects as pickled HDF5 attributes and, on read, auto-unpickles them using a heuristic (a `numpy.bytes_` scalar whose value ends in `b'.'` is treated as a pickle) with no allowlist and no safe unpickler. As a result, merely opening a malicious `.h5` file and reading a metadata attribute can execute attacker-controlled code. HDF5 is widely perceived as a safe, code-free data format (like `.npy` / Parquet), so consumers do not expect that reading metadata runs code. ### Affected `tables` (PyTables) ` code execution ``` Observed: after crafting, no sentinel; after the victim reads one attribute, the sentinel file is created. `pip-audit` on 3.11.1 reported no known vulnerabilities. The stored pickle references `posix.system` (`os.system`), so the payload is portable and needs none of the attacker's classes on the victim side. Attachments: - [pytables_attacker.py](https://github.com/user-attachments/files/30632202/pytables_attacker.py) - [pytables_victim.py](https://github.com/user-attachments/files/30632204/pytables_victim.py) ### Impact Opening or reading an untrusted `.h5` file (a routine operation, for example in data pipelines, ML services, notebooks, or via `pandas.read_hdf`) results in arbitrary code execution. ### Workaround / Mitigation (v3.12) v3.12 still unpickles automatically by default. For untrusted files, disable it per file: ```python import tables with tables.open_file(\"untrusted.h5\", allow_pickle=False) as h5file:…",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-134019"
+      ],
+      "products": [
+        "pip:tables"
+      ],
+      "published": "2026-11-30T21:47:58Z",
+      "url": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "tables",
+            "vulnerable": "<= 3.11.1",
+            "patched": null
+          }
+        ],
+        "cwes": [
+          "CWE-502"
+        ]
+      },
+      "summary": {
+        "title_ja": "PyTables: HDF5 属性の自動 unpickle による任意コード実行",
+        "summary_ja": "PyTables は Python オブジェクトを pickle 形式で HDF5 属性に保存し、読み込み時に許可リストなしで自動的に unpickle します。細工された .h5 ファイルを開いてメタデータ属性を読むだけで、攻撃者のコードが実行されます。データパイプラインや ML サービス、pandas.read_hdf などが影響を受けます。",
+        "affected_ja": "pip: tables (PyTables) 3.11.1 以前（修正版: なし）",
+        "action_ja": "修正版は未提供です。信頼できない .h5 ファイルは開かないでください。v3.12 では open_file(..., allow_pickle=False) で自動 unpickle を無効にできます。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-cp55-wmv6-wxpp",
+      "source": "ghsa",
+      "title": "NukeViet CMS: Stored XSS via internal DTD entities in SVG uploads",
+      "description": "### Impact This is a **stored cross-site scripting (XSS)** vulnerability. An uploaded SVG can carry a ` ` element hidden inside an internal DTD entity; the server-side sanitizer never sees it, stores the file byte-for-byte, and serves it as `image/svg+xml`, so the script executes in the site's own origin when the file URL is opened in a browser. The SVG sanitizer `sanitize_svg_dom()` enumerates elements with `DOMXPath::query('//*')` and rejects any tag outside an allow-list, so a plain scripted SVG is correctly blocked. The check is bypassed by declaring the script inside an internal DTD entity, because `DOMDocument` is loaded **without** `LIBXML_NOENT`; libxml therefore keeps the reference as a `DOMEntityReference` node (node type 5, not an element), `//*` never returns the ` `, and the file passes validation. Browsers parsing `image/svg+xml` do expand internal entities, so a real ` ` element materialises client-side. A second defect turns the DOM walker into a single point of failure: for SVG uploads `check_tmpfile()` returns the result of `check_svg_tmpfile()` before ever calling `verify_image()`, so the raw-byte screen that greps for a literal ` ` never runs on an SVG - its `if ($svg and preg_match(...))` branch is unreachable because no caller passes `$svg = true`. Finally, the admin upload handler skips all image re-processing when the file is an SVG, so the attacker's exact bytes are what land on disk. Who is impacted: any site running an affected version that accepts …",
+      "severity": "critical",
+      "cvss": 9.3,
+      "cves": [
+        "CVE-2026-94567"
+      ],
+      "products": [
+        "composer:nukeviet/nukeviet",
+        "composer:nukeviet/nukeviet"
+      ],
+      "published": "2026-11-30T21:03:40Z",
+      "url": "https://github.com/advisories/GHSA-cp55-wmv6-wxpp",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "nukeviet/nukeviet",
+            "vulnerable": "< 4.5.12",
+            "patched": "4.5.12"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "nukeviet/nukeviet",
+            "vulnerable": ">= 4.6.00",
+            "patched": null
+          }
+        ],
+        "cwes": [
+          "CWE-79",
+          "CWE-434",
+          "CWE-436"
+        ]
+      },
+      "summary": {
+        "title_ja": "NukeViet CMS: SVG アップロード経由の蓄積型 XSS",
+        "summary_ja": "内部 DTD エンティティに script 要素を隠した SVG が、サーバー側のサニタイザーを通過してそのまま保存・配信されます。ファイルを開くとサイトと同じオリジンでスクリプトが実行されます。SVG の検査経路に別の欠陥もあります。",
+        "affected_ja": "composer: nukeviet/nukeviet 4.5.12 未満、および 4.6.00 以降（4.6 系の修正版は記載なし）",
+        "action_ja": "4.5 系は 4.5.12 へ更新してください。4.6 系は修正版の記載がないため、最新情報を確認し、それまで SVG のアップロードを制限してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-662q-v5rm-78gm",
+      "source": "ghsa",
+      "title": "NukeViet CMS: Unauthenticated Stored XSS in the Contact Module",
+      "description": "### Summary A stored-XSS vulnerability in the Contact module allows any unauthenticated user to inject malicious Javascript. ### Details NukeViet's central input filter (`NukeViet\\Core\\Request::filterTags`), applied to virtually all `POST` data, is a denylist HTML sanitizer. Its most important rule strips any attribute whose name matches `/^on/i` (event handlers). This rule is bypassable through an **HTML parser differential**: the filter tokenizes a tag's attributes by splitting on ASCII space (`0x20`) only, whereas browsers also separate attributes on `/`. By inserting a `/` immediately before an event-handler name, the attacker makes the filter read the attribute name as `/onerror` — which does **not** start with `on`, so the denylist misses it — while the browser parses it as `onerror` and fires it. The payload survives the entire filter chain unmodified and is stored and served **raw** (no output encoding) into the administration panel, which sends **no Content-Security-Policy**: ``` INPUT : STORED : ADMIN : ``` Because the handler executes in the **same origin** as the admin panel, an unauthenticated attacker who submits a crafted contact message obtains arbitrary JavaScript execution in the session of any administrator who opens it — enabling administrator **account takeover**. ### PoC #### Minimal payload ```html ``` `alert(document.domain)` displays the site's real origin (e.g. the target host), proving **same-origin** execution. #### Manual reproduction (fresh 4.6.0…",
+      "severity": "critical",
+      "cvss": 9.3,
+      "cves": [
+        "CVE-2026-94565"
+      ],
+      "products": [
+        "composer:nukeviet/nukeviet"
+      ],
+      "published": "2026-11-30T20:33:42Z",
+      "url": "https://github.com/advisories/GHSA-662q-v5rm-78gm",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "nukeviet/nukeviet",
+            "vulnerable": ">= 3.0.0, < 4.6.01",
+            "patched": "4.6.01"
+          }
+        ],
+        "cwes": [
+          "CWE-79"
+        ]
+      },
+      "summary": {
+        "title_ja": "NukeViet CMS: お問い合わせモジュールの認証なし蓄積型 XSS",
+        "summary_ja": "入力フィルタが、属性名の前に「/」を入れたイベントハンドラ（例: /onerror）を検出できません。認証なしの攻撃者が細工したお問い合わせメッセージを送ると、管理画面でその管理者のセッション内に任意の JavaScript が実行されます。管理者アカウントの乗っ取りにつながります。",
+        "affected_ja": "composer: nukeviet/nukeviet 3.0.0 以上 4.6.01 未満",
+        "action_ja": "4.6.01 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-7c2r-jhm9-43vf",
+      "source": "ghsa",
+      "title": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation",
+      "description": "### Summary Pion DTLS did not consistently validate that a handshake signature scheme matched the certificate's public key type and required hash algorithm. An attacker could exploit this mismatch to bypass proof of possession of a certificate's private key and impersonate that certificate's owner. Discovered by Anthropic's OSS Scanner, tracking ID `0Q4PYECH`. ### Details The vulnerable implementation selected the signature verification primitive from the certificate's public key type, while deriving the digest from the peer-controlled handshake signature scheme. A signature constructed solely from an ECDSA P-256 certificate's public key was accepted by both vulnerable verification functions: - verifyKeySignature, used for ServerKeyExchange. - verifyCertificateVerify, used for CertificateVerify. The same forged signature was accepted for two different handshake messages, confirming that verification was independent of the transcript. ### Impact An attacker who can redirect the victim's DTLS handshake, and also have access to the peer's public certificate, may impersonate that peer without its private key. For WebRTC, checking the SDP certificate fingerprint does not prevent this attack because the attacker presents the genuine peer certificate. Fixed by https://github.com/pion/dtls/commit/cb560535461a483f2930a91a474e72fa6b615b87",
+      "severity": "critical",
+      "cvss": 9.1,
+      "cves": [
+        "CVE-2026-135388"
+      ],
+      "products": [
+        "go:github.com/pion/dtls/v3",
+        "go:github.com/pion/dtls/v2"
+      ],
+      "published": "2026-11-30T21:51:12Z",
+      "url": "https://github.com/advisories/GHSA-7c2r-jhm9-43vf",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "github.com/pion/dtls/v3",
+            "vulnerable": ">= 3.0.0, < 3.1.13",
+            "patched": "3.1.13"
+          },
+          {
+            "ecosystem": "go",
+            "name": "github.com/pion/dtls/v2",
+            "vulnerable": ">= 2.0.0, <= 2.2.12",
+            "patched": null
+          }
+        ],
+        "cwes": [
+          "CWE-347"
+        ]
+      },
+      "summary": {
+        "title_ja": "Pion DTLS: 署名方式の取り違えによる相手へのなりすまし",
+        "summary_ja": "Pion DTLS は、ハンドシェイク署名の方式が証明書の公開鍵の種類や必要なハッシュと一致するかを一貫して検証していません。攻撃者は秘密鍵を持たずに偽の署名を通し、証明書の持ち主になりすませます。ハンドシェイクを横取りでき、相手の公開証明書を入手できることが条件です。",
+        "affected_ja": "go: github.com/pion/dtls/v3 3.0.0 以上 3.1.13 未満、github.com/pion/dtls/v2 2.0.0 以上 2.2.12 以下",
+        "action_ja": "v3 は 3.1.13 へ更新してください。v2 は修正版が提供されていないため、v3 への移行を検討してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-qwwm-vrm9-4mw8",
+      "source": "ghsa",
+      "title": "mcp-ssh-manager: Remote code execution (RCE) via command injection in the backup subsystem",
+      "description": "## Summary `src/backup-manager.js` builds shell command strings for the `ssh_backup_*` tools by concatenating **caller-controlled tool arguments** (`database`, `dbUser`, `dbPassword`, `dbHost`, `backupDir`, `paths`, `exclude`, …) directly into the string with **no shell escaping**. The resulting string is passed to `ssh.execCommand()`, which runs it through the remote server's login shell. An argument that contains shell metacharacters (`;`, `$(...)`, backticks, `|`) therefore executes arbitrary commands on the target server. **This is a remote code execution (RCE) vulnerability**: an attacker who controls the tool arguments gains arbitrary command execution on every remote server the MCP instance manages, running as the configured SSH user. This is the **same vulnerability class** that was fixed for the database helpers in **CVE-2026-77383 / GHSA-4jx9-2fwj-pg4j**. That fix added a centralized `shellQuote()` and was applied to `src/database-manager.js` (the `ssh_db_*` tools) **only**. The parallel builders in `src/backup-manager.js` (the `ssh_backup_*` tools) were not covered and remain vulnerable in the current release, **v3.8.0**. ``` $ grep -c shellQuote src/database-manager.js src/backup-manager.js src/database-manager.js:95 breakable with ' if (host) command += ` -h ${host}`; command += ` ${database}`; // fully unquoted if (compress) command += ` | gzip > \"${outputFile}\"`; ``` The tool handler passes tool arguments straight into the builder (no validation beyond `z.strin…",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-129995"
+      ],
+      "products": [
+        "npm:mcp-ssh-manager"
+      ],
+      "published": "2026-11-30T20:02:31Z",
+      "url": "https://github.com/advisories/GHSA-qwwm-vrm9-4mw8",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "mcp-ssh-manager",
+            "vulnerable": "< 3.8.5",
+            "patched": "3.8.5"
+          }
+        ],
+        "cwes": [
+          "CWE-78"
+        ]
+      },
+      "summary": {
+        "title_ja": "mcp-ssh-manager: バックアップ機能のコマンドインジェクション",
+        "summary_ja": "ssh_backup_* ツールが、呼び出し側の引数（database、dbUser、backupDir など）をエスケープせずにシェルコマンドへ連結しています。シェルのメタ文字を含む引数で、管理対象のリモートサーバー上で任意のコマンドを実行できます。ssh_db_* で修正済みだった問題と同じ種類で、バックアップ機能は未対応でした。",
+        "affected_ja": "npm: mcp-ssh-manager 3.8.5 未満（3.8.0 で確認）",
+        "action_ja": "3.8.5 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-6fxm-h49m-4fg3",
+      "source": "ghsa",
+      "title": "isomorphic-git: NTFS .git::$INDEX_ALLOCATION alias bypass writes into the active gitdir",
+      "description": "## Summary `isomorphic-git@1.38.6` incompletely implements Git's reserved `.git` pathname validation. Its tree parser rejects literal and normalized `.git` names and selected NTFS 8.3 aliases, but it does not reject a colon after `.git`. On Windows NTFS, the directory name: ```text .git::$INDEX_ALLOCATION ``` aliases the real `.git` directory. A repository containing that tree entry can therefore cause `clone()` or checkout to write attacker-controlled files into trusted repository metadata. In the demonstrated proof, the clone replaces the real `.git/config` and writes a batch file under the real `.git/hooks` directory. A subsequent ordinary native `git status` reads the poisoned `core.fsmonitor` value and executes the marker-only batch file. The guaranteed vulnerability is the gitdir write during isomorphic-git checkout. The command-execution step is a follow-on action by native Git or another compatible tool; isomorphic-git does not itself execute the hook. The crafted tree may be rejected by hosting platforms that enforce Git fsck's `hasDotgit` check. The PoC therefore uses a researcher-controlled loopback Smart HTTP remote. The realistic reach is an untrusted or compromised self-hosted remote, a permissive Git service, or a malicious object streamintroduced in transit—not necessarily a repository hosted on GitHub.com. ## Affected product - Ecosystem: npm - Package: `isomorphic-git` - Affected version tested: `1.38.6` - Published package commit: `823843d1cd19182df79bc907c…",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-77355"
+      ],
+      "products": [
+        "npm:isomorphic-git"
+      ],
+      "published": "2026-11-30T19:22:58Z",
+      "url": "https://github.com/advisories/GHSA-6fxm-h49m-4fg3",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "isomorphic-git",
+            "vulnerable": "<= 1.38.6",
+            "patched": "1.38.7"
+          }
+        ],
+        "cwes": [
+          "CWE-22"
+        ]
+      },
+      "summary": {
+        "title_ja": "isomorphic-git: NTFS の .git 別名による gitdir への書き込み",
+        "summary_ja": "Windows NTFS で .git::$INDEX_ALLOCATION が実際の .git を指す別名になることを、予約名の検査が見逃しています。細工されたリポジトリを clone や checkout すると、.git/config や hooks に攻撃者のファイルが書き込まれます。その後にネイティブの git を実行すると、コマンドが実行される可能性があります。",
+        "affected_ja": "npm: isomorphic-git 1.38.6 以下（Windows NTFS）",
+        "action_ja": "1.38.7 へ更新してください。信頼できないリモートからの clone は避けてください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-p83c-4wj9-p6w9",
+      "source": "ghsa",
+      "title": "http4s: Ember Server Accepts Duplicate Content-Length Headers",
+      "description": "Ember's HTTP/1.1 parser accepts a request that carries two `Content-Length` headers with differing values, accepting the latter value. [RFC 9112 §6.3](https://www.rfc-editor.org/info/rfc9112/#section-6.3-2.5) requires a recipient to respond `400` (Bad Request) and close the connection. When an Ember server is deployed behind a intermediary that frames on a different occurrence of the header, HTTP request smuggling (CL.CL desync) is possible. ## Impact ### Server The server is vulnerable to HTTP request smuggling when deployed as an origin behind an intermediary that maintains keep-alive connections and frames requests using a different Content-Length value than Ember, which uses a last-wins policy. - Front-end security bypass: the smuggled request reaches paths the intermediary might have blocked, with attacker-chosen method and headers. - Cross-user request hijack: a dangling smuggled prefix concatenates with the next victim's request on the shared backend socket, capturing its sensitive headers (e.g., `Cookie` or `Authorization`). - Cache poisoning: the smuggled response is associated with the next request key in a caching proxy. ### Client The same parser is used by the client and applies to the response path. The threat is narrower and less severe than the server: - The upstream server (origin or intermediary) must be malicious or compromised. - The client must be deployed as a proxy shared across multiple downstream consumers. If the misframed bytes are attached to a dif…",
+      "severity": "high",
+      "cvss": 8.7,
+      "cves": [
+        "CVE-2026-69217"
+      ],
+      "products": [
+        "maven:org.http4s:http4s-ember-core_2.12",
+        "maven:org.http4s:http4s-ember-core_2.13",
+        "maven:org.http4s:http4s-ember-core_2.13",
+        "maven:org.http4s:http4s-ember-core_3",
+        "maven:org.http4s:http4s-ember-core_3"
+      ],
+      "published": "2026-11-30T18:41:03Z",
+      "url": "https://github.com/advisories/GHSA-p83c-4wj9-p6w9",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.http4s:http4s-ember-core_2.12",
+            "vulnerable": "< 0.23.35",
+            "patched": "0.23.35"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.http4s:http4s-ember-core_2.13",
+            "vulnerable": "< 0.23.35",
+            "patched": "0.23.35"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.http4s:http4s-ember-core_2.13",
+            "vulnerable": ">= 1.0.0-M2, < 1.0.0-M47",
+            "patched": "1.0.0-M47"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.http4s:http4s-ember-core_3",
+            "vulnerable": ">= 1.0.0-M2, < 1.0.0-M47",
+            "patched": "1.0.0-M47"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.http4s:http4s-ember-core_3",
+            "vulnerable": "< 0.23.35",
+            "patched": "0.23.35"
+          }
+        ],
+        "cwes": [
+          "CWE-444"
+        ]
+      },
+      "summary": {
+        "title_ja": "http4s Ember: Content-Length 重複を許す HTTP リクエストスマグリング",
+        "summary_ja": "Ember の HTTP/1.1 パーサーは、値の異なる Content-Length ヘッダーが2つあるリクエストを拒否せず、後の値を採用します。RFC 9112 では 400 を返す必要があります。中継装置と解釈が食い違うと、リクエストスマグリングが起き、フロントエンドの制限回避、他ユーザーのリクエスト乗っ取り、キャッシュ汚染が可能になります。クライアント側にも同じパーサーの問題があります。",
+        "affected_ja": "maven: org.http4s:http4s-ember-core（_2.12/_2.13/_3）0.23.35 未満、および 1.0.0-M2 以上 1.0.0-M47 未満",
+        "action_ja": "0.23.35、または 1.0.0-M47 以降へ更新してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-p7cw-whjw-crcm",
+      "source": "ghsa",
+      "title": "NukeViet CMS: Stored XSS via internal marker injection in iframe srcdoc sanitization",
+      "description": "### Impact A stored cross-site scripting (XSS) vulnerability exists in the HTML sanitizer of `NukeViet\\Core\\Request` (`filterTags()` and `filterAttr()`). When an attribute contains HTML content (the `srcdoc` attribute of ` `), the sanitizer decodes its value and filters it again with `filterTags()`. Internally, `filterTags()` rebuilds allowed tags with placeholder markers (`{@[`, `]@}`, `[@{`, `}@]`) and converts them back to ` ` and `\"` at the end. The input was never checked for these markers. The characters `[` and `]` can be sent as HTML entities (for example `[`, `[` or `[`), and they are decoded before the recursive call. An attacker can therefore place markers inside a `srcdoc` value. These markers skip all tag and attribute filtering and are turned into real HTML tags. A marker can also be formed by joining a marker generated by the sanitizer with attacker-controlled characters. In that case a generated tag is left unclosed, and the text that follows becomes attributes of that tag. Example input: ```html ``` Stored output: ```html \"> ``` The browser decodes the `srcdoc` attribute and renders ` `. An `srcdoc` iframe without the `sandbox` attribute has the same origin as the parent page. The injected script can read the page and send requests with the victim's session. The only requirement is that `iframe` is in the allowed HTML tags list (`NV_ALLOWED_HTML_TAGS`). `iframe` is allowed in the default configuration. Every input read with `$nv_Request->get_editor()` is affe…",
+      "severity": "high",
+      "cvss": 8.2,
+      "cves": [
+        "CVE-2026-94598"
+      ],
+      "products": [
+        "composer:nukeviet/nukeviet",
+        "composer:nukeviet/nukeviet"
+      ],
+      "published": "2026-11-30T21:09:47Z",
+      "url": "https://github.com/advisories/GHSA-p7cw-whjw-crcm",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "nukeviet/nukeviet",
+            "vulnerable": ">= 4.5.08, < 4.5.12",
+            "patched": "4.5.12"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "nukeviet/nukeviet",
+            "vulnerable": ">= 4.6.00",
+            "patched": null
+          }
+        ],
+        "cwes": [
+          "CWE-79"
+        ]
+      },
+      "summary": {
+        "title_ja": "NukeViet CMS: iframe srcdoc サニタイズの内部マーカー注入による XSS",
+        "summary_ja": "サニタイザーが内部で使う置換マーカーを、入力に含まれていても検査していません。HTML エンティティで [ や ] を送ると、マーカーが実際のタグに変換され、フィルタを回避した蓄積型 XSS になります。iframe は既定で許可されています。サンドボックスのない srcdoc は親ページと同一オリジンになり、閲覧者のセッションで操作されます。",
+        "affected_ja": "composer: nukeviet/nukeviet 4.5.08 以上 4.5.12 未満、および 4.6.00 以降（4.6 系の修正版は記載なし）",
+        "action_ja": "4.5 系は 4.5.12 へ更新してください。4.6 系は修正版の記載がないため、最新情報を確認してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-7pv3-g7fw-7xhq",
+      "source": "ghsa",
+      "title": "NukeViet CMS: Unauthenticated Stored XSS in the Contact Module via HTML Sanitizer Bypass",
+      "description": "## Summary An unauthenticated stored Cross-Site Scripting (XSS) vulnerability exists in the **Contact** module of NukeViet CMS. An anonymous visitor can submit crafted HTML through the message content (`fcon`) field. The payload survives the server-side HTML sanitizer and is later rendered in the administration panel when an administrator (or the staff member responsible for Contact) opens the message, causing arbitrary JavaScript to execute in the admin origin. ## Description The root cause is in the HTML sanitizer `unhtmlentities()` / `filterAttr()` inside `vendor/vinades/nukeviet/Core/Request.php`. The sanitizer decodes numeric HTML entities before checking attribute values for dangerous URL schemes such as `javascript:`. The decoding regular expression only tolerated a fixed number of leading zeros: ```php $search = '/&#[xX]0{0,8}(...|6a|...);?/i'; ``` Because `0{0,8}` matches **at most 8** leading zeros, an entity with **9 or more** leading zeros is not decoded: ``` j -> the character 'j' (0x6A) is NOT decoded by the filter ``` The subsequent scheme checks therefore inspect the still-encoded string and do not recognize the `javascript:` scheme, so the attribute is serialized and stored as-is. When the administrator's browser parses the stored markup, it decodes the numeric entity (browsers ignore an unlimited number of leading zeros), reconstructing a live `javascript:` URI: ```html -> src=\"javascript:...\" ``` A secondary weakness contributed to the impact: the checks we…",
+      "severity": "high",
+      "cvss": 8.2,
+      "cves": [
+        "CVE-2026-94564"
+      ],
+      "products": [
+        "composer:nukeviet/nukeviet"
+      ],
+      "published": "2026-11-30T20:37:39Z",
+      "url": "https://github.com/advisories/GHSA-7pv3-g7fw-7xhq",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "nukeviet/nukeviet",
+            "vulnerable": "< 4.6.01",
+            "patched": "4.6.01"
+          }
+        ],
+        "cwes": [
+          "CWE-79",
+          "CWE-172",
+          "CWE-184"
+        ]
+      },
+      "summary": {
+        "title_ja": "NukeViet CMS: お問い合わせの HTML サニタイザー回避による XSS",
+        "summary_ja": "数値文字参照の先頭ゼロが9個以上だと、サニタイザーが javascript: スキームを復号できず、検出を回避します。匿名の訪問者が細工した本文を送ると、管理者がメッセージを開いたときに管理画面のオリジンで JavaScript が実行されます。",
+        "affected_ja": "composer: nukeviet/nukeviet 4.6.01 未満",
+        "action_ja": "4.6.01 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-pvh8-4vwp-j58p",
+      "source": "ghsa",
+      "title": "isomorphic-git: Arbitrary File Write via Symlink",
+      "description": "### Summary There is an **arbitrary file write vulnerability** in `isomorphic-git` (verified on `v1.38.7`). When applying tree changes during `git cherry-pick`, the helper `applyTreeChanges` materializes files by joining the worktree root with the entry path and writing the blob contents, but it never checks whether any leading path component is a symbolic link. An attacker who can cause a victim repository to contain a tracked symlink such as `link -> /` can later supply a cherry-pick tree containing `link/tmp/ `; `isomorphic-git` follows the symlink and writes the file outside the worktree. This vulnerability may lead to remote code execution, privilege escalation, data corruption, or denial of service. ### Details The vulnerable logic is in `applyTreeChanges` at `src/utils/walkerToTreeEntryMap.js:260-295`. For every changed blob it builds the on-disk path and writes it directly: ```javascript // src/utils/walkerToTreeEntryMap.js:260-295 // apply the changes to work dir await acquireLock({ fs, gitdir, dirRemoved, ops }, async () => { for (const op of ops) { const currentFilepath = join(dir, op.filepath) switch (op.method) { // ... case 'write': // only writes if file is not in the removedDirs if ( !dirRemoved.some(removedDir => currentFilepath.startsWith(removedDir) ) ) { const { object } = await _readObject({ fs, cache: {}, gitdir, oid: op.oid, }) // just like checkout, since mode only applicable to create, not update, delete first if (await fs.exists(currentFilepath)) { a…",
+      "severity": "high",
+      "cvss": 8.0,
+      "cves": [
+        "CVE-2026-86017"
+      ],
+      "products": [
+        "npm:isomorphic-git"
+      ],
+      "published": "2026-11-30T20:00:55Z",
+      "url": "https://github.com/advisories/GHSA-pvh8-4vwp-j58p",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "isomorphic-git",
+            "vulnerable": "< 1.38.8",
+            "patched": "1.38.8"
+          }
+        ],
+        "cwes": [
+          "CWE-22"
+        ]
+      },
+      "summary": {
+        "title_ja": "isomorphic-git: シンボリックリンク経由の任意ファイル書き込み",
+        "summary_ja": "cherry-pick でツリーの変更を適用する際、パスの途中にシンボリックリンクがあるかを確認していません。リポジトリに link -> / のようなリンクがあると、ワークツリー外にファイルを書き込めます。リモートコード実行、権限昇格、データ破壊、DoS につながる可能性があります。",
+        "affected_ja": "npm: isomorphic-git 1.38.8 未満（1.38.7 で確認）",
+        "action_ja": "1.38.8 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-mf4q-589h-8gwx",
+      "source": "ghsa",
+      "title": "PowerShell MCP: WinRM credentials exposed in spawned PowerShell command line",
+      "description": "The winrm_exec tool constructed a PowerShell script containing the caller-supplied WinRM username and plaintext password, then passed that full script as the literal value of the PowerShell -Command process argument. Local users, privileged monitoring agents, process-creation audit logs, EDR, or SIEM tooling with access to process command lines could recover the credential while the child ran or from retained telemetry. Exploitation requires use of explicit WinRM credentials plus local process-command-line or log visibility on the MCP host. ssh_exec is not affected because it uses ssh2 in-process. The issue is fixed in @imrrd/powershell-mcp 0.5.3 by keeping a fixed non-sensitive PowerShell bootstrap in argv and transporting all caller-controlled WinRM data through child stdin. The deprecated unscoped powershell-mcp package will not receive a patched legacy release; remove it and install @imrrd/powershell-mcp@0.5.3 or later. Reported responsibly by Syed Anas Mohiuddin, Independent Researcher, Maintainer of mcp-safeguard (@SyedAnas01).",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-137184"
+      ],
+      "products": [
+        "npm:@imrrd/powershell-mcp",
+        "npm:powershell-mcp"
+      ],
+      "published": "2026-11-30T20:47:44Z",
+      "url": "https://github.com/advisories/GHSA-mf4q-589h-8gwx",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "@imrrd/powershell-mcp",
+            "vulnerable": "<= 0.5.2",
+            "patched": "0.5.3"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "powershell-mcp",
+            "vulnerable": "<= 0.3.2",
+            "patched": null
+          }
+        ],
+        "cwes": [
+          "CWE-214"
+        ]
+      },
+      "summary": {
+        "title_ja": "PowerShell MCP: WinRM 資格情報がコマンドラインに露出",
+        "summary_ja": "winrm_exec ツールが、WinRM のユーザー名と平文パスワードを含むスクリプトを PowerShell の -Command 引数に渡しています。ローカルユーザーや監視エージェント、プロセス作成ログ、EDR/SIEM からコマンドラインを参照でき、資格情報を取得できます。明示的な WinRM 資格情報の使用と、ホスト上のコマンドライン参照権限が条件です。",
+        "affected_ja": "npm: @imrrd/powershell-mcp 0.5.2 以下、powershell-mcp（旧パッケージ）0.3.2 以下",
+        "action_ja": "@imrrd/powershell-mcp を 0.5.3 以降へ更新してください。旧 powershell-mcp は修正されないため削除してください。ログに残った資格情報の変更も検討してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-2cvj-x8hg-6wcq",
+      "source": "ghsa",
+      "title": "NukeViet CMS: Remote Code Execution via image-upload bypass chain (PHP short-tag detection bypass + double-extension filename)",
+      "description": "### Impact This is a Remote Code Execution (RCE) vulnerability (`CWE-434`) reachable through NukeViet's file-upload pipeline (`NukeViet\\Files\\Upload::save_file()`). The pipeline is used by the admin uploader and by user-facing endpoints: avatar, banner, and comment attachments (when enabled). An attacker uploads a valid image (for example a GIF) with PHP code appended after the image data - a polyglot - and passes every upload check by chaining four weaknesses: 1. `verify_image()` scanned only for the ` ` rule, so that only files ending in `.php` are ever handed to the interpreter. - Disabling `short_open_tag` also prevents the specific short-tag payload.",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-94597"
+      ],
+      "products": [
+        "composer:nukeviet/nukeviet",
+        "composer:nukeviet/nukeviet"
+      ],
+      "published": "2026-11-30T21:05:01Z",
+      "url": "https://github.com/advisories/GHSA-2cvj-x8hg-6wcq",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "nukeviet/nukeviet",
+            "vulnerable": "< 4.5.12",
+            "patched": "4.5.12"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "nukeviet/nukeviet",
+            "vulnerable": ">= 4.6.00",
+            "patched": null
+          }
+        ],
+        "cwes": [
+          "CWE-184",
+          "CWE-434"
+        ]
+      },
+      "summary": {
+        "title_ja": "NukeViet CMS: 画像アップロード回避の連鎖による RCE",
+        "summary_ja": "アップロードの検査に複数の欠陥があります。PHP コードを後ろに付けたポリグロット画像（GIF など）が検査をすべて通り、二重拡張子のファイル名で保存されます。管理画面のアップローダーや、アバター・バナー・コメント添付で悪用でき、リモートコード実行につながります。short_open_tag を無効にすると、この特定のペイロードは防げます。",
+        "affected_ja": "composer: nukeviet/nukeviet 4.5.12 未満、および 4.6.00 以降（4.6 系の修正版は記載なし）",
+        "action_ja": "4.5 系は 4.5.12 へ更新してください。4.6 系は修正版の記載がないため、最新情報を確認してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-whc7-2g23-hfwj",
+      "source": "ghsa",
+      "title": "TastyIgniter: Mollie payment confirmation does not verify payment-to-order binding or amount, allowing order status forgery",
+      "description": "### Summary The Mollie payment gateway's server-to-server payment confirmation endpoint marks an order as paid based solely on whether a Mollie payment ID is \"paid,\" without verifying that the payment actually belongs to that order or that its amount matches the order total. This allows a customer to mark an order as fully paid without paying its actual price. ### Details `processNotifyUrl()` in `src/Payments/Mollie.php` (around lines 158-194) looks up the order by a URL hash and, independently, fetches a Mollie payment object using a client-supplied `id` request parameter: $order = $this->createOrderModel()->whereHash($hash)->first(); $payment = $this->createClient()->payments->get(request()->input('id', '')); if ($payment->isPaid()) { $order->updateOrderStatus($paymentMethod->order_status, ...); $order->markAsPaymentProcessed(); } No check is performed that `$payment`'s own order metadata references `$order`, and no check that `$payment->amount` matches `$order->order_total`. The notify route is intentionally unauthenticated (required for Mollie's servers to reach it) and CSRF-exempt (`VerifyCsrfToken::except(['ti_payregister/*'])` in `src/Extension.php`). By contrast, in the same codebase, both `Stripe::verifyPaymentIntentForOrder()` (`src/Payments/Stripe.php`) and `PaypalExpress::processReturnUrl()` (`src/Payments/PaypalExpress.php`) correctly check both the order reference and the amount before marking an order paid. ### PoC 1. As an ordinary customer, place Order A (a m…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-134021"
+      ],
+      "products": [
+        "composer:tastyigniter/ti-ext-payregister"
+      ],
+      "published": "2026-11-30T20:48:51Z",
+      "url": "https://github.com/advisories/GHSA-whc7-2g23-hfwj",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "tastyigniter/ti-ext-payregister",
+            "vulnerable": "< 4.3.1",
+            "patched": "4.3.1"
+          }
+        ],
+        "cwes": [
+          "CWE-345"
+        ]
+      },
+      "summary": {
+        "title_ja": "TastyIgniter: Mollie 決済確認で注文との紐付けと金額を未検証",
+        "summary_ja": "Mollie の通知エンドポイントが、支払い ID が支払い済みであるかだけで注文を支払い済みにします。その支払いが当該注文のものか、金額が合計と一致するかを確認していません。このエンドポイントは認証なしで CSRF 対象外のため、顧客は実際の代金を払わずに注文を支払い済みにできます。",
+        "affected_ja": "composer: tastyigniter/ti-ext-payregister 4.3.1 未満",
+        "action_ja": "4.3.1 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-9xfw-vx6g-wpmm",
+      "source": "ghsa",
+      "title": "NukeViet CMS: PHP Object Injection to RCE in extension store via unverified HTTP response",
+      "description": "### Impact **PHP Object Injection leading to Remote Code Execution (RCE).** The extension/store management handlers deserialize an HTTP response body with an unrestricted `unserialize()` (no `allowed_classes` restriction), while the bundled HTTP client disables TLS certificate verification by default. Because the certificate of the remote endpoint is not validated, a network / man-in-the-middle (MITM) attacker positioned on the path to the store endpoint (e.g. via DNS spoofing, a hostile/shared network, or a compromised resolver/upstream) can substitute the response body with an attacker-chosen PHP serialized payload. On deserialization, the payload instantiates an in-tree POP gadget (`GuzzleHttp\\Cookie\\FileCookieJar`), whose destructor writes attacker-controlled content to an attacker-chosen path. This allows writing a `.php` file under the web root and achieving arbitrary code execution as the web-server user (full site and database compromise, persistence, lateral movement). **Who is impacted:** NukeViet 4.x installations. Exploitation requires two preconditions: (1) an attacker able to intercept/alter the server's outbound traffic to the store endpoint, and (2) a privileged administrator (GODADMIN) performing a routine store action (opening the store list, install, update, or detail). The attacker does not need an account on the target. ### Patches Yes. The issue is fixed by two complementary hardening measures: - **Safe deserialization:** all `unserialize()` calls on int…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-61832"
+      ],
+      "products": [
+        "composer:nukeviet/nukeviet"
+      ],
+      "published": "2026-11-30T19:55:15Z",
+      "url": "https://github.com/advisories/GHSA-9xfw-vx6g-wpmm",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "nukeviet/nukeviet",
+            "vulnerable": "< 4.6.00",
+            "patched": "4.6.00"
+          }
+        ],
+        "cwes": [
+          "CWE-295",
+          "CWE-502"
+        ]
+      },
+      "summary": {
+        "title_ja": "NukeViet CMS: 拡張ストア応答の逆シリアル化による RCE",
+        "summary_ja": "拡張ストアの処理が、HTTP 応答を制限なしで unserialize しています。同梱の HTTP クライアントは TLS 証明書の検証を既定で無効にしています。中間者攻撃ができる攻撃者が応答を差し替えると、PHP オブジェクトインジェクションで Web ルート配下に PHP ファイルを書き込めます。実行にはストア操作をする管理者（GODADMIN）が必要です。",
+        "affected_ja": "composer: nukeviet/nukeviet 4.6.00 未満（4.x）",
+        "action_ja": "4.6.00 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-3j86-pj9g-jchr",
+      "source": "ghsa",
+      "title": "http4s WebSocket decoder accepts negative length, causing infinite decode loop",
+      "description": "WebSocket's `FrameTranscoder.bodyLength` reads a 64-bit extended payload length and rejects only values greater than `Integer.MAX_VALUE`. A negative length passes validation. This makes the decoder return an empty frame without advancing the buffer, and drives the decode loop into an uninterruptible infinite loop. This pins a CPU and grows an `ArrayBuffer` unbounded. The defective transcoder is in `http4s-core`, but the denial of service manifests with `http4s-ember-server`. ## Impact A single frame can pin one worker at 100% CPU in an uninterruptible loop and grows memory unboundedly, resulting in a denial of service. ## Preconditions - Server exposes a WebSocket endpoint via an Ember server. - Attacker completes the WebSocket handshake. ## Workarounds None ## Resources - [RFC 6455 §5.2](https://www.rfc-editor.org/info/rfc6455/#section-5.2): Base Framing Protocol",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-69210"
+      ],
+      "products": [
+        "maven:org.http4s:http4s-core_2.12",
+        "maven:org.http4s:http4s-core_2.13",
+        "maven:org.http4s:http4s-core_3",
+        "maven:org.http4s:http4s-core_2.13",
+        "maven:org.http4s:http4s-core_3"
+      ],
+      "published": "2026-11-30T18:08:11Z",
+      "url": "https://github.com/advisories/GHSA-3j86-pj9g-jchr",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.http4s:http4s-core_2.12",
+            "vulnerable": "< 0.23.35",
+            "patched": "0.23.35"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.http4s:http4s-core_2.13",
+            "vulnerable": "< 0.23.35",
+            "patched": "0.23.35"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.http4s:http4s-core_3",
+            "vulnerable": "< 0.23.35",
+            "patched": "0.23.35"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.http4s:http4s-core_2.13",
+            "vulnerable": ">= 1.0.0-M2, < 1.0.0-M47",
+            "patched": "1.0.0-M47"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.http4s:http4s-core_3",
+            "vulnerable": ">= 1.0.0-M2, < 1.0.0-M47",
+            "patched": "1.0.0-M47"
+          }
+        ],
+        "cwes": [
+          "CWE-835",
+          "CWE-1284"
+        ]
+      },
+      "summary": {
+        "title_ja": "http4s: WebSocket の負の長さによる無限ループ（DoS）",
+        "summary_ja": "WebSocket のデコーダーが64ビットの拡張ペイロード長で、Integer.MAX_VALUE を超える値だけを拒否し、負の値を通します。デコーダーが何も進まずに空のフレームを返し、割り込めない無限ループに入ります。1フレームで CPU を100%使い、メモリも増え続けます。WebSocket のハンドシェイクを完了できる攻撃者が悪用できます。",
+        "affected_ja": "maven: org.http4s:http4s-core（_2.12/_2.13/_3）0.23.35 未満、および 1.0.0-M2 以上 1.0.0-M47 未満（Ember サーバーで WebSocket を公開している場合）",
+        "action_ja": "0.23.35、または 1.0.0-M47 以降へ更新してください。回避策はありません。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-hjxg-4v29-j33c",
+      "source": "ghsa",
+      "title": "NukeViet CMS: Remote Code Execution via unrestricted custom field validation callback in the `users` module",
+      "description": "### Impact _What kind of vulnerability is it? Who is impacted?_ The `users` module lets an administrator define custom profile fields. When a field uses the `callback` validation type, the supplied function name (`func_callback`) was accepted after only a `function_exists()` check — with **no allow-list and no restriction on which functions may be used**. As a result, a function such as `system`, `exec`, `shell_exec` or `passthru` could be stored as the field's validator. The value is later passed to `call_user_func($func_callback, $value)` in `modules/users/fields.check.php` when the field is submitted (e.g. via `editinfo`, `register`, or admin edit), causing **arbitrary command execution on the server** under the web-server account (e.g. `www-data`). **Type:** Unsafe reflection / code injection leading to OS command execution (RCE). **Who is impacted / preconditions:** - Creating a malicious callback field requires the **users module field-management privilege, which is gated behind super-administrator access (`NV_IS_SPADMIN`)** — it is *not* reachable by a low-privilege admin or a normal user. - Once such a field exists, the callback runs whenever the field is validated (including by unprivileged users), but the trust boundary that is crossed is **super-admin → OS command execution as the web user**, not root and not an anonymous-to-admin escalation. Because exploitation requires an already highly-trusted super-administrator and execution is confined to the unprivileged we…",
+      "severity": "high",
+      "cvss": 7.2,
+      "cves": [
+        "CVE-2026-94562"
+      ],
+      "products": [
+        "composer:nukeviet/nukeviet"
+      ],
+      "published": "2026-11-30T20:32:58Z",
+      "url": "https://github.com/advisories/GHSA-hjxg-4v29-j33c",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "nukeviet/nukeviet",
+            "vulnerable": "< 4.6.01",
+            "patched": "4.6.01"
+          }
+        ],
+        "cwes": [
+          "CWE-94",
+          "CWE-470",
+          "CWE-749"
+        ]
+      },
+      "summary": {
+        "title_ja": "NukeViet CMS: users モジュールのコールバック検証による RCE",
+        "summary_ja": "ユーザーのカスタムフィールドで callback 型の検証を選ぶと、関数名が function_exists() の確認だけで保存されます。system や exec などを指定でき、フィールド送信時にサーバー上で OS コマンドが実行されます。フィールド作成にはスーパー管理者権限が必要で、実行は Web サーバーの権限に限られます。",
+        "affected_ja": "composer: nukeviet/nukeviet 4.6.01 未満",
+        "action_ja": "4.6.01 へ更新してください。スーパー管理者アカウントを厳重に管理してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-8xch-674f-grqr",
+      "source": "ghsa",
+      "title": "NukeViet: Pre-authentication SSRF via incomplete X-Forwarded-Host fix",
+      "description": "## Summary NukeViet 4.6.00 remains vulnerable to pre-authentication SSRF despite the fix for CVE-2026-55372 / GHSA-4chg-4752-w88r. The fix validates the host derived from `X-Forwarded-Host`, but NukeViet separately retains the ordinary `Host` header as `NV_SERVER_NAME`. During server-information cache initialization, `set_ini_file()` constructs a cURL URL from this unvalidated value and sends the request before validating it. An unauthenticated attacker can supply the legitimate configured domain in `X-Forwarded-Host` while placing an attacker-selected destination in `Host`. ## Affected version - NukeViet 4.6.00 - Commit: `f47de5cd6577d0d49449754be9bafe9081be4981` - No authentication required ## Root cause - `Server.php` stores `Host` and `X-Forwarded-Host` separately. - `mainfile.php` performs the early allowlist check only on the value derived from `X-Forwarded-Host`. - `ini.php` uses the unvalidated ordinary host in an outbound cURL request and follows redirects. - The ordinary host is rejected only after the outbound request has occurred. ## Reproduction Use a fresh callback host reachable from the NukeViet server: ```bash curl --http1.1 -i http://TARGET/ \\ -H 'Host: FRESH_CALLBACK_HOST' \\ -H 'X-Forwarded-Host: LEGITIMATE_DOMAIN' \\ -H 'Connection: close' ``` No session cookie or credentials are required. A `400 Bad Request` response is expected because the SSRF occurs before the late host rejection. The callback receives: ```http POST /index.php HTTP/1.1 Host: FRESH_CALLB…",
+      "severity": "high",
+      "cvss": 7.2,
+      "cves": [
+        "CVE-2026-94561"
+      ],
+      "products": [
+        "composer:nukeviet/nukeviet"
+      ],
+      "published": "2026-11-30T20:30:45Z",
+      "url": "https://github.com/advisories/GHSA-8xch-674f-grqr",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "nukeviet/nukeviet",
+            "vulnerable": ">= 4.6.00, < 4.6.01",
+            "patched": "4.6.01"
+          }
+        ],
+        "cwes": [
+          "CWE-918"
+        ]
+      },
+      "summary": {
+        "title_ja": "NukeViet: X-Forwarded-Host 修正の不備による認証前 SSRF",
+        "summary_ja": "CVE-2026-55372 の修正は X-Forwarded-Host 由来のホストだけを検証し、通常の Host ヘッダーを検証していません。キャッシュ初期化時に、未検証の Host から cURL の宛先が作られ、検証前にリクエストが送られます。認証なしの攻撃者が、サーバーから任意の宛先へリクエストを送らせられます。",
+        "affected_ja": "composer: nukeviet/nukeviet 4.6.00 以上 4.6.01 未満",
+        "action_ja": "4.6.01 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "CVE-2026-125160",
+      "source": "kev",
+      "title": "TYPO3 CMS Information Disclosure Vulnerability",
+      "description": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-125160"
+      ],
+      "products": [
+        "TYPO3 TYPO3 CMS"
+      ],
+      "published": "2026-11-30",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-12-14",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-209"
+        ]
+      },
+      "summary": {
+        "title_ja": "TYPO3 CMS の情報漏えい（KEV 掲載）",
+        "summary_ja": "TYPO3 CMS のエラーメッセージに機密情報が含まれる問題です。認証なしのリモート攻撃者がアップロード先のパスを知り、アップロードしたファイルの公開 URL を特定できます。構成によってはクロスサイトスクリプティングにつながる可能性があります。CISA により実際の悪用が確認されています。",
+        "affected_ja": "TYPO3 CMS（影響バージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策・更新を適用してください。CISA KEV の対応期限は 2026-12-14 です。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-f8rf-rcrx-h6r9",
+      "source": "ghsa",
+      "title": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix",
+      "description": "## Summary The fix for CVE-2026-77359/CVE-2026-77318 (GHSA-9x8x-crjq-g64h) added a middleware that checks whether `request.url.hostname` is `localhost`/`127.0.0.1`/`::1` before allowing access to the `/api/connect`, `/api/stop`, and `/api/healthz` management routes. That check reads Starlette's parsed URL, which is built from the client-supplied `Host` header whenever one is present - not from the actual TCP peer address. A single request with a forged `Host: localhost` header, regardless of where it actually originates, passes the check. ## Details - `jupyter_mcp_server/server.py:105-169` - `ManagementRouteSecurityMiddleware.dispatch` and `_is_local_hostname` (lines 110-111) do a pure string comparison against the parsed Host header, never referencing `request.client` or `scope[\"client\"]` (confirmed via grep - neither appears anywhere in this file). - Confirmed against the actual pinned dependency: `starlette==1.6.0`'s `datastructures.py` builds `URL.netloc` from `scope[\"headers\"]`'s host entry (validated only against a syntax regex) whenever present, falling back to `scope[\"server\"]` (the real bind address) only if the header is absent or malformed. - `utils.py:429` - the server still binds `0.0.0.0` by default, so this is reachable from the network, not just localhost. ## Proof of Concept Started the real server (`--insecure-mcp-noauth --transport streamable-http`). `curl -X PUT /api/connect -H \"Host: evil.com\"` correctly returns 421 Misdirected Request. The same request w…",
+      "severity": "critical",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-137189"
+      ],
+      "products": [
+        "pip:jupyter-mcp-server"
+      ],
+      "published": "2026-11-30T20:39:44Z",
+      "url": "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "jupyter-mcp-server",
+            "vulnerable": "< 2.1.3",
+            "patched": "2.1.3"
+          }
+        ],
+        "cwes": [
+          "CWE-346"
+        ]
+      },
+      "summary": {
+        "title_ja": "Jupyter MCP Server: Host ヘッダー偽装で過去の修正を回避",
+        "summary_ja": "管理用ルートの制限は、実際の接続元ではなくクライアントが送る Host ヘッダーで判定しています。Host: localhost を偽装した1回のリクエストで、/api/connect などの管理ルートに到達できます。既定で 0.0.0.0 にバインドされるため、ネットワークから到達可能です。CVE-2026-77359 の修正を回避します。",
+        "affected_ja": "pip: jupyter-mcp-server 2.1.3 未満（CVSS は未提供）",
+        "action_ja": "2.1.3 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-4jx9-2fwj-pg4j",
+      "source": "ghsa",
+      "title": "mcp-ssh-manager: Command injection in database helpers (ssh_db_list / ssh_db_dump / ssh_db_import)",
+      "description": "### Impact Every `ssh_db_*` tool argument — `database`, `table`, `collection`, output/input file paths, and the `user` / `host` / `port` / `password` connection fields — arrives from tool-call parameters and was interpolated directly into a **shell-evaluated** command string in `src/database-manager.js`. A caller able to invoke a database tool with a crafted value (`$(...)`, backticks, `; cmd`, `| cmd`, `&& cmd`, bare `> file`) achieves **arbitrary command execution on the configured SSH target**, under the account the MCP server uses. The strongest path is **`ssh_db_list`**: it is documented and classified as read-only, so it remained **allowed in the `readonly` and `restricted`** per-server security modes while still reaching an injectable builder — bypassing the boundary those modes are meant to enforce. `ssh_db_dump` / `ssh_db_import` are blocked in `readonly` but remain injectable in the default `unrestricted` mode. The earlier v3.6.5 fix (#44) only hardened `ssh_db_query`'s query *text* via a single-quoted heredoc; the list/dump/import/restore builders — and the query builders' connection flags — were not covered. ### Patches Fixed in **3.6.7**. A centralized `shellQuote()` (single-quote wrapping + `'\\''` escaping) now wraps every interpolated caller-controlled value across all 15 database builders. The MySQL list-tables database is passed as a shell-quoted positional argument instead of an interpolated `USE ` SQL clause. ### Workarounds Upgrade to 3.6.7. If application…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-77383"
+      ],
+      "products": [
+        "npm:mcp-ssh-manager"
+      ],
+      "published": "2026-11-30T19:52:11Z",
+      "url": "https://github.com/advisories/GHSA-4jx9-2fwj-pg4j",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "mcp-ssh-manager",
+            "vulnerable": "<= 3.6.6",
+            "patched": "3.6.7"
+          }
+        ],
+        "cwes": [
+          "CWE-78"
+        ]
+      },
+      "summary": {
+        "title_ja": "mcp-ssh-manager: DB ヘルパーのコマンドインジェクション",
+        "summary_ja": "ssh_db_* ツールの引数（database、table、ファイルパス、接続情報など）が、シェルで評価されるコマンド文字列にそのまま埋め込まれています。細工した値で、SSH 接続先で任意のコマンドを実行できます。読み取り専用とされる ssh_db_list も、readonly / restricted モードで実行でき、制限を回避されます。",
+        "affected_ja": "npm: mcp-ssh-manager 3.6.6 以下（CVSS は未提供）",
+        "action_ja": "3.6.7 以降へ更新してください。なお、バックアップ機能は別の脆弱性 (GHSA-qwwm-vrm9-4mw8) があるため、3.8.5 以降にしてください。",
+        "priority": "高",
+        "generated": true
+      }
+    },
+    {
+      "id": "GHSA-46f8-hgf3-9p6m",
+      "source": "ghsa",
+      "title": "TastyIgniter: Password reset code comparison is not constant-time (timing side-channel)",
+      "description": "### Summary The password-reset code verification compares the submitted code to the stored value using PHP's `!=` operator instead of a constant-time comparison function, creating a theoretical timing side-channel on a security-sensitive token comparison. ### Details `checkResetPasswordCode()` (`src/Auth/Models/User.php`, ~lines 160-175): if ($this->reset_code != $resetCode) { return false; } PHP's `!=` on strings short-circuits on the first differing byte, which is a textbook timing side-channel for a security token comparison, versus using `hash_equals()`. ### PoC Not exploited live. The login/reset endpoint is protected by a `throttle:6,1` rate limit (6 requests/minute/IP, confirmed live on the `Login` controller), which makes practical timing-based recovery of a 42-character random token computationally infeasible over a real network in any reasonable timeframe. This finding is reported as a defense-in-depth code-quality fix rather than a demonstrated exploit. ### Impact Low in practice due to the endpoint's own rate limiting, but a real deviation from secure-coding best practice for comparing security tokens. Worth fixing as a free, one-line change that removes the theoretical gap entirely, in case the rate limit is ever relaxed or bypassed by a future change.",
+      "severity": "high",
+      "cvss": 7.4,
+      "cves": [
+        "CVE-2026-134023"
+      ],
+      "products": [
+        "composer:tastyigniter/ti-ext-user"
+      ],
+      "published": "2026-11-30T20:55:51Z",
+      "url": "https://github.com/advisories/GHSA-46f8-hgf3-9p6m",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "tastyigniter/ti-ext-user",
+            "vulnerable": "< 4.2.0",
+            "patched": "4.2.0"
+          }
+        ],
+        "cwes": [
+          "CWE-208"
+        ]
+      },
+      "summary": {
+        "title_ja": "TastyIgniter: パスワードリセットコード比較のタイミング差",
+        "summary_ja": "パスワードリセットコードを、定数時間ではない != 演算子で比較しています。理論上はタイミングの差から情報が漏れます。報告者は実際には悪用していません。エンドポイントが毎分6リクエストに制限され、コードも42文字のランダム値のため、実用上のリスクは低いとされています。",
+        "affected_ja": "composer: tastyigniter/ti-ext-user 4.2.0 未満",
+        "action_ja": "4.2.0 へ更新してください（hash_equals を使う修正）。",
+        "priority": "中",
+        "generated": true
+      }
+    }
+  ],
+  "overflow": {},
+  "overflow_items": [],
+  "errors": []
+}
