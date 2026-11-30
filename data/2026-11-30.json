@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "overview": "本日は18件を検知しました。KEV(悪用確認済み)に該当するものはありません。特に注意が必要なのは、CVSS 9.8で認証なしにネットワーク経由で悪用できるDrupalコアの2件(認証の欠如、例外的状態のチェック不備)と、Google Agent Development Kitの認証欠如によるリモートコード実行です。Microsoft Windowsでは、メッセージキューイング(二重解放・use-after-free)、Cred SSP、IIS、グラフィックフォントによるネットワーク経由のコード実行のほか、Graphics Kernelなどの権限昇格が複数公開されています。そのほかFFmpegのヒープオーバーフローと、Linux版VeraCryptのroot権限奪取につながる2件があります。",
+  "overview": "本日は18件を検知しました。KEV(悪用確認済み)に該当するものはありません。特に注意が必要なのは、CVSS 9.8で認証なしにネットワーク経由で悪用できるDrupalコアの2件(認証の欠如、例外的状態のチェック不備)と、Google Agent Development Kitの認証欠如によるリモートコード実行です。Microsoft Windowsでは、メッセージキューイング(二重解放・use-after-free)、Cred SSP、IIS、グラフィックフォントによるネットワーク経由のコード実行のほか、Graphics Kernelなどの権限昇格が複数公開されています。そのほかFFmpegのヒープオーバーフローと、Linux版VeraCryptのroot権限奪取につながる2件があります。\n\n（追加分）本日は JVN iPedia の JPCERT/CC 調整案件 5 件を検知しました。KEV 掲載（悪用確認済み）や Critical に該当するものはなく、最大の CVSS は EspoCRM の XSS（6.1）です。国内で利用される baserCMS、EspoCRM のほか、デジタル庁の「マイナアプリ」「源内Web」、東京消防庁公式アプリなど公的機関のアプリが含まれるため、該当製品の利用者は修正版の適用を確認してください。",
   "items": [
     {
       "id": "JVNDB-2026-045383",
@@ -621,8 +621,155 @@
         "priority": "高",
         "generated": true
       }
+    },
+    {
+      "id": "JVNDB-2026-000182",
+      "source": "jvn",
+      "title": "EspoCRMにおけるクロスサイトスクリプティングの脆弱性",
+      "description": "EspoCRMには、次の脆弱性が存在します。 クロスサイトスクリプティング（CWE-79）- CVE-2026-105831 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方が開発者とIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：リュ イーロン 氏",
+      "severity": "medium",
+      "cvss": 6.1,
+      "cves": [
+        "CVE-2026-105831"
+      ],
+      "products": [
+        "EspoCRM EspoCRM"
+      ],
+      "published": "2026-11-27T12:15:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000182.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "jpcert": true
+      },
+      "summary": {
+        "title_ja": "EspoCRM のクロスサイトスクリプティングの脆弱性",
+        "summary_ja": "EspoCRM にクロスサイトスクリプティング（CWE-79）の脆弱性があります（CVE-2026-105831）。細工したページを閲覧させることで、利用者のブラウザ上で任意のスクリプトを実行される可能性があります。JPCERT/CC が開発者と調整して公開した情報です。",
+        "affected_ja": "EspoCRM（対象バージョンは不明）",
+        "action_ja": "開発者が提供する修正版へアップデートしてください。詳細は JVN の情報を参照してください。",
+        "priority": "中",
+        "generated": true
+      }
+    },
+    {
+      "id": "JVNDB-2026-000170",
+      "source": "jvn",
+      "title": "baserCMSにおける複数の脆弱性",
+      "description": "baserCMSユーザー会が提供するbaserCMSには、次の複数の脆弱性が存在します。 サーバサイドリクエストフォージェリ（CWE-918）- CVE-2026-116089 信頼できない入力値に依存したセキュリティ判断（CWE-807）- CVE-2026-120268 サイト内検索結果におけるクロスサイトスクリプティング（CWE-79）- CVE-2026-120962 メールフォームの送信後リダイレクトURLにおけるクロスサイトスクリプティング（CWE-79）- CVE-2026-134903 CVE-2026-116089、CVE-2026-120268 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：臼井翔大 氏 CVE-2026-120962 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：三井物産セキュアディレクション株式会社 松瀬椋介 氏 株式会社ナインステクノロジーズ 吉丸 亨 氏 CVE-2026-134903 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：株式会社IHI 碓氷 真之 氏",
+      "severity": "medium",
+      "cvss": 5.4,
+      "cves": [
+        "CVE-2026-116089",
+        "CVE-2026-120268",
+        "CVE-2026-120962",
+        "CVE-2026-134903"
+      ],
+      "products": [
+        "baserCMSユーザー会 baserCMS"
+      ],
+      "published": "2026-11-26T12:17:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000170.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+        "jpcert": true
+      },
+      "summary": {
+        "title_ja": "baserCMS の SSRF・XSS など複数の脆弱性",
+        "summary_ja": "baserCMS に、サーバサイドリクエストフォージェリ（CVE-2026-116089）、信頼できない入力値に依存したセキュリティ判断（CVE-2026-120268）、サイト内検索結果およびメールフォームのリダイレクト URL におけるクロスサイトスクリプティング（CVE-2026-120962、CVE-2026-134903）の脆弱性があります。攻撃者が内部へのリクエスト送信や、閲覧者のブラウザ上でのスクリプト実行を行える可能性があります。JPCERT/CC が開発者と調整して公開した情報です。",
+        "affected_ja": "baserCMSユーザー会 baserCMS（対象バージョンは不明）",
+        "action_ja": "開発者が提供する修正版へアップデートしてください。詳細は JVN の情報を参照してください。",
+        "priority": "中",
+        "generated": true
+      }
+    },
+    {
+      "id": "JVNDB-2026-000181",
+      "source": "jvn",
+      "title": "スマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」における入力リストによる制限が不十分なことに起因する複数の脆弱性",
+      "description": "デジタル庁が提供するスマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」には、次の入力リストによる制限が不十分なことに起因する複数の脆弱性が存在します。 入力リストによる制限が不十分（CWE-183）- CVE-2026-130398、CVE-2026-130399、CVE-2026-130400 CVE-2026-130398 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方が開発者とIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：GMO Flatt Security株式会社 RyotaK 氏 CVE-2026-130399 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：uaaw 氏 CVE-2026-130400 この脆弱性情報は、CVE-2026-130399への対応時に開発者が発見、修正し、JPCERT/CCが開発者との調整を行いました。",
+      "severity": "medium",
+      "cvss": 4.3,
+      "cves": [
+        "CVE-2026-130398",
+        "CVE-2026-130399",
+        "CVE-2026-130400"
+      ],
+      "products": [
+        "デジタル庁 Androidアプリ「マイナアプリ（旧マイナポータルアプリ）」",
+        "デジタル庁 iOSアプリ「マイナアプリ（旧マイナポータルアプリ）」"
+      ],
+      "published": "2026-11-27T12:08:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000181.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "jpcert": true
+      },
+      "summary": {
+        "title_ja": "マイナアプリの入力リスト制限不十分による複数の脆弱性",
+        "summary_ja": "デジタル庁のスマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」に、入力リストによる制限が不十分（CWE-183）な脆弱性が複数あります（CVE-2026-130398、CVE-2026-130399、CVE-2026-130400）。影響は完全性への低い影響とされています。JPCERT/CC が開発者と調整して公開した情報で、一般の利用者が多いアプリです。",
+        "affected_ja": "デジタル庁 マイナアプリ（旧マイナポータルアプリ）の Android 版および iOS 版（対象バージョンは不明）",
+        "action_ja": "アプリを最新版にアップデートしてください。",
+        "priority": "中",
+        "generated": true
+      }
+    },
+    {
+      "id": "JVNDB-2026-000178",
+      "source": "jvn",
+      "title": "源内Webにおけるサーバサイドリクエストフォージェリの脆弱性",
+      "description": "デジタル庁が提供する源内Webには、次の脆弱性が存在します。 サーバサイドリクエストフォージェリ（CWE-918）- CVE-2026-131916 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：株式会社ラック 辻井 貴大 氏",
+      "severity": "medium",
+      "cvss": 4.1,
+      "cves": [
+        "CVE-2026-131916"
+      ],
+      "products": [
+        "デジタル庁 源内Web"
+      ],
+      "published": "2026-11-25T12:18:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000178.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:C/C:L/I:N/A:N",
+        "jpcert": true
+      },
+      "summary": {
+        "title_ja": "源内Web のサーバサイドリクエストフォージェリの脆弱性",
+        "summary_ja": "デジタル庁が提供する源内Web に、サーバサイドリクエストフォージェリ（CWE-918）の脆弱性があります（CVE-2026-131916）。悪用には高い権限が必要で、CVSS は 4.1 です。JPCERT/CC が開発者と調整して公開した情報で、主に政府関係の利用者に関係します。",
+        "affected_ja": "デジタル庁 源内Web（対象バージョンは不明）",
+        "action_ja": "開発者の案内に従い、修正版へアップデートしてください。",
+        "priority": "低",
+        "generated": true
+      }
+    },
+    {
+      "id": "JVNDB-2026-000180",
+      "source": "jvn",
+      "title": "Androidアプリ「東京消防庁公式アプリ」におけるパストラバーサルの脆弱性",
+      "description": "東京消防庁が提供する東京消防庁公式アプリには、次の脆弱性が存在します。 パストラバーサル（CWE-22）- CVE-2026-133530 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：キヤノンITソリューションズ株式会社 長谷川智久 氏",
+      "severity": "low",
+      "cvss": 3.3,
+      "cves": [
+        "CVE-2026-133530"
+      ],
+      "products": [
+        "東京消防庁 Androidアプリ「東京消防庁公式アプリ」"
+      ],
+      "published": "2026-11-26T12:26:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000180.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "jpcert": true
+      },
+      "summary": {
+        "title_ja": "東京消防庁公式アプリ（Android）のパストラバーサル",
+        "summary_ja": "東京消防庁公式アプリの Android 版に、パストラバーサル（CWE-22）の脆弱性があります（CVE-2026-133530）。ローカルでの操作を伴い、情報の一部が漏えいする可能性があります。JPCERT/CC が開発者と調整して公開した情報で、同アプリの利用者が対象です。",
+        "affected_ja": "東京消防庁 Android アプリ「東京消防庁公式アプリ」（対象バージョンは不明）",
+        "action_ja": "アプリを最新版にアップデートしてください。",
+        "priority": "低",
+        "generated": true
+      }
     }
   ],
   "overflow": {},
+  "overflow_items": [],
   "errors": []
 }
