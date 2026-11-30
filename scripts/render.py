@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import shutil
 import sys
 from datetime import date, timedelta
@@ -22,6 +23,7 @@ WORK = ROOT / "work"
 DATA = ROOT / "data"
 DOCS = ROOT / "docs"
 REPORTS = DOCS / "reports"
+MAX_ITEMS = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))["max_items_per_source"]
 ARCHIVE = DOCS / "archive"
 # ホームに表示する日数（それより前は月別アーカイブから辿る）
 INDEX_RECENT_DAYS = 30
@@ -48,9 +50,15 @@ def load_json(path: Path):
 
 
 def default_priority(item: dict) -> str:
-    if item["source"] == "kev":
-        return "高"
-    return {"critical": "緊急", "high": "高", "medium": "中"}.get(item.get("severity"), "低")
+    prio = {"critical": "緊急", "high": "高", "medium": "中"}.get(item.get("severity"), "低")
+    if item["source"] == "kev" or (item.get("extra") or {}).get("kev"):
+        return "緊急" if prio == "緊急" else "高"  # 悪用確認済みは高以上
+    return prio
+
+
+def kev_mark(item: dict) -> str:
+    """KEV 本体の項目、または KEV に載っている CVE を含む項目に付ける印。"""
+    return " 🚨KEV" if item["source"] != "kev" and (item.get("extra") or {}).get("kev") else ""
 
 
 def merge(new: dict, summaries: dict | None) -> list[dict]:
@@ -71,8 +79,11 @@ def merge(new: dict, summaries: dict | None) -> list[dict]:
     return merged
 
 
-def render_report(date: str, items: list[dict], overview: str | None, new: dict) -> str:
+def render_report(date: str, items: list[dict], overview: str | None, new: dict,
+                  overflow_items: list[dict] | None = None) -> str:
+    overflow_items = overflow_items or []
     counts = {k: sum(1 for i in items if i["source"] == k) for k in SOURCE_LABEL}
+    over = {k: sum(1 for i in overflow_items if i["source"] == k) for k in SOURCE_LABEL}
     lines = [
         "---",
         "layout: default",
@@ -87,7 +98,7 @@ def render_report(date: str, items: list[dict], overview: str | None, new: dict)
         "|---|---|",
     ]
     for k, label in SOURCE_LABEL.items():
-        extra = f"（ほか{new['overflow'][k]}件は上限超過のため省略）" if k in new.get("overflow", {}) else ""
+        extra = f"（ほか{over[k]}件は要約なし。[末尾の一覧](#overflow)を参照）" if over[k] else ""
         lines.append(f"| {label} | {counts[k]}{extra} |")
     lines.append("")
 
@@ -103,7 +114,7 @@ def render_report(date: str, items: list[dict], overview: str | None, new: dict)
     for i in items:
         s = i["summary"]
         anchor = i["id"].lower()
-        lines.append(f'| {PRIORITY_BADGE[s["priority"]]} | [{esc(i["id"])}](#{anchor}) | {esc(s["title_ja"])} | {SOURCE_SHORT[i["source"]]} |')
+        lines.append(f'| {PRIORITY_BADGE[s["priority"]]}{kev_mark(i)} | [{esc(i["id"])}](#{anchor}) | {esc(s["title_ja"])} | {SOURCE_SHORT[i["source"]]} |')
     lines.append("")
 
     by_cve: dict[str, list[dict]] = {}
@@ -121,7 +132,7 @@ def render_report(date: str, items: list[dict], overview: str | None, new: dict)
         if i.get("cves"):
             meta.append(", ".join(i["cves"]))
         lines += [
-            f'<h3 id="{esc(i["id"].lower())}">{PRIORITY_BADGE[s["priority"]]} {esc(s["title_ja"])}</h3>',
+            f'<h3 id="{esc(i["id"].lower())}">{PRIORITY_BADGE[s["priority"]]}{kev_mark(i)} {esc(s["title_ja"])}</h3>',
             "",
             f'- **ID**: [{esc(i["id"])}]({i["url"]}) ／ {esc(" ／ ".join(meta))}',
             f'- **概要**: {esc(s["summary_ja"])}',
@@ -131,9 +142,23 @@ def render_report(date: str, items: list[dict], overview: str | None, new: dict)
         ex = i.get("extra", {})
         if i["source"] == "kev":
             lines.append(f'- **CISA 対応期限**: {esc(ex.get("due_date"))} ／ ランサムウェアでの悪用: {esc(ex.get("ransomware"))}')
+        if ex.get("kev"):
+            k = ex["kev"]
+            lines.append(f'- **🚨 CISA KEV 掲載（悪用確認済み）**: {esc(k.get("cve"))} は {esc(k.get("date_added"))} に追加 ／ '
+                         f'CISA 対応期限 {esc(k.get("due_date"))} ／ ランサムウェアでの悪用: {esc(k.get("ransomware"))}')
+        if ex.get("jpcert"):
+            lines.append("- **JPCERT/CC 調整済み**: 開発者と JPCERT/CC が調整して公開した情報です（国内製品が中心のため CVSS によらず掲載）")
         if related:
             links = ", ".join(f'[{esc(r["id"])}](#{r["id"].lower()})（{SOURCE_SHORT[r["source"]]}）' for r in related.values())
             lines.append(f"- **関連（同一CVE）**: {links}")
+        lines.append("")
+
+    if overflow_items:
+        lines += ['<h2 id="overflow">上限を超えた項目（要約なし）</h2>', "",
+                  f"1回の実行で要約する件数の上限（情報源ごとに{MAX_ITEMS}件）を超えた分です。原文のタイトルとリンクだけを載せています。", "",
+                  "| CVSS | ID | タイトル | 情報源 |", "|---|---|---|---|"]
+        for i in sorted(overflow_items, key=lambda x: -(x.get("cvss") or 0)):
+            lines.append(f'| {i.get("cvss") or "-"}{kev_mark(i)} | [{esc(i["id"])}]({i["url"]}) | {esc(i["title"])} | {SOURCE_SHORT[i["source"]]} |')
         lines.append("")
     return "\n".join(lines) + "\n"
 
@@ -148,6 +173,7 @@ def load_summaries_by_day() -> list[dict]:
             "date": path.stem,
             "total": len(items),
             "errors": len(doc.get("errors") or []),
+            "overflow": len(doc.get("overflow_items") or []),
             "urgent": sum(1 for i in items if i["summary"]["priority"] == "緊急"),
             "high": sum(1 for i in items if i["summary"]["priority"] == "高"),
         })
@@ -159,7 +185,7 @@ def day_table(days: list[dict], prefix: str) -> list[str]:
     for d in days:
         if d["total"]:
             date_cell = f'[{d["date"]}]({prefix}reports/{d["date"]}.html)'
-            total = str(d["total"])
+            total = str(d["total"]) + (f'（＋要約なし {d["overflow"]}）' if d.get("overflow") else "")
         else:  # 0件の日はレポートを作らないので、リンクなしで行だけ出す
             date_cell = d["date"]
             total = "0" + ("（⚠️ 一部の情報源を取得できず）" if d["errors"] else "")
@@ -239,6 +265,8 @@ def main() -> int:
         return 1
 
     date = new["date"]
+    overflow_new = load_json(WORK / "overflow_items.json") or []
+    problems: list[str] = []
     prev_path = DATA / f"{date}.json"
     prev = load_json(prev_path) if prev_path.exists() else None
 
@@ -248,8 +276,17 @@ def main() -> int:
     else:
         summaries = load_json(WORK / "summaries.json") if new["items"] else None
         items = merge(new, summaries)
+        if new["items"]:
+            missing = [i["id"] for i in items if not i["summary"]["generated"]]
+            if summaries is None:
+                problems.append(f"日本語要約が生成されませんでした（{len(items)}件すべて原文で掲載）。"
+                                "Claude のステップが失敗しています。`CLAUDE_CODE_OAUTH_TOKEN` の期限切れや、利用上限に達した可能性があります。")
+            elif missing:
+                problems.append(f"{len(items)}件中{len(missing)}件の日本語要約が生成されませんでした（原文で掲載）: " + ", ".join(missing[:10])
+                                + (" ほか" if len(missing) > 10 else ""))
         overview = (summaries or {}).get("overview")
         errors = list(new.get("errors", []))
+        overflow_items = list(overflow_new)
         if prev:
             # 同日に複数回実行した場合は既存分とマージする
             ids = {i["id"] for i in items}
@@ -259,6 +296,8 @@ def main() -> int:
                 overview = prev["overview"] + "\n\n（追加分）" + overview
             else:
                 overview = prev.get("overview") or overview  # 今回の要約に失敗しても前回のまとめを残す
+            ids = {i["id"] for i in overflow_items}
+            overflow_items += [i for i in prev.get("overflow_items", []) if i["id"] not in ids]
         DATA.mkdir(exist_ok=True)
         REPORTS.mkdir(parents=True, exist_ok=True)
         prev_path.write_text(json.dumps({
@@ -266,17 +305,43 @@ def main() -> int:
             "overview": overview,
             "items": items,
             "overflow": new.get("overflow", {}),
+            "overflow_items": overflow_items,
             "errors": errors,
         }, ensure_ascii=False, indent=2), encoding="utf-8")
         if items:
-            (REPORTS / f"{date}.md").write_text(render_report(date, items, overview, new), encoding="utf-8")
+            (REPORTS / f"{date}.md").write_text(render_report(date, items, overview, new, overflow_items), encoding="utf-8")
             print(f"[info] report: docs/reports/{date}.md ({len(items)} items)")
         else:
             print(f"[info] 新着なし。{date} はレポートを作らず、一覧に0件の行だけを出します。")
 
+    for e in new.get("errors", []):
+        problems.append(f"情報源の取得に失敗しました: `{e}`")
+    write_problems(date, problems)
+
     render_site()
     shutil.copyfile(WORK / "seen.next.json", ROOT / "state" / "seen.json")
     return 0
+
+
+def write_problems(date: str, problems: list[str]) -> None:
+    """問題があれば work/problems.md を書き、GitHub Actions に problems=true を渡す（Issue で通知するため）。"""
+    path = WORK / "problems.md"
+    if problems:
+        run_url = ""
+        if os.environ.get("GITHUB_RUN_ID"):
+            run_url = (f'{os.environ.get("GITHUB_SERVER_URL", "https://github.com")}/'
+                       f'{os.environ.get("GITHUB_REPOSITORY", "")}/actions/runs/{os.environ["GITHUB_RUN_ID"]}')
+        body = [f"## {date} の実行で問題がありました", ""] + [f"- {p}" for p in problems]
+        if run_url:
+            body += ["", f"実行ログ: {run_url}"]
+        path.write_text("\n".join(body) + "\n", encoding="utf-8")
+        for p in problems:
+            print(f"[warn] {p}", file=sys.stderr)
+    elif path.exists():
+        path.unlink()
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"problems={'true' if problems else 'false'}\n")
 
 
 if __name__ == "__main__":

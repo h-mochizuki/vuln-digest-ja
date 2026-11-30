@@ -12,6 +12,7 @@
       "url": "https://jvndb.jvn.jp/ja/rss/jvndb_new.rdf",
       "min_cvss": 7.0,
       "include_unscored": false,
+      "always_include_jpcert": true,
       "seen_retention_days": 120
     },
     "ghsa": {

@@ -19,7 +19,17 @@ collect.py ──▶ work/new_items.json ──▶ Claude（日本語要約）�
 
 - 既読の ID は `state/seen.json` で管理し、新着だけを処理します。
 - 要約に失敗した場合は原文のままレポートを出します（既読状態はレポートが出た時点で更新）。
+- JVN は CVSS 7.0 以上に絞りますが、**JPCERT/CC が開発者と調整して公開したもの（`JVNDB-xxxx-000xxx`）は CVSS によらず**載せます。国内製品の情報が中心のためです。
+- JVN と GitHub Advisory の全項目を **CISA KEV の全件と照合**し、以前から KEV に載っている CVE を含むものには 🚨KEV を付けて、優先度を「高」以上にします。
+- 1回に要約するのは情報源ごとに `max_items_per_source` 件までです。KEV 掲載と JPCERT/CC 調整分を優先して残し、**超えた分は要約せず、レポート末尾の「上限を超えた項目」に一覧で載せます**（ホームの件数にも「＋要約なし N」と出ます）。
 - 初回実行時は直近 `initial_lookback_days` 日分だけを対象にします。
+
+## 問題があったときの通知
+
+次のような問題があると、**「日次まとめの実行で問題が発生しました」という Issue** を作って知らせます。同じタイトルの Issue が開いていれば、そこにコメントを足します。対応が終わったら Issue を閉じてください。
+
+- 日本語要約が生成されなかった（全件、または一部）。`CLAUDE_CODE_OAUTH_TOKEN` の期限切れや、利用上限に達したことが考えられます。期限切れなら `claude setup-token` で発行し直し、Secret を更新してください。
+- 情報源の取得に失敗した
 
 ## ページの構成
 
@@ -46,6 +56,7 @@ collect.py ──▶ work/new_items.json ──▶ Claude（日本語要約）�
 | `initial_lookback_days` | 初回実行時にさかのぼる日数 |
 | `max_items_per_source` | 1回の実行で情報源ごとに扱う最大件数（超過分は件数のみ表示） |
 | `sources.jvn.min_cvss` | JVN の対象にする CVSS スコアの下限（JVN は件数が多いため） |
+| `sources.jvn.always_include_jpcert` | JPCERT/CC 調整分（`JVNDB-xxxx-000xxx`）を CVSS によらず含めるか（既定: `true`） |
 | `sources.ghsa.severities` | GitHub Advisory の対象にする深刻度 |
 
 ## セットアップ

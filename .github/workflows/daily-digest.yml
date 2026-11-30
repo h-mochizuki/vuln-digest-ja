@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write # 要約や取得に失敗したときに Issue で知らせる
   pages: write
   id-token: write
 
@@ -47,7 +48,23 @@ jobs:
             --allowedTools "Read,Write"
 
       - name: Render report
+        id: render
         run: python scripts/render.py
+
+      - name: Report problems as an issue
+        if: steps.render.outputs.problems == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="日次まとめの実行で問題が発生しました"
+          # 開いている同じタイトルの Issue があればコメントを足し、なければ新しく作る
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number,title \
+                --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --repo "$GITHUB_REPOSITORY" --body-file work/problems.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file work/problems.md
+          fi
 
       - name: Commit and push
         run: |
