@@ -54,10 +54,44 @@ collect.py ──▶ work/new_items.json ──▶ Claude（日本語要約）�
 | 項目 | 説明 |
 |---|---|
 | `initial_lookback_days` | 初回実行時にさかのぼる日数 |
-| `max_items_per_source` | 1回の実行で情報源ごとに扱う最大件数（超過分は件数のみ表示） |
+| `max_items_per_source` | 1回の実行で情報源ごとに要約する最大件数（超えた分は要約なしでレポート末尾に一覧表示） |
 | `sources.jvn.min_cvss` | JVN の対象にする CVSS スコアの下限（JVN は件数が多いため） |
 | `sources.jvn.always_include_jpcert` | JPCERT/CC 調整分（`JVNDB-xxxx-000xxx`）を CVSS によらず含めるか（既定: `true`） |
 | `sources.ghsa.severities` | GitHub Advisory の対象にする深刻度 |
+
+### 条件を変えたあとに拾い直す
+
+収集では、対象外として除外した項目も既読として `state/seen.json` に記録します。そのため、`min_cvss` を下げるなどして条件を広げても、**すでに除外された項目は自動では載りません**。載せたい場合は、その ID を既読から外してから実行します。
+
+1. 拾い直す ID を `state/seen.json` から削除します。次の例では、JVN の JPCERT/CC 調整分（`-000` 番台）のうち、今の RSS に載っているものだけを外します。
+   ```bash
+   curl -s -o /tmp/jvndb_new.rdf https://jvndb.jvn.jp/ja/rss/jvndb_new.rdf
+   python3 - /tmp/jvndb_new.rdf <<'EOF'
+   import json, re, sys, xml.etree.ElementTree as ET
+   NS = {"rss": "http://purl.org/rss/1.0/", "sec": "http://jvn.jp/rss/mod_sec/"}
+   in_rss = {it.findtext("sec:identifier", namespaces=NS)
+             for it in ET.parse(sys.argv[1]).getroot().findall("rss:item", NS)}
+   path = "state/seen.json"
+   state = json.load(open(path, encoding="utf-8"))
+   seen = state["seen"]["jvn"]
+   targets = sorted(k for k in seen if re.search(r"-000\d+$", k) and k in in_rss)  # 条件はここを変える
+   for k in targets:
+       del seen[k]
+   # collect.py と同じ書式で保存する（差分を削除した行だけにするため）
+   json.dump(state, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+   print("removed", len(targets), targets)
+   EOF
+   ```
+2. `git diff state/seen.json` で、消した ID の行だけが削除されていることを確かめ、コミットして push します。
+3. Actions タブで `Daily vulnerability digest` を手動実行します。拾い直した項目は、**実行した日**のレポートに追加されます。
+
+拾い直せる範囲は、情報源ごとに次のとおりです。
+
+| 情報源 | 拾い直せる範囲 |
+|---|---|
+| JVN iPedia | RSS（`jvndb_new.rdf`）に今載っているもの（新しい順に約500件、数日分）。それより古いものは取得できません |
+| CISA KEV | 全件（毎回すべてを取得しているため） |
+| GitHub Advisory | 前回の実行の1日前以降に公開されたものだけ（それより前は取得し直しません） |
 
 ## セットアップ
 
