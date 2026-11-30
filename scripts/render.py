@@ -99,13 +99,6 @@ def render_report(date: str, items: list[dict], overview: str | None, new: dict)
     if overview:
         lines += ["## 今日のポイント", "", esc(overview), ""]
 
-    if not items:
-        msg = ("取得に失敗した情報源（上記）の新着は確認できていません。それ以外の情報源には、対象となる新着はありませんでした。"
-               if new.get("errors")
-               else "前回の実行以降、対象となる新着の脆弱性はありませんでした。")
-        lines += ["## 一覧", "", msg, ""]
-        return "\n".join(lines) + "\n"
-
     lines += ["## 一覧", "", "| 優先度 | ID | 概要 | 情報源 |", "|---|---|---|---|"]
     for i in items:
         s = i["summary"]
@@ -149,10 +142,12 @@ def load_summaries_by_day() -> list[dict]:
     """data/*.json から日ごとの件数を集計する（新しい日付順）。"""
     days = []
     for path in sorted(DATA.glob("*.json"), reverse=True):
-        items = (load_json(path) or {}).get("items", [])
+        doc = load_json(path) or {}
+        items = doc.get("items", [])
         days.append({
             "date": path.stem,
             "total": len(items),
+            "errors": len(doc.get("errors") or []),
             "urgent": sum(1 for i in items if i["summary"]["priority"] == "緊急"),
             "high": sum(1 for i in items if i["summary"]["priority"] == "高"),
         })
@@ -162,7 +157,13 @@ def load_summaries_by_day() -> list[dict]:
 def day_table(days: list[dict], prefix: str) -> list[str]:
     lines = ["| 日付 | 件数 | 🔴 緊急 | 🟠 高 |", "|---|---|---|---|"]
     for d in days:
-        lines.append(f'| [{d["date"]}]({prefix}reports/{d["date"]}.html) | {d["total"]} | {d["urgent"]} | {d["high"]} |')
+        if d["total"]:
+            date_cell = f'[{d["date"]}]({prefix}reports/{d["date"]}.html)'
+            total = str(d["total"])
+        else:  # 0件の日はレポートを作らないので、リンクなしで行だけ出す
+            date_cell = d["date"]
+            total = "0" + ("（⚠️ 一部の情報源を取得できず）" if d["errors"] else "")
+        lines.append(f'| {date_cell} | {total} | {d["urgent"]} | {d["high"]} |')
     return lines
 
 
@@ -189,7 +190,7 @@ def render_index(days: list[dict], months: dict[str, list[dict]]) -> str:
         "",
         "## 月別アーカイブ",
         "",
-        "| 月 | レポート数 | 件数 | 🔴 緊急 | 🟠 高 |",
+        "| 月 | 日数 | 件数 | 🔴 緊急 | 🟠 高 |",
         "|---|---|---|---|---|",
     ]
     for ym, ds in months.items():
@@ -217,6 +218,11 @@ def render_month(ym: str, days: list[dict]) -> str:
 def render_site() -> None:
     """ホームと月別アーカイブを data/*.json から作り直す。"""
     days = load_summaries_by_day()
+    for d in days:
+        stale = REPORTS / f'{d["date"]}.md'
+        if d["total"] == 0 and stale.exists():
+            stale.unlink()
+            print(f"[info] 0件の日のレポートを削除: {stale.relative_to(ROOT)}")
     months: dict[str, list[dict]] = {}
     for d in days:
         months.setdefault(d["date"][:7], []).append(d)
@@ -262,8 +268,11 @@ def main() -> int:
             "overflow": new.get("overflow", {}),
             "errors": errors,
         }, ensure_ascii=False, indent=2), encoding="utf-8")
-        (REPORTS / f"{date}.md").write_text(render_report(date, items, overview, new), encoding="utf-8")
-        print(f"[info] report: docs/reports/{date}.md ({len(items)} items)")
+        if items:
+            (REPORTS / f"{date}.md").write_text(render_report(date, items, overview, new), encoding="utf-8")
+            print(f"[info] report: docs/reports/{date}.md ({len(items)} items)")
+        else:
+            print(f"[info] 新着なし。{date} はレポートを作らず、一覧に0件の行だけを出します。")
 
     render_site()
     shutil.copyfile(WORK / "seen.next.json", ROOT / "state" / "seen.json")
