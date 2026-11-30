@@ -83,9 +83,19 @@ def parse_dt(value: str | None) -> datetime | None:
 
 # ---------------------------------------------------------------- sources
 
+# CVE → KEV の情報（全件）。JVN / GHSA の項目が KEV に載っているかの照合に使う
+KEV_CATALOG: dict[str, dict] = {}
+
+
 def collect_kev(cfg: dict, seen: dict, first_run: bool) -> list[dict]:
     body, _ = http_get(cfg["url"])
     data = json.loads(body)
+    for v in data.get("vulnerabilities", []):
+        KEV_CATALOG[v["cveID"]] = {
+            "date_added": v.get("dateAdded"),
+            "due_date": v.get("dueDate"),
+            "ransomware": v.get("knownRansomwareCampaignUse"),
+        }
     cutoff = (NOW - timedelta(days=CONFIG["initial_lookback_days"])).date().isoformat()
     items = []
     for v in data.get("vulnerabilities", []):
@@ -139,10 +149,13 @@ def collect_jvn(cfg: dict, seen: dict, first_run: bool) -> list[dict]:
             if best is None or ver > best[0]:
                 best = (ver, score, c.get("severity"), c.get("vector"))
         score = best[1] if best else None
-        if score is None and not cfg.get("include_unscored", False):
-            continue
-        if score is not None and score < cfg.get("min_cvss", 0):
-            continue
+        # JVNDB-xxxx-000xxx は JPCERT/CC が開発者と調整して公開したもの（国内製品が中心）。CVSS によらず含める
+        jpcert = bool(re.search(r"-000\d+$", ident)) and cfg.get("always_include_jpcert", True)
+        if not jpcert:
+            if score is None and not cfg.get("include_unscored", False):
+                continue
+            if score is not None and score < cfg.get("min_cvss", 0):
+                continue
 
         refs = it.findall("sec:references", NS)
         cves = [r.get("id") for r in refs if r.get("source") == "CVE" and r.get("id")]
@@ -161,7 +174,7 @@ def collect_jvn(cfg: dict, seen: dict, first_run: bool) -> list[dict]:
             "products": products,
             "published": issued.isoformat() if issued else None,
             "url": it.findtext("rss:link", default="", namespaces=NS).strip(),
-            "extra": {"cvss_vector": best[3] if best else None},
+            "extra": {"cvss_vector": best[3] if best else None, "jpcert": jpcert},
         })
     return items
 
@@ -224,6 +237,14 @@ def collect_ghsa(cfg: dict, seen: dict, first_run: bool, last_run: datetime | No
 
 # ---------------------------------------------------------------- main
 
+def annotate_kev(items: list[dict]) -> None:
+    """KEV の全件と照合し、載っている CVE があれば extra.kev に記録する。"""
+    for it in items:
+        hits = [c for c in it.get("cves", []) if c in KEV_CATALOG]
+        if hits:
+            it["extra"]["kev"] = {"cve": hits[0], **KEV_CATALOG[hits[0]]}
+
+
 def prune(seen: dict, days: int | None) -> dict:
     if not days:
         return seen
@@ -236,7 +257,7 @@ def main() -> int:
     seen_all = state.get("seen", {})
     last_run = parse_dt(state.get("last_run"))
 
-    all_items, overflow, errors = [], {}, []
+    all_items, overflow, overflow_items, errors = [], {}, [], []
     cap = CONFIG["max_items_per_source"]
     for name, cfg in CONFIG["sources"].items():
         if not cfg.get("enabled", True):
@@ -256,9 +277,15 @@ def main() -> int:
             errors.append(f"{name}: {type(e).__name__}: {e}")
             print(f"[warn] {name} failed: {e}", file=sys.stderr)
             continue
-        items.sort(key=lambda x: (SEVERITY_ORDER.get(x["severity"], 4), -(x["cvss"] or 0)))
+        if name != "kev":
+            annotate_kev(items)
+        # KEV 掲載・JPCERT/CC 調整分を優先し、次に深刻度・CVSS の順で上限まで残す
+        items.sort(key=lambda x: (not x["extra"].get("kev"), not x["extra"].get("jpcert"),
+                                  SEVERITY_ORDER.get(x["severity"], 4), -(x["cvss"] or 0)))
         if len(items) > cap:
             overflow[name] = len(items) - cap
+            # 上限を超えた分は要約せず、レポートの末尾に一覧だけ載せる（既読にはするので捨てない）
+            overflow_items.extend(items[cap:])
             items = items[:cap]
         all_items.extend(items)
         seen_all[name] = prune(seen, cfg.get("seen_retention_days"))
@@ -272,6 +299,7 @@ def main() -> int:
         "overflow": overflow,
         "errors": errors,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
+    (WORK / "overflow_items.json").write_text(json.dumps(overflow_items, ensure_ascii=False, indent=2), encoding="utf-8")
     (WORK / "seen.next.json").write_text(json.dumps({
         "last_run": NOW.isoformat(),
         "seen": seen_all,
