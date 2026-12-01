@@ -1,6 +1,6 @@
 {
   "initial_lookback_days": 2,
-  "max_items_per_source": 40,
+  "max_entries_per_day": 80,
   "description_max_chars": 1500,
   "sources": {
     "kev": {
@@ -17,7 +17,10 @@
     },
     "ghsa": {
       "enabled": true,
-      "severities": ["critical", "high"],
+      "severities": [
+        "critical",
+        "high"
+      ],
       "seen_retention_days": 120
     }
   }

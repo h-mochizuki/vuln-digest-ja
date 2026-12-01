@@ -105,25 +105,30 @@ def collect_kev(cfg: dict, seen: dict, first_run: bool) -> list[dict]:
         seen[cve] = TODAY
         if first_run and v.get("dateAdded", "") < cutoff:
             continue
-        items.append({
-            "id": cve,
-            "source": "kev",
-            "title": v.get("vulnerabilityName", cve),
-            "description": trim(v.get("shortDescription")),
-            "severity": None,
-            "cvss": None,
-            "cves": [cve],
-            "products": [f'{v.get("vendorProject", "")} {v.get("product", "")}'.strip()],
-            "published": v.get("dateAdded"),
-            "url": f"https://nvd.nist.gov/vuln/detail/{cve}",
-            "extra": {
-                "required_action": v.get("requiredAction"),
-                "due_date": v.get("dueDate"),
-                "ransomware": v.get("knownRansomwareCampaignUse"),
-                "cwes": v.get("cwes", []),
-            },
-        })
+        items.append(kev_item(v))
     return items
+
+
+def kev_item(v: dict) -> dict:
+    cve = v["cveID"]
+    return {
+        "id": cve,
+        "source": "kev",
+        "title": v.get("vulnerabilityName", cve),
+        "description": trim(v.get("shortDescription")),
+        "severity": None,
+        "cvss": None,
+        "cves": [cve],
+        "products": [f'{v.get("vendorProject", "")} {v.get("product", "")}'.strip()],
+        "published": v.get("dateAdded"),
+        "url": f"https://nvd.nist.gov/vuln/detail/{cve}",
+        "extra": {
+            "required_action": v.get("requiredAction"),
+            "due_date": v.get("dueDate"),
+            "ransomware": v.get("knownRansomwareCampaignUse"),
+            "cwes": v.get("cwes", []),
+        },
+    }
 
 
 def collect_jvn(cfg: dict, seen: dict, first_run: bool) -> list[dict]:
@@ -140,43 +145,50 @@ def collect_jvn(cfg: dict, seen: dict, first_run: bool) -> list[dict]:
         if first_run and issued and issued < cutoff:
             continue
 
-        best = None  # 最も新しい CVSS バージョンのスコアを採用
-        for c in it.findall("sec:cvss", NS):
-            try:
-                ver, score = float(c.get("version", "0")), float(c.get("score", ""))
-            except ValueError:
-                continue
-            if best is None or ver > best[0]:
-                best = (ver, score, c.get("severity"), c.get("vector"))
-        score = best[1] if best else None
-        # JVNDB-xxxx-000xxx は JPCERT/CC が開発者と調整して公開したもの（国内製品が中心）。CVSS によらず含める
-        jpcert = bool(re.search(r"-000\d+$", ident)) and cfg.get("always_include_jpcert", True)
-        if not jpcert:
-            if score is None and not cfg.get("include_unscored", False):
-                continue
-            if score is not None and score < cfg.get("min_cvss", 0):
-                continue
-
-        refs = it.findall("sec:references", NS)
-        cves = [r.get("id") for r in refs if r.get("source") == "CVE" and r.get("id")]
-        products = sorted({
-            f'{c.get("vendor", "")} {c.get("product", "")}'.strip()
-            for c in it.findall("sec:cpe", NS)
-        } - {""})
-        items.append({
-            "id": ident,
-            "source": "jvn",
-            "title": it.findtext("rss:title", default=ident, namespaces=NS).strip(),
-            "description": trim(it.findtext("rss:description", namespaces=NS)),
-            "severity": severity_from_score(score),
-            "cvss": score,
-            "cves": cves,
-            "products": products,
-            "published": issued.isoformat() if issued else None,
-            "url": it.findtext("rss:link", default="", namespaces=NS).strip(),
-            "extra": {"cvss_vector": best[3] if best else None, "jpcert": jpcert},
-        })
+        item = jvn_item(it, cfg, ident, issued)
+        if item:
+            items.append(item)
     return items
+
+
+def jvn_item(it, cfg: dict, ident: str, issued: datetime | None) -> dict | None:
+    """RSS の item を変換する。対象外（CVSS が低いなど）なら None。"""
+    best = None  # 最も新しい CVSS バージョンのスコアを採用
+    for c in it.findall("sec:cvss", NS):
+        try:
+            ver, score = float(c.get("version", "0")), float(c.get("score", ""))
+        except ValueError:
+            continue
+        if best is None or ver > best[0]:
+            best = (ver, score, c.get("severity"), c.get("vector"))
+    score = best[1] if best else None
+    # JVNDB-xxxx-000xxx は JPCERT/CC が開発者と調整して公開したもの（国内製品が中心）。CVSS によらず含める
+    jpcert = bool(re.search(r"-000\d+$", ident)) and cfg.get("always_include_jpcert", True)
+    if not jpcert:
+        if score is None and not cfg.get("include_unscored", False):
+            return None
+        if score is not None and score < cfg.get("min_cvss", 0):
+            return None
+
+    refs = it.findall("sec:references", NS)
+    cves = [r.get("id") for r in refs if r.get("source") == "CVE" and r.get("id")]
+    products = sorted({
+        f'{c.get("vendor", "")} {c.get("product", "")}'.strip()
+        for c in it.findall("sec:cpe", NS)
+    } - {""})
+    return {
+        "id": ident,
+        "source": "jvn",
+        "title": it.findtext("rss:title", default=ident, namespaces=NS).strip(),
+        "description": trim(it.findtext("rss:description", namespaces=NS)),
+        "severity": severity_from_score(score),
+        "cvss": score,
+        "cves": cves,
+        "products": products,
+        "published": issued.isoformat() if issued else None,
+        "url": it.findtext("rss:link", default="", namespaces=NS).strip(),
+        "extra": {"cvss_vector": best[3] if best else None, "jpcert": jpcert},
+    }
 
 
 def collect_ghsa(cfg: dict, seen: dict, first_run: bool, last_run: datetime | None) -> list[dict]:
@@ -184,55 +196,58 @@ def collect_ghsa(cfg: dict, seen: dict, first_run: bool, last_run: datetime | No
         since = NOW - timedelta(days=CONFIG["initial_lookback_days"])
     else:
         since = last_run - timedelta(days=1)  # 取りこぼし防止に1日重複させる（既読で除外）
+    items = []
+    for sev in cfg["severities"]:
+        for a in ghsa_query(sev, f">={since.strftime('%Y-%m-%dT%H:%M:%SZ')}"):
+            gid = a["ghsa_id"]
+            if gid in seen or a.get("withdrawn_at"):
+                continue
+            seen[gid] = TODAY
+            items.append(ghsa_item(a))
+    return items
+
+
+def ghsa_query(severity: str, published: str):
+    """GitHub Advisory（reviewed）を公開日の条件で取得する。カーソル方式でページを送る。"""
     headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
     if os.environ.get("GITHUB_TOKEN"):
         headers["Authorization"] = f'Bearer {os.environ["GITHUB_TOKEN"]}'
+    query = urllib.parse.urlencode({"type": "reviewed", "severity": severity, "published": published, "per_page": 100})
+    url = f"https://api.github.com/advisories?{query}"
+    for _ in range(50):  # 最大5,000件
+        body, res_headers = http_get(url, headers)
+        yield from json.loads(body)
+        m = re.search(r'<([^>]+)>;\s*rel="next"', res_headers.get("Link", ""))
+        if not m:
+            break
+        url = m.group(1)
 
-    items = []
-    for sev in cfg["severities"]:
-        query = urllib.parse.urlencode({
-            "type": "reviewed",
-            "severity": sev,
-            "published": f">={since.strftime('%Y-%m-%dT%H:%M:%SZ')}",
-            "per_page": 100,
-        })
-        url = f"https://api.github.com/advisories?{query}"
-        for _ in range(10):  # 最大10ページ
-            body, res_headers = http_get(url, headers)
-            for a in json.loads(body):
-                gid = a["ghsa_id"]
-                if gid in seen or a.get("withdrawn_at"):
-                    continue
-                seen[gid] = TODAY
-                score = (a.get("cvss_severities") or {}).get("cvss_v3", {}).get("score") \
-                    or (a.get("cvss") or {}).get("score") or None
-                pkgs = [
-                    {
-                        "ecosystem": v["package"]["ecosystem"],
-                        "name": v["package"]["name"],
-                        "vulnerable": v.get("vulnerable_version_range"),
-                        "patched": v.get("first_patched_version"),
-                    }
-                    for v in a.get("vulnerabilities") or [] if v.get("package")
-                ]
-                items.append({
-                    "id": gid,
-                    "source": "ghsa",
-                    "title": a.get("summary") or gid,
-                    "description": trim(a.get("description")),
-                    "severity": a.get("severity"),
-                    "cvss": score,
-                    "cves": [a["cve_id"]] if a.get("cve_id") else [],
-                    "products": [f'{p["ecosystem"]}:{p["name"]}' for p in pkgs],
-                    "published": a.get("published_at"),
-                    "url": a.get("html_url"),
-                    "extra": {"packages": pkgs, "cwes": [c["cwe_id"] for c in a.get("cwes", [])]},
-                })
-            m = re.search(r'<([^>]+)>;\s*rel="next"', res_headers.get("Link", ""))
-            if not m:
-                break
-            url = m.group(1)
-    return items
+
+def ghsa_item(a: dict) -> dict:
+    score = (a.get("cvss_severities") or {}).get("cvss_v3", {}).get("score") \
+        or (a.get("cvss") or {}).get("score") or None
+    pkgs = [
+        {
+            "ecosystem": v["package"]["ecosystem"],
+            "name": v["package"]["name"],
+            "vulnerable": v.get("vulnerable_version_range"),
+            "patched": v.get("first_patched_version"),
+        }
+        for v in a.get("vulnerabilities") or [] if v.get("package")
+    ]
+    return {
+        "id": a["ghsa_id"],
+        "source": "ghsa",
+        "title": a.get("summary") or a["ghsa_id"],
+        "description": trim(a.get("description")),
+        "severity": a.get("severity"),
+        "cvss": score,
+        "cves": [a["cve_id"]] if a.get("cve_id") else [],
+        "products": [f'{p["ecosystem"]}:{p["name"]}' for p in pkgs],
+        "published": a.get("published_at"),
+        "url": a.get("html_url"),
+        "extra": {"packages": pkgs, "cwes": [c["cwe_id"] for c in a.get("cwes", [])]},
+    }
 
 
 # ---------------------------------------------------------------- main
@@ -257,8 +272,7 @@ def main() -> int:
     seen_all = state.get("seen", {})
     last_run = parse_dt(state.get("last_run"))
 
-    all_items, overflow, overflow_items, errors = [], {}, [], []
-    cap = CONFIG["max_items_per_source"]
+    all_items, errors = [], []
     for name, cfg in CONFIG["sources"].items():
         if not cfg.get("enabled", True):
             continue
@@ -279,27 +293,17 @@ def main() -> int:
             continue
         if name != "kev":
             annotate_kev(items)
-        # KEV 掲載・JPCERT/CC 調整分を優先し、次に深刻度・CVSS の順で上限まで残す
-        items.sort(key=lambda x: (not x["extra"].get("kev"), not x["extra"].get("jpcert"),
-                                  SEVERITY_ORDER.get(x["severity"], 4), -(x["cvss"] or 0)))
-        if len(items) > cap:
-            overflow[name] = len(items) - cap
-            # 上限を超えた分は要約せず、レポートの末尾に一覧だけ載せる（既読にはするので捨てない）
-            overflow_items.extend(items[cap:])
-            items = items[:cap]
         all_items.extend(items)
         seen_all[name] = prune(seen, cfg.get("seen_retention_days"))
-        print(f"[info] {name}: {len(items)} new item(s)" + (f" (+{overflow[name]} overflow)" if name in overflow else ""))
+        print(f"[info] {name}: {len(items)} new item(s)")
 
     WORK.mkdir(exist_ok=True)
     (WORK / "new_items.json").write_text(json.dumps({
         "date": TODAY,
         "generated_at": NOW.isoformat(),
         "items": all_items,
-        "overflow": overflow,
         "errors": errors,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
-    (WORK / "overflow_items.json").write_text(json.dumps(overflow_items, ensure_ascii=False, indent=2), encoding="utf-8")
     (WORK / "seen.next.json").write_text(json.dumps({
         "last_run": NOW.isoformat(),
         "seen": seen_all,

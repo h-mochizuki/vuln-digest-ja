@@ -32,15 +32,19 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Group by CVE and detect follow-ups
+        id: prepare
+        run: python scripts/prepare.py
+
       - name: Summarize in Japanese with Claude
-        if: steps.collect.outputs.has_new == 'true'
+        if: steps.prepare.outputs.has_new == 'true'
         uses: anthropics/claude-code-action@v1
         continue-on-error: true # 要約に失敗しても原文でレポートを出す
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
-            prompts/summarize.md を読み、その指示に従って work/new_items.json の内容を日本語で要約し、
+            prompts/summarize.md を読み、その指示に従って work/new_entries.json の内容を日本語で要約し、
             結果を work/summaries.json に書き出してください。
           claude_args: |
             --model claude-sonnet-5-5
@@ -74,7 +78,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "変更なし"
           else
-            git commit -m "digest: $(TZ=Asia/Tokyo date +%F) (${{ steps.collect.outputs.count }} items)"
+            git commit -m "digest: $(TZ=Asia/Tokyo date +%F) (${{ steps.prepare.outputs.count }} items)"
             git push
           fi
 

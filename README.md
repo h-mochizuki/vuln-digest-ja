@@ -10,18 +10,23 @@
 ## 仕組み
 
 ```
-collect.py ──▶ work/new_items.json ──▶ Claude（日本語要約）──▶ work/summaries.json
-     │                                                              │
-     └── state/seen.json（既読管理）              render.py ◀────────┘
-                                                     │
-                                  docs/reports/*.md, data/*.json ──▶ commit ──▶ GitHub Pages
+collect.py ──▶ prepare.py ──▶ Claude（日本語要約）──▶ render.py ──▶ commit ──▶ GitHub Pages
+（新着の収集）  （CVE でまとめる・   work/summaries.json    （data/*.json・
+ state/seen.json  続報を判定する）                          docs/ を作る）
 ```
 
 - 既読の ID は `state/seen.json` で管理し、新着だけを処理します。
 - 要約に失敗した場合は原文のままレポートを出します（既読状態はレポートが出た時点で更新）。
 - JVN は CVSS 7.0 以上に絞りますが、**JPCERT/CC が開発者と調整して公開したもの（`JVNDB-xxxx-000xxx`）は CVSS によらず**載せます。国内製品の情報が中心のためです。
 - JVN と GitHub Advisory の全項目を **CISA KEV の全件と照合**し、以前から KEV に載っている CVE を含むものには 🚨KEV を付けて、優先度を「高」以上にします。
-- 1回に要約するのは情報源ごとに `max_items_per_source` 件までです。KEV 掲載と JPCERT/CC 調整分を優先して残し、**超えた分は要約せず、レポート末尾の「上限を超えた項目」に一覧で載せます**（ホームの件数にも「＋要約なし N」と出ます）。
+- 1日に要約するのは `max_entries_per_day` 件（CVE ごとにまとめた後の件数）までです。KEV 掲載と JPCERT/CC 調整分を優先して残し、**超えた分は要約せず、レポート末尾の「上限を超えた項目」に一覧で載せます**（ホームの件数にも「要約なし N」と出ます）。
+
+### CVE ごとのまとめと続報
+
+- KEV・JVN・GitHub Advisory で同じ CVE の情報は、**1つの項目にまとめます**。タイトルは JVN の日本語を優先し、KEV の悪用状況や GitHub Advisory のパッケージ・修正バージョンを合わせて載せます。
+- 同じ日の2回目以降の実行で、既に載せた CVE が別の情報源から出てきたら、その項目に情報源を足します（別の項目にはしません）。
+- **前の日に載せた CVE** が別の情報源から出てきたら、その日のレポートに「**続報**」として短く載せ、最初に載せた日の項目へリンクします（要約はしません）。KEV への追加（悪用の確認）は、レポートの先頭に「以前に載せた脆弱性で、悪用が確認されました」として出します。
+- 一部の CVE だけが以前に載っている場合は、新しい項目として載せ、「一部は以前に掲載」と書いてリンクします。
 - 初回実行時は直近 `initial_lookback_days` 日分だけを対象にします。
 
 ## 問題があったときの通知
@@ -39,7 +44,8 @@ collect.py ──▶ work/new_items.json ──▶ Claude（日本語要約）�
 | 月別アーカイブ（`docs/archive/YYYY-MM.md`） | その月の日ごとの一覧 |
 | 日次レポート（`docs/reports/YYYY-MM-DD.md`） | その日に見つかった脆弱性の日本語要約 |
 
-- レポートの日付は、脆弱性が公開された日ではなく、**このシステムが見つけた日**（実行した日）です。
+- 毎日の実行では、レポートの日付は**このシステムが見つけた日**（実行した日）です。07:00 に実行するので、前日の午後から当日の朝までに公開されたものが当日のレポートに入ります。
+- 「過去のまとめを作り直す」で作った期間は、KEV の追加日・JVN と GitHub Advisory の公開日（日本時間）で振り分けています。
 - 同じ日に何度実行しても、その日のレポートは1つです。新しく見つかった分が追加され、すでに載っている項目は変わりません。
 
 ### 新着が0件の日
@@ -54,7 +60,7 @@ collect.py ──▶ work/new_items.json ──▶ Claude（日本語要約）�
 | 項目 | 説明 |
 |---|---|
 | `initial_lookback_days` | 初回実行時にさかのぼる日数 |
-| `max_items_per_source` | 1回の実行で情報源ごとに要約する最大件数（超えた分は要約なしでレポート末尾に一覧表示） |
+| `max_entries_per_day` | 1日に要約する最大件数（CVE ごとにまとめた後の件数。超えた分は要約なしでレポート末尾に一覧表示） |
 | `sources.jvn.min_cvss` | JVN の対象にする CVSS スコアの下限（JVN は件数が多いため） |
 | `sources.jvn.always_include_jpcert` | JPCERT/CC 調整分（`JVNDB-xxxx-000xxx`）を CVSS によらず含めるか（既定: `true`） |
 | `sources.ghsa.severities` | GitHub Advisory の対象にする深刻度 |
@@ -93,6 +99,27 @@ collect.py ──▶ work/new_items.json ──▶ Claude（日本語要約）�
 | CISA KEV | 全件（毎回すべてを取得しているため） |
 | GitHub Advisory | 前回の実行の1日前以降に公開されたものだけ（それより前は取得し直しません） |
 
+## 過去のまとめを作り直す
+
+期間を指定して、公開日・追加日ごとにまとめを作り直せます。手元（WSL など）で実行し、要約には手元の `claude` コマンド（Claude サブスクリプション）を使います。
+
+```bash
+# 要約せずに構成だけ確かめる（数秒）
+python3 scripts/rebuild.py --from 2026-11-01 --to 2026-12-01 --no-claude
+
+# 作り直す（期間内の既存のデータとレポートは消えます）
+python3 scripts/rebuild.py --from 2026-11-01 --to 2026-12-01
+
+# 途中で止まったら、作り直し済みの日を飛ばして続きから
+python3 scripts/rebuild.py --from 2026-11-01 --to 2026-12-01 --resume
+```
+
+- 取得元: KEV は全件（追加日で絞る）、JVN は年ごとの RSS（`jvndb_YYYY.rdf`、100MB 前後）、GitHub Advisory は API（公開日で絞る）。
+- 古い日から順に作るので、別の日に載せた CVE は続報になります。
+- 最後に、取得した ID を `state/seen.json` に記録します。翌朝の定期実行で、同じものが新着や続報として出ないようにするためです。
+- 要約は1日ずつ行います（80件で約2〜3分）。1か月分で40〜50分ほどかかり、Claude の利用枠を使います。
+- 終わったら `git diff --stat` で変更を確かめ、`data` `docs` `state` をコミットして push してください。Pages は次の実行（定期実行か手動実行）で更新されます。
+
 ## セットアップ
 
 1. Claude サブスクリプションのトークンを発行し、Secret に登録します。
@@ -107,7 +134,8 @@ collect.py ──▶ work/new_items.json ──▶ Claude（日本語要約）�
 
 ```bash
 python3 scripts/collect.py
-claude -p "prompts/summarize.md を読み、その指示に従って work/new_items.json を要約し work/summaries.json に書き出してください。" --allowedTools "Read,Write"
+python3 scripts/prepare.py
+claude -p "prompts/summarize.md を読み、その指示に従って work/new_entries.json を要約し work/summaries.json に書き出してください。" --allowedTools "Read,Write"
 python3 scripts/render.py
 ```
 
