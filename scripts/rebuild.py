@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""指定した期間のまとめを、公開日・追加日ごとに作り直す（WSL などのローカルで実行する）。
+
+  python3 scripts/rebuild.py --from 2026-11-01 --to 2026-12-01            # 作り直す（期間内の既存分は消える）
+  python3 scripts/rebuild.py --from 2026-11-01 --to 2026-12-01 --resume   # 途中で止まった続きから
+  python3 scripts/rebuild.py --from 2026-11-01 --to 2026-12-01 --no-claude  # 要約せずに構成だけ確かめる
+
+- KEV は追加日、JVN は公開日（年ごとの RSS）、GitHub Advisory は公開日で、日本時間の日付に振り分ける
+- 古い日から順に作るので、別の日に載せた CVE は「続報」になる
+- 要約は手元の claude コマンド（Claude サブスクリプション）で1日ずつ行う
+- 最後に、取得した ID を state/seen.json に記録する（翌朝の定期実行で再び新着として出さないため）
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from datetime import date as Date, datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import collect as C  # noqa: E402
+import entries as E  # noqa: E402
+import render as R  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+WORK = ROOT / "work"
+CACHE = WORK / "rebuild"
+JST = timezone(timedelta(hours=9))
+PROMPT = ("prompts/summarize.md を読み、その指示に従って work/new_entries.json の内容を日本語で要約し、"
+          "結果を work/summaries.json に書き出してください。")
+JVN_YEAR_URL = "https://jvndb.jvn.jp/ja/rss/years/jvndb_{year}.rdf"
+
+
+def jst_date(dt: datetime | None) -> str | None:
+    return dt.astimezone(JST).date().isoformat() if dt else None
+
+
+def fetch_kev(start: str, end: str, seen: dict) -> list[dict]:
+    body, _ = C.http_get(C.CONFIG["sources"]["kev"]["url"])
+    items = []
+    for v in json.loads(body).get("vulnerabilities", []):
+        C.KEV_CATALOG[v["cveID"]] = {"date_added": v.get("dateAdded"), "due_date": v.get("dueDate"),
+                                     "ransomware": v.get("knownRansomwareCampaignUse")}
+        if start <= v.get("dateAdded", "") <= end:
+            it = C.kev_item(v)
+            it["_date"] = v["dateAdded"]
+            items.append(it)
+            seen["kev"].add(v["cveID"])
+    print(f"[info] KEV: {len(items)}件")
+    return items
+
+
+def fetch_jvn(start: str, end: str, seen: dict) -> list[dict]:
+    """年ごとの RSS と、今の新着 RSS（直近約500件）を合わせて読む。
+
+    年ごとの RSS は毎日は更新されず、直近数日分が入っていないことがあるため、新着 RSS で補う。
+    """
+    cfg = C.CONFIG["sources"]["jvn"]
+    CACHE.mkdir(parents=True, exist_ok=True)
+    feeds = []
+    for year in range(int(start[:4]), int(end[:4]) + 1):
+        path = CACHE / f"jvndb_{year}.rdf"
+        if not path.exists() or time.time() - path.stat().st_mtime > 6 * 3600:
+            print(f"[info] JVN {year} 年分の RSS を取得しています（100MB 前後）…")
+            path.write_bytes(C.http_get(JVN_YEAR_URL.format(year=year))[0])
+        feeds.append(path)
+    recent = CACHE / "jvndb_new.rdf"
+    recent.write_bytes(C.http_get(cfg["url"])[0])
+    feeds.append(recent)
+
+    items: dict[str, dict] = {}
+    found: set[str] = set()
+    latest = {}
+    item_tag = f'{{{C.NS["rss"]}}}item'
+    for path in feeds:
+        for _, el in ET.iterparse(path, events=("end",)):
+            if el.tag != item_tag:
+                continue
+            ident = el.findtext("sec:identifier", default="", namespaces=C.NS).strip()
+            issued = C.parse_dt(el.findtext("dcterms:issued", namespaces=C.NS))
+            d = jst_date(issued)
+            if d:
+                latest[path.name] = max(latest.get(path.name, d), d)
+            if ident and d and start <= d <= end and ident not in found:
+                found.add(ident)
+                seen["jvn"].add(ident)  # 対象外のものも既読にする（定期実行で再び判定しないため）
+                it = C.jvn_item(el, cfg, ident, issued)
+                if it:
+                    it["_date"] = d
+                    items[ident] = it
+            el.clear()
+    print(f"[info] JVN: 期間内 {len(found)}件のうち対象 {len(items)}件（各 RSS の最新の公開日: "
+          + "、".join(f"{k} {v}" for k, v in latest.items()) + "）")
+    return list(items.values())
+
+
+def fetch_ghsa(start: str, end: str, seen: dict) -> list[dict]:
+    since = datetime.fromisoformat(start).replace(tzinfo=JST).astimezone(timezone.utc)
+    items = []
+    for sev in C.CONFIG["sources"]["ghsa"]["severities"]:
+        for a in C.ghsa_query(sev, f">={since.strftime('%Y-%m-%dT%H:%M:%SZ')}"):
+            d = jst_date(C.parse_dt(a.get("published_at")))
+            if a.get("withdrawn_at") or not d or d > end:
+                continue
+            it = C.ghsa_item(a)
+            it["_date"] = d
+            items.append(it)
+            seen["ghsa"].add(a["ghsa_id"])
+    print(f"[info] GitHub Advisory: {len(items)}件")
+    return items
+
+
+def summarize(model: str) -> dict | None:
+    out = WORK / "summaries.json"
+    for attempt in (1, 2):
+        out.unlink(missing_ok=True)
+        res = subprocess.run(["claude", "-p", PROMPT, "--model", model, "--max-turns", "15",
+                              "--allowedTools", "Read,Write"], cwd=ROOT, capture_output=True, text=True, timeout=1800)
+        summaries = R.load_json(out) if out.exists() else None
+        if summaries:
+            return summaries
+        print(f"[warn] 要約に失敗しました（{attempt}回目）: {(res.stderr or res.stdout)[-300:]}", file=sys.stderr)
+    return None
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--from", dest="start", required=True, help="開始日（YYYY-MM-DD、日本時間）")
+    ap.add_argument("--to", dest="end", default=datetime.now(JST).date().isoformat(), help="終了日（既定: 今日）")
+    ap.add_argument("--resume", action="store_true", help="作り直し済みの日を飛ばして続きから")
+    ap.add_argument("--no-claude", action="store_true", help="要約せずに構成だけ作る（確認用）")
+    ap.add_argument("--model", default="claude-sonnet-5-5")
+    args = ap.parse_args()
+    if not args.no_claude and not shutil.which("claude"):
+        print("[error] claude コマンドが見つかりません", file=sys.stderr)
+        return 1
+
+    days = []
+    d = Date.fromisoformat(args.start)
+    while d <= Date.fromisoformat(args.end):
+        days.append(d.isoformat())
+        d += timedelta(days=1)
+
+    seen = {"kev": set(), "jvn": set(), "ghsa": set()}
+    items = fetch_kev(args.start, args.end, seen) + fetch_jvn(args.start, args.end, seen) + fetch_ghsa(args.start, args.end, seen)
+    C.annotate_kev([i for i in items if i["source"] != "kev"])
+    by_day: dict[str, list[dict]] = {}
+    for it in items:
+        by_day.setdefault(it.pop("_date"), []).append(it)
+
+    if not args.resume:  # 期間内の既存分を消してから作る
+        for day in days:
+            for p in (R.DATA / f"{day}.json", R.REPORTS / f"{day}.md"):
+                p.unlink(missing_ok=True)
+
+    reported = E.reported_index(R.DATA, args.start)
+    WORK.mkdir(exist_ok=True)
+    for day in days:
+        path = R.DATA / f"{day}.json"
+        existing = R.load_json(path) if args.resume and path.exists() else None
+        if existing and existing.get("rebuilt"):
+            E.add_to_index(reported, existing)
+            print(f"[info] {day}: 作り直し済みのため飛ばします")
+            continue
+        doc, todo = E.build_day(day, by_day.get(day, []), None, reported, R.MAX_ENTRIES)
+        doc["rebuilt"] = True
+        doc["_new_errors"] = []
+        summaries = None
+        if todo and not args.no_claude:
+            (WORK / "new_entries.json").write_text(
+                json.dumps({"date": day, "entries": E.claude_input(todo)}, ensure_ascii=False, indent=2), encoding="utf-8")
+            started = time.time()
+            summaries = summarize(args.model)
+            print(f"[info] {day}: {len(todo)}件を要約（{time.time() - started:.0f}秒）")
+        doc, problems = R.finalize_day(doc, summaries)
+        for p in problems:
+            print(f"[warn] {day}: {p}", file=sys.stderr)
+        E.add_to_index(reported, doc)
+
+    R.render_site()
+
+    # 取得した ID を既読にする（翌朝の定期実行で再び新着として出さないため）
+    state_path = ROOT / "state" / "seen.json"
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"seen": {}}
+    today = datetime.now(JST).date().isoformat()
+    for src, ids in seen.items():
+        bucket = state.setdefault("seen", {}).setdefault(src, {})
+        for i in ids:
+            bucket.setdefault(i, today)
+    state["last_run"] = datetime.now(timezone.utc).isoformat()
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    print(f"[info] 既読を更新しました（KEV {len(seen['kev'])}・JVN {len(seen['jvn'])}・GHSA {len(seen['ghsa'])}）")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
