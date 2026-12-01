@@ -1,0 +1,186 @@
+{
+  "version": 2,
+  "date": "2026-11-03",
+  "overview": "CISA KEV に WordPress Core の TOCTOU 競合状態の脆弱性（CVE-2026-119977）が追加され、実際に悪用が確認されています。コア更新中に認証なしでサーバー上のコードを実行される恐れがあり、広く使われている製品のため最優先で対応してください（KEV の対応期限は 2026-11-06）。そのほか、npm の @sd-jwt/decode と @sd-jwt/core に、改ざんされた Disclosure が検出されずに黙って破棄される重大度 High の脆弱性が報告されています。",
+  "entries": [
+    {
+      "key": "CVE-2026-119977",
+      "cves": [
+        "CVE-2026-119977"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-119977",
+          "source": "kev",
+          "title": "WordPress WordPress Core Time-of-check Time-of-use (TOCTOU) Race Condition Vulnerability",
+          "description": "WordPress WordPress Core contains a time-of-check time-of-use (TOCTOU) race condition vulnerability that could allow unauthenticated attackers to execute code on the server during the upgrade window. This is due to predictable, web-accessible staging paths used during full-package core upgrades.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-119977"
+          ],
+          "products": [
+            "WordPress WordPress Core"
+          ],
+          "published": "2026-11-03",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119977",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-11-06",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-367"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "WordPress Core の TOCTOU 競合状態によるコード実行",
+        "summary_ja": "WordPress Core のフルパッケージ更新で使われるステージング用のパスが推測可能で、Web から到達できるため、TOCTOU 競合状態の脆弱性があります。認証なしの攻撃者が、更新中のタイミングにサーバー上でコードを実行できる可能性があります。CISA KEV に掲載されており、実際に悪用が確認されています（ランサムウェアでの悪用は不明）。",
+        "affected_ja": "WordPress Core（影響を受けるバージョンは情報源に記載がなく不明）",
+        "action_ja": "ベンダーの案内に従って緩和策を適用してください。KEV の対応期限は 2026-11-06 です。緩和策が使えない場合は、製品の利用中止が求められています。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-62374",
+      "cves": [
+        "CVE-2026-62374"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-f9j6-8p6x-r9j6",
+          "source": "ghsa",
+          "title": "SD JWT JS: Tampered disclosures silently dropped instead of rejected",
+          "description": "## Summary When one Disclosure in an SD-JWT presentation is tampered so its digest no longer matches the Issuer-signed `_sd` array, `@sd-jwt/decode` 0.19.0 does **not** reject the presentation. It silently drops the unmatched Disclosure and returns a **reduced claim set**, reporting success. The Issuer signature is untouched and valid. This is a downgrade/omission primitive. A malicious or curious **holder** can present a tampered Disclosure and have the relying party receive *fewer* claims than the credential carries, with no error surfaced. Where the relying party does **not** enforce key binding, an **in-transit (on-path) attacker** can achieve the same by mangling one Disclosure's bytes; where key binding **is** enforced, on-path tampering instead breaks the holder's KB-JWT `sd_hash` binding (so it is rejected), and the downgrade is then exercisable by the key-bound holder — confirmed end-to-end with KB required. Two distinct tampering inputs converge on the same silent-drop sink: 1. **Genuinely non-decodable Disclosure** (broken base64url -> bytes that are not valid UTF-8, e.g. an injected `0xF2` lead byte). RFC 9901 §7.1 step 3 / §4.2.1 require rejection. `@sd-jwt/decode` instead **lossy-decodes** it: the `TextDecoder`/`Buffer` path substitutes U+FFFD (REPLACEMENT CHARACTER) for the invalid byte and recovers a syntactically valid disclosure (the `salt` gains a U+FFFD, claim `family_name` = `\"Smith\"`). The recovered Disclosure then hashes to a digest **absent** from the …",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-62374"
+          ],
+          "products": [
+            "npm:@sd-jwt/decode",
+            "npm:@sd-jwt/core"
+          ],
+          "published": "2026-11-02T17:54:39Z",
+          "url": "https://github.com/advisories/GHSA-f9j6-8p6x-r9j6",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "@sd-jwt/decode",
+                "vulnerable": "<= 0.19.0",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@sd-jwt/core",
+                "vulnerable": "<= 0.19.0",
+                "patched": "0.20.0"
+              }
+            ],
+            "cwes": [
+              "CWE-176"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "SD-JWT JS で改ざんされた Disclosure が破棄される問題",
+        "summary_ja": "@sd-jwt/decode 0.19.0 は、Disclosure が改ざんされてダイジェストが一致しなくなっても提示を拒否しません。一致しない Disclosure を黙って破棄し、クレームが減った状態で成功を返します。悪意のあるホルダーは、受け取り側に実際より少ないクレームを渡すことができます。受け取り側が鍵バインディングを検証していない場合は、通信経路上の攻撃者も同じことができます。",
+        "affected_ja": "npm: @sd-jwt/decode 0.19.0 以下、@sd-jwt/core 0.19.0 以下",
+        "action_ja": "@sd-jwt/core は 0.20.0 に更新してください。@sd-jwt/decode は修正バージョンが未提供（不明）なため、提供されるまで公式情報を確認してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [],
+  "overflow_entries": [],
+  "errors": [],
+  "rebuilt": true,
+  "items": [
+    {
+      "id": "CVE-2026-119977",
+      "source": "kev",
+      "title": "WordPress WordPress Core Time-of-check Time-of-use (TOCTOU) Race Condition Vulnerability",
+      "description": "WordPress WordPress Core contains a time-of-check time-of-use (TOCTOU) race condition vulnerability that could allow unauthenticated attackers to execute code on the server during the upgrade window. This is due to predictable, web-accessible staging paths used during full-package core upgrades.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-119977"
+      ],
+      "products": [
+        "WordPress WordPress Core"
+      ],
+      "published": "2026-11-03",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119977",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-11-06",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-367"
+        ]
+      },
+      "summary": {
+        "title_ja": "WordPress Core の TOCTOU 競合状態によるコード実行",
+        "summary_ja": "WordPress Core のフルパッケージ更新で使われるステージング用のパスが推測可能で、Web から到達できるため、TOCTOU 競合状態の脆弱性があります。認証なしの攻撃者が、更新中のタイミングにサーバー上でコードを実行できる可能性があります。CISA KEV に掲載されており、実際に悪用が確認されています（ランサムウェアでの悪用は不明）。",
+        "affected_ja": "WordPress Core（影響を受けるバージョンは情報源に記載がなく不明）",
+        "action_ja": "ベンダーの案内に従って緩和策を適用してください。KEV の対応期限は 2026-11-06 です。緩和策が使えない場合は、製品の利用中止が求められています。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-119977"
+    },
+    {
+      "id": "GHSA-f9j6-8p6x-r9j6",
+      "source": "ghsa",
+      "title": "SD JWT JS: Tampered disclosures silently dropped instead of rejected",
+      "description": "## Summary When one Disclosure in an SD-JWT presentation is tampered so its digest no longer matches the Issuer-signed `_sd` array, `@sd-jwt/decode` 0.19.0 does **not** reject the presentation. It silently drops the unmatched Disclosure and returns a **reduced claim set**, reporting success. The Issuer signature is untouched and valid. This is a downgrade/omission primitive. A malicious or curious **holder** can present a tampered Disclosure and have the relying party receive *fewer* claims than the credential carries, with no error surfaced. Where the relying party does **not** enforce key binding, an **in-transit (on-path) attacker** can achieve the same by mangling one Disclosure's bytes; where key binding **is** enforced, on-path tampering instead breaks the holder's KB-JWT `sd_hash` binding (so it is rejected), and the downgrade is then exercisable by the key-bound holder — confirmed end-to-end with KB required. Two distinct tampering inputs converge on the same silent-drop sink: 1. **Genuinely non-decodable Disclosure** (broken base64url -> bytes that are not valid UTF-8, e.g. an injected `0xF2` lead byte). RFC 9901 §7.1 step 3 / §4.2.1 require rejection. `@sd-jwt/decode` instead **lossy-decodes** it: the `TextDecoder`/`Buffer` path substitutes U+FFFD (REPLACEMENT CHARACTER) for the invalid byte and recovers a syntactically valid disclosure (the `salt` gains a U+FFFD, claim `family_name` = `\"Smith\"`). The recovered Disclosure then hashes to a digest **absent** from the …",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-62374"
+      ],
+      "products": [
+        "npm:@sd-jwt/decode",
+        "npm:@sd-jwt/core"
+      ],
+      "published": "2026-11-02T17:54:39Z",
+      "url": "https://github.com/advisories/GHSA-f9j6-8p6x-r9j6",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "@sd-jwt/decode",
+            "vulnerable": "<= 0.19.0",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@sd-jwt/core",
+            "vulnerable": "<= 0.19.0",
+            "patched": "0.20.0"
+          }
+        ],
+        "cwes": [
+          "CWE-176"
+        ]
+      },
+      "summary": {
+        "title_ja": "SD-JWT JS で改ざんされた Disclosure が破棄される問題",
+        "summary_ja": "@sd-jwt/decode 0.19.0 は、Disclosure が改ざんされてダイジェストが一致しなくなっても提示を拒否しません。一致しない Disclosure を黙って破棄し、クレームが減った状態で成功を返します。悪意のあるホルダーは、受け取り側に実際より少ないクレームを渡すことができます。受け取り側が鍵バインディングを検証していない場合は、通信経路上の攻撃者も同じことができます。",
+        "affected_ja": "npm: @sd-jwt/decode 0.19.0 以下、@sd-jwt/core 0.19.0 以下",
+        "action_ja": "@sd-jwt/core は 0.20.0 に更新してください。@sd-jwt/decode は修正バージョンが未提供（不明）なため、提供されるまで公式情報を確認してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-62374"
+    }
+  ],
+  "overflow_items": []
+}

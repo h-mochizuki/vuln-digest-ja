@@ -1,0 +1,162 @@
+{
+  "version": 2,
+  "date": "2026-11-23",
+  "overview": "本日は CISA KEV に新規掲載された2件を検知しました。いずれも実際に悪用が確認されており、対応期限は2026-11-26です。特に Project MONAI MONAI Label のパス・トラバーサルは、認証なしでリモートから任意ファイルを書き込め、リモートコード実行につながる可能性があるため、早急な確認が必要です。N-able MailAssure (SpamExperts) の SSRF は、認証済み API ユーザーが内部ホストへ接続・データ送信できる問題です。どちらもランサムウェアでの悪用は不明です。",
+  "entries": [
+    {
+      "key": "CVE-2026-133968",
+      "cves": [
+        "CVE-2026-133968"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-133968",
+          "source": "kev",
+          "title": "Project MONAI MONAI Label Path Traversal Vulnerability",
+          "description": "Project MONAI MONAI Label contains a path traversal vulnerability that allows an unauthenticated remote attacker to write arbitrary files outside the intended datastore directory, potentially resulting in remote code execution.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-133968"
+          ],
+          "products": [
+            "Project MONAI MONAI Label"
+          ],
+          "published": "2026-11-23",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133968",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-11-26",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-24"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Project MONAI MONAI Label のパス・トラバーサル",
+        "summary_ja": "MONAI Label にパス・トラバーサルの脆弱性があり、認証されていないリモートの攻撃者が、意図されたデータストア用ディレクトリの外に任意のファイルを書き込めます。結果として、リモートコード実行に至る可能性があります。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "Project MONAI MONAI Label（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。KEV の対応期限は2026-11-26です。緩和策がない場合は、製品の利用中止が求められています。インターネットへの露出も確認してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-134624",
+      "cves": [
+        "CVE-2026-134624"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-134624",
+          "source": "kev",
+          "title": "N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability",
+          "description": "N-able MailAssure (SpamExperts) contains a server-side request forgery vulnerability in the LDAP synchronization connection check that allows an authenticated API user to connect to arbitrary internal hosts and ports, determine which are reachable, and send crafted data to internal services.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-134624"
+          ],
+          "products": [
+            "N-able MailAssure"
+          ],
+          "published": "2026-11-23",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134624",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-11-26",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-918"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "N-able MailAssure (SpamExperts) の SSRF",
+        "summary_ja": "MailAssure (SpamExperts) の LDAP 同期の接続確認機能に、サーバサイド・リクエストフォージェリ (SSRF) の脆弱性があります。認証済みの API ユーザーが、任意の内部ホストやポートへ接続して到達可否を調べたり、内部サービスへ細工したデータを送ったりできます。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "N-able MailAssure (SpamExperts)（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。KEV の対応期限は2026-11-26です。緩和策がない場合は、製品の利用中止が求められています。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [],
+  "overflow_entries": [],
+  "errors": [],
+  "rebuilt": true,
+  "items": [
+    {
+      "id": "CVE-2026-133968",
+      "source": "kev",
+      "title": "Project MONAI MONAI Label Path Traversal Vulnerability",
+      "description": "Project MONAI MONAI Label contains a path traversal vulnerability that allows an unauthenticated remote attacker to write arbitrary files outside the intended datastore directory, potentially resulting in remote code execution.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-133968"
+      ],
+      "products": [
+        "Project MONAI MONAI Label"
+      ],
+      "published": "2026-11-23",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133968",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-11-26",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-24"
+        ]
+      },
+      "summary": {
+        "title_ja": "Project MONAI MONAI Label のパス・トラバーサル",
+        "summary_ja": "MONAI Label にパス・トラバーサルの脆弱性があり、認証されていないリモートの攻撃者が、意図されたデータストア用ディレクトリの外に任意のファイルを書き込めます。結果として、リモートコード実行に至る可能性があります。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "Project MONAI MONAI Label（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。KEV の対応期限は2026-11-26です。緩和策がない場合は、製品の利用中止が求められています。インターネットへの露出も確認してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-133968"
+    },
+    {
+      "id": "CVE-2026-134624",
+      "source": "kev",
+      "title": "N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability",
+      "description": "N-able MailAssure (SpamExperts) contains a server-side request forgery vulnerability in the LDAP synchronization connection check that allows an authenticated API user to connect to arbitrary internal hosts and ports, determine which are reachable, and send crafted data to internal services.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-134624"
+      ],
+      "products": [
+        "N-able MailAssure"
+      ],
+      "published": "2026-11-23",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134624",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-11-26",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-918"
+        ]
+      },
+      "summary": {
+        "title_ja": "N-able MailAssure (SpamExperts) の SSRF",
+        "summary_ja": "MailAssure (SpamExperts) の LDAP 同期の接続確認機能に、サーバサイド・リクエストフォージェリ (SSRF) の脆弱性があります。認証済みの API ユーザーが、任意の内部ホストやポートへ接続して到達可否を調べたり、内部サービスへ細工したデータを送ったりできます。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "N-able MailAssure (SpamExperts)（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。KEV の対応期限は2026-11-26です。緩和策がない場合は、製品の利用中止が求められています。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-134624"
+    }
+  ],
+  "overflow_items": []
+}

@@ -1,1817 +1,380 @@
 {
+  "version": 2,
   "date": "2026-11-27",
-  "overview": "CISA KEV に新たに10件が追加され、悪用が確認されています。特に HPE Juniper Session Smart Conductor/Router のコマンドインジェクション（root 権限で実行）、Vates Xen Orchestra の認証回避、Mitel MiCollab AWV コンポーネントの未認証な認証回避・ファイルアップロード・コマンド実行など複数の脆弱性は、認証なしでリモートから悪用可能で、KEV の期限が 11/28 と迫っているため最優先で対応してください。Danfoss AK-SM 800A にも悪用確認済みの3件があります。JVN では Azure Event Grid（CVSS 10.0）、Windows の DirectMusic や Xbox Live ネットワーキングサービスのリモートコード実行（CVSS 9.8）、JetBrains TeamCity（CVSS 9.8）、Google Chrome（CVSS 9.6）が Critical です。なお JVN の56件は件数上限のため本要約に含まれていません。",
-  "items": [
+  "overview": "CISA KEV に、OSGeo GeoServer の脆弱性2件（CVE-2026-120705、CVE-2026-129243）と Drupal Core の脆弱性1件（CVE-2026-136716）が追加され、いずれも実際に悪用が確認されています。GeoServer の2件は、CVE-2026-129244、CVE-2026-129245、CVE-2026-129242 とあわせて連鎖させると、認証なしでリモートコード実行に至るとされています。Drupal Core は、インストーラーが公開されたままの特定の状態で、認証なしのサイト乗っ取りが可能です。このほか、JPCERT/CC が調整した EspoCRM のクロスサイトスクリプティングと、デジタル庁「マイナアプリ」の入力制限不備（3件）が公開されています。KEV の3件は CISA の対応期限が 2026-11-30 で、早急な確認が必要です。",
+  "entries": [
     {
-      "id": "JVNDB-2026-045226",
-      "source": "jvn",
-      "title": "マイクロソフトのAzure Event Grid Systemにおける認証に関する脆弱性",
-      "description": "Azure Event Gridの不適切な認証により、未承認の攻撃者がネットワーク上で特権を昇格させる可能性があります。",
-      "severity": "critical",
-      "cvss": 10.0,
+      "key": "CVE-2026-120705",
       "cves": [
-        "CVE-2026-62841"
+        "CVE-2026-120705"
       ],
-      "products": [
-        "マイクロソフト Azure Event Grid System"
-      ],
-      "published": "2026-11-26T12:07:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045226.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Azure Event Grid: 認証不備による権限昇格",
-        "summary_ja": "Azure Event Grid の不適切な認証により、未承認の攻撃者がネットワーク経由で特権を昇格できる可能性があります。CVSS は 10.0 です。悪用状況は不明です。",
-        "affected_ja": "Microsoft Azure Event Grid System（バージョンは不明）",
-        "action_ja": "Microsoft の情報を確認し、必要な対応を行ってください。クラウドサービスの場合は提供元側で対処される可能性があります。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045356",
-      "source": "jvn",
-      "title": "Xen Orchestraの(VATES) Xen Orchestra等の複数製品における複数の脆弱性",
-      "description": "XO（Xen Orchestra）は、XCP-ng（またはXenServer）インフラストラクチャを可視化、管理、バックアップ、および委任するためのソリューションです。バージョン6.9.2および6.10.1以前では、RESTクッキーの解析が authenticationToken=j:%7B%7D を {} に変換します。REST認証は、そのオブジェクトを文字列として必要とせずにXOトークンプロバイダーに渡します。トークンコレクションは {} をフィルタリングされていない検索として扱い、その最初のトークンを返します。プロバイダーはそのトークンの所有者として認証し、有効期限切れでなければ認証を完了します。認証済みの /rest/v0/users/me/authentication_tokens ルートは再利用可能なログイントークンIDを返します。この脆弱性は実環境で積極的に悪用されています。この脆弱性はバージョン6.9.2および6.10.1で修正されています。",
-      "severity": "critical",
-      "cvss": 9.8,
-      "cves": [
-        "CVE-2026-133469"
-      ],
-      "products": [
-        "Xen Orchestra (VATES) Xen Orchestra",
-        "Xen Orchestra Xen Orchestra Server (xo-server)"
-      ],
-      "published": "2026-11-26T12:14:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045356.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Xen Orchestra: 認証回避（悪用確認済み）",
-        "summary_ja": "Xen Orchestra の REST クッキー解析の不備により、細工したトークンで任意ユーザーのトークンを取得し、認証を回避できます。実環境で積極的に悪用されていると記載されており、CVE-2026-133469 として CISA KEV にも掲載されています。CVSS は 9.8 です。",
-        "affected_ja": "Xen Orchestra (VATES) 6.9.2 および 6.10.1 より前のバージョン、xo-server",
-        "action_ja": "バージョン 6.9.2 または 6.10.1 以降へ速やかに更新してください。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045354",
-      "source": "jvn",
-      "title": "ジュニパーネットワークスのSession Smart Conductor (SSC)におけるOS コマンドインジェクションの脆弱性",
-      "description": "Juniper Networks Session Smart Conductor の AutomatedProvisioner における OS コマンドで使用される特殊な要素が適切に無効化されていない脆弱性により、リモートの攻撃者が特別に細工された salt minion ID を介してルート権限で任意のコマンドを実行できる可能性があります。",
-      "severity": "critical",
-      "cvss": 9.8,
-      "cves": [
-        "CVE-2026-103406"
-      ],
-      "products": [
-        "ジュニパーネットワークス Session Smart Conductor (SSC)"
-      ],
-      "published": "2026-11-26T12:14:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045354.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Juniper Session Smart Conductor: OSコマンドインジェクション",
-        "summary_ja": "Session Smart Conductor の AutomatedProvisioner に OS コマンドインジェクションの脆弱性があり、リモートの攻撃者が細工した salt minion ID で root 権限の任意コマンドを実行できます。CVE-2026-103406 として CISA KEV に掲載され、悪用が確認されています。CVSS は 9.8 です。",
-        "affected_ja": "Juniper Networks Session Smart Conductor (SSC)（具体的なバージョンは不明）",
-        "action_ja": "ベンダーの指示に従って修正・緩和策を速やかに適用してください。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045335",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
-      "description": "Windows Xbox Live ネットワーキングサービスにおけるヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行する可能性があります。",
-      "severity": "critical",
-      "cvss": 9.8,
-      "cves": [
-        "CVE-2026-112967"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1"
-      ],
-      "published": "2026-11-26T12:13:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045335.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows Xbox Live ネットワーキング: ヒープオーバーフロー",
-        "summary_ja": "Windows の Xbox Live ネットワーキングサービスにヒープベースのバッファオーバーフローがあり、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 9.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1809／21H2／22H2、Windows 11 23H2／24H2／25H2／26H1／26H2",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045283",
-      "source": "jvn",
-      "title": "JetBrainsのTeamCityにおける不適切な動作順序に関する脆弱性",
-      "description": "JetBrains TeamCity のバージョン 2026.2、2026.1.4、2025.11.8 より前のバージョンにおいて、外部のプルリクエストを介してリモートコードを実行される可能性がありました。",
-      "severity": "critical",
-      "cvss": 9.8,
-      "cves": [
-        "CVE-2026-132891"
-      ],
-      "products": [
-        "JetBrains TeamCity"
-      ],
-      "published": "2026-11-26T12:10:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045283.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "JetBrains TeamCity: プルリクエスト経由のRCE",
-        "summary_ja": "JetBrains TeamCity で、外部のプルリクエストを介してリモートコードを実行される可能性があります。CVSS は 9.8 です。悪用状況は不明です。",
-        "affected_ja": "JetBrains TeamCity 2026.2、2026.1.4、2025.11.8 より前のバージョン",
-        "action_ja": "2026.2、2026.1.4、2025.11.8 以降のバージョンへ更新してください。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045252",
-      "source": "jvn",
-      "title": "Mitel Networks CorporationのMiCollabにおけるブラインド XPath インジェクションの脆弱性",
-      "description": "Mitel MiCollabのAudio、Web、およびビデオ会議（AWV）コンポーネントのバージョン10.3（10.3.0.18）までに存在する脆弱性により、認証されていない攻撃者が事前に用意された悪意のあるコンテンツを悪用し、不十分なパラメータ検証が原因でXMLインジェクション攻撃を実行する可能性があります。攻撃が成功した場合、攻撃者はシステムのコンテキスト内で任意のコマンドを実行できる可能性があります。この脆弱性はMTLVULN-1862に該当します。",
-      "severity": "critical",
-      "cvss": 9.8,
-      "cves": [
-        "CVE-2026-133303"
-      ],
-      "products": [
-        "Mitel Networks Corporation MiCollab"
-      ],
-      "published": "2026-11-26T12:08:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045252.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Mitel MiCollab: ブラインドXPath/XMLインジェクション",
-        "summary_ja": "Mitel MiCollab の AWV コンポーネントに、パラメータ検証不備による XML インジェクションがあります。未認証の攻撃者が事前配置した悪意あるコンテンツを使い、システム権限で任意のコマンドを実行できる可能性があります。CVE-2026-133303 として CISA KEV に掲載され、悪用が確認されています。CVSS は 9.8 です。",
-        "affected_ja": "Mitel MiCollab AWV コンポーネント 10.3（10.3.0.18）までのバージョン",
-        "action_ja": "ベンダー（MTLVULN-1862）の情報に従って修正を適用してください。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045250",
-      "source": "jvn",
-      "title": "Mitel Networks CorporationのMiCollabにおけるOS コマンドインジェクションの脆弱性",
-      "description": "Mitel MiCollab の Audio, Web, and Video Conferencing (AWV) コンポーネント（バージョン 10.3（10.3.0.18）まで）には、パラメータの不十分なサニタイズにより、認証されていない攻撃者がブラインドコマンドインジェクション攻撃を実行できる脆弱性があります。この脆弱性を悪用されると、攻撃者はシステムのコンテキスト内で任意のコマンドを実行する可能性があります。これは MTLVULN-1864 に該当する脆弱性です。",
-      "severity": "critical",
-      "cvss": 9.8,
-      "cves": [
-        "CVE-2026-133323"
-      ],
-      "products": [
-        "Mitel Networks Corporation MiCollab"
-      ],
-      "published": "2026-11-26T12:08:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045250.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Mitel MiCollab: OSコマンドインジェクション",
-        "summary_ja": "Mitel MiCollab の AWV コンポーネントで、パラメータのサニタイズ不足により、未認証の攻撃者がブラインドコマンドインジェクションを実行し、任意のコマンドを実行できます。CVE-2026-133323 として CISA KEV に掲載され、悪用が確認されています。CVSS は 9.8 です。",
-        "affected_ja": "Mitel MiCollab AWV コンポーネント 10.3（10.3.0.18）までのバージョン",
-        "action_ja": "ベンダー（MTLVULN-1864）の情報に従って修正を適用してください。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045209",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるスタックベースのバッファオーバーフローの脆弱性",
-      "description": "WindowsのMicrosoft DirectMusicにおけるスタックベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる。",
-      "severity": "critical",
-      "cvss": 9.8,
-      "cves": [
-        "CVE-2026-95882"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:06:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045209.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows DirectMusic: スタックオーバーフローによるRCE",
-        "summary_ja": "Windows の Microsoft DirectMusic にスタックベースのバッファオーバーフローがあり、攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 9.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2〜26H2、Windows Server 2016／2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045198",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における二重解放に関する脆弱性",
-      "description": "WindowsのMicrosoft DirectMusicにおけるダブルフリーの脆弱性により、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。",
-      "severity": "critical",
-      "cvss": 9.8,
-      "cves": [
-        "CVE-2026-95901"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:05:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045198.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows DirectMusic: 二重解放によるRCE",
-        "summary_ja": "Windows の Microsoft DirectMusic に二重解放（ダブルフリー）の脆弱性があり、攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 9.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2〜26H2、Windows Server 2016／2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045248",
-      "source": "jvn",
-      "title": "GoogleのGoogle Chromeにおける入力確認に関する脆弱性",
-      "description": "158.0.8127.88以前のGoogle ChromeのVariationsにおける不適切な入力検証により、リモートの攻撃者が細工されたHTMLページを介してサンドボックス外で任意のコードを実行できる可能性がありました。（Chromiumのセキュリティ重大度：重大）",
-      "severity": "critical",
-      "cvss": 9.6,
-      "cves": [
-        "CVE-2026-134401"
-      ],
-      "products": [
-        "Google Google Chrome"
-      ],
-      "published": "2026-11-26T12:08:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045248.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Google Chrome: Variations の入力検証不備",
-        "summary_ja": "Google Chrome の Variations における不適切な入力検証により、リモートの攻撃者が細工した HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は「重大」、CVSS は 9.6 です。悪用状況は不明です。",
-        "affected_ja": "Google Chrome 158.0.8127.88 以前",
-        "action_ja": "Chrome を最新バージョンへ更新してください。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "CVE-2026-103406",
-      "source": "kev",
-      "title": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
-      "description": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
-      "severity": null,
-      "cvss": null,
-      "cves": [
-        "CVE-2026-103406"
-      ],
-      "products": [
-        "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router"
-      ],
-      "published": "2026-11-25",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406",
-      "extra": {
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-11-28",
-        "ransomware": "Unknown",
-        "cwes": [
-          "CWE-78"
-        ]
-      },
-      "summary": {
-        "title_ja": "HPE Juniper Session Smart: OSコマンドインジェクション",
-        "summary_ja": "HPE Juniper Session Smart Conductor および Session Smart Router に OS コマンドインジェクションの脆弱性があります。リモートの攻撃者が細工した salt minion ID を使い、root 権限で任意のコマンドを実行できます。CISA KEV に掲載されており、悪用が確認されています。",
-        "affected_ja": "HPE Juniper Session Smart Conductor および Session Smart Router（具体的なバージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。KEV の対応期限は 2026-11-28 です。緩和策がない場合は製品の利用中止が求められています。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "CVE-2026-133469",
-      "source": "kev",
-      "title": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
-      "description": "Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token containing an empty JSON object.",
-      "severity": null,
-      "cvss": null,
-      "cves": [
-        "CVE-2026-133469"
-      ],
-      "products": [
-        "Vates Xen Orchestra"
-      ],
-      "published": "2026-11-25",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133469",
-      "extra": {
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-11-28",
-        "ransomware": "Unknown",
-        "cwes": [
-          "CWE-287",
-          "CWE-1287"
-        ]
-      },
-      "summary": {
-        "title_ja": "Vates Xen Orchestra: 認証回避の脆弱性",
-        "summary_ja": "Vates Xen Orchestra に入力検証不備があります。空の JSON オブジェクトを含む細工した認証トークンにより、未認証の攻撃者が認証を回避し管理者権限で操作できます。CISA KEV に掲載されており、悪用が確認されています。",
-        "affected_ja": "Vates Xen Orchestra（JVN によると 6.9.2 および 6.10.1 より前のバージョン）",
-        "action_ja": "JVN の情報によればバージョン 6.9.2 および 6.10.1 で修正されています。速やかに更新してください。KEV の対応期限は 2026-11-28 です。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "CVE-2026-133324",
-      "source": "kev",
-      "title": "Mitel MiCollab Not Failing Securely Vulnerability",
-      "description": "Mitel MiCollab contains a not failing securely vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to bypass authentication controls and perform unauthorized actions.",
-      "severity": null,
-      "cvss": null,
-      "cves": [
-        "CVE-2026-133324"
-      ],
-      "products": [
-        "Mitel MiCollab"
-      ],
-      "published": "2026-11-25",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133324",
-      "extra": {
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-11-28",
-        "ransomware": "Unknown",
-        "cwes": [
-          "CWE-636"
-        ]
-      },
-      "summary": {
-        "title_ja": "Mitel MiCollab: 安全でないフェイル処理による認証回避",
-        "summary_ja": "Mitel MiCollab の Audio, Web and Video Conferencing (AWV) コンポーネントに、安全に失敗しない（not failing securely）脆弱性があります。未認証の攻撃者が認証制御を回避し、不正な操作を行えます。CISA KEV に掲載されており、悪用が確認されています。",
-        "affected_ja": "Mitel MiCollab の AWV コンポーネント（JVN の関連項目では 10.3（10.3.0.18）までと記載。この CVE 自体のバージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。KEV の対応期限は 2026-11-28 です。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "CVE-2026-133275",
-      "source": "kev",
-      "title": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability",
-      "description": "Mitel MiCollab contains an unrestricted upload of file with dangerous type vulnerability in the Audio, Web and Video Conferencing (AWV) component due to insufficient file type validation that could allow an unauthenticated attacker to upload arbitrary files.",
-      "severity": null,
-      "cvss": null,
-      "cves": [
-        "CVE-2026-133275"
-      ],
-      "products": [
-        "Mitel MiCollab"
-      ],
-      "published": "2026-11-25",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133275",
-      "extra": {
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-11-28",
-        "ransomware": "Unknown",
-        "cwes": [
-          "CWE-434"
-        ]
-      },
-      "summary": {
-        "title_ja": "Mitel MiCollab: 危険なファイルの無制限アップロード",
-        "summary_ja": "Mitel MiCollab の AWV コンポーネントで、ファイル種別の検証が不十分なため、未認証の攻撃者が任意のファイルをアップロードできます。CISA KEV に掲載されており、悪用が確認されています。",
-        "affected_ja": "Mitel MiCollab の AWV コンポーネント（具体的なバージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。KEV の対応期限は 2026-11-28 です。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "CVE-2026-133303",
-      "source": "kev",
-      "title": "Mitel MiCollab XML Injection Vulnerability",
-      "description": "Mitel MiCollab contains an XML injection vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary commands using pre-staged malicious content.",
-      "severity": null,
-      "cvss": null,
-      "cves": [
-        "CVE-2026-133303"
-      ],
-      "products": [
-        "Mitel MiCollab"
-      ],
-      "published": "2026-11-25",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133303",
-      "extra": {
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-11-28",
-        "ransomware": "Unknown",
-        "cwes": [
-          "CWE-91"
-        ]
-      },
-      "summary": {
-        "title_ja": "Mitel MiCollab: XMLインジェクション（任意コマンド実行）",
-        "summary_ja": "Mitel MiCollab の AWV コンポーネントに XML インジェクションの脆弱性があります。未認証の攻撃者が事前配置した悪意あるコンテンツを使って任意のコマンドを実行できます。CISA KEV に掲載されており、悪用が確認されています。",
-        "affected_ja": "Mitel MiCollab の AWV コンポーネント（JVN によると 10.3（10.3.0.18）までのバージョン）",
-        "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。KEV の対応期限は 2026-11-28 です。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "CVE-2026-133323",
-      "source": "kev",
-      "title": "Mitel MiCollab OS Command Injection Vulnerability",
-      "description": "Mitel MiCollab contains an improper neutralization of special elements used in an OS command (OS command injection) vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary system commands.",
-      "severity": null,
-      "cvss": null,
-      "cves": [
-        "CVE-2026-133323"
-      ],
-      "products": [
-        "Mitel MiCollab"
-      ],
-      "published": "2026-11-25",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133323",
-      "extra": {
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-11-28",
-        "ransomware": "Unknown",
-        "cwes": [
-          "CWE-78"
-        ]
-      },
-      "summary": {
-        "title_ja": "Mitel MiCollab: OSコマンドインジェクション",
-        "summary_ja": "Mitel MiCollab の AWV コンポーネントに OS コマンドインジェクションの脆弱性があります。未認証の攻撃者が任意のシステムコマンドを実行できます。CISA KEV に掲載されており、悪用が確認されています。",
-        "affected_ja": "Mitel MiCollab の AWV コンポーネント（JVN によると 10.3（10.3.0.18）までのバージョン）",
-        "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。KEV の対応期限は 2026-11-28 です。",
-        "priority": "緊急",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045228",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft 365 Copilotにおける認可に関する脆弱性",
-      "description": "M365 Copilotの不適切な認可により、権限を持つ攻撃者がネットワーク経由で特権を昇格させることが可能になります。",
-      "severity": "critical",
-      "cvss": 9.9,
-      "cves": [
-        "CVE-2026-50691"
-      ],
-      "products": [
-        "マイクロソフト Microsoft 365 Copilot"
-      ],
-      "published": "2026-11-26T12:07:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045228.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Microsoft 365 Copilot: 不適切な認可による権限昇格",
-        "summary_ja": "Microsoft 365 Copilot の不適切な認可により、低権限を持つ攻撃者がネットワーク経由で特権を昇格できます。CVSS は 9.9 です。悪用状況は不明です。",
-        "affected_ja": "Microsoft 365 Copilot（バージョンは不明）",
-        "action_ja": "Microsoft の情報を確認し、必要な対応を行ってください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045224",
-      "source": "jvn",
-      "title": "マイクロソフトのAzure Managed Instance for Apache CassandraにおけるOS コマンドインジェクションの脆弱性",
-      "description": "Azure Managed Instance for Apache Cassandra において、OS コマンドインジェクションで使用される特殊な要素を適切に無効化できていなかったため、隣接するネットワーク上の権限のない攻撃者がコードを実行できる可能性があります。",
-      "severity": "critical",
-      "cvss": 9.6,
-      "cves": [
-        "CVE-2026-65817"
-      ],
-      "products": [
-        "マイクロソフト Azure Managed Instance for Apache Cassandra"
-      ],
-      "published": "2026-11-26T12:07:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045224.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Azure Cassandra マネージドインスタンス: コマンドインジェクション",
-        "summary_ja": "Azure Managed Instance for Apache Cassandra に OS コマンドインジェクションの脆弱性があり、隣接ネットワーク上の権限のない攻撃者がコードを実行できる可能性があります。CVSS は 9.6 です。悪用状況は不明です。",
-        "affected_ja": "Microsoft Azure Managed Instance for Apache Cassandra（バージョンは不明）",
-        "action_ja": "Microsoft の情報を確認し、必要な対応を行ってください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "GHSA-crj3-q72p-ggqm",
-      "source": "ghsa",
-      "title": "@waline/client vulnerable to stored XSS through unsanitized comment edit previews",
-      "description": "### Summary `@waline/client` renders the comment editor's live preview with `marked` and no sanitizer (`utils/markdown.ts`), and the preview is injected with `v-html`. When a comment is edited, the editor is seeded with the comment's raw, un-sanitized body (`orig`). Only administrators and the comment owner can edit. So an administrator who clicks Edit on an attacker's comment renders that attacker's raw HTML in their own session: an unauthenticated commenter achieves privilege-escalation stored XSS against a moderator with a single Edit click. ### Details `packages/client/src/utils/markdown.ts:18-37` renders markdown with `marked` and returns the raw HTML with no sanitization (the client bundles no DOMPurify): ```ts return marked.parse(parseEmoji(content, emojiMap)) as string; ``` `packages/client/src/components/CommentBox.vue`: ```ts onMounted(() => { if (props.edit?.objectId) editor.value = props.edit.orig; // :509 raw comment body watchImmediate(() => editor.value, (value) => { previewText.value = parseMarkdown(value, { ... }); // :519 runs immediately on mount }); }); ``` ```html ``` `watchImmediate` runs the callback synchronously at mount, so `previewText` is populated with the unsanitized render as soon as the box mounts in edit mode. `v-show` (not `v-if`) means the `v-html` node is present in the DOM (display:none), so an ` ` fires without the moderator ever opening the preview tab. The tainted value is the attacker's raw comment. `packages/server/src/controller/comm…",
-      "severity": "critical",
-      "cvss": 9.3,
-      "cves": [
-        "CVE-2026-64670"
-      ],
-      "products": [
-        "npm:@waline/client"
-      ],
-      "published": "2026-11-25T15:26:23Z",
-      "url": "https://github.com/advisories/GHSA-crj3-q72p-ggqm",
-      "extra": {
-        "packages": [
-          {
-            "ecosystem": "npm",
-            "name": "@waline/client",
-            "vulnerable": "<= 3.16.2",
-            "patched": null
+      "sources": [
+        {
+          "id": "CVE-2026-120705",
+          "source": "kev",
+          "title": "OSGeo GeoServer XML Injection Vulnerability",
+          "description": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query. This vulnerability can be chained with CVE-2026-129244, CVE-2026-129243, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-120705"
+          ],
+          "products": [
+            "OSGeo GeoServer"
+          ],
+          "published": "2026-11-27",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-11-30",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-91",
+              "CWE-611",
+              "CWE-918"
+            ]
           }
-        ],
-        "cwes": [
-          "CWE-79",
-          "CWE-116"
-        ]
-      },
+        }
+      ],
       "summary": {
-        "title_ja": "@waline/client: コメント編集プレビューの格納型XSS",
-        "summary_ja": "@waline/client は、コメント編集時のプレビューをサニタイズせずに v-html で描画します。未認証のコメント投稿者が仕込んだ HTML が、管理者が Edit をクリックしただけで管理者のセッション上で実行され、権限昇格につながります。CVSS は 9.3 です。",
-        "affected_ja": "npm: @waline/client 3.16.2 以下",
-        "action_ja": "修正版は未提供（patched なし）です。公式の対応状況を確認し、それまでは管理者による不審なコメントの編集を避けてください。",
-        "priority": "高",
+        "title_ja": "OSGeo GeoServer の XML インジェクション",
+        "summary_ja": "WFS 2.0 の GetFeatureById ストアドクエリで、細工した ID パラメータを送ると XML インジェクションが起こります。認証なしのリモート攻撃者が、GeoServer プロセスから読める任意のテキストファイルを読み取らせたり、攻撃者指定の HTTP/HTTPS URL にサーバーからアクセスさせたりできます。CVE-2026-129244、CVE-2026-129243、CVE-2026-129245、CVE-2026-129242 と連鎖させると、認証なしでリモートコード実行に至るとされています。CISA KEV に掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "OSGeo GeoServer（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。インターネットに公開している場合は特に急いでください。緩和策がなければ利用の中止を検討してください。CISA の対応期限は 2026-11-30 です。",
+        "priority": "緊急",
         "generated": true
-      }
+      },
+      "previous": []
     },
     {
-      "id": "GHSA-7wwv-x6mc-pxqx",
-      "source": "ghsa",
-      "title": "TastyIgniter allows Remote Code Execution (RCE) via Unrestricted file upload in Media Manager",
-      "description": "### Summary Media manager accepts `.htaccess` file which can be used to perform RCE. ### Details The file upload functionality from media manager somehow accepts `.htaccess` file. This file could be used to allow any extension to run PHP command. By doing so, it is possible to perform RCE. ### PoC - Login as Admin - Create a `.htaccess` file with the following code. ``` SetHandler application/x-httpd-php ``` - Upload the `.htaccess` file via the Media Manager. Request ``` POST /admin/media_manager HTTP/1.1 Host: localhost:8888 Content-Length: 357 sec-ch-ua-platform: \"Linux\" X-CSRF-TOKEN: 2vv3ZKpvfj2SkbbJzqmf8G053mNXqPLktxqd5eMx Cache-Control: no-cache Accept-Language: en-US,en;q=0.9 sec-ch-ua: \"Not-A.Brand\";v=\"24\", \"Chromium\";v=\"146\" sec-ch-ua-mobile: ?0 X-IGNITER-FILEUPLOAD: mediamanager X-Requested-With: XMLHttpRequest User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Accept: application/json Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryN13ytndlhtodIsbE Origin: http://localhost:8888 Sec-Fetch-Site: same-origin Sec-Fetch-Mode: cors Sec-Fetch-Dest: empty Referer: http://localhost:8888/admin/media_manager Accept-Encoding: gzip, deflate, br Cookie: laravel_session=eyJpdiI6IkxRY3hrdXkyY01mN3RONXZwNjlDRnc9PSIsInZhbHVlIjoibkZSNHNWWW5hTDZtWXpIbmdnUkM0aFJZZFJRM2V5czVXWUd6TkxwUVFhUUplVGNuY3B5Z1NKZk9TMlc1R1c3akhoakpaUE9MM0ZUcW5tclBtZi80ZXExR3hpUm5hOU40UDl0NWNSWUpNUmNmU043Qmx4aEk4ZWxQQnZUanBPUHoiLCJtYW…",
-      "severity": "critical",
-      "cvss": 9.1,
+      "key": "CVE-2026-129243",
       "cves": [
-        "CVE-2026-69179"
+        "CVE-2026-129243"
       ],
-      "products": [
-        "composer:tastyigniter/tastyigniter"
-      ],
-      "published": "2026-11-25T22:24:36Z",
-      "url": "https://github.com/advisories/GHSA-7wwv-x6mc-pxqx",
-      "extra": {
-        "packages": [
-          {
-            "ecosystem": "composer",
-            "name": "tastyigniter/tastyigniter",
-            "vulnerable": "< 4.3.1",
-            "patched": "4.3.1"
+      "sources": [
+        {
+          "id": "CVE-2026-129243",
+          "source": "kev",
+          "title": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+          "description": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-129243"
+          ],
+          "products": [
+            "OSGeo GeoServer"
+          ],
+          "published": "2026-11-27",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-11-30",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-863"
+            ]
           }
-        ],
-        "cwes": [
-          "CWE-434"
-        ]
-      },
+        }
+      ],
       "summary": {
-        "title_ja": "TastyIgniter: メディア管理の .htaccess アップロードでRCE",
-        "summary_ja": "TastyIgniter のメディアマネージャーが .htaccess ファイルのアップロードを許可するため、任意の拡張子を PHP として実行させ、リモートコード実行が可能になります。悪用には管理者ログインが必要です。CVSS は 9.1 です。",
-        "affected_ja": "composer: tastyigniter/tastyigniter 4.3.1 より前のバージョン",
-        "action_ja": "バージョン 4.3.1 以降へ更新してください。",
-        "priority": "高",
+        "title_ja": "OSGeo GeoServer の不適切な認可",
+        "summary_ja": "service パラメータに接頭辞を付けたリクエストを送ると、サービス単位のロール確認を回避できます。認証なしのリモート攻撃者が、そのロール確認だけで保護されている操作を実行できます。CVE-2026-129244、CVE-2026-120705、CVE-2026-129245、CVE-2026-129242 と連鎖させると、認証なしでリモートコード実行に至るとされています。CISA KEV に掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "OSGeo GeoServer（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。あわせて、連鎖に使われる関連 CVE も対応済みか確認してください。CISA の対応期限は 2026-11-30 です。",
+        "priority": "緊急",
         "generated": true
-      }
+      },
+      "previous": []
     },
     {
-      "id": "GHSA-743w-g9pf-8p94",
-      "source": "ghsa",
-      "title": "TastyIgniter mail template editor allows remote code execution via server-side template injection",
-      "description": "### Summary **Where:** `POST /admin/mail_templates/edit/{id}` → body field **Who can trigger:** Any admin user with `Admin.MailTemplates` permission **Impact:** Arbitrary PHP execution on the server — full RCE ### Details The Mail templates is vulnerable to SSTI and did not perform an validation and sanitization. ### PoC - login as admin - create new mail template with following command ``` @php echo shell_exec('echo \"RCE Executed\";id'); @endphp ``` - save the request - execute the request using `X-IGNITER-REQUEST-HANDLER: onTestTemplate` Request ```http POST /admin/mail_templates/edit/20 HTTP/1.1 Host: localhost:8888 Content-Length: 47 User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 sec-ch-ua-platform: \"Linux\" X-CSRF-TOKEN: L22Pxu6L5hHmHgoC4RB1Zz5Py16muXvsRIOBtxuY Accept-Language: en-US,en;q=0.9 sec-ch-ua: \"Not-A.Brand\";v=\"24\", \"Chromium\";v=\"146\" sec-ch-ua-mobile: ?0 X-Requested-With: XMLHttpRequest X-IGNITER-REQUEST-PARTIALS: Accept: */* Content-Type: application/x-www-form-urlencoded; charset=UTF-8 X-IGNITER-REQUEST-HANDLER: onTestTemplate Origin: http://localhost:8888 Sec-Fetch-Site: same-origin Sec-Fetch-Mode: cors Sec-Fetch-Dest: empty Referer: http://localhost:8888/admin/mail_templates/edit/20 Accept-Encoding: gzip, deflate, br Cookie: laravel_session=eyJpdiI6IkxRY3hrdXkyY01mN3RONXZwNjlDRnc9PSIsInZhbHVlIjoibkZSNHNWWW5hTDZtWXpIbmdnUkM0aFJZZFJRM2V5czVXWUd6TkxwUVFhUUplVGNuY3B5Z1NKZk9TMlc1R1c3akhoakpaUE9MM0Z…",
-      "severity": "critical",
-      "cvss": 9.1,
+      "key": "CVE-2026-136716",
       "cves": [
-        "CVE-2026-69178"
+        "CVE-2026-136716"
       ],
-      "products": [
-        "composer:tastyigniter/tastyigniter"
-      ],
-      "published": "2026-11-25T22:24:13Z",
-      "url": "https://github.com/advisories/GHSA-743w-g9pf-8p94",
-      "extra": {
-        "packages": [
-          {
-            "ecosystem": "composer",
-            "name": "tastyigniter/tastyigniter",
-            "vulnerable": "< 4.3.1",
-            "patched": "4.3.1"
+      "sources": [
+        {
+          "id": "CVE-2026-136716",
+          "source": "kev",
+          "title": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+          "description": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-136716"
+          ],
+          "products": [
+            "Drupal Core"
+          ],
+          "published": "2026-11-27",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-11-30",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-754"
+            ]
           }
-        ],
-        "cwes": [
-          "CWE-1336"
-        ]
-      },
+        }
+      ],
       "summary": {
-        "title_ja": "TastyIgniter: メールテンプレートのSSTIでRCE",
-        "summary_ja": "TastyIgniter のメールテンプレートエディタに検証不足があり、サーバーサイドテンプレートインジェクションにより任意の PHP コードを実行できます。Admin.MailTemplates 権限を持つ管理者ユーザーが対象です。CVSS は 9.1 です。",
-        "affected_ja": "composer: tastyigniter/tastyigniter 4.3.1 より前のバージョン",
-        "action_ja": "バージョン 4.3.1 以降へ更新してください。",
-        "priority": "高",
+        "title_ja": "Drupal Core のインストーラー経由のサイト乗っ取り",
+        "summary_ja": "例外的な状態や未完了のインストール状態にあるサイトで、公開されたままの Drupal インストーラーを悪用できます。認証なしのリモート攻撃者がサイトを乗っ取れます。CISA KEV に掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "Drupal Core（影響を受けるバージョンは不明。例外的または未完了のインストール状態のサイトが対象）",
+        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。インストーラーに外部からアクセスできないか、サイトがインストール途中の状態でないかも確認してください。CISA の対応期限は 2026-11-30 です。",
+        "priority": "緊急",
         "generated": true
-      }
+      },
+      "previous": []
     },
     {
-      "id": "JVNDB-2026-045270",
-      "source": "jvn",
-      "title": "JetBrainsのTeamCityにおける許容された入力値の許可リストに関する脆弱性",
-      "description": "JetBrains TeamCity のバージョン 2026.2、2026.1.4、2025.11.8 より前のバージョンにおいては、Kotlin DSL サンドボックス内でのネイティブコードの読み込みを通じてリモートコードが実行される可能性がありました。",
-      "severity": "high",
-      "cvss": 8.8,
+      "key": "CVE-2026-105831",
       "cves": [
-        "CVE-2026-132906"
+        "CVE-2026-105831"
       ],
-      "products": [
-        "JetBrains TeamCity"
-      ],
-      "published": "2026-11-26T12:09:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045270.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "JetBrains TeamCity: Kotlin DSL サンドボックス経由のRCE",
-        "summary_ja": "JetBrains TeamCity で、Kotlin DSL サンドボックス内でのネイティブコード読み込みを通じてリモートコードが実行される可能性があります。CVSS は 8.8 です。",
-        "affected_ja": "JetBrains TeamCity 2026.2、2026.1.4、2025.11.8 より前のバージョン",
-        "action_ja": "2026.2、2026.1.4、2025.11.8 以降へ更新してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045268",
-      "source": "jvn",
-      "title": "JetBrainsのTeamCityにおける相対パストラバーサルの脆弱性",
-      "description": "JetBrains TeamCity 2026.2.1および2026.1.5より前のバージョンには、Mercurialのサブリポジトリパスを介してリモートコードを実行される脆弱性が存在しました。",
-      "severity": "high",
-      "cvss": 8.8,
-      "cves": [
-        "CVE-2026-133021"
-      ],
-      "products": [
-        "JetBrains TeamCity"
-      ],
-      "published": "2026-11-26T12:09:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045268.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "JetBrains TeamCity: Mercurial パス経由のRCE",
-        "summary_ja": "JetBrains TeamCity で、Mercurial のサブリポジトリパスを介した相対パストラバーサルにより、リモートコードが実行される可能性があります。CVSS は 8.8 です。",
-        "affected_ja": "JetBrains TeamCity 2026.2.1 および 2026.1.5 より前のバージョン",
-        "action_ja": "2026.2.1 または 2026.1.5 以降へ更新してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045266",
-      "source": "jvn",
-      "title": "JetBrainsのTeamCityにおける相対パストラバーサルの脆弱性",
-      "description": "JetBrains TeamCityの2026.2.1および2026.1.5より前のバージョンでは、バージョン管理された設定を使用したパーソナルビルドを介してリモートコードを実行される可能性がありました。",
-      "severity": "high",
-      "cvss": 8.8,
-      "cves": [
-        "CVE-2026-133024"
-      ],
-      "products": [
-        "JetBrains TeamCity"
-      ],
-      "published": "2026-11-26T12:09:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045266.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "JetBrains TeamCity: パーソナルビルド経由のRCE",
-        "summary_ja": "JetBrains TeamCity で、バージョン管理された設定を使うパーソナルビルドを介した相対パストラバーサルにより、リモートコードが実行される可能性があります。CVSS は 8.8 です。",
-        "affected_ja": "JetBrains TeamCity 2026.2.1 および 2026.1.5 より前のバージョン",
-        "action_ja": "2026.2.1 または 2026.1.5 以降へ更新してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045264",
-      "source": "jvn",
-      "title": "JetBrainsのTeamCityにおける大文字と小文字の区別の不適切な処理に関する脆弱性",
-      "description": "JetBrains TeamCityのバージョン2026.2.1および2026.1.5以前において、トークン認証時のユーザー名処理の問題により権限を昇格できる脆弱性がありました。",
-      "severity": "high",
-      "cvss": 8.8,
-      "cves": [
-        "CVE-2026-133027"
-      ],
-      "products": [
-        "JetBrains TeamCity"
-      ],
-      "published": "2026-11-26T12:09:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045264.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "JetBrains TeamCity: ユーザー名処理による権限昇格",
-        "summary_ja": "JetBrains TeamCity で、トークン認証時のユーザー名の大文字小文字の扱いに問題があり、権限を昇格できる可能性があります。CVSS は 8.8 です。",
-        "affected_ja": "JetBrains TeamCity 2026.2.1 および 2026.1.5 以前のバージョン",
-        "action_ja": "修正版（2026.2.1 / 2026.1.5 より後のバージョン）へ更新してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045221",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
-      "description": "Microsoft Internet Messaging APIにおけるヒープベースのバッファオーバーフローの脆弱性により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。",
-      "severity": "high",
-      "cvss": 8.8,
-      "cves": [
-        "CVE-2026-83778"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2012",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:07:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045221.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows Internet Messaging API: ヒープオーバーフロー",
-        "summary_ja": "Microsoft Internet Messaging API にヒープベースのバッファオーバーフローがあり、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2〜26H2、Windows Server 2012／2016／2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045223",
-      "source": "jvn",
-      "title": "マイクロソフトのAzure AI Foundryにおける認証の欠如に関する脆弱性",
-      "description": "Azure AI Foundryの認可の欠如により、認可されていない攻撃者がネットワーク越しに情報を開示できる可能性があります。",
-      "severity": "high",
-      "cvss": 8.6,
-      "cves": [
-        "CVE-2026-69437"
-      ],
-      "products": [
-        "マイクロソフト Azure AI Foundry"
-      ],
-      "published": "2026-11-26T12:07:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045223.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N"
-      },
-      "summary": {
-        "title_ja": "Azure AI Foundry: 認可不備による情報漏えい",
-        "summary_ja": "Azure AI Foundry の認可の欠如により、権限のない攻撃者がネットワーク経由で情報を取得できる可能性があります。CVSS は 8.6 です。悪用状況は不明です。",
-        "affected_ja": "Microsoft Azure AI Foundry（バージョンは不明）",
-        "action_ja": "Microsoft の情報を確認し、必要な対応を行ってください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045359",
-      "source": "jvn",
-      "title": "Cosminexusにおける脆弱性",
-      "description": "Cosminexus Developer's Kit for Java(TM)に下記の脆弱性が存在します。",
-      "severity": "high",
-      "cvss": 8.1,
-      "cves": [
-        "CVE-2026-114938"
-      ],
-      "products": [
-        "日立 Cosminexus Developer's Kit for Java(TM)",
-        "日立 uCosminexus Application Runtime with Java for Apache Tomcat",
-        "日立 uCosminexus Application Runtime with Java for Spring Boot",
-        "日立 uCosminexus Application Server",
-        "日立 uCosminexus Application Server-R",
-        "日立 uCosminexus Client",
-        "日立 uCosminexus Developer",
-        "日立 uCosminexus Primary Server Base",
-        "日立 uCosminexus Service Architect",
-        "日立 uCosminexus Service Platform"
-      ],
-      "published": "2026-11-26T15:20:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045359.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "日立 Cosminexus 製品群の脆弱性",
-        "summary_ja": "日立の Cosminexus Developer's Kit for Java および uCosminexus 関連製品に脆弱性が存在します。詳細な内容は記載がなく不明です。CVSS は 8.1 です。",
-        "affected_ja": "Cosminexus Developer's Kit for Java、uCosminexus Application Server、Application Server-R、Application Runtime（Tomcat／Spring Boot 向け）、Client、Developer、Primary Server Base、Service Architect、Service Platform（バージョンは不明）",
-        "action_ja": "日立の公式情報を確認し、対応するバージョンへ更新してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045273",
-      "source": "jvn",
-      "title": "JetBrainsのTeamCityにおける認証の欠如に関する脆弱性",
-      "description": "JetBrains TeamCity のバージョン 2026.2、2026.1.4、2025.11.8 より前のバージョンでは、認可の欠如により、認証された任意のユーザーがクラウドエージェントインスタンスを起動および停止できる問題がありました。",
-      "severity": "high",
-      "cvss": 8.1,
-      "cves": [
-        "CVE-2026-132903"
-      ],
-      "products": [
-        "JetBrains TeamCity"
-      ],
-      "published": "2026-11-26T12:10:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045273.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "JetBrains TeamCity: クラウドエージェント操作の認可不備",
-        "summary_ja": "JetBrains TeamCity で認可の欠如により、認証された任意のユーザーがクラウドエージェントインスタンスを起動・停止できます。CVSS は 8.1 です。",
-        "affected_ja": "JetBrains TeamCity 2026.2、2026.1.4、2025.11.8 より前のバージョン",
-        "action_ja": "2026.2、2026.1.4、2025.11.8 以降へ更新してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045272",
-      "source": "jvn",
-      "title": "JetBrainsのTeamCityにおける認証の欠如に関する脆弱性",
-      "description": "JetBrains TeamCity の 2026.2、2026.1.4、2025.11.8 より前のバージョンには、認可の欠如によりプロジェクトの閲覧者が VCS ルートを削除できてしまう問題がありました。",
-      "severity": "high",
-      "cvss": 8.1,
-      "cves": [
-        "CVE-2026-132904"
-      ],
-      "products": [
-        "JetBrains TeamCity"
-      ],
-      "published": "2026-11-26T12:09:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045272.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "JetBrains TeamCity: VCS ルート削除の認可不備",
-        "summary_ja": "JetBrains TeamCity で認可の欠如により、プロジェクトの閲覧者が VCS ルートを削除できてしまいます。CVSS は 8.1 です。",
-        "affected_ja": "JetBrains TeamCity 2026.2、2026.1.4、2025.11.8 より前のバージョン",
-        "action_ja": "2026.2、2026.1.4、2025.11.8 以降へ更新してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045269",
-      "source": "jvn",
-      "title": "JetBrainsのTeamCityにおけるユーザ制御の鍵による認証回避に関する脆弱性",
-      "description": "JetBrains TeamCityのバージョン2026.2、2026.1.4、2025.11.8より前のバージョンでは、プロジェクトビューアが親プロジェクトのGitHubアプリ接続資格情報をリダイレクトできる可能性がありました。",
-      "severity": "high",
-      "cvss": 8.1,
-      "cves": [
-        "CVE-2026-132907"
-      ],
-      "products": [
-        "JetBrains TeamCity"
-      ],
-      "published": "2026-11-26T12:09:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045269.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
-      },
-      "summary": {
-        "title_ja": "JetBrains TeamCity: GitHub 接続資格情報の流出",
-        "summary_ja": "JetBrains TeamCity で、プロジェクトの閲覧者が親プロジェクトの GitHub アプリ接続の資格情報をリダイレクトして取得できる可能性があります。CVSS は 8.1 です。",
-        "affected_ja": "JetBrains TeamCity 2026.2、2026.1.4、2025.11.8 より前のバージョン",
-        "action_ja": "2026.2、2026.1.4、2025.11.8 以降へ更新してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045207",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における解放済みメモリの使用に関する脆弱性",
-      "description": "Windows Client for NFS における解放後使用の脆弱性により、権限のない攻撃者がネットワーク越しに権限を昇格させることが可能となります。",
-      "severity": "high",
-      "cvss": 8.1,
-      "cves": [
-        "CVE-2026-95885"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:06:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045207.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows NFS クライアント: 解放後使用による権限昇格",
-        "summary_ja": "Windows Client for NFS に解放後使用（Use After Free）の脆弱性があり、権限のない攻撃者がネットワーク越しに権限を昇格できる可能性があります。CVSS は 8.1（攻撃条件は高）です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2〜26H2、Windows Server 2016／2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045344",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
-      "description": "Windowsスマートカードにおけるヒープベースのバッファオーバーフローの脆弱性により、権限を持つ攻撃者がローカルで権限を昇格させることが可能です。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-112794"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:14:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045344.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows スマートカード: ヒープオーバーフロー（権限昇格）",
-        "summary_ja": "Windows スマートカードにヒープベースのバッファオーバーフローがあり、権限を持つ攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2〜26H2、Windows Server 2016／2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045339",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品におけるスタックベースのバッファオーバーフローの脆弱性",
-      "description": "Windows Projected File Systemにおけるスタックベースのバッファオーバーフローが原因で、認可された攻撃者がローカルで特権を昇格させることが可能となります。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-112799"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:13:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045339.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows Projected File System: スタックオーバーフロー",
-        "summary_ja": "Windows Projected File System にスタックベースのバッファオーバーフローがあり、認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1809 以降、Windows 11 23H2〜26H2、Windows Server 2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045324",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における解放済みメモリの使用に関する脆弱性",
-      "description": "Windowsプリントスプーラーのコンポーネントに存在するUse after free脆弱性により、認可された攻撃者がローカル環境で権限を昇格させることが可能です。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-112978"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:12:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045324.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows プリントスプーラー: 解放後使用（権限昇格）",
-        "summary_ja": "Windows プリントスプーラーに解放後使用（Use After Free）の脆弱性があり、認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2〜26H2、Windows Server 2016／2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045320",
-      "source": "jvn",
-      "title": "アップルのContainerにおける不適切なデフォルトパーミッションに関する脆弱性",
-      "description": "攻撃者が Kubernetes クラスター内のコンテナのファイルシステムに書き込み可能な場合、/etc/kubernetes/admin.conf に exec クレデンシャルプラグインを設置できます。次に、誰かがコンテナ k8s の write-config または create コマンドでクラスターの kubeconfig をホストに取り込み、その後 kubectl を実行すると、kubectl はそのプラグインを macOS ホストユーザーとして実行します。これにより、信頼されていない Linux コンテナ内からのファイルシステムアクセスがホスト上で任意のコマンド実行に変わってしまいます。この脆弱性は Container バージョン 1.5.0 で修正されています。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-113951"
-      ],
-      "products": [
-        "アップル Container"
-      ],
-      "published": "2026-11-26T12:12:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045320.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Apple Container: 不適切な権限によるホスト上のコード実行",
-        "summary_ja": "Apple の Container で、コンテナのファイルシステムに書き込める攻撃者が /etc/kubernetes/admin.conf に exec 資格情報プラグインを置くと、kubeconfig 取り込み後の kubectl 実行時にホストの macOS ユーザー権限で任意のコマンドが実行されます。CVSS は 7.8 です。",
-        "affected_ja": "Apple Container 1.5.0 より前のバージョン",
-        "action_ja": "Container 1.5.0 以降へ更新してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045299",
-      "source": "jvn",
-      "title": "FFmpegにおけるヒープベースのバッファオーバーフローの脆弱性",
-      "description": "FFmpeg 9.0.2までのバージョンには、libavcodec/liboapvenc.c内のliboapve_encode()にヒープバッファオーバーフローの脆弱性が存在します。この脆弱性によって、設定されたエンコーダの寸法より大きいフレームを供給することで攻撃者がヒープメモリを破損させることが可能になります。攻撃者は、解像度がストリーム中に変化する動画を作成でき、リスケーリングを行わずにAPVへトランスコードする際に、imgbプレーンのバッファを超えて攻撃者が制御するピクセルデータを書き込ませることが可能です。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-125196"
-      ],
-      "products": [
-        "FFmpeg FFmpeg"
-      ],
-      "published": "2026-11-26T12:11:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045299.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "FFmpeg: liboapvenc のヒープオーバーフロー",
-        "summary_ja": "FFmpeg の libavcodec/liboapvenc.c の liboapve_encode() にヒープバッファオーバーフローがあります。解像度が途中で変化する動画を APV にトランスコードすると、ヒープメモリが破損する可能性があります。CVSS は 7.8 です。",
-        "affected_ja": "FFmpeg 9.0.2 までのバージョン",
-        "action_ja": "修正版の FFmpeg へ更新してください。修正バージョンの記載は不明です。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045295",
-      "source": "jvn",
-      "title": "FFmpegにおける整数オーバーフローの脆弱性",
-      "description": "FFmpegのバージョン9.0.2以前には、ff_prores_kostya_encode_init()関数に整数オーバーフローの脆弱性が存在します。この関数は、大きなフレーム寸法に対して32ビット算術を使用し、frame_size_upper_boundを誤って計算します。攻撃者はprores_ksエンコーダでトランスコードされた高解像度ビデオを供給することで、encode_frame()が過小サイズのパケットバッファを超えてスライスを書き込み、ヒープメモリを破損させる可能性があります。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-125259"
-      ],
-      "products": [
-        "FFmpeg FFmpeg"
-      ],
-      "published": "2026-11-26T12:11:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045295.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "FFmpeg: ProRes エンコーダの整数オーバーフロー",
-        "summary_ja": "FFmpeg の ff_prores_kostya_encode_init() で 32 ビット演算により frame_size_upper_bound を誤計算します。高解像度動画を prores_ks でトランスコードすると、ヒープメモリが破損する可能性があります。CVSS は 7.8 です。",
-        "affected_ja": "FFmpeg 9.0.2 以前のバージョン",
-        "action_ja": "修正版の FFmpeg へ更新してください。修正バージョンの記載は不明です。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045292",
-      "source": "jvn",
-      "title": "FFmpegにおける境界外書き込みに関する脆弱性",
-      "description": "FFmpeg 9.0.2 までのバージョンには、libavcodec/lcevcdec.c にヒープバッファオーバーフローの脆弱性があります。これは、LCEVC の出力画像の寸法が割り当てられたフレームに対して検証されていないために発生します。攻撃者は、H.264 または HEVC ストリーム内に異なるグローバル構成を持つ細工された LCEVC エンハンスメントデータを埋め込むことで、デコードアプリケーションのヒープメモリを破損させる可能性があります。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-125262"
-      ],
-      "products": [
-        "FFmpeg FFmpeg"
-      ],
-      "published": "2026-11-26T12:11:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045292.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "FFmpeg: LCEVC デコードの境界外書き込み",
-        "summary_ja": "FFmpeg の libavcodec/lcevcdec.c で LCEVC 出力画像の寸法が検証されず、ヒープバッファオーバーフローが起きます。細工した LCEVC データを埋め込んだ H.264/HEVC ストリームでヒープメモリが破損する可能性があります。CVSS は 7.8 です。",
-        "affected_ja": "FFmpeg 9.0.2 までのバージョン",
-        "action_ja": "修正版の FFmpeg へ更新してください。修正バージョンの記載は不明です。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045287",
-      "source": "jvn",
-      "title": "FFmpegにおける整数オーバーフローの脆弱性",
-      "description": "FFmpegの8.1.3以前および9.xの9.0.2以前のバージョンには、libavcodec/apac.c内のAPACデコーダーにヒープの境界外書き込みの脆弱性があります。この脆弱性はリセットされないビットストリームインデックスによって引き起こされます。攻撃者は、ビットストリームインデックスの増加が整数オーバーフローを引き起こし、再割り当てのチェックを回避するように細工されたAPACファイルを提供することが可能です。その結果、memcpy()がヒープメモリを破損させるかアプリケーションをクラッシュさせます。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-125267"
-      ],
-      "products": [
-        "FFmpeg FFmpeg"
-      ],
-      "published": "2026-11-26T12:10:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045287.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "FFmpeg: APAC デコーダの整数オーバーフロー",
-        "summary_ja": "FFmpeg の libavcodec/apac.c の APAC デコーダに、ビットストリームインデックスの整数オーバーフローによるヒープ境界外書き込みがあります。細工した APAC ファイルでヒープ破損やクラッシュが起きる可能性があります。CVSS は 7.8 です。",
-        "affected_ja": "FFmpeg 8.1.3 以前、および 9.x の 9.0.2 以前",
-        "action_ja": "修正版の FFmpeg へ更新してください。修正バージョンの記載は不明です。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045245",
-      "source": "jvn",
-      "title": "FFmpegにおけるヒープベースのバッファオーバーフローの脆弱性",
-      "description": "FFmpeg 9.1より前のバージョンには、libavformat/libmodplug.cのmodplug_read_header()にヒープバッファオーバーフローの脆弱性があります。この関数はバッファをszではなくmax_sizeを使って割り当てます。max_sizeが0に設定されている場合、攻撃者は細工されたモジュールファイルを供給でき、その結果、avio_read()がサイズ0のバッファにコピーを行うため、メモリ破損やクラッシュ、さらにはコード実行が発生する可能性があります。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-135706"
-      ],
-      "products": [
-        "FFmpeg FFmpeg"
-      ],
-      "published": "2026-11-26T12:08:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045245.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "FFmpeg: libmodplug のヒープオーバーフロー",
-        "summary_ja": "FFmpeg の libavformat/libmodplug.c の modplug_read_header() で、バッファを max_size で割り当てるため、max_size が 0 の場合に細工したモジュールファイルでヒープ破損・クラッシュ・コード実行が起きる可能性があります。CVSS は 7.8 です。",
-        "affected_ja": "FFmpeg 9.1 より前のバージョン",
-        "action_ja": "FFmpeg 9.1 以降へ更新してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045242",
-      "source": "jvn",
-      "title": "FFmpegにおける境界外書き込みに関する脆弱性",
-      "description": "FFmpeg 9.1より前のバージョンには、libavformat/oggenc.cのogg_buffer_data()に境界外書き込みの脆弱性があります。これは、ogg_buffer_page()が割り当てに失敗した後もページの状態をそのまま維持してしまうためです。ページ割り当てが失敗すると、長さが (size_t)-1 のmemsetやセグメントテーブルを超えるmemcpyが実行され、ヒープメモリが破損し、Ogg出力書き込み時にクラッシュが発生します。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-135709"
-      ],
-      "products": [
-        "FFmpeg FFmpeg"
-      ],
-      "published": "2026-11-26T12:08:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045242.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "FFmpeg: Ogg 出力の境界外書き込み",
-        "summary_ja": "FFmpeg の libavformat/oggenc.c の ogg_buffer_data() で、ページ割り当て失敗後も状態が維持され、不正な memset/memcpy によりヒープが破損し、Ogg 出力書き込み時にクラッシュします。CVSS は 7.8 です。",
-        "affected_ja": "FFmpeg 9.1 より前のバージョン",
-        "action_ja": "FFmpeg 9.1 以降へ更新してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045219",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における複数の脆弱性",
-      "description": "Windows GDIにおけるヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルで権限を昇格させることが可能となります。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-94527"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:06:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045219.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows GDI: ヒープオーバーフロー（権限昇格）",
-        "summary_ja": "Windows GDI にヒープベースのバッファオーバーフローがあり、認証された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2〜26H2、Windows Server 2016／2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045217",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるスタックベースのバッファオーバーフローの脆弱性",
-      "description": "Windows COMのスタックベースのバッファオーバーフローにより、認証された攻撃者がローカルで権限を昇格させることができます。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-94531"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:06:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045217.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows COM: スタックオーバーフロー（権限昇格）",
-        "summary_ja": "Windows COM にスタックベースのバッファオーバーフローがあり、認証された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2〜26H2、Windows Server 2016／2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045215",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
-      "description": "WindowsのUSBドライバーにおけるヒープベースのバッファオーバーフローにより、認可された攻撃者がローカルで特権を昇格させることが可能です。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-95872"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:06:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045215.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows USB ドライバー: ヒープオーバーフロー",
-        "summary_ja": "Windows の USB ドライバーにヒープベースのバッファオーバーフローがあり、認可された攻撃者がローカルで特権を昇格できます。CVSS は 7.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2〜26H2、Windows Server 2016／2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045214",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
-      "description": "Xboxのヒープベースのバッファオーバーフローにより、認可された攻撃者がローカルで権限を昇格させることが可能です。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-95874"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:06:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045214.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows Xbox: ヒープオーバーフロー（権限昇格）",
-        "summary_ja": "Windows の Xbox コンポーネントにヒープベースのバッファオーバーフローがあり、認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2〜26H2、Windows Server 2016／2019／2025（Server 2022 は一覧に記載なし）",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045212",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
-      "description": "Windowsバイオメトリックサービスのヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルで権限を昇格させることが可能です。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-95877"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:06:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045212.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows 生体認証サービス: ヒープオーバーフロー",
-        "summary_ja": "Windows バイオメトリックサービスにヒープベースのバッファオーバーフローがあり、認証された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2／24H2／25H2／26H1、Windows Server 2016／2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045211",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における境界外読み取りに関する脆弱性",
-      "description": "Windowsグラフィックスカーネルの境界外読み取りの脆弱性により、認証された攻撃者がローカルで特権を昇格させることが可能です。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-95879"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:06:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045211.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows グラフィックスカーネル: 境界外読み取り",
-        "summary_ja": "Windows グラフィックスカーネルに境界外読み取りの脆弱性があり、認証された攻撃者がローカルで特権を昇格できます。CVSS は 7.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2〜26H2、Windows Server 2016／2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-045210",
-      "source": "jvn",
-      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
-      "description": "Windows プッシュ通知におけるヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルで特権を昇格させることが可能です。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-95881"
-      ],
-      "products": [
-        "マイクロソフト Microsoft Windows 10 1607",
-        "マイクロソフト Microsoft Windows 10 1809",
-        "マイクロソフト Microsoft Windows 10 21h2",
-        "マイクロソフト Microsoft Windows 10 22h2",
-        "マイクロソフト Microsoft Windows 11 23h2",
-        "マイクロソフト Microsoft Windows 11 24h2",
-        "マイクロソフト Microsoft Windows 11 25h2",
-        "マイクロソフト Microsoft Windows 11 26H2",
-        "マイクロソフト Microsoft Windows 11 26h1",
-        "マイクロソフト Microsoft Windows Server 2016",
-        "マイクロソフト Microsoft Windows Server 2019",
-        "マイクロソフト Microsoft Windows Server 2022",
-        "マイクロソフト Microsoft Windows Server 2025"
-      ],
-      "published": "2026-11-26T12:06:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045210.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-      },
-      "summary": {
-        "title_ja": "Windows プッシュ通知: ヒープオーバーフロー",
-        "summary_ja": "Windows プッシュ通知にヒープベースのバッファオーバーフローがあり、認証された攻撃者がローカルで特権を昇格できます。CVSS は 7.8 です。悪用状況は不明です。",
-        "affected_ja": "Windows 10 1607 以降、Windows 11 23H2〜26H2、Windows Server 2016／2019／2022／2025",
-        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "GHSA-rj59-9f77-mvg5",
-      "source": "ghsa",
-      "title": "TastyIgniter permits Path Traversal in Media Upload",
-      "description": "### Summary Arbitrary file write outside `media/uploads/` ### Details It is possible to perform Path Traversal in Media Manager file upload function as admin. ### PoC - login as admin - upload a image but in the request, change the path from `/` to `/../../`. Request ```http POST /admin/media_manager HTTP/1.1 Host: localhost:8888 Content-Length: 302 sec-ch-ua-platform: \"Linux\" X-CSRF-TOKEN: 2vv3ZKpvfj2SkbbJzqmf8G053mNXqPLktxqd5eMx Cache-Control: no-cache Accept-Language: en-US,en;q=0.9 sec-ch-ua: \"Not-A.Brand\";v=\"24\", \"Chromium\";v=\"146\" sec-ch-ua-mobile: ?0 X-IGNITER-FILEUPLOAD: mediamanager X-Requested-With: XMLHttpRequest User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Accept: application/json Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryN13ytndlhtodIsbE Origin: http://localhost:8888 Sec-Fetch-Site: same-origin Sec-Fetch-Mode: cors Sec-Fetch-Dest: empty Referer: http://localhost:8888/admin/media_manager Accept-Encoding: gzip, deflate, br Cookie: laravel_session=eyJpdiI6IkxRY3hrdXkyY01mN3RONXZwNjlDRnc9PSIsInZhbHVlIjoibkZSNHNWWW5hTDZtWXpIbmdnUkM0aFJZZFJRM2V5czVXWUd6TkxwUVFhUUplVGNuY3B5Z1NKZk9TMlc1R1c3akhoakpaUE9MM0ZUcW5tclBtZi80ZXExR3hpUm5hOU40UDl0NWNSWUpNUmNmU043Qmx4aEk4ZWxQQnZUanBPUHoiLCJtYWMiOiI5YmRkMGQ0M2I5M2EzYzRmNGJjOGU5ODhkY2M2MmU1MmI0ODYzYjc5YjQ2OTIzY2Y2NDJiZTRhZDBmOTQyNDUwIiwidGFnIjoiIn0%3D; remember_igniter-admin_d89cc32487145546aea44c0efb53f29c32adfc35=eyJpdiI6InF4RFZUdStuQkY0cGR…",
-      "severity": "high",
-      "cvss": 7.6,
-      "cves": [
-        "CVE-2026-69181"
-      ],
-      "products": [
-        "composer:tastyigniter/tastyigniter"
-      ],
-      "published": "2026-11-25T22:54:30Z",
-      "url": "https://github.com/advisories/GHSA-rj59-9f77-mvg5",
-      "extra": {
-        "packages": [
-          {
-            "ecosystem": "composer",
-            "name": "tastyigniter/tastyigniter",
-            "vulnerable": "< 4.3.1",
-            "patched": "4.3.1"
+      "sources": [
+        {
+          "id": "JVNDB-2026-000182",
+          "source": "jvn",
+          "title": "EspoCRMにおけるクロスサイトスクリプティングの脆弱性",
+          "description": "EspoCRMには、次の脆弱性が存在します。 クロスサイトスクリプティング（CWE-79）- CVE-2026-105831 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方が開発者とIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：リュ イーロン 氏",
+          "severity": "medium",
+          "cvss": 6.1,
+          "cves": [
+            "CVE-2026-105831"
+          ],
+          "products": [
+            "EspoCRM EspoCRM"
+          ],
+          "published": "2026-11-27T12:15:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000182.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+            "jpcert": true
           }
-        ],
-        "cwes": [
-          "CWE-23"
-        ]
-      },
+        }
+      ],
       "summary": {
-        "title_ja": "TastyIgniter: メディアアップロードのパストラバーサル",
-        "summary_ja": "TastyIgniter のメディアマネージャーのアップロード機能にパストラバーサルがあり、管理者が media/uploads/ の外へ任意のファイルを書き込めます。CVSS は 7.6 です。",
-        "affected_ja": "composer: tastyigniter/tastyigniter 4.3.1 より前のバージョン",
-        "action_ja": "バージョン 4.3.1 以降へ更新してください。",
-        "priority": "高",
+        "title_ja": "EspoCRM のクロスサイトスクリプティング",
+        "summary_ja": "EspoCRM にクロスサイトスクリプティング（CWE-79）の脆弱性があります。ユーザーが細工されたコンテンツを操作すると、ブラウザー上で攻撃者のスクリプトが実行される可能性があります。JPCERT/CC が開発者と調整して公開した情報です。CVSS は 6.1（中）です。",
+        "affected_ja": "EspoCRM（影響を受けるバージョンは不明）",
+        "action_ja": "JVN の情報を確認し、開発者が提供する修正版にアップデートしてください。具体的なバージョンは JVN を参照してください。",
+        "priority": "中",
         "generated": true
-      }
+      },
+      "previous": []
     },
     {
-      "id": "GHSA-7fgc-3h6c-698r",
-      "source": "ghsa",
-      "title": "livewire-powergrid: SQL injection via sortDirection in naturalSort queries",
-      "description": "## [Description] The public Livewire property `sortDirection` is interpolated **verbatim** into a raw SQL `ORDER BY` clause and is not restricted to `asc`/`desc`, allowing arbitrary SQL injection through `POST /livewire/update`. **Data flow** - **Source** — `src/Concerns/Sorting.php`: `public string $sortDirection;` is a Livewire-bound property with no whitelist/validation (it is only assigned and flipped by `reverseSort()`), so it is fully attacker-controlled via the standard Livewire update endpoint. - **Taint** — `src/DataSource/Processors/Database/Pipelines/ColumnRawQueries.php`, `resolvePlaceholders()`: ```php preg_replace_callback('/\\{(\\w+)\\}/', fn ($m) => data_get($this->component, $m[1], ''), $sql); ``` substitutes `{sortDirection}` with the raw property value. - **Sink** — `src/DataSource/Support/Sql.php::getSortSqlByDriver()` builds the `naturalSort` expression, e.g. `\"... {sortDirection}\"` / `\"CAST(...) {sortDirection}\"`, which is passed to `orderByRaw()`. The tainted direction lands directly in the SQL string. **Why the framework mitigation does not apply (the bypass)** Normally the `Sorting` pipeline calls `orderBy(resolveSortField($sortField), $sortDirection)`, and Laravel validates the direction (`Order direction must be \"asc\" or \"desc\".`). Setting **`sortField=\"\"`** makes the `Sorting` pipeline skip (`filled('')` is false), so the validating `orderBy` never runs — but the `ColumnRawQueries` pipeline still applies the `naturalSort` `orderByRaw` unconditionally …",
-      "severity": "high",
-      "cvss": 7.6,
+      "key": "CVE-2026-130398",
       "cves": [
-        "CVE-2026-65971"
+        "CVE-2026-130398",
+        "CVE-2026-130399",
+        "CVE-2026-130400"
       ],
-      "products": [
-        "composer:power-components/livewire-powergrid"
-      ],
-      "published": "2026-11-25T19:44:57Z",
-      "url": "https://github.com/advisories/GHSA-7fgc-3h6c-698r",
-      "extra": {
-        "packages": [
-          {
-            "ecosystem": "composer",
-            "name": "power-components/livewire-powergrid",
-            "vulnerable": ">= 6.0.0, < 6.10.4",
-            "patched": "6.10.4"
+      "sources": [
+        {
+          "id": "JVNDB-2026-000181",
+          "source": "jvn",
+          "title": "スマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」における入力リストによる制限が不十分なことに起因する複数の脆弱性",
+          "description": "デジタル庁が提供するスマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」には、次の入力リストによる制限が不十分なことに起因する複数の脆弱性が存在します。 入力リストによる制限が不十分（CWE-183）- CVE-2026-130398、CVE-2026-130399、CVE-2026-130400 CVE-2026-130398 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方が開発者とIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：GMO Flatt Security株式会社 RyotaK 氏 CVE-2026-130399 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：uaaw 氏 CVE-2026-130400 この脆弱性情報は、CVE-2026-130399への対応時に開発者が発見、修正し、JPCERT/CCが開発者との調整を行いました。",
+          "severity": "medium",
+          "cvss": 4.3,
+          "cves": [
+            "CVE-2026-130398",
+            "CVE-2026-130399",
+            "CVE-2026-130400"
+          ],
+          "products": [
+            "デジタル庁 Androidアプリ「マイナアプリ（旧マイナポータルアプリ）」",
+            "デジタル庁 iOSアプリ「マイナアプリ（旧マイナポータルアプリ）」"
+          ],
+          "published": "2026-11-27T12:08:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000181.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+            "jpcert": true
           }
-        ],
-        "cwes": [
-          "CWE-89"
-        ]
-      },
+        }
+      ],
       "summary": {
-        "title_ja": "livewire-powergrid: sortDirection 経由のSQLインジェクション",
-        "summary_ja": "livewire-powergrid で、公開 Livewire プロパティ sortDirection が検証なしで生の SQL の ORDER BY 句に埋め込まれます。POST /livewire/update 経由で任意の SQL を注入できます。CVSS は 7.6 です。",
-        "affected_ja": "composer: power-components/livewire-powergrid 6.0.0 以上 6.10.4 未満",
-        "action_ja": "バージョン 6.10.4 以降へ更新してください。",
-        "priority": "高",
+        "title_ja": "デジタル庁「マイナアプリ」の入力制限不備（複数）",
+        "summary_ja": "デジタル庁のスマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」に、入力リストによる制限が不十分（CWE-183）な脆弱性が3件あります（CVE-2026-130398、CVE-2026-130399、CVE-2026-130400）。ユーザーの操作を介して、整合性への低い影響が生じる可能性があります。JPCERT/CC が開発者と調整して公開した情報で、CVSS は 4.3（中）です。",
+        "affected_ja": "デジタル庁 Android 版および iOS 版「マイナアプリ（旧マイナポータルアプリ）」（影響を受けるバージョンは不明）",
+        "action_ja": "アプリを最新版にアップデートしてください。対象バージョンの詳細は JVN を参照してください。",
+        "priority": "中",
         "generated": true
-      }
-    },
-    {
-      "id": "GHSA-vw2v-g4x7-xcqg",
-      "source": "ghsa",
-      "title": "fulgur allows Unbounded string-set value accumulation causes memory/CPU exhaustion (denial of service)",
-      "description": "`fulgur` converts untrusted HTML/CSS into PDF, commonly on a server that processes input supplied by many tenants. In versions from 0.4.4 up to (but not including) the patched release, the CSS `string-set` named-string values resolved from a document were accumulated per element with no memory budget, letting a small crafted document amplify into large retained memory (and the CPU to copy it) — a denial of service. A `string-set` value is attacker-controlled: it is resolved from an element's own text (`content(text)`), from one of its attributes (`attr(...)`), or from a CSS string literal. fulgur accumulated these values per element in two unbounded places: 1. **Store (default path).** For every element that matches a `string-set` rule, fulgur pushes a copy of the resolved value into a store that is retained for the whole render and cloned again downstream into a per-node lookup map. This happens on the ordinary render path with no opt-in. A single literal reused across many elements therefore expands from one copy in the input to N copies in memory: ```html p { string-set: title \"……a large literal value……\" } ``` The store grows to roughly `value_size × N` bytes (and ~3× that across the downstream clones) from an input whose large part appears only once — a breadth-unbounded amplification. 2. **Per-node snapshot (bookmark / cross-reference path).** When PDF bookmarks (`bookmark-label: string(...)`) or CSS `target-*` references are in play, fulgur additionally cloned the full …",
-      "severity": "high",
-      "cvss": 7.5,
-      "cves": [
-        "CVE-2026-68539"
-      ],
-      "products": [
-        "rust:fulgur"
-      ],
-      "published": "2026-11-25T19:46:45Z",
-      "url": "https://github.com/advisories/GHSA-vw2v-g4x7-xcqg",
-      "extra": {
-        "packages": [
-          {
-            "ecosystem": "rust",
-            "name": "fulgur",
-            "vulnerable": ">= 0.4.4, < 0.28.0",
-            "patched": "0.28.0"
-          }
-        ],
-        "cwes": [
-          "CWE-400",
-          "CWE-770"
-        ]
       },
-      "summary": {
-        "title_ja": "fulgur: string-set の無制限蓄積によるDoS",
-        "summary_ja": "HTML/CSS を PDF に変換する fulgur で、CSS の string-set 値がメモリ上限なしに要素ごとに蓄積されます。細工した小さな文書でメモリと CPU を大量に消費させ、サービス拒否が可能です。CVSS は 7.5 です。",
-        "affected_ja": "rust: fulgur 0.4.4 以上 0.28.0 未満",
-        "action_ja": "バージョン 0.28.0 以降へ更新してください。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "CVE-2025-41450",
-      "source": "kev",
-      "title": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability",
-      "description": "Danfoss AK-SM 800A Series contains an improper authentication vulnerability that could allow an attacker to generate a web report exposing sensitive information, including internal IP addresses, usernames, and store names.",
-      "severity": null,
-      "cvss": null,
-      "cves": [
-        "CVE-2025-41450"
-      ],
-      "products": [
-        "Danfoss AK-SM 800A Series"
-      ],
-      "published": "2026-11-25",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41450",
-      "extra": {
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-12-09",
-        "ransomware": "Unknown",
-        "cwes": [
-          "CWE-305"
-        ]
-      },
-      "summary": {
-        "title_ja": "Danfoss AK-SM 800A: 不適切な認証",
-        "summary_ja": "Danfoss AK-SM 800A シリーズに不適切な認証の脆弱性があります。攻撃者が Web レポートを生成させ、内部 IP アドレス、ユーザー名、店舗名などの機微情報を取得できます。CISA KEV に掲載されており、悪用が確認されています。",
-        "affected_ja": "Danfoss AK-SM 800A シリーズ（具体的なバージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策を適用してください。KEV の対応期限は 2026-12-09 です。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "CVE-2023-25914",
-      "source": "kev",
-      "title": "Danfoss AK-SM 800A Series Path Traversal Vulnerability",
-      "description": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
-      "severity": null,
-      "cvss": null,
-      "cves": [
-        "CVE-2023-25914"
-      ],
-      "products": [
-        "Danfoss AK-SM 800A Series"
-      ],
-      "published": "2026-11-25",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25914",
-      "extra": {
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-11-28",
-        "ransomware": "Unknown",
-        "cwes": [
-          "CWE-22"
-        ]
-      },
-      "summary": {
-        "title_ja": "Danfoss AK-SM 800A: パストラバーサル",
-        "summary_ja": "Danfoss AK-SM 800A シリーズにパストラバーサルの脆弱性があります。攻撃者が XML インターフェース経由でサーバー上のシステムファイルを読み取れます。CISA KEV に掲載されており、悪用が確認されています。",
-        "affected_ja": "Danfoss AK-SM 800A シリーズ（具体的なバージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策を適用してください。KEV の対応期限は 2026-11-28 です。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "CVE-2023-25915",
-      "source": "kev",
-      "title": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
-      "description": "Danfoss AK-SM 800A Series contains an improper input validation vulnerability that could allow a remote attacker to run arbitrary commands on the affected system.",
-      "severity": null,
-      "cvss": null,
-      "cves": [
-        "CVE-2023-25915"
-      ],
-      "products": [
-        "Danfoss AK-SM 800A Series"
-      ],
-      "published": "2026-11-25",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25915",
-      "extra": {
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-11-28",
-        "ransomware": "Unknown",
-        "cwes": [
-          "CWE-20"
-        ]
-      },
-      "summary": {
-        "title_ja": "Danfoss AK-SM 800A: 不適切な入力検証",
-        "summary_ja": "Danfoss AK-SM 800A シリーズに不適切な入力検証の脆弱性があります。リモートの攻撃者が対象システム上で任意のコマンドを実行できます。CISA KEV に掲載されており、悪用が確認されています。",
-        "affected_ja": "Danfoss AK-SM 800A シリーズ（具体的なバージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策を適用してください。KEV の対応期限は 2026-11-28 です。",
-        "priority": "高",
-        "generated": true
-      }
-    },
-    {
-      "id": "CVE-2026-133311",
-      "source": "kev",
-      "title": "Mitel MiCollab Weak Authentication Vulnerability",
-      "description": "Mitel MiCollab contains a weak authentication vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to access sensitive information using a specific system-generated random identifier or pre-staged content.",
-      "severity": null,
-      "cvss": null,
-      "cves": [
-        "CVE-2026-133311"
-      ],
-      "products": [
-        "Mitel MiCollab"
-      ],
-      "published": "2026-11-25",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133311",
-      "extra": {
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-12-09",
-        "ransomware": "Unknown",
-        "cwes": [
-          "CWE-1390"
-        ]
-      },
-      "summary": {
-        "title_ja": "Mitel MiCollab: 脆弱な認証による情報漏えい",
-        "summary_ja": "Mitel MiCollab の AWV コンポーネントに脆弱な認証の問題があります。未認証の攻撃者が、システムが生成する特定のランダム識別子や事前配置されたコンテンツを利用して機微情報にアクセスできます。CISA KEV に掲載されており、悪用が確認されています。",
-        "affected_ja": "Mitel MiCollab の AWV コンポーネント（具体的なバージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。KEV の対応期限は 2026-12-09 です。",
-        "priority": "高",
-        "generated": true
-      }
+      "previous": []
     }
   ],
-  "overflow": {
-    "jvn": 56
-  },
-  "errors": []
+  "followups": [],
+  "overflow_entries": [],
+  "errors": [],
+  "rebuilt": true,
+  "items": [
+    {
+      "id": "CVE-2026-120705",
+      "source": "kev",
+      "title": "OSGeo GeoServer XML Injection Vulnerability",
+      "description": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query. This vulnerability can be chained with CVE-2026-129244, CVE-2026-129243, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-120705"
+      ],
+      "products": [
+        "OSGeo GeoServer"
+      ],
+      "published": "2026-11-27",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-11-30",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-91",
+          "CWE-611",
+          "CWE-918"
+        ]
+      },
+      "summary": {
+        "title_ja": "OSGeo GeoServer の XML インジェクション",
+        "summary_ja": "WFS 2.0 の GetFeatureById ストアドクエリで、細工した ID パラメータを送ると XML インジェクションが起こります。認証なしのリモート攻撃者が、GeoServer プロセスから読める任意のテキストファイルを読み取らせたり、攻撃者指定の HTTP/HTTPS URL にサーバーからアクセスさせたりできます。CVE-2026-129244、CVE-2026-129243、CVE-2026-129245、CVE-2026-129242 と連鎖させると、認証なしでリモートコード実行に至るとされています。CISA KEV に掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "OSGeo GeoServer（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。インターネットに公開している場合は特に急いでください。緩和策がなければ利用の中止を検討してください。CISA の対応期限は 2026-11-30 です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-120705"
+    },
+    {
+      "id": "CVE-2026-129243",
+      "source": "kev",
+      "title": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+      "description": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-129243"
+      ],
+      "products": [
+        "OSGeo GeoServer"
+      ],
+      "published": "2026-11-27",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-11-30",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-863"
+        ]
+      },
+      "summary": {
+        "title_ja": "OSGeo GeoServer の不適切な認可",
+        "summary_ja": "service パラメータに接頭辞を付けたリクエストを送ると、サービス単位のロール確認を回避できます。認証なしのリモート攻撃者が、そのロール確認だけで保護されている操作を実行できます。CVE-2026-129244、CVE-2026-120705、CVE-2026-129245、CVE-2026-129242 と連鎖させると、認証なしでリモートコード実行に至るとされています。CISA KEV に掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "OSGeo GeoServer（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。あわせて、連鎖に使われる関連 CVE も対応済みか確認してください。CISA の対応期限は 2026-11-30 です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-129243"
+    },
+    {
+      "id": "CVE-2026-136716",
+      "source": "kev",
+      "title": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+      "description": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-136716"
+      ],
+      "products": [
+        "Drupal Core"
+      ],
+      "published": "2026-11-27",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-11-30",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-754"
+        ]
+      },
+      "summary": {
+        "title_ja": "Drupal Core のインストーラー経由のサイト乗っ取り",
+        "summary_ja": "例外的な状態や未完了のインストール状態にあるサイトで、公開されたままの Drupal インストーラーを悪用できます。認証なしのリモート攻撃者がサイトを乗っ取れます。CISA KEV に掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "Drupal Core（影響を受けるバージョンは不明。例外的または未完了のインストール状態のサイトが対象）",
+        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。インストーラーに外部からアクセスできないか、サイトがインストール途中の状態でないかも確認してください。CISA の対応期限は 2026-11-30 です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-136716"
+    },
+    {
+      "id": "JVNDB-2026-000182",
+      "source": "jvn",
+      "title": "EspoCRMにおけるクロスサイトスクリプティングの脆弱性",
+      "description": "EspoCRMには、次の脆弱性が存在します。 クロスサイトスクリプティング（CWE-79）- CVE-2026-105831 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方が開発者とIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：リュ イーロン 氏",
+      "severity": "medium",
+      "cvss": 6.1,
+      "cves": [
+        "CVE-2026-105831"
+      ],
+      "products": [
+        "EspoCRM EspoCRM"
+      ],
+      "published": "2026-11-27T12:15:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000182.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "jpcert": true
+      },
+      "summary": {
+        "title_ja": "EspoCRM のクロスサイトスクリプティング",
+        "summary_ja": "EspoCRM にクロスサイトスクリプティング（CWE-79）の脆弱性があります。ユーザーが細工されたコンテンツを操作すると、ブラウザー上で攻撃者のスクリプトが実行される可能性があります。JPCERT/CC が開発者と調整して公開した情報です。CVSS は 6.1（中）です。",
+        "affected_ja": "EspoCRM（影響を受けるバージョンは不明）",
+        "action_ja": "JVN の情報を確認し、開発者が提供する修正版にアップデートしてください。具体的なバージョンは JVN を参照してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "_entry": "CVE-2026-105831"
+    },
+    {
+      "id": "JVNDB-2026-000181",
+      "source": "jvn",
+      "title": "スマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」における入力リストによる制限が不十分なことに起因する複数の脆弱性",
+      "description": "デジタル庁が提供するスマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」には、次の入力リストによる制限が不十分なことに起因する複数の脆弱性が存在します。 入力リストによる制限が不十分（CWE-183）- CVE-2026-130398、CVE-2026-130399、CVE-2026-130400 CVE-2026-130398 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方が開発者とIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：GMO Flatt Security株式会社 RyotaK 氏 CVE-2026-130399 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：uaaw 氏 CVE-2026-130400 この脆弱性情報は、CVE-2026-130399への対応時に開発者が発見、修正し、JPCERT/CCが開発者との調整を行いました。",
+      "severity": "medium",
+      "cvss": 4.3,
+      "cves": [
+        "CVE-2026-130398",
+        "CVE-2026-130399",
+        "CVE-2026-130400"
+      ],
+      "products": [
+        "デジタル庁 Androidアプリ「マイナアプリ（旧マイナポータルアプリ）」",
+        "デジタル庁 iOSアプリ「マイナアプリ（旧マイナポータルアプリ）」"
+      ],
+      "published": "2026-11-27T12:08:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000181.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "jpcert": true
+      },
+      "summary": {
+        "title_ja": "デジタル庁「マイナアプリ」の入力制限不備（複数）",
+        "summary_ja": "デジタル庁のスマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」に、入力リストによる制限が不十分（CWE-183）な脆弱性が3件あります（CVE-2026-130398、CVE-2026-130399、CVE-2026-130400）。ユーザーの操作を介して、整合性への低い影響が生じる可能性があります。JPCERT/CC が開発者と調整して公開した情報で、CVSS は 4.3（中）です。",
+        "affected_ja": "デジタル庁 Android 版および iOS 版「マイナアプリ（旧マイナポータルアプリ）」（影響を受けるバージョンは不明）",
+        "action_ja": "アプリを最新版にアップデートしてください。対象バージョンの詳細は JVN を参照してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "_entry": "CVE-2026-130398"
+    }
+  ],
+  "overflow_items": []
 }

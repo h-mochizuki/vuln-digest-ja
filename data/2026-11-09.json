@@ -1,0 +1,3089 @@
+{
+  "version": 2,
+  "date": "2026-11-09",
+  "overview": "CISA KEV に新たに掲載された、実際に悪用が確認されている脆弱性が4件あります。OpenSSH の認証回避（CVE-2026-123158）は広く使われる製品のため最優先で、GPUStack の認証なし管理者アクセスとコード実行、FreeSwitch のコマンド実行、IBM Aspera Faspex の権限昇格も、いずれも対応期限は 2026-11-12 です。国内では JPCERT/CC 調整の NEC WebSAM WinShare（CVSS 9.8、認証なしでリモートから悪用可能）に注意が必要です。JVN からは Android、Windows（WebDAV）、macOS、Chrome、rsync（3.5.0 未満）の脆弱性が多数出ており、CVSS 7.0 以上のものが中心なので、各製品の更新を確認してください。",
+  "entries": [
+    {
+      "key": "CVE-2026-102895",
+      "cves": [
+        "CVE-2026-102895"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-102895",
+          "source": "kev",
+          "title": "GPUStack Improper Authentication Vulnerability",
+          "description": "GPUStack contains an improper authentication vulnerability which could allow unauthenticated administrative access, including user and model changes, persistent administrator API-key creation, disclosure of worker and cloud-provider secrets, and code execution through POST /v2/inference-backends/from-yaml.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-102895"
+          ],
+          "products": [
+            "GPUStack GPUStack"
+          ],
+          "published": "2026-11-09",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102895",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-11-12",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-287",
+              "CWE-290",
+              "CWE-346"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "GPUStack の不適切な認証（管理者権限の奪取）",
+        "summary_ja": "GPUStack に不適切な認証の問題があり、認証なしで管理者として操作できます。攻撃者はユーザーやモデルの変更、永続的な管理者 API キーの作成、ワーカーやクラウド事業者の秘密情報の取得ができ、POST /v2/inference-backends/from-yaml 経由でコードも実行できます。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "GPUStack（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や更新を適用してください。CISA の対応期限は 2026-11-12 です。外部に公開している環境では、管理者 API キーや各種シークレットの漏えいも確認してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-123158",
+      "cves": [
+        "CVE-2026-123158"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-123158",
+          "source": "kev",
+          "title": "OpenBSD OpenSSH Unexpected Status Code or Return Value Vulnerability",
+          "description": "OpenBSD OpenSSH on Linux contains an unexpected status code or return value vulnerability that could allow for authentication bypass.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-123158"
+          ],
+          "products": [
+            "OpenBSD OpenSSH"
+          ],
+          "published": "2026-11-09",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123158",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-11-12",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-394"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "OpenSSH の戻り値の不適切な扱いによる認証回避",
+        "summary_ja": "Linux 上の OpenBSD OpenSSH に、予期しないステータスコードや戻り値の扱いに関する問題があり、認証を回避される可能性があります。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "Linux 上の OpenBSD OpenSSH（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や修正版の適用を行ってください。CISA の対応期限は 2026-11-12 です。外部に公開している SSH サーバーを優先して確認してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-116779",
+      "cves": [
+        "CVE-2026-116779"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-116779",
+          "source": "kev",
+          "title": "SignalWire FreeSwitch Code Injection Vulnerability",
+          "description": "SignalWire FreeSwitch contains a code injection vulnerability that permits configuration and credential disclosure, arbitrary call control, and command execution.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-116779"
+          ],
+          "products": [
+            "SignalWire FreeSwitch"
+          ],
+          "published": "2026-11-09",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116779",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-11-12",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-77",
+              "CWE-78",
+              "CWE-749"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "SignalWire FreeSwitch のコードインジェクション",
+        "summary_ja": "SignalWire FreeSwitch にコードインジェクションの脆弱性があり、設定や認証情報の漏えい、通話の不正制御、コマンド実行につながります。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "SignalWire FreeSwitch（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や更新を適用してください。CISA の対応期限は 2026-11-12 です。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-123218",
+      "cves": [
+        "CVE-2026-123218"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-123218",
+          "source": "kev",
+          "title": "IBM Aspera Faspex Incorrect Authorization Vulnerability",
+          "description": "IBM Aspera Faspex contains an incorrect authorization vulnerability that could allow an authenticated user to craft a specific message to bypass authorization, causing privilege escalations.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-123218"
+          ],
+          "products": [
+            "IBM Aspera Faspex"
+          ],
+          "published": "2026-11-09",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123218",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-11-12",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-863"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "IBM Aspera Faspex の不適切な認可（権限昇格）",
+        "summary_ja": "IBM Aspera Faspex に不適切な認可の問題があり、認証済みのユーザーが細工したメッセージを送ることで認可を回避し、権限を昇格できます。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "IBM Aspera Faspex（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や更新を適用してください。CISA の対応期限は 2026-11-12 です。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-113362",
+      "cves": [
+        "CVE-2026-113362",
+        "CVE-2026-113363",
+        "CVE-2026-113364"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-000163",
+          "source": "jvn",
+          "title": "WebSAM WinShareにおける複数の脆弱性",
+          "description": "日本電気株式会社が提供するWebSAM WinShareには、次の複数の脆弱性が存在します。 プログラムフォルダにおけるインストール時の不適切なファイルアクセス権設定（CWE-276）- CVE-2026-113362 危険なメソッドや機能の意図しない公開（CWE-749）- CVE-2026-113363 ヒープベースのバッファオーバーフロー（CWE-122）- CVE-2026-113364 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：川田 柾浩 氏 富士通株式会社 ルスラン サイフィエフ 氏、デニス ファウストヴ 氏",
+          "severity": "critical",
+          "cvss": 9.8,
+          "cves": [
+            "CVE-2026-113362",
+            "CVE-2026-113363",
+            "CVE-2026-113364"
+          ],
+          "products": [
+            "日本電気 WebSAM WinShare"
+          ],
+          "published": "2026-11-09T14:24:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000163.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": true
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "NEC WebSAM WinShare の複数の脆弱性",
+        "summary_ja": "WebSAM WinShare に、インストール時のプログラムフォルダの不適切なファイルアクセス権限（CVE-2026-113362）、危険なメソッドや機能の意図しない公開（CVE-2026-113363）、ヒープベースのバッファオーバーフロー（CVE-2026-113364）があります。CVSS は 9.8 で、認証なしにネットワーク経由で悪用でき、機密性・完全性・可用性に高い影響があります。JPCERT/CC が開発者と調整して公開した情報で、国内の利用者に関係があります。",
+        "affected_ja": "日本電気 WebSAM WinShare（影響を受けるバージョンは不明）",
+        "action_ja": "NEC が公開している情報を確認し、対策版へ更新してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-109582",
+      "cves": [
+        "CVE-2026-109582",
+        "CVE-2026-113437"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-000169",
+          "source": "jvn",
+          "title": "SS1／SS1クラウドおよびそのODM製品rocoeyesにおける複数の脆弱性",
+          "description": "株式会社ディー・オー・エスが提供するIT資産管理ツールSS1／SS1クラウドおよび株式会社ロココが提供するrocoeyesには、次の複数の脆弱性が存在します。 重要な情報のセキュアでない格納（CWE-922）- CVE-2026-109582 パストラバーサル（CWE-22）- CVE-2026-113437 CVE-2026-109582 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：GMOサイバーセキュリティ byイエラエ株式会社 村島 正浩 氏 CVE-2026-113437 この脆弱性情報は、下記の方がJPCERT/CCに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：Christoph Senn 氏",
+          "severity": "medium",
+          "cvss": 5.3,
+          "cves": [
+            "CVE-2026-109582",
+            "CVE-2026-113437"
+          ],
+          "products": [
+            "株式会社ディー・オー・エス SS1",
+            "株式会社ディー・オー・エス SS1クラウド",
+            "株式会社ロココ rocoeyes"
+          ],
+          "published": "2026-11-09T15:12:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000169.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "jpcert": true
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "SS1／SS1クラウド・rocoeyes の複数の脆弱性",
+        "summary_ja": "IT 資産管理ツール SS1／SS1クラウドとその ODM 製品 rocoeyes に、重要な情報のセキュアでない格納（CVE-2026-109582）とパストラバーサル（CVE-2026-113437）があります。CVSS は 5.3 で、完全性への影響は限定的です。JPCERT/CC が開発者と調整して公開した情報で、これらの製品を使う国内の組織が対象です。",
+        "affected_ja": "株式会社ディー・オー・エス SS1、SS1クラウド、株式会社ロココ rocoeyes（影響を受けるバージョンは不明）",
+        "action_ja": "各開発者が公開している情報を確認し、対策版へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-120386",
+      "cves": [
+        "CVE-2026-120386"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-000168",
+          "source": "jvn",
+          "title": "Effekseerにおける入力データ検証不備の脆弱性",
+          "description": "Effekseerには、パーティクルエフェクトを編集するためのツールとエフェクトを再生するランタイムが含まれています。Effekseerランタイムは、ゲームクライアントや3DCGビューアなどに組み込んで使われることが想定されています。 Effekseerの入力データ（「エフェクトファイル」）検証処理には不備があります。 エフェクトファイルの取り扱い不備（CWE-237）- CVE-2026-120386 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：姉歯幸村 氏",
+          "severity": "medium",
+          "cvss": 4.3,
+          "cves": [
+            "CVE-2026-120386"
+          ],
+          "products": [
+            "Effekseer Effekseer"
+          ],
+          "published": "2026-11-09T12:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000168.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L",
+            "jpcert": true
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Effekseer の入力データ検証不備",
+        "summary_ja": "Effekseer のエフェクトファイルの検証処理に不備があります（CWE-237）。CVSS は 4.3 で、細工したファイルを開く利用者の操作が必要で、影響は可用性の低下に限られます。ゲームクライアントや 3DCG ビューアに組み込まれたランタイムも対象になり得ます。JPCERT/CC が調整して公開した情報です。",
+        "affected_ja": "Effekseer（影響を受けるバージョンは不明）",
+        "action_ja": "開発者が公開している情報を確認し、対策版へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-112552",
+      "cves": [
+        "CVE-2026-112552"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042455",
+          "source": "jvn",
+          "title": "アップルのmacOSにおける境界外書き込みに関する脆弱性",
+          "description": "境界外書き込みの問題は、改良された境界チェックによって対処されました。この問題は、macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2で修正されています。ネットワークファイルサーバーの制御権を持つ攻撃者は、予期しないシステムの終了を引き起こす可能性があります。",
+          "severity": "critical",
+          "cvss": 9.8,
+          "cves": [
+            "CVE-2026-112552"
+          ],
+          "products": [
+            "アップル macOS"
+          ],
+          "published": "2026-11-09T10:35:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042455.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apple macOS の境界外書き込み（CVSS 9.8）",
+        "summary_ja": "macOS に境界外書き込みの問題があります。ネットワークファイルサーバーを制御している攻撃者が、予期しないシステム終了を引き起こせます。CVSS は 9.8（認証不要、ネットワーク経由）ですが、記載されている影響はシステム終了です。",
+        "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-88136",
+      "cves": [
+        "CVE-2026-88136"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042406",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるパスの等価性の不適切な解決に関する脆弱性",
+          "description": "WebDAVにおけるパスの同等性の不適切な解決により、認可された攻撃者がネットワーク経由でコードを実行できる可能性があります。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-88136"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2012",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-09T10:32:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042406.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows WebDAV のパス解決不備によるコード実行",
+        "summary_ja": "WebDAV でパスの等価性の解決が不適切なため、認可された攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Microsoft Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2012、2016、2019、2022、2025",
+        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-121171",
+      "cves": [
+        "CVE-2026-121171"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042448",
+          "source": "jvn",
+          "title": "GoogleのGoogle Chromeにおけるフィルタリングの回避に関する脆弱性",
+          "description": "Google Chrome の DevTools におけるユーザーエージェントの混乱により、157.0.8103.38 より前のバージョンでは、ソーシャルエンジニアリングを利用したリモート攻撃者が、作成された HTML ページを介して同一オリジンポリシーを回避することが可能でした。（Chromium のセキュリティ重大度は中程度です）",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-121171"
+          ],
+          "products": [
+            "Google Google Chrome"
+          ],
+          "published": "2026-11-09T10:35:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042448.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Google Chrome DevTools の同一オリジンポリシー回避",
+        "summary_ja": "Chrome の DevTools でユーザーエージェントの混乱が起き、ソーシャルエンジニアリングを使うリモートの攻撃者が、細工した HTML ページで同一オリジンポリシーを回避できます。Chromium 側の重大度は「中」で、JVN の CVSS は 8.8 です。",
+        "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
+        "action_ja": "Chrome を 157.0.8103.38 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-121170",
+      "cves": [
+        "CVE-2026-121170"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042449",
+          "source": "jvn",
+          "title": "GoogleのGoogle Chromeにおける動的に操作されるコードリソースの不適切な制御に関する脆弱性",
+          "description": "Google Chrome 157.0.8103.38以前のWebCodecsにおける不適切なリソース制御によって、リモートの攻撃者が細工されたHTMLページを用いてウェブオリジンポリシーを回避できる可能性がありました。（Chromiumセキュリティ重大度：中）",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-121170"
+          ],
+          "products": [
+            "Google Google Chrome"
+          ],
+          "published": "2026-11-09T10:35:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042449.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Google Chrome WebCodecs のリソース制御不備",
+        "summary_ja": "Chrome の WebCodecs でリソースの制御が不適切なため、リモートの攻撃者が細工した HTML ページでウェブオリジンポリシーを回避できる可能性があります。Chromium 側の重大度は「中」で、JVN の CVSS は 8.8 です。",
+        "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
+        "action_ja": "Chrome を最新版に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-49931",
+      "cves": [
+        "CVE-2026-49931"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042426",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおけるフィルタリングの回避に関する脆弱性",
+          "description": "onActivityResultの複数箇所で混乱した代理者問題により保護されたプロファイルから連絡先が漏洩する可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限昇格が発生する可能性があります。エクスプロイトを行う際にユーザーの操作は必要ありません。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2026-49931"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-11-09T10:34:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042426.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android onActivityResult の混乱した代理による情報漏えい",
+        "summary_ja": "Android の onActivityResult の複数箇所で混乱した代理（confused deputy）の問題があり、保護されたプロファイルから連絡先が漏えいする可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-49923",
+      "cves": [
+        "CVE-2026-49923"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042428",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおけるユーザインターフェースにおける重要情報の誤った表示に関する脆弱性",
+          "description": "AccountManagerService.java の onResult 内で、コードの論理エラーにより信頼できない、または誤解を招く可能性のあるUIの問題が発生しています。これにより、追加の実行権限を必要とせずにローカルで特権が昇格する可能性があります。攻撃を行うためにユーザーの操作は不要です。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2026-49923"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-11-09T10:34:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042428.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android AccountManagerService の UI 表示の論理エラー",
+        "summary_ja": "Android の AccountManagerService.java の onResult で論理エラーがあり、信頼できない、または誤解を招く UI が表示される可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-49922",
+      "cves": [
+        "CVE-2026-49922"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042429",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおけるフィルタリングの回避に関する脆弱性",
+          "description": "ConnectionServiceWrapper.javaのqueryRemoteConnectionServicesにおいて、混乱した代理（confused deputy）による権限バイパスの可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限昇格が発生する可能性があります。この問題を悪用するためにユーザーの操作は必要ありません。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2026-49922"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-11-09T10:34:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042429.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android ConnectionServiceWrapper の権限バイパス",
+        "summary_ja": "Android の ConnectionServiceWrapper.java の queryRemoteConnectionServices で混乱した代理の問題があり、権限チェックを回避される可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-45514",
+      "cves": [
+        "CVE-2026-45514"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042431",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおける保護メカニズムの不具合に関する脆弱性",
+          "description": "SaveUi.javaの複数の関数において、コードの論理エラーによりパッケージインストール要件を回避することが可能です。これにより、追加の実行権限を必要とせずにローカル権限昇格が発生する可能性があります。悪用する際にユーザーの操作は不要です。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2026-45514"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-11-09T10:34:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042431.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android SaveUi のパッケージインストール要件の回避",
+        "summary_ja": "Android の SaveUi.java の複数の関数で論理エラーがあり、パッケージインストールの要件を回避できます。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-28665",
+      "cves": [
+        "CVE-2026-28665"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042435",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおける入力確認に関する脆弱性",
+          "description": "SettingsApplication.javaのonCreateにおいて、不適切な入力検証によりクロスプロファイル同意ダイアログのラベルインジェクションが発生する可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限昇格が発生する恐れがあります。利用者の操作は悪用に必要ありません。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2026-28665"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-11-09T10:34:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042435.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android SettingsApplication のラベルインジェクション",
+        "summary_ja": "Android の SettingsApplication.java の onCreate で入力検証が不適切なため、クロスプロファイル同意ダイアログにラベルを注入される可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-28597",
+      "cves": [
+        "CVE-2026-28597"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042440",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおける入力確認に関する脆弱性",
+          "description": "UriGrantsManagerService.java の writeGrantedUriPermissions において、不適切な入力検証が原因で権限回避が可能です。これにより、追加の実行権限を必要とせずにローカル環境で権限昇格が発生する可能性があります。攻撃を実行するためにユーザーの操作は必要ありません。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2026-28597"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-11-09T10:34:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042440.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android UriGrantsManagerService の入力検証不備",
+        "summary_ja": "Android の UriGrantsManagerService.java の writeGrantedUriPermissions で入力検証が不適切なため、権限チェックを回避できます。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-28588",
+      "cves": [
+        "CVE-2026-28588"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042441",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおけるアクセス制御に関する脆弱性",
+          "description": "ExternalStorageProvider.javaのshouldBlockDirectoryFromTreeにおいて、コードの論理エラーにより保護されたデータにアクセスできる可能性があります。これにより、追加の実行権限を必要とせずにローカル環境で権限昇格が発生する可能性があります。悪用するためにユーザーの操作は不要です。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2026-28588"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-11-09T10:35:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042441.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android ExternalStorageProvider のアクセス制御不備",
+        "summary_ja": "Android の ExternalStorageProvider.java の shouldBlockDirectoryFromTree で論理エラーがあり、保護されたデータにアクセスできる可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-0053",
+      "cves": [
+        "CVE-2026-0053"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042469",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおけるアクセス制御に関する脆弱性",
+          "description": "複数の箇所で、Androidユーザー間の分離が不十分なため、プライマリユーザーが他のフルユーザーのセキュアNFCを無効化できる可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限を昇格させることが起こります。エクスプロイトにはユーザーの操作が不要です。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2026-0053"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-11-09T10:36:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042469.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android のユーザー分離不備によるセキュア NFC の無効化",
+        "summary_ja": "Android のユーザー間の分離が不十分なため、プライマリユーザーが他のフルユーザーのセキュア NFC を無効化できる可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2025-26433",
+      "cves": [
+        "CVE-2025-26433"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042470",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおけるユーザインターフェースにおける重要情報の誤った表示に関する脆弱性",
+          "description": "複数の場所でタップジャッキングやオーバーレイ攻撃によりユーザーを騙して権限を許可させる可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限が昇格する可能性があります。この攻撃を悪用するにはユーザーの操作が必要です。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2025-26433"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-11-09T10:36:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042470.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android のタップジャッキングによる権限の不正許可",
+        "summary_ja": "Android の複数箇所で、タップジャッキングやオーバーレイ攻撃によりユーザーをだまして権限を許可させられる可能性があります。追加の実行権限を必要とせずローカルで権限昇格が起こり得ますが、悪用にはユーザーの操作が必要です。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2025-22436",
+      "cves": [
+        "CVE-2025-22436"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042471",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおけるユーザインターフェースにおける重要情報の誤った表示に関する脆弱性",
+          "description": "複数の場所で、タップジャッキングやオーバーレイ攻撃によりユーザーを騙してAutofillの内容を漏洩させる可能性があります。これにより、追加の実行権限を必要とせずにローカルでの権限昇格が発生する可能性があります。攻撃を実行するためにユーザーの操作は不要です。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2025-22436"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-11-09T10:36:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042471.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android のオーバーレイ攻撃による Autofill 内容の漏えい",
+        "summary_ja": "Android の複数箇所で、タップジャッキングやオーバーレイ攻撃によりユーザーをだまして Autofill の内容を漏えいさせられる可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-70458",
+      "cves": [
+        "CVE-2026-70458"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042413",
+          "source": "jvn",
+          "title": "Samba Projectのrsyncにおける境界外書き込みに関する脆弱性",
+          "description": "rsync 3.0.0から3.5.0未満のバージョンには、HLINK_BUMP処理がハードリンク保存オプションが無効な状態でFLAG_HLINKEDフラグが設定されたファイルエントリに対してトリガーされることにより、攻撃者がメモリを破損させることを可能にする境界外書き込みの脆弱性が含まれています。攻撃者は、file_structレイアウト内のF_SUMフィールドが欠如していることを悪用し、割り当てられた構造体の範囲を超えたメモリにアクセスして隣接するヒープまたはスタックのデータを破損させます。",
+          "severity": "high",
+          "cvss": 8.2,
+          "cves": [
+            "CVE-2026-70458"
+          ],
+          "products": [
+            "Samba Project rsync"
+          ],
+          "published": "2026-11-09T10:33:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042413.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "rsync の境界外書き込み（HLINK_BUMP 処理）",
+        "summary_ja": "rsync で、ハードリンク保存オプションが無効なときに FLAG_HLINKED フラグ付きのファイルエントリを処理すると、HLINK_BUMP 処理が file_struct の F_SUM フィールドの欠如を悪用してメモリ範囲外にアクセスし、ヒープまたはスタックのデータを破損させます。",
+        "affected_ja": "rsync 3.0.0 以上 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-70456",
+      "cves": [
+        "CVE-2026-70456"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042414",
+          "source": "jvn",
+          "title": "Samba Projectのrsyncにおける境界外書き込みに関する脆弱性",
+          "description": "rsync 3.0.1から3.5.0未満のバージョンには、read_args()関数に境界外書き込みの脆弱性が含まれており、悪意のある送信者が細工された引数リストを送信することで隣接するヒープメモリを破損させることが可能です。引数の数がargvの割り当てをちょうど満たす場合、末尾のNULL終端文字が割り当て境界の1スロット先に書き込まれるため、隣接するヒープメモリが破損してしまいます。",
+          "severity": "high",
+          "cvss": 8.2,
+          "cves": [
+            "CVE-2026-70456"
+          ],
+          "products": [
+            "Samba Project rsync"
+          ],
+          "published": "2026-11-09T10:33:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042414.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "rsync read_args() の境界外書き込み",
+        "summary_ja": "rsync の read_args() 関数に境界外書き込みがあります。悪意のある送信者が引数の数を argv の割り当てちょうどにした細工済みリストを送ると、末尾の NULL 終端が割り当て範囲の1スロット先に書き込まれ、隣接するヒープメモリが破損します。",
+        "affected_ja": "rsync 3.0.1 以上 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-70460",
+      "cves": [
+        "CVE-2026-70460"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042412",
+          "source": "jvn",
+          "title": "Samba Projectのrsyncにおける複数の脆弱性",
+          "description": "rsync 2.3.3から3.5.0未満のバージョンには、パス・トラバーサルの脆弱性が存在します。この脆弱性により、悪意のある送信者がモジュール・ルート内のシンボリックリンクを悪用し、--partial-dirまたは--backup-dirオプションを使用する際にモジュール・ルートから脱出することが可能になります。モジュール・ルート配下にシンボリックリンクを設置できる書き込み権限を持つ攻撃者、または既存の信頼されたシンボリックリンクを悪用できる攻撃者は、ファイルの書き込み先を本来のモジュール・ルート外の場所に誘導でき、モジュール・ルート親相対で任意のファイルを書き込むことができます。",
+          "severity": "high",
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-70460"
+          ],
+          "products": [
+            "Samba Project rsync"
+          ],
+          "published": "2026-11-09T10:33:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042412.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "rsync のシンボリックリンクによるパストラバーサル",
+        "summary_ja": "rsync で、--partial-dir または --backup-dir を使うときに、モジュールルート内のシンボリックリンクを悪用してモジュールルートの外へ出られます。シンボリックリンクを置ける書き込み権限を持つ攻撃者や、既存の信頼されたシンボリックリンクを悪用できる攻撃者が、モジュールルートの親を基準に任意のファイルを書き込めます。",
+        "affected_ja": "rsync 2.3.3 以上 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-53790",
+      "cves": [
+        "CVE-2026-53790"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042421",
+          "source": "jvn",
+          "title": "Samba Projectのrsyncにおける複数の脆弱性",
+          "description": "rsyncのバージョン3.5.0未満には複数のコマンドおよび引数のインジェクション脆弱性が存在します。攻撃者はRSYNC_CONNECT_PROG環境変数、デーモンフック、rsync-sslラッパー、リモートシェルコマンドにおける改行インジェクションなど複数のコードパスを介して悪意ある入力を供給し、任意のコマンドを実行できます。さらに、攻撃者はホスト名やホストスペックなどの未サニタイズのユーザー入力値にシェルのメタ文字や改行文字を注入し、rsyncプロセスまたは呼び出しユーザーの権限で任意のコマンドを実行することが可能です。",
+          "severity": "high",
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-53790"
+          ],
+          "products": [
+            "Samba Project rsync"
+          ],
+          "published": "2026-11-09T10:33:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042421.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "rsync のコマンド・引数インジェクション",
+        "summary_ja": "rsync に複数のコマンド・引数インジェクションがあります。RSYNC_CONNECT_PROG 環境変数、デーモンフック、rsync-ssl ラッパー、リモートシェルコマンドの改行インジェクションなどの経路から、攻撃者が rsync プロセスまたは呼び出しユーザーの権限で任意のコマンドを実行できます。",
+        "affected_ja": "rsync 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-53783",
+      "cves": [
+        "CVE-2026-53783"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042424",
+          "source": "jvn",
+          "title": "Samba Projectのrsyncにおける複数の脆弱性",
+          "description": "rsync 3.5.0より前のバージョンには、rrsync制限付きシェルラッパーにおいて、時間のチェックから使用までの（TOCTOU）競合状態による脆弱性があります。この脆弱性により、認証されたクライアントは検証後かつ転送処理前にパスコンポーネントの代わりにシンボリックリンクを置換することで、強制されたディレクトリ制限を回避できます。攻撃者はさらに、rrsyncを通じて--copy-unsafe-links、-D、--log-fileなどの制限されていないフラグを悪用し、許可されたディレクトリサブツリーの外側のファイルを読み書きできる可能性があります。",
+          "severity": "high",
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-53783"
+          ],
+          "products": [
+            "Samba Project rsync"
+          ],
+          "published": "2026-11-09T10:34:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042424.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "rsync rrsync の TOCTOU によるディレクトリ制限の回避",
+        "summary_ja": "rsync の rrsync 制限付きシェルラッパーに TOCTOU 競合状態があります。認証されたクライアントが、検証後・転送前にパス要素をシンボリックリンクに置き換えてディレクトリ制限を回避できます。--copy-unsafe-links、-D、--log-file などの制限されていないフラグも悪用すると、許可されたサブツリーの外のファイルを読み書きできる可能性があります。",
+        "affected_ja": "rsync 3.5.0 未満（rrsync を使う環境）",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-88135",
+      "cves": [
+        "CVE-2026-88135"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042407",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における認証の欠如に関する脆弱性",
+          "description": "WebDAVにおける不適切なアクセス制御により、認証済みの攻撃者がローカル環境で権限を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-88135"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2012",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-09T10:33:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042407.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows WebDAV のアクセス制御不備（権限昇格）",
+        "summary_ja": "WebDAV の認証の欠如により、認証済みの攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
+        "affected_ja": "Microsoft Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2012、2016、2019、2022、2025",
+        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-88126",
+      "cves": [
+        "CVE-2026-88126"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042408",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における信頼できないポインタデリファレンスに関する脆弱性",
+          "description": "WebDAVにおける信頼されていないポインタ参照の脆弱性により、認証済みの攻撃者がローカルで特権を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-88126"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2012",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-09T10:33:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042408.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows WebDAV の信頼できないポインタ参照",
+        "summary_ja": "WebDAV に信頼できないポインタ参照の脆弱性があり、認証済みの攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
+        "affected_ja": "Microsoft Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2012、2016、2019、2022、2025",
+        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-49934",
+      "cves": [
+        "CVE-2026-49934"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042425",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおける入力確認に関する脆弱性",
+          "description": "MmiUtils.javaの複数の関数において、不適切な入力検証によりUSSD/MMIコードを実行される可能性があります。これにより、追加の実行権限を必要とせずにローカル環境で権限昇格が発生するおそれがあります。ただし、悪用にはユーザーの操作が必要です。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-49934"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-11-09T10:34:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042425.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android MmiUtils の入力検証不備（USSD/MMI 実行）",
+        "summary_ja": "Android の MmiUtils.java の複数の関数で入力検証が不適切なため、USSD／MMI コードを実行される可能性があります。追加の実行権限を必要とせずローカルで権限昇格が起こり得ますが、悪用にはユーザーの操作が必要です。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-112553",
+      "cves": [
+        "CVE-2026-112553"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042454",
+          "source": "jvn",
+          "title": "アップルのmacOSにおける境界外書き込みに関する脆弱性",
+          "description": "改善された境界チェックにより、境界外書き込みの問題が対処されました。この問題は macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2 で修正されています。悪意のある細工が施されたファイルを処理すると、アプリが予期せず終了する可能性があります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-112553"
+          ],
+          "products": [
+            "アップル macOS"
+          ],
+          "published": "2026-11-09T10:35:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042454.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apple macOS の境界外書き込み（ファイル処理）",
+        "summary_ja": "macOS に境界外書き込みの問題があります。悪意を持って細工されたファイルを処理すると、アプリが予期せず終了する可能性があります。",
+        "affected_ja": "Apple macOS（Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-112543",
+      "cves": [
+        "CVE-2026-112543"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042458",
+          "source": "jvn",
+          "title": "アップルのmacOSにおける競合状態に関する脆弱性",
+          "description": "競合状態は追加の検証によって対処されました。この問題は macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2 で修正されています。悪意のあるアプリがサンドボックスから脱出する可能性があります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-112543"
+          ],
+          "products": [
+            "アップル macOS"
+          ],
+          "published": "2026-11-09T10:36:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042458.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apple macOS の競合状態によるサンドボックス脱出",
+        "summary_ja": "macOS に競合状態の問題があり、悪意のあるアプリがサンドボックスから脱出できる可能性があります。",
+        "affected_ja": "Apple macOS（Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-112541",
+      "cves": [
+        "CVE-2026-112541"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042460",
+          "source": "jvn",
+          "title": "アップルのmacOSにおける保護メカニズムの不具合に関する脆弱性",
+          "description": "ディレクトリパスの処理における解析問題は、改良されたパス検証によって対処されました。この問題は macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2 で修正されています。この修正により、アプリが root 権限を取得するリスクを防止できます。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-112541"
+          ],
+          "products": [
+            "アップル macOS"
+          ],
+          "published": "2026-11-09T10:36:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042460.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apple macOS のパス解析不備による root 権限取得",
+        "summary_ja": "macOS のディレクトリパスの処理に解析の問題があり、アプリが root 権限を取得できる可能性があります。パス検証の改善で修正されました。",
+        "affected_ja": "Apple macOS（Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-112536",
+      "cves": [
+        "CVE-2026-112536"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042464",
+          "source": "jvn",
+          "title": "アップルのmacOSにおける境界外読み取りに関する脆弱性",
+          "description": "境界外書き込みの問題は、境界チェックを改善することで対処されました。この問題は macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2 で修正されています。アプリケーションは予期しないシステム終了を引き起こしたり、カーネルメモリを書き換える可能性があります。",
+          "severity": "high",
+          "cvss": 7.7,
+          "cves": [
+            "CVE-2026-112536"
+          ],
+          "products": [
+            "アップル macOS"
+          ],
+          "published": "2026-11-09T10:36:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042464.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apple macOS の境界外処理によるカーネルメモリ書き換え",
+        "summary_ja": "macOS に境界チェックの不備があり、アプリが予期しないシステム終了を引き起こしたり、カーネルメモリを書き換えたりできる可能性があります。CVSS は 7.7 です。",
+        "affected_ja": "Apple macOS（Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-70453",
+      "cves": [
+        "CVE-2026-70453"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042415",
+          "source": "jvn",
+          "title": "Samba Projectのrsyncにおけるアルゴリズムの複雑さに関する脆弱性",
+          "description": "rsync 3.5.0より前のバージョンには、hash_search()関数にアルゴリズムの複雑性に関する脆弱性が存在し、リモートの攻撃者が巧妙に作成されたファイルリストを送信することでサービス拒否を引き起こすことが可能です。送信者はハッシュ検索の最悪ケースでの二次時間動作を悪用し、比較的少数の細工されたエントリで受信側のCPUリソースを枯渇させ、持続的なサービス拒否を引き起こします。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-70453"
+          ],
+          "products": [
+            "Samba Project rsync"
+          ],
+          "published": "2026-11-09T10:33:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042415.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "rsync hash_search() のアルゴリズム複雑性による DoS",
+        "summary_ja": "rsync の hash_search() 関数にアルゴリズムの複雑性の問題があります。リモートの攻撃者が細工したファイルリストを送ると、ハッシュ検索が最悪ケースの二次時間動作になり、少数のエントリで受信側の CPU を使い果たして持続的なサービス拒否を起こせます。",
+        "affected_ja": "rsync 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-3161",
+      "cves": [
+        "CVE-2026-3161"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042434",
+          "source": "jvn",
+          "title": "IBMのIBM Cloud Pak Systemにおける暗号アルゴリズムの使用に関する脆弱性",
+          "description": "IBM Cloud Pak System 2.3.6.0および2.3.6.1は、予想よりも弱い暗号アルゴリズムを使用しているため、攻撃者が高度に機密性の高い情報を復号できる可能性があります。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-3161"
+          ],
+          "products": [
+            "IBM IBM Cloud Pak System"
+          ],
+          "published": "2026-11-09T10:34:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042434.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "IBM Cloud Pak System の弱い暗号アルゴリズム",
+        "summary_ja": "IBM Cloud Pak System が想定より弱い暗号アルゴリズムを使っており、攻撃者が機密性の高い情報を復号できる可能性があります。CVSS は 7.5 です。",
+        "affected_ja": "IBM Cloud Pak System 2.3.6.0、2.3.6.1",
+        "action_ja": "IBM が公開している情報を確認し、修正版や対策を適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-14456",
+      "cves": [
+        "CVE-2026-14456"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042445",
+          "source": "jvn",
+          "title": "OpenSSL ProjectのOpenSSLにおける制限またはスロットリング無しのリソースの割り当てに関する脆弱性",
+          "description": "問題の概要：OpenSSLのQUICサーバー（Listener SSLオブジェクト）が不明な宛先接続IDに対する有効なQUIC Initialパケットを処理する際、制限を設けずに新しい受信チャネルを割り当ててキューに入れることがあります。影響の概要：リモートピアが多数のInitialパケットをアプリケーションが接続を受け入れるよりも速くサーバーリスナーに到達させると、チャネルごとの状態を保持するためのメモリ割り当てが無制限に増大し、QUICリスナーが使用不能になり、サービス拒否（DoS）を引き起こす可能性があります。CWE：CWE-770：制限やスロットルなしのリソース割り当て説明：受信QUICパケットを処理する関数はパケットヘッダーのConnection-Idを用いて既存の接続（QUICチャネル）を探します。既存の接続が見つからずパケットタイプがINITIALの場合、この関数はパケットを新規接続として扱います。新しいチャネルオブジェクトを割り当て、それをキューに挿入し、ローカルアプリケーションによるSSL_accept(3ossl)での受け入れを待ちます。アプリケーションがSSL_accept()を十分頻繁に呼び出してこれらの受信接続要求に対応できない場合、これら初期チャネルオブジェクトによるメモリ消費は無制限に増加し続ける可能性があります。この問題はQUICサーバー実装が追加されたOpenSSL 3.5以降に存在します。修正により保留中接続数に制限が導入されました。デフォルトの制限は256の保留中接続（ローカルアプリケーションでの受け入れ待ち）です。アプリケーションはSSL_set_value_uint(3ossl)を呼び出すことでこのデフォルトを変更できます。FIPSへの影響：なし。FIPSモジュールの境界外にQUIC実装があるため、FIPSモジュールには影響がありません。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-14456"
+          ],
+          "products": [
+            "OpenSSL Project OpenSSL"
+          ],
+          "published": "2026-11-09T10:35:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042445.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "OpenSSL QUIC サーバーのリソース無制限割り当てによる DoS",
+        "summary_ja": "OpenSSL の QUIC サーバー（Listener）が、未知の接続 ID を持つ有効な Initial パケットを受けると、制限なしに新しい受信チャネルを割り当ててキューに入れます。リモートの攻撃者が、アプリケーションの受け入れより速く Initial パケットを送り続けると、メモリ消費が増え続け、QUIC リスナーが使えなくなります。FIPS モジュールは影響を受けません。",
+        "affected_ja": "OpenSSL 3.5 以降（QUIC サーバー実装を使う場合）",
+        "action_ja": "修正版に更新してください。修正では保留中の接続数が既定で 256 に制限され、SSL_set_value_uint(3ossl) で変更できます。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-112554",
+      "cves": [
+        "CVE-2026-112554"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042453",
+          "source": "jvn",
+          "title": "アップルのiPadOS等の複数製品における境界外読み取りに関する脆弱性",
+          "description": "配列の境界外読み取りは、改善された境界チェックによって対処されました。この問題は、iOS 16.7.2およびiPadOS 16.7.2、iOS 17.2およびiPadOS 17.2、macOS Golden Gate 17.2、macOS Sequoia 15.8.2、macOS Tahoe 16.7.2で修正されています。アプリが予期しないシステム終了を引き起こしたり、カーネルメモリを読み取ったりする可能性がありました。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-112554"
+          ],
+          "products": [
+            "アップル iOS",
+            "アップル iPadOS",
+            "アップル macOS"
+          ],
+          "published": "2026-11-09T10:35:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042453.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apple iOS/iPadOS/macOS の境界外読み取り（カーネルメモリ）",
+        "summary_ja": "iOS、iPadOS、macOS に配列の境界外読み取りの問題があり、アプリが予期しないシステム終了を引き起こしたり、カーネルメモリを読み取ったりできる可能性があります。",
+        "affected_ja": "Apple iOS、iPadOS、macOS（iOS／iPadOS 16.7.2 と 17.2、macOS Golden Gate 17.2、Sequoia 15.8.2、Tahoe 16.7.2 より前のバージョン。数字は JVN の記載どおり）",
+        "action_ja": "該当する iOS／iPadOS／macOS を、修正済みの上記バージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-112546",
+      "cves": [
+        "CVE-2026-112546"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042457",
+          "source": "jvn",
+          "title": "アップルのiPadOS等の複数製品における境界外読み取りに関する脆弱性",
+          "description": "境界外読み取りは、改善された境界チェックによって対処されました。この問題は、iOS 16.7.2およびiPadOS 16.7.2、iOS 17.2およびiPadOS 17.2、macOS Golden Gate 13.2、macOS Sequoia 15.8.2、macOS Tahoe 16.7.2、tvOS 17.2、visionOS 1.2、watchOS 10.2で修正されています。悪意のある細工が施されたファイルを処理すると、アプリが予期せず終了する可能性があります。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-112546"
+          ],
+          "products": [
+            "アップル iOS",
+            "アップル iPadOS",
+            "アップル macOS",
+            "アップル tvOS",
+            "アップル visionOS",
+            "アップル watchOS"
+          ],
+          "published": "2026-11-09T10:35:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042457.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apple 製品の境界外読み取り（ファイル処理）",
+        "summary_ja": "iOS、iPadOS、macOS、tvOS、visionOS、watchOS に境界外読み取りの問題があります。悪意を持って細工されたファイルを処理すると、アプリが予期せず終了する可能性があります。",
+        "affected_ja": "Apple iOS、iPadOS、macOS、tvOS、visionOS、watchOS（iOS／iPadOS 16.7.2 と 17.2、macOS Golden Gate 13.2、Sequoia 15.8.2、Tahoe 16.7.2、tvOS 17.2、visionOS 1.2、watchOS 10.2 より前のバージョン。数字は JVN の記載どおり）",
+        "action_ja": "該当する各 OS を、修正済みの上記バージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-112542",
+      "cves": [
+        "CVE-2026-112542"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042459",
+          "source": "jvn",
+          "title": "アップルのmacOSにおけるアクセス制御に関する脆弱性",
+          "description": "追加の制限により権限の問題が対処されました。この問題は macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2 で修正されています。悪意のあるアプリがネットワークトラフィックを傍受する可能性があります。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-112542"
+          ],
+          "products": [
+            "アップル macOS"
+          ],
+          "published": "2026-11-09T10:36:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042459.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apple macOS の権限不備によるネットワーク通信の傍受",
+        "summary_ja": "macOS に権限の問題があり、悪意のあるアプリがネットワークトラフィックを傍受できる可能性があります。追加の制限を設けて修正されました。",
+        "affected_ja": "Apple macOS（Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-70452",
+      "cves": [
+        "CVE-2026-70452"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042416",
+          "source": "jvn",
+          "title": "Samba Projectのrsyncにおける複数の脆弱性",
+          "description": "rsync 3.1.0から3.5.0未満のバージョンにはアクセス制御バイパスの脆弱性があります。この脆弱性により、リモートの攻撃者がホストの拒否ルールを回避できる可能性があります。具体的には、ホスト名ベースのアクセス制御評価中にDNS解決の失敗を誘発してルールを回避します。ホスト名ベースの拒否ルールに対するDNSルックアップが失敗した場合、デーモンは拒否判断を行わずにルールをスキップします。これにより、DNS障害を引き起こせる攻撃者はモジュールレベルのIPアクセス制御を回避し、制限されたモジュールのファイルツリーに不正アクセスが可能になります。",
+          "severity": "high",
+          "cvss": 7.4,
+          "cves": [
+            "CVE-2026-70452"
+          ],
+          "products": [
+            "Samba Project rsync"
+          ],
+          "published": "2026-11-09T10:33:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042416.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "rsync のホスト拒否ルール回避（DNS 解決失敗）",
+        "summary_ja": "rsync のデーモンで、ホスト名ベースの拒否ルールに対する DNS ルックアップが失敗すると、デーモンが拒否判断をせずにルールをスキップします。DNS 障害を引き起こせるリモートの攻撃者が、モジュールレベルの IP アクセス制御を回避し、制限されたモジュールのファイルに不正アクセスできる可能性があります。",
+        "affected_ja": "rsync 3.1.0 以上 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-53793",
+      "cves": [
+        "CVE-2026-53793"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042419",
+          "source": "jvn",
+          "title": "Samba Projectのrsyncにおけるリンク解釈に関する脆弱性",
+          "description": "rsync 3.5.0より前のバージョンには、パス制限を回避する脆弱性があり、モジュールのルートに /./ 境界マーカーが含まれている場合、リモートクライアントが意図された内部モジュールのルート制限を回避して、chroot境界の外部に解決されるパスを構築することができます。攻撃者は /./ 表記の不適切な処理を悪用するか、/./ 境界を越えるxnameパスを参照するデルタ基準転送を偽造することで、モジュールのサブツリー外のファイルに対して不正な読み取りまたは書き込みアクセスを取得できます。",
+          "severity": "high",
+          "cvss": 7.4,
+          "cves": [
+            "CVE-2026-53793"
+          ],
+          "products": [
+            "Samba Project rsync"
+          ],
+          "published": "2026-11-09T10:33:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042419.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "rsync の /./ 境界マーカー処理によるパス制限回避",
+        "summary_ja": "rsync で、モジュールのルートに /./ 境界マーカーが含まれていると、リモートのクライアントが内部のルート制限を回避し、chroot の外に解決されるパスを組み立てられます。/./ の不適切な処理や、境界を越える xname を参照するデルタ基準転送の偽造により、モジュールのサブツリー外のファイルを読み書きできます。",
+        "affected_ja": "rsync 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-53785",
+      "cves": [
+        "CVE-2026-53785"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042423",
+          "source": "jvn",
+          "title": "Samba Projectのrsyncにおけるリンク解釈に関する脆弱性",
+          "description": "rsync のバージョン 3.5.0 より前のバージョンには、パス・トラバーサルの脆弱性が存在します。この脆弱性により、悪意のある送信者が --relative モードでシンボリックリンクを含む相対パスを巧みに作成することで、意図した宛先ディレクトリツリーの外部にファイルを書き込むことが可能になります。make_path() 関数は、中間ディレクトリを作成する際に、宛先ツリーの外部を指すシンボリックリンクをたどり、作成されるパスが宛先境界内に留まっているかどうかを検証しないため、受信側のファイルシステム上で任意のファイルを書き込むことができてしまいます。",
+          "severity": "high",
+          "cvss": 7.1,
+          "cves": [
+            "CVE-2026-53785"
+          ],
+          "products": [
+            "Samba Project rsync"
+          ],
+          "published": "2026-11-09T10:33:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042423.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "rsync --relative モードのシンボリックリンクによるパストラバーサル",
+        "summary_ja": "rsync の make_path() が、中間ディレクトリの作成時に宛先ツリーの外を指すシンボリックリンクをたどり、パスが宛先の境界内にあるか検証しません。悪意のある送信者が --relative モードで細工した相対パスを送ると、受信側のファイルシステムの任意の場所にファイルを書き込めます。",
+        "affected_ja": "rsync 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-112539",
+      "cves": [
+        "CVE-2026-112539"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042462",
+          "source": "jvn",
+          "title": "アップルのmacOSにおける重要なリソースに対する不適切なパーミッションの割り当てに関する脆弱性",
+          "description": "追加の制限により権限の問題が対処されました。この問題は macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2 で修正されています。悪意のあるアプリが保護されたファイルを読み取ったり書き込んだりする可能性があります。",
+          "severity": "high",
+          "cvss": 7.1,
+          "cves": [
+            "CVE-2026-112539"
+          ],
+          "products": [
+            "アップル macOS"
+          ],
+          "published": "2026-11-09T10:36:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042462.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apple macOS の権限不備による保護ファイルの読み書き",
+        "summary_ja": "macOS に権限の問題があり、悪意のあるアプリが保護されたファイルを読み書きできる可能性があります。追加の制限を設けて修正されました。",
+        "affected_ja": "Apple macOS（Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-85827",
+      "cves": [
+        "CVE-2026-85827"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-042410",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+          "description": "WebDAVのヒープベースのバッファオーバーフローにより、認可された攻撃者がローカルで特権を昇格させることが可能となります。",
+          "severity": "high",
+          "cvss": 7.0,
+          "cves": [
+            "CVE-2026-85827"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2012",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-09T10:33:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042410.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows WebDAV のヒープバッファオーバーフロー",
+        "summary_ja": "WebDAV にヒープベースのバッファオーバーフローがあり、認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.0 で、攻略の難易度は高めです。",
+        "affected_ja": "Microsoft Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2012、2016、2019、2022、2025",
+        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [],
+  "overflow_entries": [],
+  "errors": [],
+  "rebuilt": true,
+  "items": [
+    {
+      "id": "CVE-2026-102895",
+      "source": "kev",
+      "title": "GPUStack Improper Authentication Vulnerability",
+      "description": "GPUStack contains an improper authentication vulnerability which could allow unauthenticated administrative access, including user and model changes, persistent administrator API-key creation, disclosure of worker and cloud-provider secrets, and code execution through POST /v2/inference-backends/from-yaml.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-102895"
+      ],
+      "products": [
+        "GPUStack GPUStack"
+      ],
+      "published": "2026-11-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102895",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-11-12",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-287",
+          "CWE-290",
+          "CWE-346"
+        ]
+      },
+      "summary": {
+        "title_ja": "GPUStack の不適切な認証（管理者権限の奪取）",
+        "summary_ja": "GPUStack に不適切な認証の問題があり、認証なしで管理者として操作できます。攻撃者はユーザーやモデルの変更、永続的な管理者 API キーの作成、ワーカーやクラウド事業者の秘密情報の取得ができ、POST /v2/inference-backends/from-yaml 経由でコードも実行できます。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "GPUStack（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や更新を適用してください。CISA の対応期限は 2026-11-12 です。外部に公開している環境では、管理者 API キーや各種シークレットの漏えいも確認してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-102895"
+    },
+    {
+      "id": "CVE-2026-123158",
+      "source": "kev",
+      "title": "OpenBSD OpenSSH Unexpected Status Code or Return Value Vulnerability",
+      "description": "OpenBSD OpenSSH on Linux contains an unexpected status code or return value vulnerability that could allow for authentication bypass.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-123158"
+      ],
+      "products": [
+        "OpenBSD OpenSSH"
+      ],
+      "published": "2026-11-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123158",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-11-12",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-394"
+        ]
+      },
+      "summary": {
+        "title_ja": "OpenSSH の戻り値の不適切な扱いによる認証回避",
+        "summary_ja": "Linux 上の OpenBSD OpenSSH に、予期しないステータスコードや戻り値の扱いに関する問題があり、認証を回避される可能性があります。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "Linux 上の OpenBSD OpenSSH（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や修正版の適用を行ってください。CISA の対応期限は 2026-11-12 です。外部に公開している SSH サーバーを優先して確認してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-123158"
+    },
+    {
+      "id": "CVE-2026-116779",
+      "source": "kev",
+      "title": "SignalWire FreeSwitch Code Injection Vulnerability",
+      "description": "SignalWire FreeSwitch contains a code injection vulnerability that permits configuration and credential disclosure, arbitrary call control, and command execution.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-116779"
+      ],
+      "products": [
+        "SignalWire FreeSwitch"
+      ],
+      "published": "2026-11-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116779",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-11-12",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-77",
+          "CWE-78",
+          "CWE-749"
+        ]
+      },
+      "summary": {
+        "title_ja": "SignalWire FreeSwitch のコードインジェクション",
+        "summary_ja": "SignalWire FreeSwitch にコードインジェクションの脆弱性があり、設定や認証情報の漏えい、通話の不正制御、コマンド実行につながります。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "SignalWire FreeSwitch（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や更新を適用してください。CISA の対応期限は 2026-11-12 です。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-116779"
+    },
+    {
+      "id": "CVE-2026-123218",
+      "source": "kev",
+      "title": "IBM Aspera Faspex Incorrect Authorization Vulnerability",
+      "description": "IBM Aspera Faspex contains an incorrect authorization vulnerability that could allow an authenticated user to craft a specific message to bypass authorization, causing privilege escalations.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-123218"
+      ],
+      "products": [
+        "IBM Aspera Faspex"
+      ],
+      "published": "2026-11-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123218",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-11-12",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-863"
+        ]
+      },
+      "summary": {
+        "title_ja": "IBM Aspera Faspex の不適切な認可（権限昇格）",
+        "summary_ja": "IBM Aspera Faspex に不適切な認可の問題があり、認証済みのユーザーが細工したメッセージを送ることで認可を回避し、権限を昇格できます。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "IBM Aspera Faspex（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策や更新を適用してください。CISA の対応期限は 2026-11-12 です。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-123218"
+    },
+    {
+      "id": "JVNDB-2026-000163",
+      "source": "jvn",
+      "title": "WebSAM WinShareにおける複数の脆弱性",
+      "description": "日本電気株式会社が提供するWebSAM WinShareには、次の複数の脆弱性が存在します。 プログラムフォルダにおけるインストール時の不適切なファイルアクセス権設定（CWE-276）- CVE-2026-113362 危険なメソッドや機能の意図しない公開（CWE-749）- CVE-2026-113363 ヒープベースのバッファオーバーフロー（CWE-122）- CVE-2026-113364 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：川田 柾浩 氏 富士通株式会社 ルスラン サイフィエフ 氏、デニス ファウストヴ 氏",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-113362",
+        "CVE-2026-113363",
+        "CVE-2026-113364"
+      ],
+      "products": [
+        "日本電気 WebSAM WinShare"
+      ],
+      "published": "2026-11-09T14:24:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000163.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": true
+      },
+      "summary": {
+        "title_ja": "NEC WebSAM WinShare の複数の脆弱性",
+        "summary_ja": "WebSAM WinShare に、インストール時のプログラムフォルダの不適切なファイルアクセス権限（CVE-2026-113362）、危険なメソッドや機能の意図しない公開（CVE-2026-113363）、ヒープベースのバッファオーバーフロー（CVE-2026-113364）があります。CVSS は 9.8 で、認証なしにネットワーク経由で悪用でき、機密性・完全性・可用性に高い影響があります。JPCERT/CC が開発者と調整して公開した情報で、国内の利用者に関係があります。",
+        "affected_ja": "日本電気 WebSAM WinShare（影響を受けるバージョンは不明）",
+        "action_ja": "NEC が公開している情報を確認し、対策版へ更新してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-113362"
+    },
+    {
+      "id": "JVNDB-2026-000169",
+      "source": "jvn",
+      "title": "SS1／SS1クラウドおよびそのODM製品rocoeyesにおける複数の脆弱性",
+      "description": "株式会社ディー・オー・エスが提供するIT資産管理ツールSS1／SS1クラウドおよび株式会社ロココが提供するrocoeyesには、次の複数の脆弱性が存在します。 重要な情報のセキュアでない格納（CWE-922）- CVE-2026-109582 パストラバーサル（CWE-22）- CVE-2026-113437 CVE-2026-109582 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：GMOサイバーセキュリティ byイエラエ株式会社 村島 正浩 氏 CVE-2026-113437 この脆弱性情報は、下記の方がJPCERT/CCに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：Christoph Senn 氏",
+      "severity": "medium",
+      "cvss": 5.3,
+      "cves": [
+        "CVE-2026-109582",
+        "CVE-2026-113437"
+      ],
+      "products": [
+        "株式会社ディー・オー・エス SS1",
+        "株式会社ディー・オー・エス SS1クラウド",
+        "株式会社ロココ rocoeyes"
+      ],
+      "published": "2026-11-09T15:12:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000169.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "jpcert": true
+      },
+      "summary": {
+        "title_ja": "SS1／SS1クラウド・rocoeyes の複数の脆弱性",
+        "summary_ja": "IT 資産管理ツール SS1／SS1クラウドとその ODM 製品 rocoeyes に、重要な情報のセキュアでない格納（CVE-2026-109582）とパストラバーサル（CVE-2026-113437）があります。CVSS は 5.3 で、完全性への影響は限定的です。JPCERT/CC が開発者と調整して公開した情報で、これらの製品を使う国内の組織が対象です。",
+        "affected_ja": "株式会社ディー・オー・エス SS1、SS1クラウド、株式会社ロココ rocoeyes（影響を受けるバージョンは不明）",
+        "action_ja": "各開発者が公開している情報を確認し、対策版へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "_entry": "CVE-2026-109582"
+    },
+    {
+      "id": "JVNDB-2026-000168",
+      "source": "jvn",
+      "title": "Effekseerにおける入力データ検証不備の脆弱性",
+      "description": "Effekseerには、パーティクルエフェクトを編集するためのツールとエフェクトを再生するランタイムが含まれています。Effekseerランタイムは、ゲームクライアントや3DCGビューアなどに組み込んで使われることが想定されています。 Effekseerの入力データ（「エフェクトファイル」）検証処理には不備があります。 エフェクトファイルの取り扱い不備（CWE-237）- CVE-2026-120386 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：姉歯幸村 氏",
+      "severity": "medium",
+      "cvss": 4.3,
+      "cves": [
+        "CVE-2026-120386"
+      ],
+      "products": [
+        "Effekseer Effekseer"
+      ],
+      "published": "2026-11-09T12:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000168.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L",
+        "jpcert": true
+      },
+      "summary": {
+        "title_ja": "Effekseer の入力データ検証不備",
+        "summary_ja": "Effekseer のエフェクトファイルの検証処理に不備があります（CWE-237）。CVSS は 4.3 で、細工したファイルを開く利用者の操作が必要で、影響は可用性の低下に限られます。ゲームクライアントや 3DCG ビューアに組み込まれたランタイムも対象になり得ます。JPCERT/CC が調整して公開した情報です。",
+        "affected_ja": "Effekseer（影響を受けるバージョンは不明）",
+        "action_ja": "開発者が公開している情報を確認し、対策版へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "_entry": "CVE-2026-120386"
+    },
+    {
+      "id": "JVNDB-2026-042455",
+      "source": "jvn",
+      "title": "アップルのmacOSにおける境界外書き込みに関する脆弱性",
+      "description": "境界外書き込みの問題は、改良された境界チェックによって対処されました。この問題は、macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2で修正されています。ネットワークファイルサーバーの制御権を持つ攻撃者は、予期しないシステムの終了を引き起こす可能性があります。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-112552"
+      ],
+      "products": [
+        "アップル macOS"
+      ],
+      "published": "2026-11-09T10:35:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042455.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Apple macOS の境界外書き込み（CVSS 9.8）",
+        "summary_ja": "macOS に境界外書き込みの問題があります。ネットワークファイルサーバーを制御している攻撃者が、予期しないシステム終了を引き起こせます。CVSS は 9.8（認証不要、ネットワーク経由）ですが、記載されている影響はシステム終了です。",
+        "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-112552"
+    },
+    {
+      "id": "JVNDB-2026-042406",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるパスの等価性の不適切な解決に関する脆弱性",
+      "description": "WebDAVにおけるパスの同等性の不適切な解決により、認可された攻撃者がネットワーク経由でコードを実行できる可能性があります。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-88136"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1607",
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2012",
+        "マイクロソフト Microsoft Windows Server 2016",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-11-09T10:32:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042406.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Windows WebDAV のパス解決不備によるコード実行",
+        "summary_ja": "WebDAV でパスの等価性の解決が不適切なため、認可された攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Microsoft Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2012、2016、2019、2022、2025",
+        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-88136"
+    },
+    {
+      "id": "JVNDB-2026-042448",
+      "source": "jvn",
+      "title": "GoogleのGoogle Chromeにおけるフィルタリングの回避に関する脆弱性",
+      "description": "Google Chrome の DevTools におけるユーザーエージェントの混乱により、157.0.8103.38 より前のバージョンでは、ソーシャルエンジニアリングを利用したリモート攻撃者が、作成された HTML ページを介して同一オリジンポリシーを回避することが可能でした。（Chromium のセキュリティ重大度は中程度です）",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-121171"
+      ],
+      "products": [
+        "Google Google Chrome"
+      ],
+      "published": "2026-11-09T10:35:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042448.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Google Chrome DevTools の同一オリジンポリシー回避",
+        "summary_ja": "Chrome の DevTools でユーザーエージェントの混乱が起き、ソーシャルエンジニアリングを使うリモートの攻撃者が、細工した HTML ページで同一オリジンポリシーを回避できます。Chromium 側の重大度は「中」で、JVN の CVSS は 8.8 です。",
+        "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
+        "action_ja": "Chrome を 157.0.8103.38 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-121171"
+    },
+    {
+      "id": "JVNDB-2026-042449",
+      "source": "jvn",
+      "title": "GoogleのGoogle Chromeにおける動的に操作されるコードリソースの不適切な制御に関する脆弱性",
+      "description": "Google Chrome 157.0.8103.38以前のWebCodecsにおける不適切なリソース制御によって、リモートの攻撃者が細工されたHTMLページを用いてウェブオリジンポリシーを回避できる可能性がありました。（Chromiumセキュリティ重大度：中）",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-121170"
+      ],
+      "products": [
+        "Google Google Chrome"
+      ],
+      "published": "2026-11-09T10:35:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042449.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Google Chrome WebCodecs のリソース制御不備",
+        "summary_ja": "Chrome の WebCodecs でリソースの制御が不適切なため、リモートの攻撃者が細工した HTML ページでウェブオリジンポリシーを回避できる可能性があります。Chromium 側の重大度は「中」で、JVN の CVSS は 8.8 です。",
+        "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
+        "action_ja": "Chrome を最新版に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-121170"
+    },
+    {
+      "id": "JVNDB-2026-042426",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおけるフィルタリングの回避に関する脆弱性",
+      "description": "onActivityResultの複数箇所で混乱した代理者問題により保護されたプロファイルから連絡先が漏洩する可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限昇格が発生する可能性があります。エクスプロイトを行う際にユーザーの操作は必要ありません。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2026-49931"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-11-09T10:34:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042426.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Android onActivityResult の混乱した代理による情報漏えい",
+        "summary_ja": "Android の onActivityResult の複数箇所で混乱した代理（confused deputy）の問題があり、保護されたプロファイルから連絡先が漏えいする可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-49931"
+    },
+    {
+      "id": "JVNDB-2026-042428",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおけるユーザインターフェースにおける重要情報の誤った表示に関する脆弱性",
+      "description": "AccountManagerService.java の onResult 内で、コードの論理エラーにより信頼できない、または誤解を招く可能性のあるUIの問題が発生しています。これにより、追加の実行権限を必要とせずにローカルで特権が昇格する可能性があります。攻撃を行うためにユーザーの操作は不要です。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2026-49923"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-11-09T10:34:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042428.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Android AccountManagerService の UI 表示の論理エラー",
+        "summary_ja": "Android の AccountManagerService.java の onResult で論理エラーがあり、信頼できない、または誤解を招く UI が表示される可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-49923"
+    },
+    {
+      "id": "JVNDB-2026-042429",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおけるフィルタリングの回避に関する脆弱性",
+      "description": "ConnectionServiceWrapper.javaのqueryRemoteConnectionServicesにおいて、混乱した代理（confused deputy）による権限バイパスの可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限昇格が発生する可能性があります。この問題を悪用するためにユーザーの操作は必要ありません。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2026-49922"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-11-09T10:34:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042429.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Android ConnectionServiceWrapper の権限バイパス",
+        "summary_ja": "Android の ConnectionServiceWrapper.java の queryRemoteConnectionServices で混乱した代理の問題があり、権限チェックを回避される可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-49922"
+    },
+    {
+      "id": "JVNDB-2026-042431",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおける保護メカニズムの不具合に関する脆弱性",
+      "description": "SaveUi.javaの複数の関数において、コードの論理エラーによりパッケージインストール要件を回避することが可能です。これにより、追加の実行権限を必要とせずにローカル権限昇格が発生する可能性があります。悪用する際にユーザーの操作は不要です。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2026-45514"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-11-09T10:34:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042431.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Android SaveUi のパッケージインストール要件の回避",
+        "summary_ja": "Android の SaveUi.java の複数の関数で論理エラーがあり、パッケージインストールの要件を回避できます。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-45514"
+    },
+    {
+      "id": "JVNDB-2026-042435",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおける入力確認に関する脆弱性",
+      "description": "SettingsApplication.javaのonCreateにおいて、不適切な入力検証によりクロスプロファイル同意ダイアログのラベルインジェクションが発生する可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限昇格が発生する恐れがあります。利用者の操作は悪用に必要ありません。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2026-28665"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-11-09T10:34:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042435.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Android SettingsApplication のラベルインジェクション",
+        "summary_ja": "Android の SettingsApplication.java の onCreate で入力検証が不適切なため、クロスプロファイル同意ダイアログにラベルを注入される可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-28665"
+    },
+    {
+      "id": "JVNDB-2026-042440",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおける入力確認に関する脆弱性",
+      "description": "UriGrantsManagerService.java の writeGrantedUriPermissions において、不適切な入力検証が原因で権限回避が可能です。これにより、追加の実行権限を必要とせずにローカル環境で権限昇格が発生する可能性があります。攻撃を実行するためにユーザーの操作は必要ありません。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2026-28597"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-11-09T10:34:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042440.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Android UriGrantsManagerService の入力検証不備",
+        "summary_ja": "Android の UriGrantsManagerService.java の writeGrantedUriPermissions で入力検証が不適切なため、権限チェックを回避できます。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-28597"
+    },
+    {
+      "id": "JVNDB-2026-042441",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおけるアクセス制御に関する脆弱性",
+      "description": "ExternalStorageProvider.javaのshouldBlockDirectoryFromTreeにおいて、コードの論理エラーにより保護されたデータにアクセスできる可能性があります。これにより、追加の実行権限を必要とせずにローカル環境で権限昇格が発生する可能性があります。悪用するためにユーザーの操作は不要です。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2026-28588"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-11-09T10:35:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042441.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Android ExternalStorageProvider のアクセス制御不備",
+        "summary_ja": "Android の ExternalStorageProvider.java の shouldBlockDirectoryFromTree で論理エラーがあり、保護されたデータにアクセスできる可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-28588"
+    },
+    {
+      "id": "JVNDB-2026-042469",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおけるアクセス制御に関する脆弱性",
+      "description": "複数の箇所で、Androidユーザー間の分離が不十分なため、プライマリユーザーが他のフルユーザーのセキュアNFCを無効化できる可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限を昇格させることが起こります。エクスプロイトにはユーザーの操作が不要です。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2026-0053"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-11-09T10:36:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042469.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Android のユーザー分離不備によるセキュア NFC の無効化",
+        "summary_ja": "Android のユーザー間の分離が不十分なため、プライマリユーザーが他のフルユーザーのセキュア NFC を無効化できる可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-0053"
+    },
+    {
+      "id": "JVNDB-2026-042470",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおけるユーザインターフェースにおける重要情報の誤った表示に関する脆弱性",
+      "description": "複数の場所でタップジャッキングやオーバーレイ攻撃によりユーザーを騙して権限を許可させる可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限が昇格する可能性があります。この攻撃を悪用するにはユーザーの操作が必要です。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2025-26433"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-11-09T10:36:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042470.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Android のタップジャッキングによる権限の不正許可",
+        "summary_ja": "Android の複数箇所で、タップジャッキングやオーバーレイ攻撃によりユーザーをだまして権限を許可させられる可能性があります。追加の実行権限を必要とせずローカルで権限昇格が起こり得ますが、悪用にはユーザーの操作が必要です。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2025-26433"
+    },
+    {
+      "id": "JVNDB-2026-042471",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおけるユーザインターフェースにおける重要情報の誤った表示に関する脆弱性",
+      "description": "複数の場所で、タップジャッキングやオーバーレイ攻撃によりユーザーを騙してAutofillの内容を漏洩させる可能性があります。これにより、追加の実行権限を必要とせずにローカルでの権限昇格が発生する可能性があります。攻撃を実行するためにユーザーの操作は不要です。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2025-22436"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-11-09T10:36:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042471.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Android のオーバーレイ攻撃による Autofill 内容の漏えい",
+        "summary_ja": "Android の複数箇所で、タップジャッキングやオーバーレイ攻撃によりユーザーをだまして Autofill の内容を漏えいさせられる可能性があります。ユーザー操作なしに、追加の実行権限を必要とせずローカルで権限昇格が起こり得ます。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2025-22436"
+    },
+    {
+      "id": "JVNDB-2026-042413",
+      "source": "jvn",
+      "title": "Samba Projectのrsyncにおける境界外書き込みに関する脆弱性",
+      "description": "rsync 3.0.0から3.5.0未満のバージョンには、HLINK_BUMP処理がハードリンク保存オプションが無効な状態でFLAG_HLINKEDフラグが設定されたファイルエントリに対してトリガーされることにより、攻撃者がメモリを破損させることを可能にする境界外書き込みの脆弱性が含まれています。攻撃者は、file_structレイアウト内のF_SUMフィールドが欠如していることを悪用し、割り当てられた構造体の範囲を超えたメモリにアクセスして隣接するヒープまたはスタックのデータを破損させます。",
+      "severity": "high",
+      "cvss": 8.2,
+      "cves": [
+        "CVE-2026-70458"
+      ],
+      "products": [
+        "Samba Project rsync"
+      ],
+      "published": "2026-11-09T10:33:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042413.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "rsync の境界外書き込み（HLINK_BUMP 処理）",
+        "summary_ja": "rsync で、ハードリンク保存オプションが無効なときに FLAG_HLINKED フラグ付きのファイルエントリを処理すると、HLINK_BUMP 処理が file_struct の F_SUM フィールドの欠如を悪用してメモリ範囲外にアクセスし、ヒープまたはスタックのデータを破損させます。",
+        "affected_ja": "rsync 3.0.0 以上 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-70458"
+    },
+    {
+      "id": "JVNDB-2026-042414",
+      "source": "jvn",
+      "title": "Samba Projectのrsyncにおける境界外書き込みに関する脆弱性",
+      "description": "rsync 3.0.1から3.5.0未満のバージョンには、read_args()関数に境界外書き込みの脆弱性が含まれており、悪意のある送信者が細工された引数リストを送信することで隣接するヒープメモリを破損させることが可能です。引数の数がargvの割り当てをちょうど満たす場合、末尾のNULL終端文字が割り当て境界の1スロット先に書き込まれるため、隣接するヒープメモリが破損してしまいます。",
+      "severity": "high",
+      "cvss": 8.2,
+      "cves": [
+        "CVE-2026-70456"
+      ],
+      "products": [
+        "Samba Project rsync"
+      ],
+      "published": "2026-11-09T10:33:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042414.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "rsync read_args() の境界外書き込み",
+        "summary_ja": "rsync の read_args() 関数に境界外書き込みがあります。悪意のある送信者が引数の数を argv の割り当てちょうどにした細工済みリストを送ると、末尾の NULL 終端が割り当て範囲の1スロット先に書き込まれ、隣接するヒープメモリが破損します。",
+        "affected_ja": "rsync 3.0.1 以上 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-70456"
+    },
+    {
+      "id": "JVNDB-2026-042412",
+      "source": "jvn",
+      "title": "Samba Projectのrsyncにおける複数の脆弱性",
+      "description": "rsync 2.3.3から3.5.0未満のバージョンには、パス・トラバーサルの脆弱性が存在します。この脆弱性により、悪意のある送信者がモジュール・ルート内のシンボリックリンクを悪用し、--partial-dirまたは--backup-dirオプションを使用する際にモジュール・ルートから脱出することが可能になります。モジュール・ルート配下にシンボリックリンクを設置できる書き込み権限を持つ攻撃者、または既存の信頼されたシンボリックリンクを悪用できる攻撃者は、ファイルの書き込み先を本来のモジュール・ルート外の場所に誘導でき、モジュール・ルート親相対で任意のファイルを書き込むことができます。",
+      "severity": "high",
+      "cvss": 8.1,
+      "cves": [
+        "CVE-2026-70460"
+      ],
+      "products": [
+        "Samba Project rsync"
+      ],
+      "published": "2026-11-09T10:33:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042412.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "rsync のシンボリックリンクによるパストラバーサル",
+        "summary_ja": "rsync で、--partial-dir または --backup-dir を使うときに、モジュールルート内のシンボリックリンクを悪用してモジュールルートの外へ出られます。シンボリックリンクを置ける書き込み権限を持つ攻撃者や、既存の信頼されたシンボリックリンクを悪用できる攻撃者が、モジュールルートの親を基準に任意のファイルを書き込めます。",
+        "affected_ja": "rsync 2.3.3 以上 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-70460"
+    },
+    {
+      "id": "JVNDB-2026-042421",
+      "source": "jvn",
+      "title": "Samba Projectのrsyncにおける複数の脆弱性",
+      "description": "rsyncのバージョン3.5.0未満には複数のコマンドおよび引数のインジェクション脆弱性が存在します。攻撃者はRSYNC_CONNECT_PROG環境変数、デーモンフック、rsync-sslラッパー、リモートシェルコマンドにおける改行インジェクションなど複数のコードパスを介して悪意ある入力を供給し、任意のコマンドを実行できます。さらに、攻撃者はホスト名やホストスペックなどの未サニタイズのユーザー入力値にシェルのメタ文字や改行文字を注入し、rsyncプロセスまたは呼び出しユーザーの権限で任意のコマンドを実行することが可能です。",
+      "severity": "high",
+      "cvss": 8.1,
+      "cves": [
+        "CVE-2026-53790"
+      ],
+      "products": [
+        "Samba Project rsync"
+      ],
+      "published": "2026-11-09T10:33:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042421.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "rsync のコマンド・引数インジェクション",
+        "summary_ja": "rsync に複数のコマンド・引数インジェクションがあります。RSYNC_CONNECT_PROG 環境変数、デーモンフック、rsync-ssl ラッパー、リモートシェルコマンドの改行インジェクションなどの経路から、攻撃者が rsync プロセスまたは呼び出しユーザーの権限で任意のコマンドを実行できます。",
+        "affected_ja": "rsync 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-53790"
+    },
+    {
+      "id": "JVNDB-2026-042424",
+      "source": "jvn",
+      "title": "Samba Projectのrsyncにおける複数の脆弱性",
+      "description": "rsync 3.5.0より前のバージョンには、rrsync制限付きシェルラッパーにおいて、時間のチェックから使用までの（TOCTOU）競合状態による脆弱性があります。この脆弱性により、認証されたクライアントは検証後かつ転送処理前にパスコンポーネントの代わりにシンボリックリンクを置換することで、強制されたディレクトリ制限を回避できます。攻撃者はさらに、rrsyncを通じて--copy-unsafe-links、-D、--log-fileなどの制限されていないフラグを悪用し、許可されたディレクトリサブツリーの外側のファイルを読み書きできる可能性があります。",
+      "severity": "high",
+      "cvss": 8.1,
+      "cves": [
+        "CVE-2026-53783"
+      ],
+      "products": [
+        "Samba Project rsync"
+      ],
+      "published": "2026-11-09T10:34:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042424.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "rsync rrsync の TOCTOU によるディレクトリ制限の回避",
+        "summary_ja": "rsync の rrsync 制限付きシェルラッパーに TOCTOU 競合状態があります。認証されたクライアントが、検証後・転送前にパス要素をシンボリックリンクに置き換えてディレクトリ制限を回避できます。--copy-unsafe-links、-D、--log-file などの制限されていないフラグも悪用すると、許可されたサブツリーの外のファイルを読み書きできる可能性があります。",
+        "affected_ja": "rsync 3.5.0 未満（rrsync を使う環境）",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-53783"
+    },
+    {
+      "id": "JVNDB-2026-042407",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における認証の欠如に関する脆弱性",
+      "description": "WebDAVにおける不適切なアクセス制御により、認証済みの攻撃者がローカル環境で権限を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-88135"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1607",
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2012",
+        "マイクロソフト Microsoft Windows Server 2016",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-11-09T10:33:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042407.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Windows WebDAV のアクセス制御不備（権限昇格）",
+        "summary_ja": "WebDAV の認証の欠如により、認証済みの攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
+        "affected_ja": "Microsoft Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2012、2016、2019、2022、2025",
+        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-88135"
+    },
+    {
+      "id": "JVNDB-2026-042408",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における信頼できないポインタデリファレンスに関する脆弱性",
+      "description": "WebDAVにおける信頼されていないポインタ参照の脆弱性により、認証済みの攻撃者がローカルで特権を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-88126"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1607",
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2012",
+        "マイクロソフト Microsoft Windows Server 2016",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-11-09T10:33:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042408.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Windows WebDAV の信頼できないポインタ参照",
+        "summary_ja": "WebDAV に信頼できないポインタ参照の脆弱性があり、認証済みの攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
+        "affected_ja": "Microsoft Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2012、2016、2019、2022、2025",
+        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-88126"
+    },
+    {
+      "id": "JVNDB-2026-042425",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおける入力確認に関する脆弱性",
+      "description": "MmiUtils.javaの複数の関数において、不適切な入力検証によりUSSD/MMIコードを実行される可能性があります。これにより、追加の実行権限を必要とせずにローカル環境で権限昇格が発生するおそれがあります。ただし、悪用にはユーザーの操作が必要です。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-49934"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-11-09T10:34:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042425.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Android MmiUtils の入力検証不備（USSD/MMI 実行）",
+        "summary_ja": "Android の MmiUtils.java の複数の関数で入力検証が不適切なため、USSD／MMI コードを実行される可能性があります。追加の実行権限を必要とせずローカルで権限昇格が起こり得ますが、悪用にはユーザーの操作が必要です。",
+        "affected_ja": "Google Android（影響を受けるバージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-49934"
+    },
+    {
+      "id": "JVNDB-2026-042454",
+      "source": "jvn",
+      "title": "アップルのmacOSにおける境界外書き込みに関する脆弱性",
+      "description": "改善された境界チェックにより、境界外書き込みの問題が対処されました。この問題は macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2 で修正されています。悪意のある細工が施されたファイルを処理すると、アプリが予期せず終了する可能性があります。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-112553"
+      ],
+      "products": [
+        "アップル macOS"
+      ],
+      "published": "2026-11-09T10:35:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042454.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Apple macOS の境界外書き込み（ファイル処理）",
+        "summary_ja": "macOS に境界外書き込みの問題があります。悪意を持って細工されたファイルを処理すると、アプリが予期せず終了する可能性があります。",
+        "affected_ja": "Apple macOS（Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-112553"
+    },
+    {
+      "id": "JVNDB-2026-042458",
+      "source": "jvn",
+      "title": "アップルのmacOSにおける競合状態に関する脆弱性",
+      "description": "競合状態は追加の検証によって対処されました。この問題は macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2 で修正されています。悪意のあるアプリがサンドボックスから脱出する可能性があります。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-112543"
+      ],
+      "products": [
+        "アップル macOS"
+      ],
+      "published": "2026-11-09T10:36:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042458.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Apple macOS の競合状態によるサンドボックス脱出",
+        "summary_ja": "macOS に競合状態の問題があり、悪意のあるアプリがサンドボックスから脱出できる可能性があります。",
+        "affected_ja": "Apple macOS（Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-112543"
+    },
+    {
+      "id": "JVNDB-2026-042460",
+      "source": "jvn",
+      "title": "アップルのmacOSにおける保護メカニズムの不具合に関する脆弱性",
+      "description": "ディレクトリパスの処理における解析問題は、改良されたパス検証によって対処されました。この問題は macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2 で修正されています。この修正により、アプリが root 権限を取得するリスクを防止できます。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-112541"
+      ],
+      "products": [
+        "アップル macOS"
+      ],
+      "published": "2026-11-09T10:36:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042460.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Apple macOS のパス解析不備による root 権限取得",
+        "summary_ja": "macOS のディレクトリパスの処理に解析の問題があり、アプリが root 権限を取得できる可能性があります。パス検証の改善で修正されました。",
+        "affected_ja": "Apple macOS（Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-112541"
+    },
+    {
+      "id": "JVNDB-2026-042464",
+      "source": "jvn",
+      "title": "アップルのmacOSにおける境界外読み取りに関する脆弱性",
+      "description": "境界外書き込みの問題は、境界チェックを改善することで対処されました。この問題は macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2 で修正されています。アプリケーションは予期しないシステム終了を引き起こしたり、カーネルメモリを書き換える可能性があります。",
+      "severity": "high",
+      "cvss": 7.7,
+      "cves": [
+        "CVE-2026-112536"
+      ],
+      "products": [
+        "アップル macOS"
+      ],
+      "published": "2026-11-09T10:36:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042464.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Apple macOS の境界外処理によるカーネルメモリ書き換え",
+        "summary_ja": "macOS に境界チェックの不備があり、アプリが予期しないシステム終了を引き起こしたり、カーネルメモリを書き換えたりできる可能性があります。CVSS は 7.7 です。",
+        "affected_ja": "Apple macOS（Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-112536"
+    },
+    {
+      "id": "JVNDB-2026-042415",
+      "source": "jvn",
+      "title": "Samba Projectのrsyncにおけるアルゴリズムの複雑さに関する脆弱性",
+      "description": "rsync 3.5.0より前のバージョンには、hash_search()関数にアルゴリズムの複雑性に関する脆弱性が存在し、リモートの攻撃者が巧妙に作成されたファイルリストを送信することでサービス拒否を引き起こすことが可能です。送信者はハッシュ検索の最悪ケースでの二次時間動作を悪用し、比較的少数の細工されたエントリで受信側のCPUリソースを枯渇させ、持続的なサービス拒否を引き起こします。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-70453"
+      ],
+      "products": [
+        "Samba Project rsync"
+      ],
+      "published": "2026-11-09T10:33:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042415.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "rsync hash_search() のアルゴリズム複雑性による DoS",
+        "summary_ja": "rsync の hash_search() 関数にアルゴリズムの複雑性の問題があります。リモートの攻撃者が細工したファイルリストを送ると、ハッシュ検索が最悪ケースの二次時間動作になり、少数のエントリで受信側の CPU を使い果たして持続的なサービス拒否を起こせます。",
+        "affected_ja": "rsync 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-70453"
+    },
+    {
+      "id": "JVNDB-2026-042434",
+      "source": "jvn",
+      "title": "IBMのIBM Cloud Pak Systemにおける暗号アルゴリズムの使用に関する脆弱性",
+      "description": "IBM Cloud Pak System 2.3.6.0および2.3.6.1は、予想よりも弱い暗号アルゴリズムを使用しているため、攻撃者が高度に機密性の高い情報を復号できる可能性があります。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-3161"
+      ],
+      "products": [
+        "IBM IBM Cloud Pak System"
+      ],
+      "published": "2026-11-09T10:34:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042434.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "IBM Cloud Pak System の弱い暗号アルゴリズム",
+        "summary_ja": "IBM Cloud Pak System が想定より弱い暗号アルゴリズムを使っており、攻撃者が機密性の高い情報を復号できる可能性があります。CVSS は 7.5 です。",
+        "affected_ja": "IBM Cloud Pak System 2.3.6.0、2.3.6.1",
+        "action_ja": "IBM が公開している情報を確認し、修正版や対策を適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-3161"
+    },
+    {
+      "id": "JVNDB-2026-042445",
+      "source": "jvn",
+      "title": "OpenSSL ProjectのOpenSSLにおける制限またはスロットリング無しのリソースの割り当てに関する脆弱性",
+      "description": "問題の概要：OpenSSLのQUICサーバー（Listener SSLオブジェクト）が不明な宛先接続IDに対する有効なQUIC Initialパケットを処理する際、制限を設けずに新しい受信チャネルを割り当ててキューに入れることがあります。影響の概要：リモートピアが多数のInitialパケットをアプリケーションが接続を受け入れるよりも速くサーバーリスナーに到達させると、チャネルごとの状態を保持するためのメモリ割り当てが無制限に増大し、QUICリスナーが使用不能になり、サービス拒否（DoS）を引き起こす可能性があります。CWE：CWE-770：制限やスロットルなしのリソース割り当て説明：受信QUICパケットを処理する関数はパケットヘッダーのConnection-Idを用いて既存の接続（QUICチャネル）を探します。既存の接続が見つからずパケットタイプがINITIALの場合、この関数はパケットを新規接続として扱います。新しいチャネルオブジェクトを割り当て、それをキューに挿入し、ローカルアプリケーションによるSSL_accept(3ossl)での受け入れを待ちます。アプリケーションがSSL_accept()を十分頻繁に呼び出してこれらの受信接続要求に対応できない場合、これら初期チャネルオブジェクトによるメモリ消費は無制限に増加し続ける可能性があります。この問題はQUICサーバー実装が追加されたOpenSSL 3.5以降に存在します。修正により保留中接続数に制限が導入されました。デフォルトの制限は256の保留中接続（ローカルアプリケーションでの受け入れ待ち）です。アプリケーションはSSL_set_value_uint(3ossl)を呼び出すことでこのデフォルトを変更できます。FIPSへの影響：なし。FIPSモジュールの境界外にQUIC実装があるため、FIPSモジュールには影響がありません。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-14456"
+      ],
+      "products": [
+        "OpenSSL Project OpenSSL"
+      ],
+      "published": "2026-11-09T10:35:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042445.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "OpenSSL QUIC サーバーのリソース無制限割り当てによる DoS",
+        "summary_ja": "OpenSSL の QUIC サーバー（Listener）が、未知の接続 ID を持つ有効な Initial パケットを受けると、制限なしに新しい受信チャネルを割り当ててキューに入れます。リモートの攻撃者が、アプリケーションの受け入れより速く Initial パケットを送り続けると、メモリ消費が増え続け、QUIC リスナーが使えなくなります。FIPS モジュールは影響を受けません。",
+        "affected_ja": "OpenSSL 3.5 以降（QUIC サーバー実装を使う場合）",
+        "action_ja": "修正版に更新してください。修正では保留中の接続数が既定で 256 に制限され、SSL_set_value_uint(3ossl) で変更できます。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-14456"
+    },
+    {
+      "id": "JVNDB-2026-042453",
+      "source": "jvn",
+      "title": "アップルのiPadOS等の複数製品における境界外読み取りに関する脆弱性",
+      "description": "配列の境界外読み取りは、改善された境界チェックによって対処されました。この問題は、iOS 16.7.2およびiPadOS 16.7.2、iOS 17.2およびiPadOS 17.2、macOS Golden Gate 17.2、macOS Sequoia 15.8.2、macOS Tahoe 16.7.2で修正されています。アプリが予期しないシステム終了を引き起こしたり、カーネルメモリを読み取ったりする可能性がありました。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-112554"
+      ],
+      "products": [
+        "アップル iOS",
+        "アップル iPadOS",
+        "アップル macOS"
+      ],
+      "published": "2026-11-09T10:35:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042453.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Apple iOS/iPadOS/macOS の境界外読み取り（カーネルメモリ）",
+        "summary_ja": "iOS、iPadOS、macOS に配列の境界外読み取りの問題があり、アプリが予期しないシステム終了を引き起こしたり、カーネルメモリを読み取ったりできる可能性があります。",
+        "affected_ja": "Apple iOS、iPadOS、macOS（iOS／iPadOS 16.7.2 と 17.2、macOS Golden Gate 17.2、Sequoia 15.8.2、Tahoe 16.7.2 より前のバージョン。数字は JVN の記載どおり）",
+        "action_ja": "該当する iOS／iPadOS／macOS を、修正済みの上記バージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-112554"
+    },
+    {
+      "id": "JVNDB-2026-042457",
+      "source": "jvn",
+      "title": "アップルのiPadOS等の複数製品における境界外読み取りに関する脆弱性",
+      "description": "境界外読み取りは、改善された境界チェックによって対処されました。この問題は、iOS 16.7.2およびiPadOS 16.7.2、iOS 17.2およびiPadOS 17.2、macOS Golden Gate 13.2、macOS Sequoia 15.8.2、macOS Tahoe 16.7.2、tvOS 17.2、visionOS 1.2、watchOS 10.2で修正されています。悪意のある細工が施されたファイルを処理すると、アプリが予期せず終了する可能性があります。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-112546"
+      ],
+      "products": [
+        "アップル iOS",
+        "アップル iPadOS",
+        "アップル macOS",
+        "アップル tvOS",
+        "アップル visionOS",
+        "アップル watchOS"
+      ],
+      "published": "2026-11-09T10:35:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042457.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Apple 製品の境界外読み取り（ファイル処理）",
+        "summary_ja": "iOS、iPadOS、macOS、tvOS、visionOS、watchOS に境界外読み取りの問題があります。悪意を持って細工されたファイルを処理すると、アプリが予期せず終了する可能性があります。",
+        "affected_ja": "Apple iOS、iPadOS、macOS、tvOS、visionOS、watchOS（iOS／iPadOS 16.7.2 と 17.2、macOS Golden Gate 13.2、Sequoia 15.8.2、Tahoe 16.7.2、tvOS 17.2、visionOS 1.2、watchOS 10.2 より前のバージョン。数字は JVN の記載どおり）",
+        "action_ja": "該当する各 OS を、修正済みの上記バージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-112546"
+    },
+    {
+      "id": "JVNDB-2026-042459",
+      "source": "jvn",
+      "title": "アップルのmacOSにおけるアクセス制御に関する脆弱性",
+      "description": "追加の制限により権限の問題が対処されました。この問題は macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2 で修正されています。悪意のあるアプリがネットワークトラフィックを傍受する可能性があります。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-112542"
+      ],
+      "products": [
+        "アップル macOS"
+      ],
+      "published": "2026-11-09T10:36:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042459.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Apple macOS の権限不備によるネットワーク通信の傍受",
+        "summary_ja": "macOS に権限の問題があり、悪意のあるアプリがネットワークトラフィックを傍受できる可能性があります。追加の制限を設けて修正されました。",
+        "affected_ja": "Apple macOS（Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-112542"
+    },
+    {
+      "id": "JVNDB-2026-042416",
+      "source": "jvn",
+      "title": "Samba Projectのrsyncにおける複数の脆弱性",
+      "description": "rsync 3.1.0から3.5.0未満のバージョンにはアクセス制御バイパスの脆弱性があります。この脆弱性により、リモートの攻撃者がホストの拒否ルールを回避できる可能性があります。具体的には、ホスト名ベースのアクセス制御評価中にDNS解決の失敗を誘発してルールを回避します。ホスト名ベースの拒否ルールに対するDNSルックアップが失敗した場合、デーモンは拒否判断を行わずにルールをスキップします。これにより、DNS障害を引き起こせる攻撃者はモジュールレベルのIPアクセス制御を回避し、制限されたモジュールのファイルツリーに不正アクセスが可能になります。",
+      "severity": "high",
+      "cvss": 7.4,
+      "cves": [
+        "CVE-2026-70452"
+      ],
+      "products": [
+        "Samba Project rsync"
+      ],
+      "published": "2026-11-09T10:33:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042416.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "rsync のホスト拒否ルール回避（DNS 解決失敗）",
+        "summary_ja": "rsync のデーモンで、ホスト名ベースの拒否ルールに対する DNS ルックアップが失敗すると、デーモンが拒否判断をせずにルールをスキップします。DNS 障害を引き起こせるリモートの攻撃者が、モジュールレベルの IP アクセス制御を回避し、制限されたモジュールのファイルに不正アクセスできる可能性があります。",
+        "affected_ja": "rsync 3.1.0 以上 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-70452"
+    },
+    {
+      "id": "JVNDB-2026-042419",
+      "source": "jvn",
+      "title": "Samba Projectのrsyncにおけるリンク解釈に関する脆弱性",
+      "description": "rsync 3.5.0より前のバージョンには、パス制限を回避する脆弱性があり、モジュールのルートに /./ 境界マーカーが含まれている場合、リモートクライアントが意図された内部モジュールのルート制限を回避して、chroot境界の外部に解決されるパスを構築することができます。攻撃者は /./ 表記の不適切な処理を悪用するか、/./ 境界を越えるxnameパスを参照するデルタ基準転送を偽造することで、モジュールのサブツリー外のファイルに対して不正な読み取りまたは書き込みアクセスを取得できます。",
+      "severity": "high",
+      "cvss": 7.4,
+      "cves": [
+        "CVE-2026-53793"
+      ],
+      "products": [
+        "Samba Project rsync"
+      ],
+      "published": "2026-11-09T10:33:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042419.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "rsync の /./ 境界マーカー処理によるパス制限回避",
+        "summary_ja": "rsync で、モジュールのルートに /./ 境界マーカーが含まれていると、リモートのクライアントが内部のルート制限を回避し、chroot の外に解決されるパスを組み立てられます。/./ の不適切な処理や、境界を越える xname を参照するデルタ基準転送の偽造により、モジュールのサブツリー外のファイルを読み書きできます。",
+        "affected_ja": "rsync 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-53793"
+    },
+    {
+      "id": "JVNDB-2026-042423",
+      "source": "jvn",
+      "title": "Samba Projectのrsyncにおけるリンク解釈に関する脆弱性",
+      "description": "rsync のバージョン 3.5.0 より前のバージョンには、パス・トラバーサルの脆弱性が存在します。この脆弱性により、悪意のある送信者が --relative モードでシンボリックリンクを含む相対パスを巧みに作成することで、意図した宛先ディレクトリツリーの外部にファイルを書き込むことが可能になります。make_path() 関数は、中間ディレクトリを作成する際に、宛先ツリーの外部を指すシンボリックリンクをたどり、作成されるパスが宛先境界内に留まっているかどうかを検証しないため、受信側のファイルシステム上で任意のファイルを書き込むことができてしまいます。",
+      "severity": "high",
+      "cvss": 7.1,
+      "cves": [
+        "CVE-2026-53785"
+      ],
+      "products": [
+        "Samba Project rsync"
+      ],
+      "published": "2026-11-09T10:33:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042423.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "rsync --relative モードのシンボリックリンクによるパストラバーサル",
+        "summary_ja": "rsync の make_path() が、中間ディレクトリの作成時に宛先ツリーの外を指すシンボリックリンクをたどり、パスが宛先の境界内にあるか検証しません。悪意のある送信者が --relative モードで細工した相対パスを送ると、受信側のファイルシステムの任意の場所にファイルを書き込めます。",
+        "affected_ja": "rsync 3.5.0 未満",
+        "action_ja": "rsync 3.5.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-53785"
+    },
+    {
+      "id": "JVNDB-2026-042462",
+      "source": "jvn",
+      "title": "アップルのmacOSにおける重要なリソースに対する不適切なパーミッションの割り当てに関する脆弱性",
+      "description": "追加の制限により権限の問題が対処されました。この問題は macOS Golden Gate 27.2、macOS Sequoia 15.8.2、macOS Tahoe 26.7.2 で修正されています。悪意のあるアプリが保護されたファイルを読み取ったり書き込んだりする可能性があります。",
+      "severity": "high",
+      "cvss": 7.1,
+      "cves": [
+        "CVE-2026-112539"
+      ],
+      "products": [
+        "アップル macOS"
+      ],
+      "published": "2026-11-09T10:36:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042462.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Apple macOS の権限不備による保護ファイルの読み書き",
+        "summary_ja": "macOS に権限の問題があり、悪意のあるアプリが保護されたファイルを読み書きできる可能性があります。追加の制限を設けて修正されました。",
+        "affected_ja": "Apple macOS（Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン）",
+        "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するバージョンに更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-112539"
+    },
+    {
+      "id": "JVNDB-2026-042410",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+      "description": "WebDAVのヒープベースのバッファオーバーフローにより、認可された攻撃者がローカルで特権を昇格させることが可能となります。",
+      "severity": "high",
+      "cvss": 7.0,
+      "cves": [
+        "CVE-2026-85827"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1607",
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2012",
+        "マイクロソフト Microsoft Windows Server 2016",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-11-09T10:33:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-042410.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
+      },
+      "summary": {
+        "title_ja": "Windows WebDAV のヒープバッファオーバーフロー",
+        "summary_ja": "WebDAV にヒープベースのバッファオーバーフローがあり、認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.0 で、攻略の難易度は高めです。",
+        "affected_ja": "Microsoft Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2012、2016、2019、2022、2025",
+        "action_ja": "Microsoft が提供するセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-85827"
+    }
+  ],
+  "overflow_items": []
+}
