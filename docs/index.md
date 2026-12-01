@@ -48,3 +48,5 @@ CISA KEV・JVN iPedia・GitHub Advisory の新着情報を毎日自動で収集�
 |---|---|---|---|---|
 | [2026年12月](archive/2026-12.html) | 1 | 80 | 18 | 60 |
 | [2026年11月](archive/2026-11.html) | 30 | 1319 | 256 | 1050 |
+
+<script src="assets/js/table-sort.js"></script>

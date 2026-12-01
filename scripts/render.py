@@ -34,6 +34,19 @@ INDEX_RECENT_DAYS = 30  # ホームに表示する日数（それより前は月
 SOURCE_LABEL = {"kev": "CISA KEV", "jvn": "JVN iPedia", "ghsa": "GitHub Advisory"}
 SOURCE_SHORT = {"kev": "KEV", "jvn": "JVN", "ghsa": "GHSA"}
 PRIORITY_BADGE = {"緊急": "🔴 緊急", "高": "🟠 高", "中": "🟡 中", "低": "⚪ 低"}
+SORT_SCRIPT = '<script src="{prefix}assets/js/table-sort.js"></script>'  # 表の見出しで並べ替える
+
+
+def priority_cell(priority: str) -> str:
+    """優先度のセル。並べ替えで 緊急→高→中→低 の順になるよう data-sort を付ける。"""
+    return f'<span data-sort="{E.PRIORITY_ORDER[priority]}">{PRIORITY_BADGE[priority]}</span>'
+
+
+def sort_entries(entries: list[dict]) -> list[dict]:
+    """表示順: 優先度（緊急→低）、同じ優先度の中は KEV 掲載 → JPCERT/CC 調整分 → 深刻度 → CVSS。"""
+    return sorted(entries, key=lambda e: (E.PRIORITY_ORDER[e["summary"]["priority"]], E.entry_rank(e)))
+
+
 FOLLOWUP_KIND = {"kev": "🚨 CISA KEV に追加（悪用を確認）", "jvn": "JVN iPedia に掲載", "ghsa": "GitHub Advisory に掲載"}
 
 
@@ -94,7 +107,8 @@ def source_link(s: dict) -> str:
 # ---------------------------------------------------------------- 日次レポート
 
 def render_report(doc: dict) -> str:
-    d, entries, followups, overflow = doc["date"], doc["entries"], doc["followups"], doc["overflow_entries"]
+    d, followups, overflow = doc["date"], doc["followups"], doc["overflow_entries"]
+    entries = sort_entries(doc["entries"])
     kev_followups = [f for f in followups if f["item"]["source"] == "kev"]
     lines = [
         "---", "layout: default", f'title: "脆弱性情報まとめ {d}"', "---", "",
@@ -128,7 +142,7 @@ def render_report(doc: dict) -> str:
         lines += ["## 一覧", "", "| 優先度 | CVE / ID | 概要 | 情報源 |", "|---|---|---|---|"]
         for e in entries:
             s = e["summary"]
-            lines.append(f'| {PRIORITY_BADGE[s["priority"]]} | [{esc(e["key"])}](#{anchor(e["key"])}) | '
+            lines.append(f'| {priority_cell(s["priority"])} | [{esc(e["key"])}](#{anchor(e["key"])}) | '
                          f'{esc(s["title_ja"])} | {sources_cell(e)} |')
         lines += ["", "## 詳細", ""]
         for e in entries:
@@ -154,6 +168,7 @@ def render_report(doc: dict) -> str:
             # 続報からリンクできるように、行にもアンカーを付ける
             lines.append(f'| {cvss} | <a id="{esc(anchor(e["key"]))}"></a>{esc(e["key"])}（{links}） | {esc(first["title"])} | {sources_cell(e)} |')
         lines.append("")
+    lines.append(SORT_SCRIPT.format(prefix="../"))
     return "\n".join(lines) + "\n"
 
 
@@ -246,12 +261,14 @@ def render_index(days: list[dict], months: dict[str, list[dict]]) -> str:
     for ym, ds in months.items():
         lines.append(f"| [{month_label(ym)}](archive/{ym}.html) | {len(ds)} | {sum(d['total'] for d in ds)} | "
                      f"{sum(d['urgent'] for d in ds)} | {sum(d['high'] for d in ds)} |")
+    lines += ["", SORT_SCRIPT.format(prefix="")]
     return "\n".join(lines) + "\n"
 
 
 def render_month(ym: str, days: list[dict]) -> str:
     lines = front_matter(f"脆弱性情報 {month_label(ym)}") + [
         f"# 脆弱性情報 {month_label(ym)}", "", "[← ホームに戻る](../)", "", *day_table(days, "../"),
+        "", SORT_SCRIPT.format(prefix="../"),
     ]
     return "\n".join(lines) + "\n"
 
@@ -333,7 +350,24 @@ def write_problems(day: str, problems: list[str]) -> None:
             f.write(f"problems={'true' if problems else 'false'}\n")
 
 
+def rerender_all() -> int:
+    """data/*.json から日次レポートとホーム・月別アーカイブを作り直す（要約はし直さない）。"""
+    n = 0
+    for path in sorted(DATA.glob("*.json")):
+        doc = load_json(path)
+        if not doc or doc.get("version") != E.VERSION:
+            continue
+        if doc["entries"] or doc["followups"] or doc["overflow_entries"]:
+            (REPORTS / f'{doc["date"]}.md').write_text(render_report(doc), encoding="utf-8")
+            n += 1
+    render_site()
+    print(f"[info] {n}日分のレポートを作り直しました")
+    return 0
+
+
 def main() -> int:
+    if "--rerender" in sys.argv[1:]:
+        return rerender_all()
     draft = load_json(WORK / "day_draft.json")
     if draft is None:
         print("[error] work/day_draft.json がありません。collect.py と prepare.py を先に実行してください。", file=sys.stderr)
