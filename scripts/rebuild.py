@@ -160,6 +160,7 @@ def main() -> int:
 
     reported = E.reported_index(R.DATA, args.start)
     WORK.mkdir(exist_ok=True)
+    stopped = False
     for day in days:
         path = R.DATA / f"{day}.json"
         existing = R.load_json(path) if args.resume and path.exists() else None
@@ -180,9 +181,19 @@ def main() -> int:
         doc, problems = R.finalize_day(doc, summaries)
         for p in problems:
             print(f"[warn] {day}: {p}", file=sys.stderr)
+        if todo and not args.no_claude and summaries is None:
+            # 利用上限などで要約できなかった。この日は未完了のまま残し、--resume で続きから作り直す
+            doc["rebuilt"] = False
+            path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"[error] {day} の要約に失敗したため中断します。時間をおいて --resume で続きから実行してください。",
+                  file=sys.stderr)
+            stopped = True
+            break
         E.add_to_index(reported, doc)
 
     R.render_site()
+    if stopped:
+        return 2  # 既読は更新しない（続きを作り直したあとに更新する）
 
     # 取得した ID を既読にする（翌朝の定期実行で再び新着として出さないため）
     state_path = ROOT / "state" / "seen.json"

@@ -1,60 +1,954 @@
 {
+  "version": 2,
   "date": "2026-11-30",
-  "overview": "本日は18件を検知しました。KEV(悪用確認済み)に該当するものはありません。特に注意が必要なのは、CVSS 9.8で認証なしにネットワーク経由で悪用できるDrupalコアの2件(認証の欠如、例外的状態のチェック不備)と、Google Agent Development Kitの認証欠如によるリモートコード実行です。Microsoft Windowsでは、メッセージキューイング(二重解放・use-after-free)、Cred SSP、IIS、グラフィックフォントによるネットワーク経由のコード実行のほか、Graphics Kernelなどの権限昇格が複数公開されています。そのほかFFmpegのヒープオーバーフローと、Linux版VeraCryptのroot権限奪取につながる2件があります。\n\n（追加分）本日は JVN iPedia の JPCERT/CC 調整案件 5 件を検知しました。KEV 掲載（悪用確認済み）や Critical に該当するものはなく、最大の CVSS は EspoCRM の XSS（6.1）です。国内で利用される baserCMS、EspoCRM のほか、デジタル庁の「マイナアプリ」「源内Web」、東京消防庁公式アプリなど公的機関のアプリが含まれるため、該当製品の利用者は修正版の適用を確認してください。",
-  "items": [
+  "overview": "CISA KEVに、Rejetto HTTP File Server（HFS）の認証不要で管理者セッションを偽造しコード実行できる脆弱性（CVE-2026-61500）と、TYPO3 CMSの情報漏えい脆弱性（CVE-2026-125160）が追加され、いずれも実際に悪用が確認されています。特にHFSは期限が2026-12-03と近いため、最優先で対応してください。また、Google Agent Development Kit（ADK）に、認証なしでリモートからコード実行が可能なCVSS 9.8の脆弱性（CVE-2026-4810）が公表されました。そのほか、Windowsのネットワーク経由でコード実行できる脆弱性（グラフィックフォント、メッセージキューイング、IIS、Cred SSPなど）や権限昇格の脆弱性が多数公開されています。FFmpegやVeraCryptの脆弱性も含まれます。",
+  "entries": [
     {
-      "id": "JVNDB-2026-045383",
-      "source": "jvn",
-      "title": "Drupalにおける重要な機能に対する認証の欠如に関する脆弱性",
-      "description": "Drupalコアの重要な機能における認証欠如の脆弱性により、不適切に構成されたアクセス制御のセキュリティレベルが悪用される可能性があります。この問題は、Drupalコアのバージョン0.0.0から10.6.22、11.0.0から11.3.22、11.4.0から11.4.13までのバージョンに影響を及ぼします。",
-      "severity": "critical",
-      "cvss": 9.8,
+      "key": "CVE-2026-125160",
       "cves": [
-        "CVE-2026-132165"
+        "CVE-2026-125160"
       ],
-      "products": [
-        "Drupal Drupal"
+      "sources": [
+        {
+          "id": "CVE-2026-125160",
+          "source": "kev",
+          "title": "TYPO3 CMS Information Disclosure Vulnerability",
+          "description": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-125160"
+          ],
+          "products": [
+            "TYPO3 TYPO3 CMS"
+          ],
+          "published": "2026-11-30",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-12-14",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-209"
+            ]
+          }
+        }
       ],
-      "published": "2026-11-30T10:01:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045383.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-      },
       "summary": {
-        "title_ja": "Drupalコアの重要機能における認証の欠如",
-        "summary_ja": "Drupalコアの重要な機能で認証が欠如しており、不適切に構成されたアクセス制御が悪用される可能性があります。CVSSは9.8で、ネットワーク経由で認証なしに悪用できる想定です。",
-        "affected_ja": "Drupalコア 10.6.22まで、11.0.0〜11.3.22、11.4.0〜11.4.13",
-        "action_ja": "Drupalの公式アドバイザリを確認し、修正版のコアへアップデートしてください。具体的な修正バージョンは不明です。",
+        "title_ja": "TYPO3 CMSの情報漏えいの脆弱性（悪用確認済み）",
+        "summary_ja": "TYPO3 CMSのエラーメッセージに機密情報が含まれる問題です。認証不要のリモート攻撃者が、アップロード保存先のパスや、アップロードしたファイルの公開URLを特定できます。環境の設定によっては、クロスサイトスクリプティングにつながる可能性があります。CISA KEVに掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "TYPO3 CMS（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。CISAのKEV対応期限は2026-12-14です。緩和策がない場合は、製品の利用中止を検討してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-61500",
+      "cves": [
+        "CVE-2026-61500"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-61500",
+          "source": "kev",
+          "title": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+          "description": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-61500"
+          ],
+          "products": [
+            "Rejetto HTTP File Server (HFS)"
+          ],
+          "published": "2026-11-30",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-12-03",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-338"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Rejetto HFSの脆弱なPRNGによる管理者権限奪取（悪用確認済み）",
+        "summary_ja": "Rejetto HTTP File Server（HFS）が暗号学的に弱い疑似乱数生成器を使っています。認証不要のリモート攻撃者は、ログイン応答の予測可能な値からセッションCookieの署名鍵を復元できます。管理者のセッションCookieを偽造すれば、server_code設定機能を通じて任意のコードを実行できます。CISA KEVに掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "Rejetto HTTP File Server（HFS）（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。CISAのKEV対応期限は2026-12-03です。緩和策がない場合は、利用中止を検討し、インターネットへの公開有無も確認してください。",
         "priority": "緊急",
         "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-4810",
+      "cves": [
+        "CVE-2026-4810"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045363",
+          "source": "jvn",
+          "title": "GoogleのAgent Development Kitにおける重要な機能に対する認証の欠如に関する脆弱性",
+          "description": "Google Agent Development Kit（ADK）バージョン1.7.0（および2.0.0a1）から1.28.1（および2.0.0a2）までのPython（OSS）、Cloud Run、およびGKE上のADKにおけるコードインジェクションおよび認証欠如の脆弱性により、認証されていないリモートの攻撃者がADKインスタンスをホストするサーバー上で任意のコードを実行できる可能性があります。この脆弱性はバージョン1.28.1および2.0.0a2で修正されています。顧客はアップグレードされたADKを本番環境に再デプロイする必要があります。さらに、ローカルでADK Webを実行している場合も、ローカルインスタンスをアップグレードしなければなりません。",
+          "severity": "critical",
+          "cvss": 9.8,
+          "cves": [
+            "CVE-2026-4810"
+          ],
+          "products": [
+            "Google Agent Development Kit"
+          ],
+          "published": "2026-11-30T10:00:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045363.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Google ADKの認証欠如によるリモートコード実行",
+        "summary_ja": "Google Agent Development Kit（ADK）に、コードインジェクションと重要な機能の認証欠如の脆弱性があります。認証されていないリモートの攻撃者が、ADKインスタンスをホストするサーバー上で任意のコードを実行できる可能性があります。CVSSは9.8（Critical）です。悪用状況は不明です。",
+        "affected_ja": "Google ADK 1.7.0（および2.0.0a1）から1.28.1（および2.0.0a2）未満。Python（OSS）版、Cloud Run上およびGKE上のADKが対象です。",
+        "action_ja": "ADK 1.28.1（2.0系は2.0.0a2）以降へアップグレードし、本番環境へ再デプロイしてください。ローカルでADK Webを実行している場合も、ローカルのインスタンスをアップグレードしてください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-119925",
+      "cves": [
+        "CVE-2026-119925"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045396",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品における境界外読み取りに関する脆弱性",
+          "description": "Windowsテキストサービスフレームワークにおける境界外読み取りの脆弱性により、認証された攻撃者がローカルで権限を昇格させることが可能となります。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-119925"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-30T10:02:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045396.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windowsテキストサービスフレームワークの権限昇格",
+        "summary_ja": "Windowsテキストサービスフレームワークに境界外読み取りの脆弱性があります。認証された攻撃者がローカルで権限を昇格できる可能性があります。CVSSは8.8です。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-119969",
+      "cves": [
+        "CVE-2026-119969"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045385",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+          "description": "グラフィックフォントにおけるヒープベースのバッファオーバーフローにより、権限のない攻撃者がネットワーク経由でコードを実行できるようになります。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-119969"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-30T10:01:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045385.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windowsグラフィックフォントのヒープオーバーフロー",
+        "summary_ja": "Windowsのグラフィックフォントにヒープベースのバッファオーバーフローの脆弱性があります。権限のない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.8で、攻撃にはユーザー操作が必要です。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-119961",
+      "cves": [
+        "CVE-2026-119961"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045392",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における複数の脆弱性",
+          "description": "Windows Internet Information Servicesにおいて、適切な同期が行われていない共有リソースの同時実行（「競合状態」）によって、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。",
+          "severity": "high",
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-119961"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-30T10:01:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045392.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows IISの競合状態によるリモートコード実行",
+        "summary_ja": "Windows Internet Information Servicesで、適切な同期が行われていない共有リソースの同時実行（競合状態）が起こります。認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.1で、攻撃の複雑さは高いとされています。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-119962",
+      "cves": [
+        "CVE-2026-119962"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045391",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における二重解放に関する脆弱性",
+          "description": "Windows Cred SSP プロバイダーのプロトコルにおけるダブルフリーの脆弱性により、認可されていない攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。",
+          "severity": "high",
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-119962"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-30T10:01:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045391.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows Cred SSPの二重解放によるリモートコード実行",
+        "summary_ja": "Windows Cred SSPプロバイダーのプロトコルに二重解放（ダブルフリー）の脆弱性があります。認可されていない攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。CVSSは8.1で、攻撃の複雑さは高いとされています。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-119963",
+      "cves": [
+        "CVE-2026-119963"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045390",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における二重解放に関する脆弱性",
+          "description": "Windowsメッセージキューイングにおける二重解放の脆弱性により、不正な攻撃者がネットワークを介してコードを実行できる可能性があります。",
+          "severity": "high",
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-119963"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-30T10:01:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045390.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windowsメッセージキューイングの二重解放（RCE）",
+        "summary_ja": "Windowsメッセージキューイングに二重解放の脆弱性があります。認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.1で、攻撃の複雑さは高いとされています。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。メッセージキューイングを使っていない場合は、無効化も検討してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-119964",
+      "cves": [
+        "CVE-2026-119964"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045389",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における二重解放に関する脆弱性",
+          "description": "Windows メッセージ キューイングの二重解放により、未承認の攻撃者がネットワーク経由でコードを実行する可能性があります。",
+          "severity": "high",
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-119964"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-30T10:01:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045389.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windowsメッセージキューイングの二重解放（RCE）",
+        "summary_ja": "Windowsメッセージキューイングに二重解放の脆弱性があります。未承認の攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.1で、攻撃の複雑さは高いとされています。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。メッセージキューイングを使っていない場合は、無効化も検討してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-119967",
+      "cves": [
+        "CVE-2026-119967"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045386",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における解放済みメモリの使用に関する脆弱性",
+          "description": "Windows メッセージキューイング キューマネージャにおける use-after-free の脆弱性により、認証されていない攻撃者がネットワーク経由でコードを実行する可能性があります。",
+          "severity": "high",
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-119967"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-30T10:01:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045386.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windowsメッセージキューイングのuse-after-free（RCE）",
+        "summary_ja": "Windowsメッセージキューイングのキューマネージャに、use-after-free（解放済みメモリの使用）の脆弱性があります。認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.1で、攻撃の複雑さは高いとされています。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。メッセージキューイングを使っていない場合は、無効化も検討してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-119929",
+      "cves": [
+        "CVE-2026-119929"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045395",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1607等の複数製品における解放済みメモリの使用に関する脆弱性",
+          "description": "WindowsインストーラーにおけるUse after freeの脆弱性により、認証された攻撃者がローカルで特権を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-119929"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-30T10:02:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045395.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windowsインストーラーのuse-after-freeによる権限昇格",
+        "summary_ja": "Windowsインストーラーにuse-after-free（解放済みメモリの使用）の脆弱性があります。認証された攻撃者がローカルで権限を昇格できる可能性があります。CVSSは7.8です。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-137907",
+      "cves": [
+        "CVE-2026-137907"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045374",
+          "source": "jvn",
+          "title": "FFmpegにおける境界外書き込みに関する脆弱性",
+          "description": "FFmpeg 3.0から8.1.3未満のバージョンには、libavfilter/vf_boxblur.c内にヒープバッファオーバーフローの脆弱性が存在します。この脆弱性は、query_formats()が16ビットを超えるピクセルフォーマットを受け入れる一方で、ぼかしの一時バッファがピクセルあたりわずか2バイトしか保持しないことにより発生します。攻撃者はPFMやOpenEXRイメージなどの細工された32ビットフロートメディアを提供でき、これがboxblurフィルターによって処理されると、一時バッファがオーバーフローし、アプリケーションのクラッシュやコードの実行を引き起こす可能性があります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-137907"
+          ],
+          "products": [
+            "FFmpeg FFmpeg"
+          ],
+          "published": "2026-11-30T10:00:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045374.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "FFmpeg boxblurフィルターのヒープバッファオーバーフロー",
+        "summary_ja": "FFmpegのlibavfilter/vf_boxblur.cに、ヒープバッファオーバーフローの脆弱性があります。query_formats()が16ビットを超えるピクセルフォーマットを受け入れる一方、ぼかしの一時バッファが1ピクセルあたり2バイトしかないことが原因です。攻撃者がPFMやOpenEXRなどの細工された32ビットフロートのメディアを提供し、boxblurフィルターで処理させると、アプリケーションのクラッシュやコード実行が起こる可能性があります。CVSSは7.8で、悪用状況は不明です。",
+        "affected_ja": "FFmpeg 3.0以上8.1.3未満",
+        "action_ja": "FFmpeg 8.1.3以降へアップデートしてください。更新できない間は、信頼できないメディアをboxblurフィルターで処理しないようにしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-95942",
+      "cves": [
+        "CVE-2026-95942"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045366",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft 365 Copilot等の複数製品における境界外読み取りに関する脆弱性",
+          "description": "Windows Graphics Kernelの境界外読み取りにより、認可された攻撃者がローカルで特権を昇格させることが可能となります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-95942"
+          ],
+          "products": [
+            "マイクロソフト Microsoft 365 Copilot",
+            "マイクロソフト Microsoft Office 2021 Long Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 2024 Long-Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 365",
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-30T10:00:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045366.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windowsグラフィックスカーネルの境界外読み取りによる権限昇格",
+        "summary_ja": "Windows Graphics Kernelに境界外読み取りの脆弱性があります。認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSSは7.8です。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025、Microsoft 365 Copilot、Office 2021/2024 LTSC、Office 365",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-95953",
+      "cves": [
+        "CVE-2026-95953"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045365",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft 365 Copilot等の複数製品における境界外読み取りに関する脆弱性",
+          "description": "Windowsグラフィックスカーネルにおける境界外読み取りの脆弱性により、認可された攻撃者がローカルで権限を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-95953"
+          ],
+          "products": [
+            "マイクロソフト Microsoft 365 Copilot",
+            "マイクロソフト Microsoft Office 2021 Long Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 2024 Long-Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 365",
+            "マイクロソフト Microsoft Windows 10 1607",
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2016",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-30T10:00:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045365.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windowsグラフィックスカーネルの境界外読み取りによる権限昇格",
+        "summary_ja": "Windowsグラフィックスカーネルに境界外読み取りの脆弱性があります。認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSSは7.8です。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025、Microsoft 365 Copilot、Office 2021/2024 LTSC、Office 365",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-119960",
+      "cves": [
+        "CVE-2026-119960"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045393",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 11 24h2等の複数製品における初期化されていないリソースの使用に関する脆弱性",
+          "description": "Windows Hyper-V における未初期化リソースの使用により、認可された攻撃者がローカルで特権を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-119960"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-30T10:02:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045393.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows Hyper-Vの未初期化リソースによる権限昇格",
+        "summary_ja": "Windows Hyper-Vで未初期化リソースが使われます。認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSSは7.5で、攻撃の複雑さは高く、高い権限が必要とされています。悪用状況は不明です。",
+        "affected_ja": "Windows 11（24H2、25H2、26H1、26H2）、Windows Server 2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-119966",
+      "cves": [
+        "CVE-2026-119966"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045387",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 11 23h2等の複数製品における整数オーバーフローの脆弱性",
+          "description": "Windowsグラフィックスカーネルにおける整数オーバーフローまたはラップアラウンドにより、認証済みの攻撃者がローカルで権限を昇格させる可能性があります。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-119966"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-11-30T10:01:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045387.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windowsグラフィックスカーネルの整数オーバーフロー",
+        "summary_ja": "Windowsグラフィックスカーネルに整数オーバーフロー（ラップアラウンド）の脆弱性があります。認証済みの攻撃者がローカルで権限を昇格できる可能性があります。CVSSは7.5で、攻撃の複雑さは高く、高い権限が必要とされています。悪用状況は不明です。",
+        "affected_ja": "Windows 11（23H2、24H2、25H2、26H2）、Windows Server 2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-61512",
+      "cves": [
+        "CVE-2026-61512"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045368",
+          "source": "jvn",
+          "title": "IDRIXのVeraCryptにおけるOS コマンドインジェクションの脆弱性",
+          "description": "Linux上のVeraCrypt 1.26.30未満のバージョンには、CoreUnix::CheckFilesystemにコマンドインジェクションの脆弱性が存在します。この脆弱性により、同一UIDアクセス権を持ち、かつ昇格されたCoreServiceセッションがアクティブなローカル攻撃者は、サニタイズされていないVirtualDevice値をシェルコマンド文字列に注入して任意のコマンドを実行できます。攻撃者は/proc/＜pid＞/fd/＜n＞を通じてリクエストパイプを再オープンし、/dev/null; ＜command＞のような細工されたVirtualDevice値を供給することで、root権限で任意のコマンドを実行することが可能です。",
+          "severity": "high",
+          "cvss": 7.0,
+          "cves": [
+            "CVE-2026-61512"
+          ],
+          "products": [
+            "IDRIX VeraCrypt"
+          ],
+          "published": "2026-11-30T10:00:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045368.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "VeraCrypt（Linux）のOSコマンドインジェクション",
+        "summary_ja": "Linux版VeraCryptのCoreUnix::CheckFilesystemにコマンドインジェクションの脆弱性があります。同一UIDの権限を持ち、昇格されたCoreServiceセッションがアクティブなローカル攻撃者が、サニタイズされていないVirtualDevice値をシェルコマンドに注入できます。その結果、root権限で任意のコマンドを実行される可能性があります。CVSSは7.0で、悪用状況は不明です。",
+        "affected_ja": "Linux版VeraCrypt 1.26.30未満",
+        "action_ja": "VeraCrypt 1.26.30以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-61513",
+      "cves": [
+        "CVE-2026-61513"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045367",
+          "source": "jvn",
+          "title": "IDRIXのVeraCryptにおけるファイル名やパス名の外部制御に関する脆弱性",
+          "description": "Linux上のVeraCryptバージョン1.26.31までには、昇格されたCoreServiceにおいて不適切なパス制限の脆弱性が存在します。これは、SetFileOwnerRequestからのパスと所有者UIDをLinuxのCoreUnix::SetFileOwner内でターゲット検証を行わずに直接chown()に渡しているためです。昇格されたCoreServiceセッションがアクティブで、同一UIDのアクセス権を持つ攻撃者は、/proc/＜pid＞/fd/＜n＞を介してリクエストパイプを再度開くことにより、/etc/passwdや/etc/shadowなどの任意のシステムファイルの所有権を奪取し、完全なroot権限を乗っ取ることが可能です。",
+          "severity": "high",
+          "cvss": 7.0,
+          "cves": [
+            "CVE-2026-61513"
+          ],
+          "products": [
+            "IDRIX VeraCrypt"
+          ],
+          "published": "2026-11-30T10:00:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045367.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "VeraCrypt（Linux）のパス検証不備によるroot権限奪取",
+        "summary_ja": "Linux版VeraCryptの昇格されたCoreServiceで、SetFileOwnerRequestのパスと所有者UIDを検証せずchown()に渡しています。同一UIDの権限を持ち、昇格されたCoreServiceセッションがアクティブな攻撃者は、/etc/passwdや/etc/shadowなど任意のシステムファイルの所有権を奪い、完全なroot権限を取得できる可能性があります。CVSSは7.0で、悪用状況は不明です。",
+        "affected_ja": "Linux版VeraCrypt 1.26.31まで",
+        "action_ja": "1.26.31より新しい修正版が公開されていればアップデートしてください。修正版のバージョンは情報源に記載がなく不明です。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [
+    {
+      "item": {
+        "id": "JVNDB-2026-045383",
+        "source": "jvn",
+        "title": "Drupalにおける重要な機能に対する認証の欠如に関する脆弱性",
+        "description": "Drupalコアの重要な機能における認証欠如の脆弱性により、不適切に構成されたアクセス制御のセキュリティレベルが悪用される可能性があります。この問題は、Drupalコアのバージョン0.0.0から10.6.22、11.0.0から11.3.22、11.4.0から11.4.13までのバージョンに影響を及ぼします。",
+        "severity": "critical",
+        "cvss": 9.8,
+        "cves": [
+          "CVE-2026-132165"
+        ],
+        "products": [
+          "Drupal Drupal"
+        ],
+        "published": "2026-11-30T10:01:00+09:00",
+        "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045383.html",
+        "extra": {
+          "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "jpcert": false,
+          "kev": {
+            "cve": "CVE-2026-132165",
+            "date_added": "2026-11-24",
+            "due_date": "2026-11-27",
+            "ransomware": "Unknown"
+          }
+        }
+      },
+      "original": {
+        "date": "2026-11-24",
+        "key": "CVE-2026-132165",
+        "cve": "CVE-2026-132165"
       }
     },
     {
-      "id": "JVNDB-2026-045377",
-      "source": "jvn",
-      "title": "Drupalにおける例外的な状態のチェックに関する脆弱性",
-      "description": "Drupalコアにおける異常または例外的な条件の不適切なチェックの脆弱性により、強制ブラウジングが可能になる問題があります。この問題は、以下のDrupalコアのバージョンに影響します：0.0.0から10.6.23まで、11.0.0から11.3.23まで、11.4.0から11.4.14までです。",
-      "severity": "critical",
-      "cvss": 9.8,
+      "item": {
+        "id": "JVNDB-2026-045377",
+        "source": "jvn",
+        "title": "Drupalにおける例外的な状態のチェックに関する脆弱性",
+        "description": "Drupalコアにおける異常または例外的な条件の不適切なチェックの脆弱性により、強制ブラウジングが可能になる問題があります。この問題は、以下のDrupalコアのバージョンに影響します：0.0.0から10.6.23まで、11.0.0から11.3.23まで、11.4.0から11.4.14までです。",
+        "severity": "critical",
+        "cvss": 9.8,
+        "cves": [
+          "CVE-2026-136716"
+        ],
+        "products": [
+          "Drupal Drupal"
+        ],
+        "published": "2026-11-30T10:01:00+09:00",
+        "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045377.html",
+        "extra": {
+          "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "jpcert": false,
+          "kev": {
+            "cve": "CVE-2026-136716",
+            "date_added": "2026-11-27",
+            "due_date": "2026-11-30",
+            "ransomware": "Unknown"
+          }
+        }
+      },
+      "original": {
+        "date": "2026-11-27",
+        "key": "CVE-2026-136716",
+        "cve": "CVE-2026-136716"
+      }
+    }
+  ],
+  "overflow_entries": [],
+  "errors": [],
+  "rebuilt": true,
+  "items": [
+    {
+      "id": "CVE-2026-125160",
+      "source": "kev",
+      "title": "TYPO3 CMS Information Disclosure Vulnerability",
+      "description": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.",
+      "severity": null,
+      "cvss": null,
       "cves": [
-        "CVE-2026-136716"
+        "CVE-2026-125160"
       ],
       "products": [
-        "Drupal Drupal"
+        "TYPO3 TYPO3 CMS"
       ],
-      "published": "2026-11-30T10:01:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045377.html",
+      "published": "2026-11-30",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-12-14",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-209"
+        ]
       },
       "summary": {
-        "title_ja": "Drupalコアの例外的状態チェック不備(強制ブラウジング)",
-        "summary_ja": "Drupalコアで異常・例外的な条件のチェックが不適切なため、強制ブラウジングが可能になります。CVSSは9.8で、ネットワーク経由で認証なしに悪用できる想定です。",
-        "affected_ja": "Drupalコア 10.6.23まで、11.0.0〜11.3.23、11.4.0〜11.4.14",
-        "action_ja": "Drupalの公式アドバイザリを確認し、修正版のコアへアップデートしてください。具体的な修正バージョンは不明です。",
+        "title_ja": "TYPO3 CMSの情報漏えいの脆弱性（悪用確認済み）",
+        "summary_ja": "TYPO3 CMSのエラーメッセージに機密情報が含まれる問題です。認証不要のリモート攻撃者が、アップロード保存先のパスや、アップロードしたファイルの公開URLを特定できます。環境の設定によっては、クロスサイトスクリプティングにつながる可能性があります。CISA KEVに掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "TYPO3 CMS（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。CISAのKEV対応期限は2026-12-14です。緩和策がない場合は、製品の利用中止を検討してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-125160"
+    },
+    {
+      "id": "CVE-2026-61500",
+      "source": "kev",
+      "title": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+      "description": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-61500"
+      ],
+      "products": [
+        "Rejetto HTTP File Server (HFS)"
+      ],
+      "published": "2026-11-30",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-12-03",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-338"
+        ]
+      },
+      "summary": {
+        "title_ja": "Rejetto HFSの脆弱なPRNGによる管理者権限奪取（悪用確認済み）",
+        "summary_ja": "Rejetto HTTP File Server（HFS）が暗号学的に弱い疑似乱数生成器を使っています。認証不要のリモート攻撃者は、ログイン応答の予測可能な値からセッションCookieの署名鍵を復元できます。管理者のセッションCookieを偽造すれば、server_code設定機能を通じて任意のコードを実行できます。CISA KEVに掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "Rejetto HTTP File Server（HFS）（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。CISAのKEV対応期限は2026-12-03です。緩和策がない場合は、利用中止を検討し、インターネットへの公開有無も確認してください。",
         "priority": "緊急",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-61500"
     },
     {
       "id": "JVNDB-2026-045363",
@@ -72,16 +966,18 @@
       "published": "2026-11-30T10:00:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045363.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
         "title_ja": "Google ADKの認証欠如によるリモートコード実行",
-        "summary_ja": "Google Agent Development Kit(ADK)のコードインジェクションと認証欠如により、認証されていないリモートの攻撃者がADKをホストするサーバー上で任意のコードを実行できる可能性があります。CVSSは9.8です。",
-        "affected_ja": "Python(OSS)版ADK 1.7.0(2.0.0a1)〜1.28.1(2.0.0a2)、およびCloud Run・GKE上のADK",
-        "action_ja": "ADK 1.28.1または2.0.0a2へアップグレードし、本番環境へ再デプロイしてください。ローカルでADK Webを実行している場合もアップグレードが必要です。",
+        "summary_ja": "Google Agent Development Kit（ADK）に、コードインジェクションと重要な機能の認証欠如の脆弱性があります。認証されていないリモートの攻撃者が、ADKインスタンスをホストするサーバー上で任意のコードを実行できる可能性があります。CVSSは9.8（Critical）です。悪用状況は不明です。",
+        "affected_ja": "Google ADK 1.7.0（および2.0.0a1）から1.28.1（および2.0.0a2）未満。Python（OSS）版、Cloud Run上およびGKE上のADKが対象です。",
+        "action_ja": "ADK 1.28.1（2.0系は2.0.0a2）以降へアップグレードし、本番環境へ再デプロイしてください。ローカルでADK Webを実行している場合も、ローカルのインスタンスをアップグレードしてください。",
         "priority": "緊急",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-4810"
     },
     {
       "id": "JVNDB-2026-045396",
@@ -109,16 +1005,18 @@
       "published": "2026-11-30T10:02:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045396.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
-        "title_ja": "Windowsテキストサービスフレームワークの境界外読み取り",
-        "summary_ja": "Windowsテキストサービスフレームワークの境界外読み取りにより、認証された攻撃者がローカルで権限を昇格できる可能性があります。CVSSは8.8です。",
-        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2〜26H2・26H1、Windows Server 2019/2022/2025",
-        "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windowsテキストサービスフレームワークの権限昇格",
+        "summary_ja": "Windowsテキストサービスフレームワークに境界外読み取りの脆弱性があります。認証された攻撃者がローカルで権限を昇格できる可能性があります。CVSSは8.8です。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-119925"
     },
     {
       "id": "JVNDB-2026-045385",
@@ -148,16 +1046,18 @@
       "published": "2026-11-30T10:01:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045385.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
         "title_ja": "Windowsグラフィックフォントのヒープオーバーフロー",
-        "summary_ja": "グラフィックフォントのヒープベースのバッファオーバーフローにより、権限のない攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。CVSSは8.8です。",
-        "affected_ja": "Windows 10 1607〜22H2、Windows 11 23H2〜26H2・26H1、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
+        "summary_ja": "Windowsのグラフィックフォントにヒープベースのバッファオーバーフローの脆弱性があります。権限のない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.8で、攻撃にはユーザー操作が必要です。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-119969"
     },
     {
       "id": "JVNDB-2026-045392",
@@ -187,16 +1087,18 @@
       "published": "2026-11-30T10:01:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045392.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
         "title_ja": "Windows IISの競合状態によるリモートコード実行",
-        "summary_ja": "Windows Internet Information Servicesの共有リソースの同期不備(競合状態)により、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。攻撃条件は複雑です。CVSSは8.1です。",
-        "affected_ja": "Windows 10 1607〜22H2、Windows 11 23H2〜26H2・26H1、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
+        "summary_ja": "Windows Internet Information Servicesで、適切な同期が行われていない共有リソースの同時実行（競合状態）が起こります。認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.1で、攻撃の複雑さは高いとされています。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-119961"
     },
     {
       "id": "JVNDB-2026-045391",
@@ -226,16 +1128,18 @@
       "published": "2026-11-30T10:01:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045391.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
-        "title_ja": "Windows Cred SSPの二重解放によるコード実行",
-        "summary_ja": "Windows Cred SSPプロバイダーのプロトコルにおける二重解放により、認可されていない攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。CVSSは8.1です。",
-        "affected_ja": "Windows 10 1607〜22H2、Windows 11 23H2〜26H2・26H1、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows Cred SSPの二重解放によるリモートコード実行",
+        "summary_ja": "Windows Cred SSPプロバイダーのプロトコルに二重解放（ダブルフリー）の脆弱性があります。認可されていない攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。CVSSは8.1で、攻撃の複雑さは高いとされています。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-119962"
     },
     {
       "id": "JVNDB-2026-045390",
@@ -265,16 +1169,18 @@
       "published": "2026-11-30T10:01:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045390.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
-        "title_ja": "Windowsメッセージキューイングの二重解放(1)",
-        "summary_ja": "Windowsメッセージキューイングの二重解放により、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.1です。",
-        "affected_ja": "Windows 10 1607〜22H2、Windows 11 23H2〜26H2・26H1、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。不要であればメッセージキューイング機能の無効化も検討してください。",
+        "title_ja": "Windowsメッセージキューイングの二重解放（RCE）",
+        "summary_ja": "Windowsメッセージキューイングに二重解放の脆弱性があります。認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.1で、攻撃の複雑さは高いとされています。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。メッセージキューイングを使っていない場合は、無効化も検討してください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-119963"
     },
     {
       "id": "JVNDB-2026-045389",
@@ -304,16 +1210,18 @@
       "published": "2026-11-30T10:01:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045389.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
-        "title_ja": "Windowsメッセージキューイングの二重解放(2)",
-        "summary_ja": "Windowsメッセージキューイングの二重解放により、未承認の攻撃者がネットワーク経由でコードを実行する可能性があります。CVSSは8.1です。",
-        "affected_ja": "Windows 10 1607〜22H2、Windows 11 23H2〜26H2・26H1、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。不要であればメッセージキューイング機能の無効化も検討してください。",
+        "title_ja": "Windowsメッセージキューイングの二重解放（RCE）",
+        "summary_ja": "Windowsメッセージキューイングに二重解放の脆弱性があります。未承認の攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.1で、攻撃の複雑さは高いとされています。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。メッセージキューイングを使っていない場合は、無効化も検討してください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-119964"
     },
     {
       "id": "JVNDB-2026-045386",
@@ -343,16 +1251,18 @@
       "published": "2026-11-30T10:01:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045386.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
-        "title_ja": "Windowsメッセージキューイングのuse-after-free",
-        "summary_ja": "Windowsメッセージキューイングのキューマネージャにおけるuse-after-freeにより、認証されていない攻撃者がネットワーク経由でコードを実行する可能性があります。CVSSは8.1です。",
-        "affected_ja": "Windows 10 1607〜22H2、Windows 11 23H2〜26H2・26H1、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。不要であればメッセージキューイング機能の無効化も検討してください。",
+        "title_ja": "Windowsメッセージキューイングのuse-after-free（RCE）",
+        "summary_ja": "Windowsメッセージキューイングのキューマネージャに、use-after-free（解放済みメモリの使用）の脆弱性があります。認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.1で、攻撃の複雑さは高いとされています。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。メッセージキューイングを使っていない場合は、無効化も検討してください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-119967"
     },
     {
       "id": "JVNDB-2026-045395",
@@ -382,16 +1292,18 @@
       "published": "2026-11-30T10:02:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045395.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
         "title_ja": "Windowsインストーラーのuse-after-freeによる権限昇格",
-        "summary_ja": "Windowsインストーラーのuse-after-freeにより、認証された攻撃者がローカルで特権を昇格できる可能性があります。CVSSは7.8です。",
-        "affected_ja": "Windows 10 1607〜22H2、Windows 11 23H2〜26H2・26H1、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
+        "summary_ja": "Windowsインストーラーにuse-after-free（解放済みメモリの使用）の脆弱性があります。認証された攻撃者がローカルで権限を昇格できる可能性があります。CVSSは7.8です。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-119929"
     },
     {
       "id": "JVNDB-2026-045374",
@@ -409,16 +1321,18 @@
       "published": "2026-11-30T10:00:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045374.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
-        "title_ja": "FFmpeg boxblurフィルターのヒープオーバーフロー",
-        "summary_ja": "FFmpegのlibavfilter/vf_boxblur.cで、16ビット超のピクセルフォーマットを受け入れる一方、一時バッファが1ピクセル2バイトしかなくオーバーフローします。細工された32ビットフロートのPFMやOpenEXR画像を処理させると、クラッシュやコード実行につながる可能性があります。",
-        "affected_ja": "FFmpeg 3.0以上 8.1.3未満",
-        "action_ja": "FFmpeg 8.1.3以降へアップデートしてください。信頼できないメディアにboxblurフィルターを適用しないよう注意してください。",
+        "title_ja": "FFmpeg boxblurフィルターのヒープバッファオーバーフロー",
+        "summary_ja": "FFmpegのlibavfilter/vf_boxblur.cに、ヒープバッファオーバーフローの脆弱性があります。query_formats()が16ビットを超えるピクセルフォーマットを受け入れる一方、ぼかしの一時バッファが1ピクセルあたり2バイトしかないことが原因です。攻撃者がPFMやOpenEXRなどの細工された32ビットフロートのメディアを提供し、boxblurフィルターで処理させると、アプリケーションのクラッシュやコード実行が起こる可能性があります。CVSSは7.8で、悪用状況は不明です。",
+        "affected_ja": "FFmpeg 3.0以上8.1.3未満",
+        "action_ja": "FFmpeg 8.1.3以降へアップデートしてください。更新できない間は、信頼できないメディアをboxblurフィルターで処理しないようにしてください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-137907"
     },
     {
       "id": "JVNDB-2026-045366",
@@ -452,16 +1366,18 @@
       "published": "2026-11-30T10:00:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045366.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
-        "title_ja": "Windows Graphics Kernelの境界外読み取り(1)",
-        "summary_ja": "Windows Graphics Kernelの境界外読み取りにより、認可された攻撃者がローカルで特権を昇格できる可能性があります。CVSSは7.8です。",
-        "affected_ja": "Windows 10 1607〜22H2、Windows 11 23H2〜26H2・26H1、Windows Server 2016/2019/2022/2025、Microsoft 365 Copilot、Office 2021/2024 LTSC、Office 365",
-        "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windowsグラフィックスカーネルの境界外読み取りによる権限昇格",
+        "summary_ja": "Windows Graphics Kernelに境界外読み取りの脆弱性があります。認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSSは7.8です。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025、Microsoft 365 Copilot、Office 2021/2024 LTSC、Office 365",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-95942"
     },
     {
       "id": "JVNDB-2026-045365",
@@ -495,16 +1411,18 @@
       "published": "2026-11-30T10:00:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045365.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
-        "title_ja": "Windows Graphics Kernelの境界外読み取り(2)",
-        "summary_ja": "Windowsグラフィックスカーネルの境界外読み取りにより、認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSSは7.8です。",
-        "affected_ja": "Windows 10 1607〜22H2、Windows 11 23H2〜26H2・26H1、Windows Server 2016/2019/2022/2025、Microsoft 365 Copilot、Office 2021/2024 LTSC、Office 365",
-        "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windowsグラフィックスカーネルの境界外読み取りによる権限昇格",
+        "summary_ja": "Windowsグラフィックスカーネルに境界外読み取りの脆弱性があります。認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSSは7.8です。悪用状況は不明です。",
+        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025、Microsoft 365 Copilot、Office 2021/2024 LTSC、Office 365",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-95953"
     },
     {
       "id": "JVNDB-2026-045393",
@@ -526,16 +1444,18 @@
       "published": "2026-11-30T10:02:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045393.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
         "title_ja": "Windows Hyper-Vの未初期化リソースによる権限昇格",
-        "summary_ja": "Windows Hyper-Vの未初期化リソースの使用により、認可された攻撃者がローカルで特権を昇格できる可能性があります。攻撃条件は複雑で、高い権限が必要です。CVSSは7.5です。",
-        "affected_ja": "Windows 11 24H2〜26H2・26H1、Windows Server 2025",
-        "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
+        "summary_ja": "Windows Hyper-Vで未初期化リソースが使われます。認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSSは7.5で、攻撃の複雑さは高く、高い権限が必要とされています。悪用状況は不明です。",
+        "affected_ja": "Windows 11（24H2、25H2、26H1、26H2）、Windows Server 2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-119960"
     },
     {
       "id": "JVNDB-2026-045387",
@@ -557,16 +1477,18 @@
       "published": "2026-11-30T10:01:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045387.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
-        "title_ja": "Windows Graphics Kernelの整数オーバーフロー",
-        "summary_ja": "Windowsグラフィックスカーネルの整数オーバーフロー(ラップアラウンド)により、認証済みの攻撃者がローカルで権限を昇格させる可能性があります。攻撃条件は複雑で、高い権限が必要です。CVSSは7.5です。",
-        "affected_ja": "Windows 11 23H2〜26H2、Windows Server 2025",
-        "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windowsグラフィックスカーネルの整数オーバーフロー",
+        "summary_ja": "Windowsグラフィックスカーネルに整数オーバーフロー（ラップアラウンド）の脆弱性があります。認証済みの攻撃者がローカルで権限を昇格できる可能性があります。CVSSは7.5で、攻撃の複雑さは高く、高い権限が必要とされています。悪用状況は不明です。",
+        "affected_ja": "Windows 11（23H2、24H2、25H2、26H2）、Windows Server 2025",
+        "action_ja": "Microsoftが公開したセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-119966"
     },
     {
       "id": "JVNDB-2026-045368",
@@ -584,16 +1506,18 @@
       "published": "2026-11-30T10:00:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045368.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
-        "title_ja": "VeraCrypt(Linux)のOSコマンドインジェクション",
-        "summary_ja": "Linux版VeraCryptのCoreUnix::CheckFilesystemで、VirtualDevice値がサニタイズされずシェルコマンドに渡されます。昇格済みCoreServiceセッションがある環境で同一UIDのローカル攻撃者が、リクエストパイプを再オープンして細工した値を送ると、root権限で任意のコマンドを実行できます。",
+        "title_ja": "VeraCrypt（Linux）のOSコマンドインジェクション",
+        "summary_ja": "Linux版VeraCryptのCoreUnix::CheckFilesystemにコマンドインジェクションの脆弱性があります。同一UIDの権限を持ち、昇格されたCoreServiceセッションがアクティブなローカル攻撃者が、サニタイズされていないVirtualDevice値をシェルコマンドに注入できます。その結果、root権限で任意のコマンドを実行される可能性があります。CVSSは7.0で、悪用状況は不明です。",
         "affected_ja": "Linux版VeraCrypt 1.26.30未満",
-        "action_ja": "VeraCryptを1.26.30以降へアップデートしてください。",
+        "action_ja": "VeraCrypt 1.26.30以降へアップデートしてください。",
         "priority": "高",
         "generated": true
-      }
+      },
+      "_entry": "CVE-2026-61512"
     },
     {
       "id": "JVNDB-2026-045367",
@@ -611,165 +1535,89 @@
       "published": "2026-11-30T10:00:00+09:00",
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045367.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false
       },
       "summary": {
-        "title_ja": "VeraCrypt(Linux)のパス検証不備による所有権奪取",
-        "summary_ja": "Linux版VeraCryptの昇格済みCoreServiceが、SetFileOwnerRequestのパスと所有者UIDを検証せずchown()に渡します。同一UIDのローカル攻撃者が、リクエストパイプを再オープンして/etc/passwdや/etc/shadowなどの所有権を奪い、完全なroot権限を取得できる可能性があります。",
+        "title_ja": "VeraCrypt（Linux）のパス検証不備によるroot権限奪取",
+        "summary_ja": "Linux版VeraCryptの昇格されたCoreServiceで、SetFileOwnerRequestのパスと所有者UIDを検証せずchown()に渡しています。同一UIDの権限を持ち、昇格されたCoreServiceセッションがアクティブな攻撃者は、/etc/passwdや/etc/shadowなど任意のシステムファイルの所有権を奪い、完全なroot権限を取得できる可能性があります。CVSSは7.0で、悪用状況は不明です。",
         "affected_ja": "Linux版VeraCrypt 1.26.31まで",
-        "action_ja": "VeraCryptの修正版へアップデートしてください。修正バージョンは不明のため、公式情報を確認してください。",
+        "action_ja": "1.26.31より新しい修正版が公開されていればアップデートしてください。修正版のバージョンは情報源に記載がなく不明です。",
         "priority": "高",
         "generated": true
+      },
+      "_entry": "CVE-2026-61513"
+    },
+    {
+      "id": "JVNDB-2026-045383",
+      "source": "jvn",
+      "title": "Drupalにおける重要な機能に対する認証の欠如に関する脆弱性",
+      "description": "Drupalコアの重要な機能における認証欠如の脆弱性により、不適切に構成されたアクセス制御のセキュリティレベルが悪用される可能性があります。この問題は、Drupalコアのバージョン0.0.0から10.6.22、11.0.0から11.3.22、11.4.0から11.4.13までのバージョンに影響を及ぼします。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-132165"
+      ],
+      "products": [
+        "Drupal Drupal"
+      ],
+      "published": "2026-11-30T10:01:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045383.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "kev": {
+          "cve": "CVE-2026-132165",
+          "date_added": "2026-11-24",
+          "due_date": "2026-11-27",
+          "ransomware": "Unknown"
+        }
+      },
+      "summary": {
+        "priority": "緊急",
+        "title_ja": "Drupalにおける重要な機能に対する認証の欠如に関する脆弱性"
+      },
+      "_followup": {
+        "date": "2026-11-24",
+        "key": "CVE-2026-132165",
+        "cve": "CVE-2026-132165"
       }
     },
     {
-      "id": "JVNDB-2026-000182",
+      "id": "JVNDB-2026-045377",
       "source": "jvn",
-      "title": "EspoCRMにおけるクロスサイトスクリプティングの脆弱性",
-      "description": "EspoCRMには、次の脆弱性が存在します。 クロスサイトスクリプティング（CWE-79）- CVE-2026-105831 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方が開発者とIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：リュ イーロン 氏",
-      "severity": "medium",
-      "cvss": 6.1,
+      "title": "Drupalにおける例外的な状態のチェックに関する脆弱性",
+      "description": "Drupalコアにおける異常または例外的な条件の不適切なチェックの脆弱性により、強制ブラウジングが可能になる問題があります。この問題は、以下のDrupalコアのバージョンに影響します：0.0.0から10.6.23まで、11.0.0から11.3.23まで、11.4.0から11.4.14までです。",
+      "severity": "critical",
+      "cvss": 9.8,
       "cves": [
-        "CVE-2026-105831"
+        "CVE-2026-136716"
       ],
       "products": [
-        "EspoCRM EspoCRM"
+        "Drupal Drupal"
       ],
-      "published": "2026-11-27T12:15:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000182.html",
+      "published": "2026-11-30T10:01:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045377.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-        "jpcert": true
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "kev": {
+          "cve": "CVE-2026-136716",
+          "date_added": "2026-11-27",
+          "due_date": "2026-11-30",
+          "ransomware": "Unknown"
+        }
       },
       "summary": {
-        "title_ja": "EspoCRM のクロスサイトスクリプティングの脆弱性",
-        "summary_ja": "EspoCRM にクロスサイトスクリプティング（CWE-79）の脆弱性があります（CVE-2026-105831）。細工したページを閲覧させることで、利用者のブラウザ上で任意のスクリプトを実行される可能性があります。JPCERT/CC が開発者と調整して公開した情報です。",
-        "affected_ja": "EspoCRM（対象バージョンは不明）",
-        "action_ja": "開発者が提供する修正版へアップデートしてください。詳細は JVN の情報を参照してください。",
-        "priority": "中",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-000170",
-      "source": "jvn",
-      "title": "baserCMSにおける複数の脆弱性",
-      "description": "baserCMSユーザー会が提供するbaserCMSには、次の複数の脆弱性が存在します。 サーバサイドリクエストフォージェリ（CWE-918）- CVE-2026-116089 信頼できない入力値に依存したセキュリティ判断（CWE-807）- CVE-2026-120268 サイト内検索結果におけるクロスサイトスクリプティング（CWE-79）- CVE-2026-120962 メールフォームの送信後リダイレクトURLにおけるクロスサイトスクリプティング（CWE-79）- CVE-2026-134903 CVE-2026-116089、CVE-2026-120268 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：臼井翔大 氏 CVE-2026-120962 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：三井物産セキュアディレクション株式会社 松瀬椋介 氏 株式会社ナインステクノロジーズ 吉丸 亨 氏 CVE-2026-134903 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：株式会社IHI 碓氷 真之 氏",
-      "severity": "medium",
-      "cvss": 5.4,
-      "cves": [
-        "CVE-2026-116089",
-        "CVE-2026-120268",
-        "CVE-2026-120962",
-        "CVE-2026-134903"
-      ],
-      "products": [
-        "baserCMSユーザー会 baserCMS"
-      ],
-      "published": "2026-11-26T12:17:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000170.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
-        "jpcert": true
+        "priority": "緊急",
+        "title_ja": "Drupalにおける例外的な状態のチェックに関する脆弱性"
       },
-      "summary": {
-        "title_ja": "baserCMS の SSRF・XSS など複数の脆弱性",
-        "summary_ja": "baserCMS に、サーバサイドリクエストフォージェリ（CVE-2026-116089）、信頼できない入力値に依存したセキュリティ判断（CVE-2026-120268）、サイト内検索結果およびメールフォームのリダイレクト URL におけるクロスサイトスクリプティング（CVE-2026-120962、CVE-2026-134903）の脆弱性があります。攻撃者が内部へのリクエスト送信や、閲覧者のブラウザ上でのスクリプト実行を行える可能性があります。JPCERT/CC が開発者と調整して公開した情報です。",
-        "affected_ja": "baserCMSユーザー会 baserCMS（対象バージョンは不明）",
-        "action_ja": "開発者が提供する修正版へアップデートしてください。詳細は JVN の情報を参照してください。",
-        "priority": "中",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-000181",
-      "source": "jvn",
-      "title": "スマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」における入力リストによる制限が不十分なことに起因する複数の脆弱性",
-      "description": "デジタル庁が提供するスマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」には、次の入力リストによる制限が不十分なことに起因する複数の脆弱性が存在します。 入力リストによる制限が不十分（CWE-183）- CVE-2026-130398、CVE-2026-130399、CVE-2026-130400 CVE-2026-130398 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方が開発者とIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：GMO Flatt Security株式会社 RyotaK 氏 CVE-2026-130399 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：uaaw 氏 CVE-2026-130400 この脆弱性情報は、CVE-2026-130399への対応時に開発者が発見、修正し、JPCERT/CCが開発者との調整を行いました。",
-      "severity": "medium",
-      "cvss": 4.3,
-      "cves": [
-        "CVE-2026-130398",
-        "CVE-2026-130399",
-        "CVE-2026-130400"
-      ],
-      "products": [
-        "デジタル庁 Androidアプリ「マイナアプリ（旧マイナポータルアプリ）」",
-        "デジタル庁 iOSアプリ「マイナアプリ（旧マイナポータルアプリ）」"
-      ],
-      "published": "2026-11-27T12:08:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000181.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
-        "jpcert": true
-      },
-      "summary": {
-        "title_ja": "マイナアプリの入力リスト制限不十分による複数の脆弱性",
-        "summary_ja": "デジタル庁のスマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」に、入力リストによる制限が不十分（CWE-183）な脆弱性が複数あります（CVE-2026-130398、CVE-2026-130399、CVE-2026-130400）。影響は完全性への低い影響とされています。JPCERT/CC が開発者と調整して公開した情報で、一般の利用者が多いアプリです。",
-        "affected_ja": "デジタル庁 マイナアプリ（旧マイナポータルアプリ）の Android 版および iOS 版（対象バージョンは不明）",
-        "action_ja": "アプリを最新版にアップデートしてください。",
-        "priority": "中",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-000178",
-      "source": "jvn",
-      "title": "源内Webにおけるサーバサイドリクエストフォージェリの脆弱性",
-      "description": "デジタル庁が提供する源内Webには、次の脆弱性が存在します。 サーバサイドリクエストフォージェリ（CWE-918）- CVE-2026-131916 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：株式会社ラック 辻井 貴大 氏",
-      "severity": "medium",
-      "cvss": 4.1,
-      "cves": [
-        "CVE-2026-131916"
-      ],
-      "products": [
-        "デジタル庁 源内Web"
-      ],
-      "published": "2026-11-25T12:18:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000178.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:C/C:L/I:N/A:N",
-        "jpcert": true
-      },
-      "summary": {
-        "title_ja": "源内Web のサーバサイドリクエストフォージェリの脆弱性",
-        "summary_ja": "デジタル庁が提供する源内Web に、サーバサイドリクエストフォージェリ（CWE-918）の脆弱性があります（CVE-2026-131916）。悪用には高い権限が必要で、CVSS は 4.1 です。JPCERT/CC が開発者と調整して公開した情報で、主に政府関係の利用者に関係します。",
-        "affected_ja": "デジタル庁 源内Web（対象バージョンは不明）",
-        "action_ja": "開発者の案内に従い、修正版へアップデートしてください。",
-        "priority": "低",
-        "generated": true
-      }
-    },
-    {
-      "id": "JVNDB-2026-000180",
-      "source": "jvn",
-      "title": "Androidアプリ「東京消防庁公式アプリ」におけるパストラバーサルの脆弱性",
-      "description": "東京消防庁が提供する東京消防庁公式アプリには、次の脆弱性が存在します。 パストラバーサル（CWE-22）- CVE-2026-133530 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：キヤノンITソリューションズ株式会社 長谷川智久 氏",
-      "severity": "low",
-      "cvss": 3.3,
-      "cves": [
-        "CVE-2026-133530"
-      ],
-      "products": [
-        "東京消防庁 Androidアプリ「東京消防庁公式アプリ」"
-      ],
-      "published": "2026-11-26T12:26:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000180.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
-        "jpcert": true
-      },
-      "summary": {
-        "title_ja": "東京消防庁公式アプリ（Android）のパストラバーサル",
-        "summary_ja": "東京消防庁公式アプリの Android 版に、パストラバーサル（CWE-22）の脆弱性があります（CVE-2026-133530）。ローカルでの操作を伴い、情報の一部が漏えいする可能性があります。JPCERT/CC が開発者と調整して公開した情報で、同アプリの利用者が対象です。",
-        "affected_ja": "東京消防庁 Android アプリ「東京消防庁公式アプリ」（対象バージョンは不明）",
-        "action_ja": "アプリを最新版にアップデートしてください。",
-        "priority": "低",
-        "generated": true
+      "_followup": {
+        "date": "2026-11-27",
+        "key": "CVE-2026-136716",
+        "cve": "CVE-2026-136716"
       }
     }
   ],
-  "overflow": {},
-  "overflow_items": [],
-  "errors": []
+  "overflow_items": []
 }

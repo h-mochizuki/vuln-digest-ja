@@ -1,7 +1,12 @@
 {
+  "version": 2,
   "date": "2026-11-29",
   "overview": null,
+  "entries": [],
+  "followups": [],
+  "overflow_entries": [],
+  "errors": [],
+  "rebuilt": true,
   "items": [],
-  "overflow": {},
-  "errors": []
+  "overflow_items": []
 }
