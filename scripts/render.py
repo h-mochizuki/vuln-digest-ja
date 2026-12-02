@@ -115,12 +115,13 @@ def render_report(doc: dict) -> str:
         f"# 脆弱性情報まとめ {d}", "",
         f"[← ホームに戻る](../) ／ [{month_label(d[:7])}の一覧](../archive/{d[:7]}.html)", "",
         "| 区分 | 件数 |", "|---|---|",
-        f"| 新規（CVE ごとにまとめた件数） | {len(entries)} |",
-        f"| 続報（以前に載せた CVE の新しい情報） | {len(followups)} |",
+        f"| 新規（CVE ごとにまとめた件数） | {count_link(len(entries), 'list')} |",
+        f"| 続報（以前に載せた CVE の新しい情報） | {count_link(len(followups), 'followups')} |",
     ]
     if overflow:
-        lines.append(f"| 要約なし（1日の上限 {MAX_ENTRIES} 件を超えた分） | {len(overflow)} |")
+        lines.append(f"| 要約なし（1日の上限 {MAX_ENTRIES} 件を超えた分） | {count_link(len(overflow), 'overflow')} |")
     lines.append("")
+    lines += source_count_table(entries, followups, overflow)
     if doc.get("errors"):
         lines += ["> ⚠️ 取得に失敗した情報源があります: " + esc("; ".join(doc["errors"])), ""]
     if entries and not all(e["summary"].get("generated") for e in entries):
@@ -139,7 +140,7 @@ def render_report(doc: dict) -> str:
         lines += ["## 今日のポイント", "", esc(doc["overview"]), ""]
 
     if entries:
-        lines += ["## 一覧", "", "| 優先度 | CVE / ID | 概要 | 情報源 |", "|---|---|---|---|"]
+        lines += ['<h2 id="list">一覧</h2>', "", "| 優先度 | CVE / ID | 概要 | 情報源 |", "|---|---|---|---|"]
         for e in entries:
             s = e["summary"]
             lines.append(f'| {priority_cell(s["priority"])} | [{esc(e["key"])}](#{anchor(e["key"])}) | '
@@ -149,7 +150,7 @@ def render_report(doc: dict) -> str:
             lines += render_entry(e)
 
     if followups:
-        lines += ["## 続報", "", "以前に載せた CVE について、別の情報源から新しく出た情報です。", "",
+        lines += ['<h2 id="followups">続報</h2>', "", "以前に載せた CVE について、別の情報源から新しく出た情報です。", "",
                   "| 種類 | CVE | 内容 | 最初に載せた日 |", "|---|---|---|---|"]
         for f in followups:
             it, o = f["item"], f["original"]
@@ -170,6 +171,27 @@ def render_report(doc: dict) -> str:
         lines.append("")
     lines.append(SORT_SCRIPT.format(prefix="../"))
     return "\n".join(lines) + "\n"
+
+
+def count_link(n: int, target: str) -> str:
+    """件数のセル。1件以上あれば、その節へのリンクにする。"""
+    return f"[{n}](#{target})" if n else "0"
+
+
+def source_count_table(entries: list[dict], followups: list[dict], overflow: list[dict]) -> list[str]:
+    """情報源ごとの件数の表。1つの CVE が複数の情報源に載ることがあるので、合計は区分ごとの件数と一致しない。"""
+    def has(e: dict, src: str) -> bool:
+        return any(s["source"] == src for s in e["sources"])
+
+    header = "| 情報源 | 新規 | 続報 |" + (" 要約なし |" if overflow else "")
+    lines = [header, "|---|---|---|" + ("---|" if overflow else "")]
+    for src, label in SOURCE_LABEL.items():
+        row = (f"| {label} | {sum(has(e, src) for e in entries)} | "
+               f'{sum(f["item"]["source"] == src for f in followups)} |')
+        if overflow:
+            row += f" {sum(has(e, src) for e in overflow)} |"
+        lines.append(row)
+    return lines + ["", "※ 1つの CVE が複数の情報源に載っている場合は、それぞれの情報源で数えています。", ""]
 
 
 def render_entry(e: dict) -> list[str]:
