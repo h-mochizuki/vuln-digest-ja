@@ -4,6 +4,7 @@
 - 同じ日に既にある entry と CVE が重なれば、その entry に情報源を足す
 - 前の日に既に載せた CVE だけからなる項目は「続報（followup）」にする（要約しない）
 - 1日に要約する entry は max_entries 件まで。超えた分は overflow_entries（要約なし）にする
+  （KEV 掲載・critical を含む entry は上限に関係なく要約する）
 
 data/YYYY-MM-DD.json（version 2）の形:
   entries / followups / overflow_entries に加え、vuln-check-local 互換の items / overflow_items も持つ。
@@ -27,6 +28,11 @@ def item_rank(item: dict) -> tuple:
     """上限で切るときの優先順。KEV 掲載 → JPCERT/CC 調整分 → 深刻度 → CVSS。"""
     return (not is_kev(item), not (item.get("extra") or {}).get("jpcert"),
             SEVERITY_ORDER.get(item.get("severity"), 4), -(item.get("cvss") or 0))
+
+
+def must_summarize(entry: dict) -> bool:
+    """上限に関係なく要約する entry（KEV 掲載、または critical の情報源を含む）。"""
+    return any(is_kev(s) or s.get("severity") == "critical" for s in entry["sources"])
 
 
 def default_priority(item: dict) -> str:
@@ -150,8 +156,10 @@ def build_day(date: str, new_items: list[dict], prev_doc: dict | None, reported:
         fresh.append(make_entry(group, previous))
 
     fresh.sort(key=entry_rank)
-    room = max(0, max_entries - len(doc["entries"]))
-    to_summarize, overflow = fresh[:room], fresh[room:]
+    must = [e for e in fresh if must_summarize(e)]
+    others = [e for e in fresh if not must_summarize(e)]
+    room = max(0, max_entries - len(doc["entries"]) - len(must))
+    to_summarize, overflow = must + others[:room], others[room:]
     doc["entries"] += to_summarize
     doc["overflow_entries"] += overflow
     return doc, to_summarize

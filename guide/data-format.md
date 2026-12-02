@@ -1,0 +1,12 @@
+# データの形式（`data/YYYY-MM-DD.json`）
+
+[vuln-check-local](https://github.com/h-mochizuki/vuln-check-local) などから使うための、日ごとのデータです（`version: 2`）。新着が0件の日も作ります。
+
+| キー | 内容 |
+|---|---|
+| `entries` | 新規の項目（CVE ごと）。`key`・`cves`・`sources`（各情報源の元の情報）・`summary`（日本語の要約と優先度）・`previous`（一部が以前に載っている場合の参照） |
+| `followups` | 続報。`item`（新しく出た情報源の情報）と `original`（最初に載せた日と項目） |
+| `overflow_entries` | 上限を超えた項目（要約なし） |
+| `items` / `overflow_items` | 上の3つを、情報源ごとの1件ずつに展開したもの（各件に要約と優先度付き）。照合にはこちらが簡単 |
+| `overview` | 今日のポイント |
+| `errors` | 取得に失敗した情報源 |
