@@ -115,11 +115,11 @@ def render_report(doc: dict) -> str:
         f"# 脆弱性情報まとめ {d}", "",
         f"[← ホームに戻る](../) ／ [{month_label(d[:7])}の一覧](../archive/{d[:7]}.html)", "",
         "| 区分 | 件数 |", "|---|---|",
-        f"| 新規（CVE ごとにまとめた件数） | {count_link(len(entries), 'list')} |",
-        f"| 続報（以前に載せた CVE の新しい情報） | {count_link(len(followups), 'followups')} |",
+        f"| {section_link('新規', len(entries), 'list')}（CVE ごとにまとめた件数） | {len(entries)} |",
+        f"| {section_link('続報', len(followups), 'followups')}（以前に載せた CVE の新しい情報） | {len(followups)} |",
     ]
     if overflow:
-        lines.append(f"| 要約なし（1日の上限 {MAX_ENTRIES} 件を超えた分） | {count_link(len(overflow), 'overflow')} |")
+        lines.append(f"| {section_link('要約なし', len(overflow), 'overflow')}（1日の上限 {MAX_ENTRIES} 件を超えた分） | {len(overflow)} |")
     lines.append("")
     lines += source_count_table(entries, followups, overflow)
     if doc.get("errors"):
@@ -173,9 +173,9 @@ def render_report(doc: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def count_link(n: int, target: str) -> str:
-    """件数のセル。1件以上あれば、その節へのリンクにする。"""
-    return f"[{n}](#{target})" if n else "0"
+def section_link(label: str, n: int, target: str) -> str:
+    """区分名のセル。1件以上あれば、その節へのリンクにする。"""
+    return f"[{label}](#{target})" if n else label
 
 
 def source_count_table(entries: list[dict], followups: list[dict], overflow: list[dict]) -> list[str]:
