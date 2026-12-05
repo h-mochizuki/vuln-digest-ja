@@ -6,6 +6,7 @@
   docs/reports/YYYY-MM-DD.md … 日次レポート（新規・続報・要約なしが1件もない日は作らない）
   docs/index.md              … ホーム（直近30日の一覧と月別アーカイブへのリンク）
   docs/archive/YYYY-MM.md    … 月別アーカイブ
+（docs/how-to-read.md は手書きのページで、ここでは作らない）
 最後に work/seen.next.json を state/seen.json に反映する。
 """
 from __future__ import annotations
@@ -113,7 +114,7 @@ def render_report(doc: dict) -> str:
     lines = [
         "---", "layout: default", f'title: "脆弱性情報まとめ {d}"', "---", "",
         f"# 脆弱性情報まとめ {d}", "",
-        f"[← ホームに戻る](../) ／ [{month_label(d[:7])}の一覧](../archive/{d[:7]}.html)", "",
+        f"[← ホームに戻る](../) ／ [{month_label(d[:7])}の一覧](../archive/{d[:7]}.html) ／ [読み方と用語集](../how-to-read.html)", "",
         "| 区分 | 件数 |", "|---|---|",
         f"| {section_link('新規', len(entries), 'list')}（CVE ごとにまとめた件数） | {len(entries)} |",
         f"| {section_link('続報', len(followups), 'followups')}（以前に載せた CVE の新しい情報） | {len(followups)} |",
@@ -275,6 +276,7 @@ def render_index(days: list[dict], months: dict[str, list[dict]]) -> str:
     lines = front_matter("脆弱性情報 日次まとめ") + [
         "# 脆弱性情報 日次まとめ", "",
         "CISA KEV・JVN iPedia・GitHub Advisory の新着情報を毎日自動で収集し、CVE ごとにまとめて日本語で要約しています。", "",
+        "用語や優先度の意味、読む手順は [まとめの読み方と用語集](how-to-read.html) にまとめています。", "",
         f"## 直近{INDEX_RECENT_DAYS}日", "",
         *day_table(recent, ""), "",
         "## 月別アーカイブ", "",
