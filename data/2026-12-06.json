@@ -1,0 +1,1435 @@
+{
+  "version": 2,
+  "date": "2026-12-06",
+  "overview": "本日は CISA KEV 掲載（悪用確認済み）の脆弱性はなく、CVSS 9.0 以上のものもありません。ただし Istio で 8 件の脆弱性が公開されており、istiod のクラッシュによるサービス拒否（DoS）が 5 件、ambient モードや TPROXY モードでの mTLS／認可ポリシーの回避が 2 件、外部証明書署名者を使う場合のワークロードなりすましが 1 件です。Istio を運用している場合は、修正版への更新を優先してください。ほかに、websocket-driver（Ruby）のメモリ枯渇 2 件、node-tar の過大なメモリ確保、Vue I18n のサニタイズ回避（XSS）、GotaTun（Windows）の受信停止があります。",
+  "entries": [
+    {
+      "key": "CVE-2026-145368",
+      "cves": [
+        "CVE-2026-145368"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-r567-vfff-9c27",
+          "source": "ghsa",
+          "title": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
+          "description": "### Summary A discovery request with error_detail set (an xDS NACK) for a resource type the stream never subscribed to makes istiod dereference a nil pointer and exit. Both the state-of-the-world and delta ADS paths are affected. The plaintext xDS port 15010 requires no authentication, so any workload that can reach istiod can crash the control plane, and repeating the request keeps it down. ### Details When a discovery request carries error_detail, istiod records the error against the stream's WatchedResource for that type URL, inside the UpdateWatchedResource closure of ShouldRespond (pkg/xds/server.go) for state-of-the-world ADS, and shouldRespondDelta (pilot/pkg/xds/delta.go) for delta ADS. Neither closure handles a type the stream never subscribed to: Proxy.UpdateWatchedResource (pilot/pkg/model/context.go) passes a nil WatchedResource into the closure, which dereferences it. Nothing on the xDS stream path recovers the panic — istiod registers gRPC interceptors for unary calls only — so the whole process exits. The request does not need to be the first on the stream; any NACK naming an unwatched type triggers it. Port 15010 serves xDS over plaintext without authenticating the client (XDS_AUTH_PLAINTEXT defaults to false). Port 15012 requires mTLS but accepts any valid workload identity in the mesh. The fix returns early from the closure when there is no WatchedResource to update. The NACK is still logged and counted in the pilot_total_xds_rejects metric. Fixes are availa…",
+          "severity": "high",
+          "cvss": 8.6,
+          "cves": [
+            "CVE-2026-145368"
+          ],
+          "products": [
+            "go:istio.io/istio"
+          ],
+          "published": "2026-12-04T22:57:53Z",
+          "url": "https://github.com/advisories/GHSA-r567-vfff-9c27",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "istio.io/istio",
+                "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261203004201-f36614deb086",
+                "patched": "0.0.0-20261203004201-f36614deb086"
+              }
+            ],
+            "cwes": [
+              "CWE-476"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Istio: xDS NACK による istiod クラッシュ（DoS）",
+        "summary_ja": "購読していないリソースタイプに対する xDS NACK を送ると、istiod が nil ポインタ参照でプロセスごと終了します。平文の xDS ポート 15010 は認証不要で、到達できるワークロードなら誰でもコントロールプレーンを停止でき、リクエストを繰り返せば停止が続きます。",
+        "affected_ja": "Istio（go: istio.io/istio）の、修正コミット 0.0.0-20261203004201-f36614deb086 より前のビルド。公式リリースの版番号は不明。",
+        "action_ja": "修正版（0.0.0-20261203004201-f36614deb086 以降）へ更新してください。リリース版の対応は Istio の公式アドバイザリで確認してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-145366",
+      "cves": [
+        "CVE-2026-145366"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-jjv7-h974-mjch",
+          "source": "ghsa",
+          "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+          "description": "### Summary A URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet `0x86`). `ExtractIDsFromSAN` ([san.go](https://github.com/istio/istio/blob/1.32.0/security/pkg/pki/util/san.go#L149-L194)) matched on the tag number alone, ignoring the ASN.1 class and the constructed bit, and an unmapped tag fell through to a DNS identity. So an entry in another class with tag 6 (application-class `0x46`), a constructed `0xa6`, or a `spiffe://` value carried in a dNSName/rfc822Name slot was returned as an identity. Go `crypto/x509` and the TLS layer surface only the single legitimate URI, so TLS verification and the signer's own authorization check never see the extra entry. The signer authorizes only the real identity, the issuer copies the whole SAN into the leaf, and istiod's client-certificate authenticator (CA gRPC server and XDS mTLS) then acts on the extra one. The impersonated identity can be any namespace/service account that passes the Kubernetes SubjectAccessReview for listing secrets in that namespace, not only istiod's. The built-in Istio CA and plugged-in `cacerts` are not affected, since istiod builds the SAN from the authenticated caller. Fixes are available in 1.30.9, 1.31.5 and 1.32.1. ### Details A URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet `0x86`). `ExtractIDsFromSAN` ([san.go](https://github.com/istio/istio/blob/1.32.0/security/pkg/pki/util/san.go#L149-L194)) matched on the tag number alone,…",
+          "severity": "high",
+          "cvss": 8.2,
+          "cves": [
+            "CVE-2026-145366"
+          ],
+          "products": [
+            "go:istio.io/istio"
+          ],
+          "published": "2026-12-04T23:01:14Z",
+          "url": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "istio.io/istio",
+                "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261202212950-4c5fb90c6cb8",
+                "patched": "0.0.0-20261202212950-4c5fb90c6cb8"
+              }
+            ],
+            "cwes": [
+              "CWE-436",
+              "CWE-863"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Istio: 外部証明書署名者利用時のID なりすまし",
+        "summary_ja": "外部の証明書署名者を使う場合、証明書の SAN に細工した不正なエンコードのエントリを入れると、istiod がそれを別のワークロード ID として扱います。署名者の認可チェックや TLS 検証をすり抜け、Kubernetes の SubjectAccessReview を通る任意の namespace／サービスアカウントになりすませます。",
+        "affected_ja": "外部証明書署名者を使う Istio（istio.io/istio）。組み込みの Istio CA と plugged-in cacerts は影響を受けません。",
+        "action_ja": "1.30.9、1.31.5、1.32.1 のいずれかへ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-145364",
+      "cves": [
+        "CVE-2026-145364"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-rr2c-p22p-6r9r",
+          "source": "ghsa",
+          "title": "Istio: Ambient mode mTLS bypass via PeerAuthentication bug",
+          "description": "### Summary A boolean operator-precedence bug in `convertPeerAuthentication()` (`pilot/pkg/serviceregistry/ambient/authorization.go`) makes Istio ambient mode silently drop per-port STRICT mTLS enforcement. The mesh-level check is missing the \"workload-level policy is unset\" guard, so the port is wrongly treated as already covered by the mesh-wide STRICT policy. ### Details A boolean operator-precedence error in `convertPeerAuthentication()` ( `pilot/pkg/serviceregistry/ambient/authorization.go` ) causes Istio ambient mode to silently skip enforcement of a portLevelMtls STRICT setting. When a workload-level `PeerAuthentication` has mode `PERMISSIVE` or `DISABLE`, it can also set `portLevelMtls` to `STRICT` on a specific port. If the namespace has no `STRICT` `PeerAuthentication` and the mesh-wide (root namespace) `PeerAuthentication` is `STRICT`, the port is wrongly treated as already enforced by the parent policy. The \"workload-level policy is unset\" guard applies only to the namespace-level check. The mesh-level check is evaluated without it. As a result, the per-port `DENY` policy is not generated and not sent to ztunnel. The workload still references it by name, which leaves a dangling reference. ztunnel then accepts plaintext connections on a port the operator configured to require mTLS. Sidecar mode enforces `STRICT` correctly in the same configuration, so this is an ambient-only divergence. There is no error or warning. Fixes are available in 1.31.4 and 1.30.8. ### Wor…",
+          "severity": "high",
+          "cvss": 8.2,
+          "cves": [
+            "CVE-2026-145364"
+          ],
+          "products": [
+            "go:istio.io/istio"
+          ],
+          "published": "2026-12-04T22:07:09Z",
+          "url": "https://github.com/advisories/GHSA-rr2c-p22p-6r9r",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "istio.io/istio",
+                "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261106211527-30de921835cb",
+                "patched": "0.0.0-20261106211527-30de921835cb"
+              }
+            ],
+            "cwes": [
+              "CWE-693",
+              "CWE-783"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Istio ambient モード: PeerAuthentication の不具合で mTLS 回避",
+        "summary_ja": "convertPeerAuthentication() の論理演算子の優先順位の誤りにより、ambient モードでポート単位の STRICT mTLS 設定が無視されます。メッシュ全体が STRICT で、ワークロード側が PERMISSIVE/DISABLE かつ特定ポートを STRICT にしている場合、ztunnel がそのポートで平文接続を受け入れ、エラーや警告も出ません。サイドカーモードは影響を受けません。",
+        "affected_ja": "ambient モードの Istio（istio.io/istio）。修正は 1.31.4 と 1.30.8。",
+        "action_ja": "1.31.4 または 1.30.8 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-145371",
+      "cves": [
+        "CVE-2026-145371"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-g435-phf9-7g5m",
+          "source": "ghsa",
+          "title": "Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a waypoint",
+          "description": "### Summary In ambient mode, a DNS or DNS_ROUND_ROBIN ServiceEntry that is enrolled in a waypoint but resolves to no endpoints makes istiod panic with a nil pointer dereference while generating the waypoint's inbound clusters. Any user who can create a ServiceEntry in a namespace that uses a waypoint can trigger it with namespace-scoped permissions alone, and istiod crash-loops until the ServiceEntry is removed ### Details For STRICT_DNS and LOGICAL_DNS clusters with no locality endpoints, buildCluster deliberately returns nil and records the DNSNoEndpointClusters metric (pilot/pkg/networking/core/cluster_builder.go). A DNS ServiceEntry maps to STRICT_DNS and DNS_ROUND_ROBIN to LOGICAL_DNS, so either builds to nil when it has no endpoints — for example when its workloadSelector matches no workloads. STATIC ServiceEntries are not affected (they map to EDS clusters). The waypoint inbound path did not handle that nil: buildWaypointInboundVIPCluster (pilot/pkg/networking/core/cluster_waypoint.go) assigns the buildCluster result and immediately passes it to getOrCreateIstioMetadata(localCluster.cluster), dereferencing it. All append sites in buildWaypointInboundVIP, including the ambient east-west gateway path, go through this function. The equivalent outbound path already guards against the nil. No recover() protects CDS generation, so the panic takes istiod down, and it crash-loops while the offending ServiceEntry exists. The fix returns early when the built cluster is nil and f…",
+          "severity": "high",
+          "cvss": 7.7,
+          "cves": [
+            "CVE-2026-145371"
+          ],
+          "products": [
+            "go:istio.io/istio"
+          ],
+          "published": "2026-12-04T22:59:18Z",
+          "url": "https://github.com/advisories/GHSA-g435-phf9-7g5m",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "istio.io/istio",
+                "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261203004151-e22a6713da06",
+                "patched": "0.0.0-20261203004151-e22a6713da06"
+              }
+            ],
+            "cwes": [
+              "CWE-476"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Istio: waypoint の DNS ServiceEntry による istiod クラッシュ",
+        "summary_ja": "ambient モードで、waypoint に登録された DNS／DNS_ROUND_ROBIN の ServiceEntry がエンドポイントを持たない場合、istiod が nil ポインタ参照でパニックします。ServiceEntry を作成できる namespace 権限があれば誘発でき、該当の ServiceEntry を削除するまで istiod はクラッシュを繰り返します。",
+        "affected_ja": "ambient モードで waypoint を使う Istio（istio.io/istio）の、修正コミット 0.0.0-20261203004151-e22a6713da06 より前のビルド。公式リリースの版番号は不明。",
+        "action_ja": "修正版（0.0.0-20261203004151-e22a6713da06 以降）へ更新してください。それまでは、エンドポイントのない DNS ServiceEntry を waypoint に登録しないようにしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-145372",
+      "cves": [
+        "CVE-2026-145372"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-vwc3-94w5-r373",
+          "source": "ghsa",
+          "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+          "description": "### Summary When Kubernetes Gateway API support is disabled (`PILOT_ENABLE_GATEWAY_API=false`), istiod can be made to panic with a nil pointer dereference through either of two paths: 1. adding the `gateway.networking.k8s.io/gateway-name` label to an injected workload pod (panic while generating the pod's inbound listeners), or 2. creating an Istio `Gateway` (`networking.istio.io`) whose TLS `credentialName`/`credentialNames` (or a `kubernetes-gateway://` `caCertCredentialName`) references a Secret in another namespace (panic while merging gateway servers for the gateway proxy). Both can be triggered with namespace-scoped permissions alone, and the resulting crash-loop is self-sustaining: it continues after the attacker loses access, until the label or the `Gateway` resource is removed. ### Details The `GatewayAPIController` is initialized only when `PILOT_ENABLE_GATEWAY_API=true` (`pilot/pkg/bootstrap/configcontroller.go`); with the flag off it stays nil, and so does `PushContext.GatewayAPIController`. Two code paths call methods on it without a nil check. **`gateway-name` pod label.** In the common sidecar inbound HTTP filter chain — not a Gateway-API-specific path — `buildHTTPConnectionManager` (`pilot/pkg/networking/core/listener_builder.go`) checks whether the proxy carries the `gateway.networking.k8s.io/gateway-name` label and, if so, calls `lb.push.GatewayAPIController.HasInferencePool(...)` to decide whether to attach the InferencePool ExtProc filter. The call is not …",
+          "severity": "high",
+          "cvss": 7.7,
+          "cves": [
+            "CVE-2026-145372"
+          ],
+          "products": [
+            "go:istio.io/istio"
+          ],
+          "published": "2026-12-04T22:54:05Z",
+          "url": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "istio.io/istio",
+                "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261203004201-f36614deb086",
+                "patched": "0.0.0-20261203004201-f36614deb086"
+              }
+            ],
+            "cwes": [
+              "CWE-476"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Istio: Gateway API 無効時の istiod クラッシュループ",
+        "summary_ja": "PILOT_ENABLE_GATEWAY_API=false の環境で、(1) 注入済み Pod に gateway-name ラベルを付ける、(2) 別 namespace の Secret を参照する認証情報名を持つ Istio Gateway を作る、のどちらでも istiod が nil ポインタ参照でパニックします。namespace 単位の権限で実行でき、ラベルや Gateway を削除するまで、攻撃者が権限を失ってもクラッシュが続きます。",
+        "affected_ja": "Gateway API を無効にした Istio（istio.io/istio）の、修正コミット 0.0.0-20261203004201-f36614deb086 より前のビルド。公式リリースの版番号は不明。",
+        "action_ja": "修正版（0.0.0-20261203004201-f36614deb086 以降）へ更新してください。問題のラベルや Gateway がないか確認し、あれば削除してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-145370",
+      "cves": [
+        "CVE-2026-145370"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-7vw6-2xxx-fch6",
+          "source": "ghsa",
+          "title": "Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`",
+          "description": "### Summary istiod's JWKS resolver reads remote JWKS and OpenID discovery HTTP responses with no size limit. A principal able to create or update a `RequestAuthentication` can point `jwksUri` (or `issuer`, for OpenID discovery) at an endpoint that returns an arbitrarily large response, causing istiod to buffer the entire body in memory and be `OOMKilled`. Because this runs in istiod's default JWKS fetch mode and the background refresher re-fetches the malicious endpoint after every restart, istiod enters a crash loop and stops distributing configuration to the whole mesh. ### Details In `pilot/pkg/model/jwks_resolver.go`, `getRemoteContentWithRetry` reads the HTTP response body using an unbounded `io.ReadAll(resp.Body)`. Both the HTTP status check and `validateJWKSFormat` run only *after* the full body is read, meaning non-2xx and non-JWKS responses are completely buffered before rejection. Because `io.ReadAll` grows its buffer by doubling, peak heap usage reaches roughly twice the response size. This method serves all three JWKS fetch paths: - `GetPublicKey` (called from `BuildLocalJwks`) - `resolveJwksURIUsingOpenID` (OpenID discovery) - `refresh` (background refresher) The **default configuration is affected**. `PILOT_JWT_ENABLE_REMOTE_JWKS` defaults to `false`, which enables `istiod`-side fetching. Because `istiod` is a shared control plane, a namespace-scoped actor who can create a single `RequestAuthentication`—or an attacker who compromises a legitimate JWKS/IdP endpoi…",
+          "severity": "high",
+          "cvss": 7.7,
+          "cves": [
+            "CVE-2026-145370"
+          ],
+          "products": [
+            "go:istio.io/istio"
+          ],
+          "published": "2026-12-04T22:52:55Z",
+          "url": "https://github.com/advisories/GHSA-7vw6-2xxx-fch6",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "istio.io/istio",
+                "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261202224451-323fcd3afbb9",
+                "patched": "0.0.0-20261202224451-323fcd3afbb9"
+              }
+            ],
+            "cwes": [
+              "CWE-770"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Istio: RequestAuthentication の JWKS 取得でメモリ枯渇",
+        "summary_ja": "istiod が JWKS や OpenID discovery の HTTP 応答をサイズ制限なしで読み込みます。RequestAuthentication を作成・更新できる者が巨大な応答を返す URL を指定すると、istiod が OOMKilled になり、再起動後も再取得されてクラッシュを繰り返して、メッシュ全体への設定配布が止まります。デフォルト設定が影響を受けます。",
+        "affected_ja": "Istio（istio.io/istio）の、修正コミット 0.0.0-20261202224451-323fcd3afbb9 より前のビルド。公式リリースの版番号は不明。",
+        "action_ja": "修正版（0.0.0-20261202224451-323fcd3afbb9 以降）へ更新してください。RequestAuthentication を作成できる権限を絞ることも有効です。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-145238",
+      "cves": [
+        "CVE-2026-145238"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-635j-qv98-9275",
+          "source": "ghsa",
+          "title": "Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name",
+          "description": "### Summary Any workload with a mesh identity can crash istiod with a single `istio.io/debug` XDS request whose resource name fails URL parsing, and istiod crash-loops while the request is repeated. ### Details istiod serves debug information over XDS on port 15012 (type `istio.io/debug`, used by `istioctl x internal-debug`). In `parseAndValidateDebugRequest` (pilot/pkg/xds/debuggen.go) the resource name is passed to `url.Parse` and the error is ignored, so a name that fails to parse (for example `%zz`, `http://[::1`, or one containing a control character) leaves the parsed URL nil and the next field access panics. The panic is not recovered on the XDS stream and the istiod process exits. The crash happens before the namespace allowlist check, so the caller only needs a valid mesh identity: a workload certificate or a service account token with audience `istio-ca`, which any user who can create a pod can obtain. ### Patches Fixes are available in 1.30.8 and 1.31.4 Workarounds: none in configuration. Restrict who can create pods and service account tokens; restarting istiod recovers it until the request is repeated. ### Proof of concept 1. Install Istio (default or minimal profile). 2. From a context with a mesh identity, run: ```sh istioctl x internal-debug '%zz' ``` 3. istiod panics with a nil pointer dereference and restarts. Repeating the request keeps it in CrashLoopBackOff. ### Impact Denial of service against the istiod control plane for the whole mesh: no config or end…",
+          "severity": "high",
+          "cvss": 7.7,
+          "cves": [
+            "CVE-2026-145238"
+          ],
+          "products": [
+            "go:istio.io/istio"
+          ],
+          "published": "2026-12-04T22:09:53Z",
+          "url": "https://github.com/advisories/GHSA-635j-qv98-9275",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "istio.io/istio",
+                "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261106204328-1c37c1e13cf2",
+                "patched": "0.0.0-20261106204328-1c37c1e13cf2"
+              }
+            ],
+            "cwes": [
+              "CWE-476"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Istio: istio.io/debug XDS の不正名で istiod クラッシュ",
+        "summary_ja": "ポート 15012 の istio.io/debug XDS リクエストで、URL として解釈できないリソース名（例: %zz）を送ると、エラーが無視されて nil ポインタ参照が起き、istiod が終了します。必要なのはメッシュの ID（ワークロード証明書など）だけで、Pod を作成できる利用者なら入手できます。リクエストを繰り返すと CrashLoopBackOff が続きます。",
+        "affected_ja": "Istio（istio.io/istio）の、修正コミット 0.0.0-20261106204328-1c37c1e13cf2 より前のビルド。公式リリースの修正版は 1.30.8 と 1.31.4。",
+        "action_ja": "1.30.8 または 1.31.4 へ更新してください。設定による回避策はなく、Pod やサービスアカウントトークンを作成できる権限を制限してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-144412",
+      "cves": [
+        "CVE-2026-144412"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-fc57-wfhg-7c2w",
+          "source": "ghsa",
+          "title": "GotaTun: Oversized UDP datagram can stop default Windows Device reception",
+          "description": "### Summary An unauthenticated sender able to deliver a UDP datagram larger than 4096 bytes to a Windows Device using the built-in transport without `windows-gro` can stop inbound processing for all peers on that Device. Source inspection indicates that the outage lasts until the application rebuilds the connection. A native Windows loopback test reproduced the receive error. ### Details In GotaTun 0.9.2, `Connection::set_up` in `gotatun/src/device/mod.rs` passes the default 4096-byte `PacketBufPool` to `BufferedUdpReceive`. The non-GRO receiver in `gotatun/src/udp/socket/windows.rs` receives directly into that buffer. Locked Mio 1.1.1 documents `WSAEMSGSIZE` when a Windows datagram exceeds the receive buffer, and its source preserves the error. Locked Tokio 1.50.0 retries `WouldBlock` but propagates other errors. GotaTun's default `UdpRecv::recv_many_from` propagates this error to `BufferedUdpReceive::new` in `gotatun/src/udp/buffer.rs`, which returns from its producer task. Once queued packets drain, the closed channel becomes a consumer error. `DeviceState::handle_incoming` ends its receive loop and returns `Ok(())`, before the offending input reaches packet verification. That successful exit bypasses fatal-error registration and does not restart reception. The optional `windows-gro` Device path uses a 65535-byte batch buffer. Linux uses a different receive implementation. Network filtering can prevent delivery. The affected production paths are unchanged between the v0.9.…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-144412"
+          ],
+          "products": [
+            "rust:gotatun"
+          ],
+          "published": "2026-12-04T22:09:24Z",
+          "url": "https://github.com/advisories/GHSA-fc57-wfhg-7c2w",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "rust",
+                "name": "gotatun",
+                "vulnerable": "<= 0.9.2",
+                "patched": "0.10.0"
+              }
+            ],
+            "cwes": [
+              "CWE-755"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "GotaTun: 巨大 UDP データグラムで Windows の受信停止",
+        "summary_ja": "Windows で標準の転送（windows-gro なし）を使う場合、4096 バイトを超える UDP データグラムを送ると受信処理が終了し、その Device のすべてのピアからの受信が止まります。認証なしで送信でき、アプリケーションが接続を再構築するまで復旧しないとされています。Linux や windows-gro 利用時は異なる経路です。",
+        "affected_ja": "GotaTun（Rust クレート gotatun）0.9.2 以前の Windows 版（windows-gro を使わない構成）。",
+        "action_ja": "0.10.0 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-144293",
+      "cves": [
+        "CVE-2026-144293"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-q3c8-h5pg-2836",
+          "source": "ghsa",
+          "title": "websocket-driver: Excessive memory use caused by draft-75/76 buffering",
+          "description": "### Summary A server running `websocket-driver` can be made to buffer data in excess of `max_length` and potentially run out of memory by a client sending a non-terminated stream of message data. ### Details When configured using `allow_drafts: true`, the `websocket-driver` library continues to support legacy draft versions of the WebSocket protocol. These use delimited rather than length-prefixed frames; a frame is initiated by sending `00` and ended by sending `FF`. If a client sends `00` and then sends a long series of bytes, the server will buffer this data in excess of `max_length`, potentially causing it to run out of memory if the message is continued indefinitely. This has been mitigated by properly enforcing the `max_length` limit at the point where the data is buffered. It can also be prevented by not setting the `allow_drafts` option. ### Proof of concept This script demonstrates how much data is buffered by a draft-75 parser on receipt of a very long unterminated message: ```rb require 'bundler/setup' require 'websocket/driver' class Sock def write(_) ; end end d = WebSocket::Driver.server(Sock.new, :allow_drafts => true, :max_length => 1024) d.on(:connect) { d.start } # draft-75 handshake: NO Sec-WebSocket-Key/Version/Key1/Key2 -> Draft75 selected d.parse( \"GET / HTTP/1.1\\r\\n\" + \"Host: localhost\\r\\n\" + \"Upgrade: websocket\\r\\n\" + \"Connection: Upgrade\\r\\n\" + \"Origin: http://localhost\\r\\n\" + \"\\r\\n\") # One text frame: 0x00, then 10 MB of 0x41, NO terminating 0xFF, in…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-144293"
+          ],
+          "products": [
+            "rubygems:websocket-driver"
+          ],
+          "published": "2026-12-04T22:05:42Z",
+          "url": "https://github.com/advisories/GHSA-q3c8-h5pg-2836",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "rubygems",
+                "name": "websocket-driver",
+                "vulnerable": "< 0.9.2",
+                "patched": "0.9.2"
+              }
+            ],
+            "cwes": [
+              "CWE-770"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "websocket-driver: draft-75/76 のバッファリングでメモリ過大使用",
+        "summary_ja": "allow_drafts: true の場合、クライアントが終端のない長大なメッセージを送り続けると、max_length を超えてデータがバッファされ、サーバーがメモリ不足になる可能性があります。",
+        "affected_ja": "websocket-driver（RubyGems）0.9.2 未満。allow_drafts オプションを有効にしている場合。",
+        "action_ja": "0.9.2 へ更新してください。更新できない場合は allow_drafts を設定しないでください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-144294",
+      "cves": [
+        "CVE-2026-144294"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-xr87-hm5c-qpwp",
+          "source": "ghsa",
+          "title": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+          "description": "### Summary A WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `max_length`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket. ### Details When a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other peer. The peer should respond with its own Close frame and then both parties should close the connection. If the client ignores the Close frame, and instead continues to send message data, the server will continue to process this data (as it is listening for the client's Close response). However, it does not validate messages as it normally would and fails to reject messages that exceed `max_length`. This happens even if the server closes the TCP socket, as the client can take advantage of TCP's half-open behaviour to keep sending data. The client can abuse this to make the server buffer an indefinite volume of data, ignoring the `max_length` setting, until it runs out of memory and crashes. This was caused by the driver not enforcing validating on incoming messages. It has been mitigated by making the `close()` method put the parser in a state where `max_length` will still be enforced, and a too-large message will result in it failing the connection. ### Proof of concept Given a server configured as follows, which responds to an incoming message by invoking `driver.close()`: ```rb requi…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-144294"
+          ],
+          "products": [
+            "rubygems:websocket-driver"
+          ],
+          "published": "2026-12-04T22:05:10Z",
+          "url": "https://github.com/advisories/GHSA-xr87-hm5c-qpwp",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "rubygems",
+                "name": "websocket-driver",
+                "vulnerable": "< 0.9.2",
+                "patched": "0.9.2"
+              }
+            ],
+            "cwes": [
+              "CWE-770"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "websocket-driver: Close 後の送信継続でメモリ枯渇",
+        "summary_ja": "サーバーが close() で Close フレームを送った後も、クライアントがこれを無視してデータを送り続けると、max_length の検証が行われずに無制限にバッファされます。TCP を閉じても半開状態を利用でき、最終的にメモリ不足でクラッシュします。",
+        "affected_ja": "websocket-driver（RubyGems）0.9.2 未満。",
+        "action_ja": "0.9.2 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-145240",
+      "cves": [
+        "CVE-2026-145240"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-cxwg-46mx-q8hf",
+          "source": "ghsa",
+          "title": "Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry",
+          "description": "### Summary Istio TPROXY mode: mTLS/AuthorizationPolicy bypass via conntrack ESTABLISHED fast path on ephemeral port reuse ### Details In Istio sidecars using TPROXY interception mode, the inbound iptables chain ISTIO_INBOUND contains the rule -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j ISTIO_DIVERT , which marks and accepts the packet without redirecting it to Envoy on port 15006. Netfilter keeps the ESTABLISHED state for the whole lifetime of a conntrack entry. That includes closed connections, which persist for nf_conntrack_tcp_timeout_close (default 10s). If a client reuses the same source IP and port for a new connection to the same destination within that window, the new SYN matches the stale entry and bypasses Envoy. The traffic reaches the application's listening socket directly as plaintext, without PeerAuthentication STRICT mTLS enforcement or AuthorizationPolicy evaluation. Clients with small fixed connection pools or reconnect storms can trigger this under normal churn. Fixes are available in 1.31.4 and 1.30.8. ### Workarounds Use the default `REDIRECT` inbound interception mode instead of `TPROXY` (set the `sidecar.istio.io/interceptionMode: REDIRECT` pod annotation, or the mesh-wide `interceptionMode` default). Note that `REDIRECT` does not preserve the original client source IP. ### Proof of Concept **Prerequisites:** a sidecar using TPROXY inbound interception (`ISTIO_INTERCEPTION_MODE=TPROXY`, iptables or nftables), mesh-wide PeerAuthentication `STRI…",
+          "severity": "high",
+          "cvss": 7.4,
+          "cves": [
+            "CVE-2026-145240"
+          ],
+          "products": [
+            "go:istio.io/istio"
+          ],
+          "published": "2026-12-04T22:10:42Z",
+          "url": "https://github.com/advisories/GHSA-cxwg-46mx-q8hf",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "istio.io/istio",
+                "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261107053927-dd6f272a9f0d",
+                "patched": "0.0.0-20261107053927-dd6f272a9f0d"
+              }
+            ],
+            "cwes": [
+              "CWE-288",
+              "CWE-290",
+              "CWE-863"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Istio TPROXY: conntrack の残存で mTLS／認可を回避",
+        "summary_ja": "TPROXY 方式のサイドカーでは、iptables の ESTABLISHED ルールにより、閉じた直後の接続と同じ送信元 IP・ポートを再利用した新規接続が Envoy を経由せずアプリへ直接届きます。その結果、PeerAuthentication STRICT の mTLS や AuthorizationPolicy が適用されない平文通信が通ります。接続プールが小さいクライアントや再接続が集中する場面で起こりえます。",
+        "affected_ja": "TPROXY 方式の inbound interception を使う Istio サイドカー。修正は 1.31.4 と 1.30.8。",
+        "action_ja": "1.31.4 または 1.30.8 へ更新してください。回避策として、デフォルトの REDIRECT モードを使えますが、クライアントの送信元 IP は保持されません。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-144408",
+      "cves": [
+        "CVE-2026-144408"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-9qc3-h48f-7h96",
+          "source": "ghsa",
+          "title": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+          "description": "## Summary When `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank` — but only for attributes it can recognize. Both recognition passes require a well-formed attribute: the quoted pass needs the closing quote inside the message, and the unquoted pass rejects any value that starts with a quote character. A message that opens an attribute value and never closes it therefore keeps its `javascript:` URL verbatim. The HTML tokenizer, however, does not stop at the end of the message. In server-side rendering the unterminated attribute value continues into the rest of the page and closes at the next `\"` in the application's own markup; the element is then emitted with the attacker's `javascript:` URL as its `src`/`href`. A `//` inside the URL comments out the swallowed page content, so the executed script is exactly attacker-controlled. An ` ` runs without any user interaction, in the origin of the application. ## Affected component - `sanitizeTranslatedHtml()` in `packages/shared/src/sanitize.ts` - quoted-attribute pass: `packages/shared/src/sanitize.ts` L139-148 (`/([\\w:-]+)\\s*=\\s*\"([^\"]*)\"/g` requires a closing quote) - unquoted-attribute pass: `packages/shared/src/sanitize.ts` L186-189 (value class `[^\\s\"'=<>`]+` cannot match a value starting with `\"`) - Sanitization is applied to every translation result when …",
+          "severity": "high",
+          "cvss": 7.2,
+          "cves": [
+            "CVE-2026-144408"
+          ],
+          "products": [
+            "npm:vue-i18n",
+            "npm:vue-i18n",
+            "npm:vue-i18n",
+            "npm:vue-i18n",
+            "npm:petite-vue-i18n",
+            "npm:petite-vue-i18n",
+            "npm:petite-vue-i18n",
+            "npm:petite-vue-i18n",
+            "npm:@intlify/core-base",
+            "npm:@intlify/core-base",
+            "npm:@intlify/core-base",
+            "npm:@intlify/core-base",
+            "npm:@intlify/core",
+            "npm:@intlify/core",
+            "npm:@intlify/core",
+            "npm:@intlify/core",
+            "npm:@intlify/vue-i18n-core",
+            "npm:@intlify/vue-i18n-core",
+            "npm:@intlify/vue-i18n-core",
+            "npm:@intlify/vue-i18n-core",
+            "npm:@intlify/shared",
+            "npm:@intlify/shared",
+            "npm:@intlify/shared",
+            "npm:@intlify/shared"
+          ],
+          "published": "2026-12-04T22:14:08Z",
+          "url": "https://github.com/advisories/GHSA-9qc3-h48f-7h96",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "vue-i18n",
+                "vulnerable": "= 9.14.5",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "vue-i18n",
+                "vulnerable": "= 10.0.8",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "vue-i18n",
+                "vulnerable": ">= 11.1.10, < 11.4.19",
+                "patched": "11.4.19"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "vue-i18n",
+                "vulnerable": ">= 12.0.0-alpha.4, < 12.0.0-alpha.10",
+                "patched": "12.0.0-alpha.10"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "petite-vue-i18n",
+                "vulnerable": "= 9.14.5",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "petite-vue-i18n",
+                "vulnerable": "= 10.0.8",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "petite-vue-i18n",
+                "vulnerable": ">= 11.1.10, < 11.4.19",
+                "patched": "11.4.19"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "petite-vue-i18n",
+                "vulnerable": ">= 12.0.0-alpha.4, < 12.0.0-alpha.10",
+                "patched": "12.0.0-alpha.10"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/core-base",
+                "vulnerable": "= 9.14.5",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/core-base",
+                "vulnerable": "= 10.0.8",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/core-base",
+                "vulnerable": ">= 11.1.10, < 11.4.19",
+                "patched": "11.4.19"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/core-base",
+                "vulnerable": ">= 12.0.0-alpha.4, < 12.0.0-alpha.10",
+                "patched": "12.0.0-alpha.10"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/core",
+                "vulnerable": "= 9.14.5",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/core",
+                "vulnerable": "= 10.0.8",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/core",
+                "vulnerable": ">= 11.1.10, < 11.4.19",
+                "patched": "11.4.19"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/core",
+                "vulnerable": ">= 12.0.0-alpha.4, < 12.0.0-alpha.10",
+                "patched": "12.0.0-alpha.10"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/vue-i18n-core",
+                "vulnerable": "= 9.14.5",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/vue-i18n-core",
+                "vulnerable": "= 10.0.8",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/vue-i18n-core",
+                "vulnerable": ">= 11.1.10, < 11.4.19",
+                "patched": "11.4.19"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/vue-i18n-core",
+                "vulnerable": ">= 12.0.0-alpha.4, < 12.0.0-alpha.10",
+                "patched": "12.0.0-alpha.10"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/shared",
+                "vulnerable": "= 9.14.5",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/shared",
+                "vulnerable": "= 10.0.8",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/shared",
+                "vulnerable": ">= 11.1.10, < 11.4.19",
+                "patched": "11.4.19"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@intlify/shared",
+                "vulnerable": ">= 12.0.0-alpha.4, < 12.0.0-alpha.10",
+                "patched": "12.0.0-alpha.10"
+              }
+            ],
+            "cwes": [
+              "CWE-79"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Vue I18n: 閉じられない属性値でサニタイズ回避（XSS）",
+        "summary_ja": "escapeParameter（Legacy API では escapeParameterHtml）有効時の sanitizeTranslatedHtml() が、閉じ引用符のない属性値内の javascript: URL を書き換えません。サーバーサイドレンダリングでは属性値が後続のページ側マークアップまで続き、攻撃者が制御するスクリプトがユーザー操作なしでアプリのオリジンで実行されます。",
+        "affected_ja": "vue-i18n、petite-vue-i18n、@intlify/core-base、@intlify/core、@intlify/vue-i18n-core、@intlify/shared（npm）。9.14.5、10.0.8、11.1.10 以上 11.4.19 未満、12.0.0-alpha.4 以上 12.0.0-alpha.10 未満。",
+        "action_ja": "11.4.19 または 12.0.0-alpha.10 へ更新してください。9.14.5 と 10.0.8 には修正版がありません。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140229",
+      "cves": [
+        "CVE-2026-140229"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-9239-v992-p74f",
+          "source": "ghsa",
+          "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+          "description": "### Summary The `maxDecompressionRatio` guard `tar` added for GHSA-23hp-3jrh-7fpw is evaluated *after* node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand `tar.t()`/`tar.x()` an archive can deny service with 65,608 bytes, at stock settings. ### Details The check runs from the decompressor's `'data'` event, which fires once per call to node zlib's *synchronous* `_processChunk` — by then that input chunk's entire inflated output is resident: ```ts // src/parse.ts:550-555 this[UNZIP].on('data', chunk => { if (this[CHECKDECOMPRESSIONRATIO](chunk)) { this[CONSUMECHUNK](chunk) } }) ``` Compressed bytes are credited per `write()`, so the guard's resolution is the *caller's write size*, not the codec's output: a single large write front-loads the whole `inputSize × 1000` budget before the ratio is evaluated even once, and `tar`'s own file-reading helpers write up to 16 MB at a time. The decompressors are built with no `maxOutputLength`, so nothing else caps that chunk. The single ratio constant of 1000 was calibrated to DEFLATE's ~1032:1 ceiling. zstd reaches ~32,700:1 and brotli ~1,230,000:1, so on those codecs the expansion completes inside one chunk whatever the write size. zstd requires no caller opt-in — it is auto-sniffed by 4-byte magic whenever `this.zstd !== false`, the default. A third path needs no decompression. Both parse loops stop at the tar EOF marker; the buffering…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-140229"
+          ],
+          "products": [
+            "npm:tar"
+          ],
+          "published": "2026-12-05T00:16:01Z",
+          "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "tar",
+                "vulnerable": "< 8.0.0",
+                "patched": "8.0.0"
+              }
+            ],
+            "cwes": [
+              "CWE-770"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "node-tar: 展開時の過大なメモリ確保で DoS",
+        "summary_ja": "maxDecompressionRatio の検査が展開後に行われるため、zstd や brotli など圧縮率の高い形式では上限を超えるメモリが確保されます。リモートの認証不要の相手が、約 65KB のアーカイブを tar.t()/tar.x() に渡すだけでサービス拒否を起こせます。zstd はデフォルトで自動判別されます。CVSS スコアは未提供で、重大度は high です。",
+        "affected_ja": "tar（npm）8.0.0 未満。",
+        "action_ja": "8.0.0 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [],
+  "overflow_entries": [],
+  "errors": [],
+  "items": [
+    {
+      "id": "GHSA-r567-vfff-9c27",
+      "source": "ghsa",
+      "title": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
+      "description": "### Summary A discovery request with error_detail set (an xDS NACK) for a resource type the stream never subscribed to makes istiod dereference a nil pointer and exit. Both the state-of-the-world and delta ADS paths are affected. The plaintext xDS port 15010 requires no authentication, so any workload that can reach istiod can crash the control plane, and repeating the request keeps it down. ### Details When a discovery request carries error_detail, istiod records the error against the stream's WatchedResource for that type URL, inside the UpdateWatchedResource closure of ShouldRespond (pkg/xds/server.go) for state-of-the-world ADS, and shouldRespondDelta (pilot/pkg/xds/delta.go) for delta ADS. Neither closure handles a type the stream never subscribed to: Proxy.UpdateWatchedResource (pilot/pkg/model/context.go) passes a nil WatchedResource into the closure, which dereferences it. Nothing on the xDS stream path recovers the panic — istiod registers gRPC interceptors for unary calls only — so the whole process exits. The request does not need to be the first on the stream; any NACK naming an unwatched type triggers it. Port 15010 serves xDS over plaintext without authenticating the client (XDS_AUTH_PLAINTEXT defaults to false). Port 15012 requires mTLS but accepts any valid workload identity in the mesh. The fix returns early from the closure when there is no WatchedResource to update. The NACK is still logged and counted in the pilot_total_xds_rejects metric. Fixes are availa…",
+      "severity": "high",
+      "cvss": 8.6,
+      "cves": [
+        "CVE-2026-145368"
+      ],
+      "products": [
+        "go:istio.io/istio"
+      ],
+      "published": "2026-12-04T22:57:53Z",
+      "url": "https://github.com/advisories/GHSA-r567-vfff-9c27",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "istio.io/istio",
+            "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261203004201-f36614deb086",
+            "patched": "0.0.0-20261203004201-f36614deb086"
+          }
+        ],
+        "cwes": [
+          "CWE-476"
+        ]
+      },
+      "summary": {
+        "title_ja": "Istio: xDS NACK による istiod クラッシュ（DoS）",
+        "summary_ja": "購読していないリソースタイプに対する xDS NACK を送ると、istiod が nil ポインタ参照でプロセスごと終了します。平文の xDS ポート 15010 は認証不要で、到達できるワークロードなら誰でもコントロールプレーンを停止でき、リクエストを繰り返せば停止が続きます。",
+        "affected_ja": "Istio（go: istio.io/istio）の、修正コミット 0.0.0-20261203004201-f36614deb086 より前のビルド。公式リリースの版番号は不明。",
+        "action_ja": "修正版（0.0.0-20261203004201-f36614deb086 以降）へ更新してください。リリース版の対応は Istio の公式アドバイザリで確認してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-145368"
+    },
+    {
+      "id": "GHSA-jjv7-h974-mjch",
+      "source": "ghsa",
+      "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+      "description": "### Summary A URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet `0x86`). `ExtractIDsFromSAN` ([san.go](https://github.com/istio/istio/blob/1.32.0/security/pkg/pki/util/san.go#L149-L194)) matched on the tag number alone, ignoring the ASN.1 class and the constructed bit, and an unmapped tag fell through to a DNS identity. So an entry in another class with tag 6 (application-class `0x46`), a constructed `0xa6`, or a `spiffe://` value carried in a dNSName/rfc822Name slot was returned as an identity. Go `crypto/x509` and the TLS layer surface only the single legitimate URI, so TLS verification and the signer's own authorization check never see the extra entry. The signer authorizes only the real identity, the issuer copies the whole SAN into the leaf, and istiod's client-certificate authenticator (CA gRPC server and XDS mTLS) then acts on the extra one. The impersonated identity can be any namespace/service account that passes the Kubernetes SubjectAccessReview for listing secrets in that namespace, not only istiod's. The built-in Istio CA and plugged-in `cacerts` are not affected, since istiod builds the SAN from the authenticated caller. Fixes are available in 1.30.9, 1.31.5 and 1.32.1. ### Details A URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet `0x86`). `ExtractIDsFromSAN` ([san.go](https://github.com/istio/istio/blob/1.32.0/security/pkg/pki/util/san.go#L149-L194)) matched on the tag number alone,…",
+      "severity": "high",
+      "cvss": 8.2,
+      "cves": [
+        "CVE-2026-145366"
+      ],
+      "products": [
+        "go:istio.io/istio"
+      ],
+      "published": "2026-12-04T23:01:14Z",
+      "url": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "istio.io/istio",
+            "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261202212950-4c5fb90c6cb8",
+            "patched": "0.0.0-20261202212950-4c5fb90c6cb8"
+          }
+        ],
+        "cwes": [
+          "CWE-436",
+          "CWE-863"
+        ]
+      },
+      "summary": {
+        "title_ja": "Istio: 外部証明書署名者利用時のID なりすまし",
+        "summary_ja": "外部の証明書署名者を使う場合、証明書の SAN に細工した不正なエンコードのエントリを入れると、istiod がそれを別のワークロード ID として扱います。署名者の認可チェックや TLS 検証をすり抜け、Kubernetes の SubjectAccessReview を通る任意の namespace／サービスアカウントになりすませます。",
+        "affected_ja": "外部証明書署名者を使う Istio（istio.io/istio）。組み込みの Istio CA と plugged-in cacerts は影響を受けません。",
+        "action_ja": "1.30.9、1.31.5、1.32.1 のいずれかへ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-145366"
+    },
+    {
+      "id": "GHSA-rr2c-p22p-6r9r",
+      "source": "ghsa",
+      "title": "Istio: Ambient mode mTLS bypass via PeerAuthentication bug",
+      "description": "### Summary A boolean operator-precedence bug in `convertPeerAuthentication()` (`pilot/pkg/serviceregistry/ambient/authorization.go`) makes Istio ambient mode silently drop per-port STRICT mTLS enforcement. The mesh-level check is missing the \"workload-level policy is unset\" guard, so the port is wrongly treated as already covered by the mesh-wide STRICT policy. ### Details A boolean operator-precedence error in `convertPeerAuthentication()` ( `pilot/pkg/serviceregistry/ambient/authorization.go` ) causes Istio ambient mode to silently skip enforcement of a portLevelMtls STRICT setting. When a workload-level `PeerAuthentication` has mode `PERMISSIVE` or `DISABLE`, it can also set `portLevelMtls` to `STRICT` on a specific port. If the namespace has no `STRICT` `PeerAuthentication` and the mesh-wide (root namespace) `PeerAuthentication` is `STRICT`, the port is wrongly treated as already enforced by the parent policy. The \"workload-level policy is unset\" guard applies only to the namespace-level check. The mesh-level check is evaluated without it. As a result, the per-port `DENY` policy is not generated and not sent to ztunnel. The workload still references it by name, which leaves a dangling reference. ztunnel then accepts plaintext connections on a port the operator configured to require mTLS. Sidecar mode enforces `STRICT` correctly in the same configuration, so this is an ambient-only divergence. There is no error or warning. Fixes are available in 1.31.4 and 1.30.8. ### Wor…",
+      "severity": "high",
+      "cvss": 8.2,
+      "cves": [
+        "CVE-2026-145364"
+      ],
+      "products": [
+        "go:istio.io/istio"
+      ],
+      "published": "2026-12-04T22:07:09Z",
+      "url": "https://github.com/advisories/GHSA-rr2c-p22p-6r9r",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "istio.io/istio",
+            "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261106211527-30de921835cb",
+            "patched": "0.0.0-20261106211527-30de921835cb"
+          }
+        ],
+        "cwes": [
+          "CWE-693",
+          "CWE-783"
+        ]
+      },
+      "summary": {
+        "title_ja": "Istio ambient モード: PeerAuthentication の不具合で mTLS 回避",
+        "summary_ja": "convertPeerAuthentication() の論理演算子の優先順位の誤りにより、ambient モードでポート単位の STRICT mTLS 設定が無視されます。メッシュ全体が STRICT で、ワークロード側が PERMISSIVE/DISABLE かつ特定ポートを STRICT にしている場合、ztunnel がそのポートで平文接続を受け入れ、エラーや警告も出ません。サイドカーモードは影響を受けません。",
+        "affected_ja": "ambient モードの Istio（istio.io/istio）。修正は 1.31.4 と 1.30.8。",
+        "action_ja": "1.31.4 または 1.30.8 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-145364"
+    },
+    {
+      "id": "GHSA-g435-phf9-7g5m",
+      "source": "ghsa",
+      "title": "Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a waypoint",
+      "description": "### Summary In ambient mode, a DNS or DNS_ROUND_ROBIN ServiceEntry that is enrolled in a waypoint but resolves to no endpoints makes istiod panic with a nil pointer dereference while generating the waypoint's inbound clusters. Any user who can create a ServiceEntry in a namespace that uses a waypoint can trigger it with namespace-scoped permissions alone, and istiod crash-loops until the ServiceEntry is removed ### Details For STRICT_DNS and LOGICAL_DNS clusters with no locality endpoints, buildCluster deliberately returns nil and records the DNSNoEndpointClusters metric (pilot/pkg/networking/core/cluster_builder.go). A DNS ServiceEntry maps to STRICT_DNS and DNS_ROUND_ROBIN to LOGICAL_DNS, so either builds to nil when it has no endpoints — for example when its workloadSelector matches no workloads. STATIC ServiceEntries are not affected (they map to EDS clusters). The waypoint inbound path did not handle that nil: buildWaypointInboundVIPCluster (pilot/pkg/networking/core/cluster_waypoint.go) assigns the buildCluster result and immediately passes it to getOrCreateIstioMetadata(localCluster.cluster), dereferencing it. All append sites in buildWaypointInboundVIP, including the ambient east-west gateway path, go through this function. The equivalent outbound path already guards against the nil. No recover() protects CDS generation, so the panic takes istiod down, and it crash-loops while the offending ServiceEntry exists. The fix returns early when the built cluster is nil and f…",
+      "severity": "high",
+      "cvss": 7.7,
+      "cves": [
+        "CVE-2026-145371"
+      ],
+      "products": [
+        "go:istio.io/istio"
+      ],
+      "published": "2026-12-04T22:59:18Z",
+      "url": "https://github.com/advisories/GHSA-g435-phf9-7g5m",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "istio.io/istio",
+            "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261203004151-e22a6713da06",
+            "patched": "0.0.0-20261203004151-e22a6713da06"
+          }
+        ],
+        "cwes": [
+          "CWE-476"
+        ]
+      },
+      "summary": {
+        "title_ja": "Istio: waypoint の DNS ServiceEntry による istiod クラッシュ",
+        "summary_ja": "ambient モードで、waypoint に登録された DNS／DNS_ROUND_ROBIN の ServiceEntry がエンドポイントを持たない場合、istiod が nil ポインタ参照でパニックします。ServiceEntry を作成できる namespace 権限があれば誘発でき、該当の ServiceEntry を削除するまで istiod はクラッシュを繰り返します。",
+        "affected_ja": "ambient モードで waypoint を使う Istio（istio.io/istio）の、修正コミット 0.0.0-20261203004151-e22a6713da06 より前のビルド。公式リリースの版番号は不明。",
+        "action_ja": "修正版（0.0.0-20261203004151-e22a6713da06 以降）へ更新してください。それまでは、エンドポイントのない DNS ServiceEntry を waypoint に登録しないようにしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-145371"
+    },
+    {
+      "id": "GHSA-vwc3-94w5-r373",
+      "source": "ghsa",
+      "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+      "description": "### Summary When Kubernetes Gateway API support is disabled (`PILOT_ENABLE_GATEWAY_API=false`), istiod can be made to panic with a nil pointer dereference through either of two paths: 1. adding the `gateway.networking.k8s.io/gateway-name` label to an injected workload pod (panic while generating the pod's inbound listeners), or 2. creating an Istio `Gateway` (`networking.istio.io`) whose TLS `credentialName`/`credentialNames` (or a `kubernetes-gateway://` `caCertCredentialName`) references a Secret in another namespace (panic while merging gateway servers for the gateway proxy). Both can be triggered with namespace-scoped permissions alone, and the resulting crash-loop is self-sustaining: it continues after the attacker loses access, until the label or the `Gateway` resource is removed. ### Details The `GatewayAPIController` is initialized only when `PILOT_ENABLE_GATEWAY_API=true` (`pilot/pkg/bootstrap/configcontroller.go`); with the flag off it stays nil, and so does `PushContext.GatewayAPIController`. Two code paths call methods on it without a nil check. **`gateway-name` pod label.** In the common sidecar inbound HTTP filter chain — not a Gateway-API-specific path — `buildHTTPConnectionManager` (`pilot/pkg/networking/core/listener_builder.go`) checks whether the proxy carries the `gateway.networking.k8s.io/gateway-name` label and, if so, calls `lb.push.GatewayAPIController.HasInferencePool(...)` to decide whether to attach the InferencePool ExtProc filter. The call is not …",
+      "severity": "high",
+      "cvss": 7.7,
+      "cves": [
+        "CVE-2026-145372"
+      ],
+      "products": [
+        "go:istio.io/istio"
+      ],
+      "published": "2026-12-04T22:54:05Z",
+      "url": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "istio.io/istio",
+            "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261203004201-f36614deb086",
+            "patched": "0.0.0-20261203004201-f36614deb086"
+          }
+        ],
+        "cwes": [
+          "CWE-476"
+        ]
+      },
+      "summary": {
+        "title_ja": "Istio: Gateway API 無効時の istiod クラッシュループ",
+        "summary_ja": "PILOT_ENABLE_GATEWAY_API=false の環境で、(1) 注入済み Pod に gateway-name ラベルを付ける、(2) 別 namespace の Secret を参照する認証情報名を持つ Istio Gateway を作る、のどちらでも istiod が nil ポインタ参照でパニックします。namespace 単位の権限で実行でき、ラベルや Gateway を削除するまで、攻撃者が権限を失ってもクラッシュが続きます。",
+        "affected_ja": "Gateway API を無効にした Istio（istio.io/istio）の、修正コミット 0.0.0-20261203004201-f36614deb086 より前のビルド。公式リリースの版番号は不明。",
+        "action_ja": "修正版（0.0.0-20261203004201-f36614deb086 以降）へ更新してください。問題のラベルや Gateway がないか確認し、あれば削除してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-145372"
+    },
+    {
+      "id": "GHSA-7vw6-2xxx-fch6",
+      "source": "ghsa",
+      "title": "Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`",
+      "description": "### Summary istiod's JWKS resolver reads remote JWKS and OpenID discovery HTTP responses with no size limit. A principal able to create or update a `RequestAuthentication` can point `jwksUri` (or `issuer`, for OpenID discovery) at an endpoint that returns an arbitrarily large response, causing istiod to buffer the entire body in memory and be `OOMKilled`. Because this runs in istiod's default JWKS fetch mode and the background refresher re-fetches the malicious endpoint after every restart, istiod enters a crash loop and stops distributing configuration to the whole mesh. ### Details In `pilot/pkg/model/jwks_resolver.go`, `getRemoteContentWithRetry` reads the HTTP response body using an unbounded `io.ReadAll(resp.Body)`. Both the HTTP status check and `validateJWKSFormat` run only *after* the full body is read, meaning non-2xx and non-JWKS responses are completely buffered before rejection. Because `io.ReadAll` grows its buffer by doubling, peak heap usage reaches roughly twice the response size. This method serves all three JWKS fetch paths: - `GetPublicKey` (called from `BuildLocalJwks`) - `resolveJwksURIUsingOpenID` (OpenID discovery) - `refresh` (background refresher) The **default configuration is affected**. `PILOT_JWT_ENABLE_REMOTE_JWKS` defaults to `false`, which enables `istiod`-side fetching. Because `istiod` is a shared control plane, a namespace-scoped actor who can create a single `RequestAuthentication`—or an attacker who compromises a legitimate JWKS/IdP endpoi…",
+      "severity": "high",
+      "cvss": 7.7,
+      "cves": [
+        "CVE-2026-145370"
+      ],
+      "products": [
+        "go:istio.io/istio"
+      ],
+      "published": "2026-12-04T22:52:55Z",
+      "url": "https://github.com/advisories/GHSA-7vw6-2xxx-fch6",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "istio.io/istio",
+            "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261202224451-323fcd3afbb9",
+            "patched": "0.0.0-20261202224451-323fcd3afbb9"
+          }
+        ],
+        "cwes": [
+          "CWE-770"
+        ]
+      },
+      "summary": {
+        "title_ja": "Istio: RequestAuthentication の JWKS 取得でメモリ枯渇",
+        "summary_ja": "istiod が JWKS や OpenID discovery の HTTP 応答をサイズ制限なしで読み込みます。RequestAuthentication を作成・更新できる者が巨大な応答を返す URL を指定すると、istiod が OOMKilled になり、再起動後も再取得されてクラッシュを繰り返して、メッシュ全体への設定配布が止まります。デフォルト設定が影響を受けます。",
+        "affected_ja": "Istio（istio.io/istio）の、修正コミット 0.0.0-20261202224451-323fcd3afbb9 より前のビルド。公式リリースの版番号は不明。",
+        "action_ja": "修正版（0.0.0-20261202224451-323fcd3afbb9 以降）へ更新してください。RequestAuthentication を作成できる権限を絞ることも有効です。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-145370"
+    },
+    {
+      "id": "GHSA-635j-qv98-9275",
+      "source": "ghsa",
+      "title": "Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name",
+      "description": "### Summary Any workload with a mesh identity can crash istiod with a single `istio.io/debug` XDS request whose resource name fails URL parsing, and istiod crash-loops while the request is repeated. ### Details istiod serves debug information over XDS on port 15012 (type `istio.io/debug`, used by `istioctl x internal-debug`). In `parseAndValidateDebugRequest` (pilot/pkg/xds/debuggen.go) the resource name is passed to `url.Parse` and the error is ignored, so a name that fails to parse (for example `%zz`, `http://[::1`, or one containing a control character) leaves the parsed URL nil and the next field access panics. The panic is not recovered on the XDS stream and the istiod process exits. The crash happens before the namespace allowlist check, so the caller only needs a valid mesh identity: a workload certificate or a service account token with audience `istio-ca`, which any user who can create a pod can obtain. ### Patches Fixes are available in 1.30.8 and 1.31.4 Workarounds: none in configuration. Restrict who can create pods and service account tokens; restarting istiod recovers it until the request is repeated. ### Proof of concept 1. Install Istio (default or minimal profile). 2. From a context with a mesh identity, run: ```sh istioctl x internal-debug '%zz' ``` 3. istiod panics with a nil pointer dereference and restarts. Repeating the request keeps it in CrashLoopBackOff. ### Impact Denial of service against the istiod control plane for the whole mesh: no config or end…",
+      "severity": "high",
+      "cvss": 7.7,
+      "cves": [
+        "CVE-2026-145238"
+      ],
+      "products": [
+        "go:istio.io/istio"
+      ],
+      "published": "2026-12-04T22:09:53Z",
+      "url": "https://github.com/advisories/GHSA-635j-qv98-9275",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "istio.io/istio",
+            "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261106204328-1c37c1e13cf2",
+            "patched": "0.0.0-20261106204328-1c37c1e13cf2"
+          }
+        ],
+        "cwes": [
+          "CWE-476"
+        ]
+      },
+      "summary": {
+        "title_ja": "Istio: istio.io/debug XDS の不正名で istiod クラッシュ",
+        "summary_ja": "ポート 15012 の istio.io/debug XDS リクエストで、URL として解釈できないリソース名（例: %zz）を送ると、エラーが無視されて nil ポインタ参照が起き、istiod が終了します。必要なのはメッシュの ID（ワークロード証明書など）だけで、Pod を作成できる利用者なら入手できます。リクエストを繰り返すと CrashLoopBackOff が続きます。",
+        "affected_ja": "Istio（istio.io/istio）の、修正コミット 0.0.0-20261106204328-1c37c1e13cf2 より前のビルド。公式リリースの修正版は 1.30.8 と 1.31.4。",
+        "action_ja": "1.30.8 または 1.31.4 へ更新してください。設定による回避策はなく、Pod やサービスアカウントトークンを作成できる権限を制限してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-145238"
+    },
+    {
+      "id": "GHSA-fc57-wfhg-7c2w",
+      "source": "ghsa",
+      "title": "GotaTun: Oversized UDP datagram can stop default Windows Device reception",
+      "description": "### Summary An unauthenticated sender able to deliver a UDP datagram larger than 4096 bytes to a Windows Device using the built-in transport without `windows-gro` can stop inbound processing for all peers on that Device. Source inspection indicates that the outage lasts until the application rebuilds the connection. A native Windows loopback test reproduced the receive error. ### Details In GotaTun 0.9.2, `Connection::set_up` in `gotatun/src/device/mod.rs` passes the default 4096-byte `PacketBufPool` to `BufferedUdpReceive`. The non-GRO receiver in `gotatun/src/udp/socket/windows.rs` receives directly into that buffer. Locked Mio 1.1.1 documents `WSAEMSGSIZE` when a Windows datagram exceeds the receive buffer, and its source preserves the error. Locked Tokio 1.50.0 retries `WouldBlock` but propagates other errors. GotaTun's default `UdpRecv::recv_many_from` propagates this error to `BufferedUdpReceive::new` in `gotatun/src/udp/buffer.rs`, which returns from its producer task. Once queued packets drain, the closed channel becomes a consumer error. `DeviceState::handle_incoming` ends its receive loop and returns `Ok(())`, before the offending input reaches packet verification. That successful exit bypasses fatal-error registration and does not restart reception. The optional `windows-gro` Device path uses a 65535-byte batch buffer. Linux uses a different receive implementation. Network filtering can prevent delivery. The affected production paths are unchanged between the v0.9.…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-144412"
+      ],
+      "products": [
+        "rust:gotatun"
+      ],
+      "published": "2026-12-04T22:09:24Z",
+      "url": "https://github.com/advisories/GHSA-fc57-wfhg-7c2w",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "rust",
+            "name": "gotatun",
+            "vulnerable": "<= 0.9.2",
+            "patched": "0.10.0"
+          }
+        ],
+        "cwes": [
+          "CWE-755"
+        ]
+      },
+      "summary": {
+        "title_ja": "GotaTun: 巨大 UDP データグラムで Windows の受信停止",
+        "summary_ja": "Windows で標準の転送（windows-gro なし）を使う場合、4096 バイトを超える UDP データグラムを送ると受信処理が終了し、その Device のすべてのピアからの受信が止まります。認証なしで送信でき、アプリケーションが接続を再構築するまで復旧しないとされています。Linux や windows-gro 利用時は異なる経路です。",
+        "affected_ja": "GotaTun（Rust クレート gotatun）0.9.2 以前の Windows 版（windows-gro を使わない構成）。",
+        "action_ja": "0.10.0 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-144412"
+    },
+    {
+      "id": "GHSA-q3c8-h5pg-2836",
+      "source": "ghsa",
+      "title": "websocket-driver: Excessive memory use caused by draft-75/76 buffering",
+      "description": "### Summary A server running `websocket-driver` can be made to buffer data in excess of `max_length` and potentially run out of memory by a client sending a non-terminated stream of message data. ### Details When configured using `allow_drafts: true`, the `websocket-driver` library continues to support legacy draft versions of the WebSocket protocol. These use delimited rather than length-prefixed frames; a frame is initiated by sending `00` and ended by sending `FF`. If a client sends `00` and then sends a long series of bytes, the server will buffer this data in excess of `max_length`, potentially causing it to run out of memory if the message is continued indefinitely. This has been mitigated by properly enforcing the `max_length` limit at the point where the data is buffered. It can also be prevented by not setting the `allow_drafts` option. ### Proof of concept This script demonstrates how much data is buffered by a draft-75 parser on receipt of a very long unterminated message: ```rb require 'bundler/setup' require 'websocket/driver' class Sock def write(_) ; end end d = WebSocket::Driver.server(Sock.new, :allow_drafts => true, :max_length => 1024) d.on(:connect) { d.start } # draft-75 handshake: NO Sec-WebSocket-Key/Version/Key1/Key2 -> Draft75 selected d.parse( \"GET / HTTP/1.1\\r\\n\" + \"Host: localhost\\r\\n\" + \"Upgrade: websocket\\r\\n\" + \"Connection: Upgrade\\r\\n\" + \"Origin: http://localhost\\r\\n\" + \"\\r\\n\") # One text frame: 0x00, then 10 MB of 0x41, NO terminating 0xFF, in…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-144293"
+      ],
+      "products": [
+        "rubygems:websocket-driver"
+      ],
+      "published": "2026-12-04T22:05:42Z",
+      "url": "https://github.com/advisories/GHSA-q3c8-h5pg-2836",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "rubygems",
+            "name": "websocket-driver",
+            "vulnerable": "< 0.9.2",
+            "patched": "0.9.2"
+          }
+        ],
+        "cwes": [
+          "CWE-770"
+        ]
+      },
+      "summary": {
+        "title_ja": "websocket-driver: draft-75/76 のバッファリングでメモリ過大使用",
+        "summary_ja": "allow_drafts: true の場合、クライアントが終端のない長大なメッセージを送り続けると、max_length を超えてデータがバッファされ、サーバーがメモリ不足になる可能性があります。",
+        "affected_ja": "websocket-driver（RubyGems）0.9.2 未満。allow_drafts オプションを有効にしている場合。",
+        "action_ja": "0.9.2 へ更新してください。更新できない場合は allow_drafts を設定しないでください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-144293"
+    },
+    {
+      "id": "GHSA-xr87-hm5c-qpwp",
+      "source": "ghsa",
+      "title": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "description": "### Summary A WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `max_length`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket. ### Details When a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other peer. The peer should respond with its own Close frame and then both parties should close the connection. If the client ignores the Close frame, and instead continues to send message data, the server will continue to process this data (as it is listening for the client's Close response). However, it does not validate messages as it normally would and fails to reject messages that exceed `max_length`. This happens even if the server closes the TCP socket, as the client can take advantage of TCP's half-open behaviour to keep sending data. The client can abuse this to make the server buffer an indefinite volume of data, ignoring the `max_length` setting, until it runs out of memory and crashes. This was caused by the driver not enforcing validating on incoming messages. It has been mitigated by making the `close()` method put the parser in a state where `max_length` will still be enforced, and a too-large message will result in it failing the connection. ### Proof of concept Given a server configured as follows, which responds to an incoming message by invoking `driver.close()`: ```rb requi…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-144294"
+      ],
+      "products": [
+        "rubygems:websocket-driver"
+      ],
+      "published": "2026-12-04T22:05:10Z",
+      "url": "https://github.com/advisories/GHSA-xr87-hm5c-qpwp",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "rubygems",
+            "name": "websocket-driver",
+            "vulnerable": "< 0.9.2",
+            "patched": "0.9.2"
+          }
+        ],
+        "cwes": [
+          "CWE-770"
+        ]
+      },
+      "summary": {
+        "title_ja": "websocket-driver: Close 後の送信継続でメモリ枯渇",
+        "summary_ja": "サーバーが close() で Close フレームを送った後も、クライアントがこれを無視してデータを送り続けると、max_length の検証が行われずに無制限にバッファされます。TCP を閉じても半開状態を利用でき、最終的にメモリ不足でクラッシュします。",
+        "affected_ja": "websocket-driver（RubyGems）0.9.2 未満。",
+        "action_ja": "0.9.2 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-144294"
+    },
+    {
+      "id": "GHSA-cxwg-46mx-q8hf",
+      "source": "ghsa",
+      "title": "Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry",
+      "description": "### Summary Istio TPROXY mode: mTLS/AuthorizationPolicy bypass via conntrack ESTABLISHED fast path on ephemeral port reuse ### Details In Istio sidecars using TPROXY interception mode, the inbound iptables chain ISTIO_INBOUND contains the rule -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j ISTIO_DIVERT , which marks and accepts the packet without redirecting it to Envoy on port 15006. Netfilter keeps the ESTABLISHED state for the whole lifetime of a conntrack entry. That includes closed connections, which persist for nf_conntrack_tcp_timeout_close (default 10s). If a client reuses the same source IP and port for a new connection to the same destination within that window, the new SYN matches the stale entry and bypasses Envoy. The traffic reaches the application's listening socket directly as plaintext, without PeerAuthentication STRICT mTLS enforcement or AuthorizationPolicy evaluation. Clients with small fixed connection pools or reconnect storms can trigger this under normal churn. Fixes are available in 1.31.4 and 1.30.8. ### Workarounds Use the default `REDIRECT` inbound interception mode instead of `TPROXY` (set the `sidecar.istio.io/interceptionMode: REDIRECT` pod annotation, or the mesh-wide `interceptionMode` default). Note that `REDIRECT` does not preserve the original client source IP. ### Proof of Concept **Prerequisites:** a sidecar using TPROXY inbound interception (`ISTIO_INTERCEPTION_MODE=TPROXY`, iptables or nftables), mesh-wide PeerAuthentication `STRI…",
+      "severity": "high",
+      "cvss": 7.4,
+      "cves": [
+        "CVE-2026-145240"
+      ],
+      "products": [
+        "go:istio.io/istio"
+      ],
+      "published": "2026-12-04T22:10:42Z",
+      "url": "https://github.com/advisories/GHSA-cxwg-46mx-q8hf",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "istio.io/istio",
+            "vulnerable": ">= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261107053927-dd6f272a9f0d",
+            "patched": "0.0.0-20261107053927-dd6f272a9f0d"
+          }
+        ],
+        "cwes": [
+          "CWE-288",
+          "CWE-290",
+          "CWE-863"
+        ]
+      },
+      "summary": {
+        "title_ja": "Istio TPROXY: conntrack の残存で mTLS／認可を回避",
+        "summary_ja": "TPROXY 方式のサイドカーでは、iptables の ESTABLISHED ルールにより、閉じた直後の接続と同じ送信元 IP・ポートを再利用した新規接続が Envoy を経由せずアプリへ直接届きます。その結果、PeerAuthentication STRICT の mTLS や AuthorizationPolicy が適用されない平文通信が通ります。接続プールが小さいクライアントや再接続が集中する場面で起こりえます。",
+        "affected_ja": "TPROXY 方式の inbound interception を使う Istio サイドカー。修正は 1.31.4 と 1.30.8。",
+        "action_ja": "1.31.4 または 1.30.8 へ更新してください。回避策として、デフォルトの REDIRECT モードを使えますが、クライアントの送信元 IP は保持されません。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-145240"
+    },
+    {
+      "id": "GHSA-9qc3-h48f-7h96",
+      "source": "ghsa",
+      "title": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "description": "## Summary When `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank` — but only for attributes it can recognize. Both recognition passes require a well-formed attribute: the quoted pass needs the closing quote inside the message, and the unquoted pass rejects any value that starts with a quote character. A message that opens an attribute value and never closes it therefore keeps its `javascript:` URL verbatim. The HTML tokenizer, however, does not stop at the end of the message. In server-side rendering the unterminated attribute value continues into the rest of the page and closes at the next `\"` in the application's own markup; the element is then emitted with the attacker's `javascript:` URL as its `src`/`href`. A `//` inside the URL comments out the swallowed page content, so the executed script is exactly attacker-controlled. An ` ` runs without any user interaction, in the origin of the application. ## Affected component - `sanitizeTranslatedHtml()` in `packages/shared/src/sanitize.ts` - quoted-attribute pass: `packages/shared/src/sanitize.ts` L139-148 (`/([\\w:-]+)\\s*=\\s*\"([^\"]*)\"/g` requires a closing quote) - unquoted-attribute pass: `packages/shared/src/sanitize.ts` L186-189 (value class `[^\\s\"'=<>`]+` cannot match a value starting with `\"`) - Sanitization is applied to every translation result when …",
+      "severity": "high",
+      "cvss": 7.2,
+      "cves": [
+        "CVE-2026-144408"
+      ],
+      "products": [
+        "npm:vue-i18n",
+        "npm:vue-i18n",
+        "npm:vue-i18n",
+        "npm:vue-i18n",
+        "npm:petite-vue-i18n",
+        "npm:petite-vue-i18n",
+        "npm:petite-vue-i18n",
+        "npm:petite-vue-i18n",
+        "npm:@intlify/core-base",
+        "npm:@intlify/core-base",
+        "npm:@intlify/core-base",
+        "npm:@intlify/core-base",
+        "npm:@intlify/core",
+        "npm:@intlify/core",
+        "npm:@intlify/core",
+        "npm:@intlify/core",
+        "npm:@intlify/vue-i18n-core",
+        "npm:@intlify/vue-i18n-core",
+        "npm:@intlify/vue-i18n-core",
+        "npm:@intlify/vue-i18n-core",
+        "npm:@intlify/shared",
+        "npm:@intlify/shared",
+        "npm:@intlify/shared",
+        "npm:@intlify/shared"
+      ],
+      "published": "2026-12-04T22:14:08Z",
+      "url": "https://github.com/advisories/GHSA-9qc3-h48f-7h96",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "vue-i18n",
+            "vulnerable": "= 9.14.5",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "vue-i18n",
+            "vulnerable": "= 10.0.8",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "vue-i18n",
+            "vulnerable": ">= 11.1.10, < 11.4.19",
+            "patched": "11.4.19"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "vue-i18n",
+            "vulnerable": ">= 12.0.0-alpha.4, < 12.0.0-alpha.10",
+            "patched": "12.0.0-alpha.10"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "petite-vue-i18n",
+            "vulnerable": "= 9.14.5",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "petite-vue-i18n",
+            "vulnerable": "= 10.0.8",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "petite-vue-i18n",
+            "vulnerable": ">= 11.1.10, < 11.4.19",
+            "patched": "11.4.19"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "petite-vue-i18n",
+            "vulnerable": ">= 12.0.0-alpha.4, < 12.0.0-alpha.10",
+            "patched": "12.0.0-alpha.10"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/core-base",
+            "vulnerable": "= 9.14.5",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/core-base",
+            "vulnerable": "= 10.0.8",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/core-base",
+            "vulnerable": ">= 11.1.10, < 11.4.19",
+            "patched": "11.4.19"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/core-base",
+            "vulnerable": ">= 12.0.0-alpha.4, < 12.0.0-alpha.10",
+            "patched": "12.0.0-alpha.10"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/core",
+            "vulnerable": "= 9.14.5",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/core",
+            "vulnerable": "= 10.0.8",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/core",
+            "vulnerable": ">= 11.1.10, < 11.4.19",
+            "patched": "11.4.19"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/core",
+            "vulnerable": ">= 12.0.0-alpha.4, < 12.0.0-alpha.10",
+            "patched": "12.0.0-alpha.10"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/vue-i18n-core",
+            "vulnerable": "= 9.14.5",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/vue-i18n-core",
+            "vulnerable": "= 10.0.8",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/vue-i18n-core",
+            "vulnerable": ">= 11.1.10, < 11.4.19",
+            "patched": "11.4.19"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/vue-i18n-core",
+            "vulnerable": ">= 12.0.0-alpha.4, < 12.0.0-alpha.10",
+            "patched": "12.0.0-alpha.10"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/shared",
+            "vulnerable": "= 9.14.5",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/shared",
+            "vulnerable": "= 10.0.8",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/shared",
+            "vulnerable": ">= 11.1.10, < 11.4.19",
+            "patched": "11.4.19"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@intlify/shared",
+            "vulnerable": ">= 12.0.0-alpha.4, < 12.0.0-alpha.10",
+            "patched": "12.0.0-alpha.10"
+          }
+        ],
+        "cwes": [
+          "CWE-79"
+        ]
+      },
+      "summary": {
+        "title_ja": "Vue I18n: 閉じられない属性値でサニタイズ回避（XSS）",
+        "summary_ja": "escapeParameter（Legacy API では escapeParameterHtml）有効時の sanitizeTranslatedHtml() が、閉じ引用符のない属性値内の javascript: URL を書き換えません。サーバーサイドレンダリングでは属性値が後続のページ側マークアップまで続き、攻撃者が制御するスクリプトがユーザー操作なしでアプリのオリジンで実行されます。",
+        "affected_ja": "vue-i18n、petite-vue-i18n、@intlify/core-base、@intlify/core、@intlify/vue-i18n-core、@intlify/shared（npm）。9.14.5、10.0.8、11.1.10 以上 11.4.19 未満、12.0.0-alpha.4 以上 12.0.0-alpha.10 未満。",
+        "action_ja": "11.4.19 または 12.0.0-alpha.10 へ更新してください。9.14.5 と 10.0.8 には修正版がありません。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-144408"
+    },
+    {
+      "id": "GHSA-9239-v992-p74f",
+      "source": "ghsa",
+      "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+      "description": "### Summary The `maxDecompressionRatio` guard `tar` added for GHSA-23hp-3jrh-7fpw is evaluated *after* node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand `tar.t()`/`tar.x()` an archive can deny service with 65,608 bytes, at stock settings. ### Details The check runs from the decompressor's `'data'` event, which fires once per call to node zlib's *synchronous* `_processChunk` — by then that input chunk's entire inflated output is resident: ```ts // src/parse.ts:550-555 this[UNZIP].on('data', chunk => { if (this[CHECKDECOMPRESSIONRATIO](chunk)) { this[CONSUMECHUNK](chunk) } }) ``` Compressed bytes are credited per `write()`, so the guard's resolution is the *caller's write size*, not the codec's output: a single large write front-loads the whole `inputSize × 1000` budget before the ratio is evaluated even once, and `tar`'s own file-reading helpers write up to 16 MB at a time. The decompressors are built with no `maxOutputLength`, so nothing else caps that chunk. The single ratio constant of 1000 was calibrated to DEFLATE's ~1032:1 ceiling. zstd reaches ~32,700:1 and brotli ~1,230,000:1, so on those codecs the expansion completes inside one chunk whatever the write size. zstd requires no caller opt-in — it is auto-sniffed by 4-byte magic whenever `this.zstd !== false`, the default. A third path needs no decompression. Both parse loops stop at the tar EOF marker; the buffering…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-140229"
+      ],
+      "products": [
+        "npm:tar"
+      ],
+      "published": "2026-12-05T00:16:01Z",
+      "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "tar",
+            "vulnerable": "< 8.0.0",
+            "patched": "8.0.0"
+          }
+        ],
+        "cwes": [
+          "CWE-770"
+        ]
+      },
+      "summary": {
+        "title_ja": "node-tar: 展開時の過大なメモリ確保で DoS",
+        "summary_ja": "maxDecompressionRatio の検査が展開後に行われるため、zstd や brotli など圧縮率の高い形式では上限を超えるメモリが確保されます。リモートの認証不要の相手が、約 65KB のアーカイブを tar.t()/tar.x() に渡すだけでサービス拒否を起こせます。zstd はデフォルトで自動判別されます。CVSS スコアは未提供で、重大度は high です。",
+        "affected_ja": "tar（npm）8.0.0 未満。",
+        "action_ja": "8.0.0 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140229"
+    }
+  ],
+  "overflow_items": []
+}
