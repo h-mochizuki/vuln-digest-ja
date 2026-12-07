@@ -1,11 +1,2723 @@
 {
   "version": 2,
   "date": "2026-12-07",
-  "overview": null,
-  "entries": [],
-  "followups": [],
+  "overview": "最も注意すべきは、CISA KEV に掲載され悪用が確認済みの Microsoft Exchange Server の XSS 脆弱性（CVE-2026-145693）で、KEV の対応期限は 2026-12-10 です。このほか、認証なしでリモートからコマンド実行が可能とされる IBM i の Advanced Job Scheduler の脆弱性（CVSS 9.8）と、ユーザー操作なしでリモートコード実行につながる Android の境界外書き込み（CVSS 9.8）が Critical です。Windows Advanced Rasterization Platform の権限昇格が 9 件まとめて公開されたほか、Apple 製品、Cisco NX-OS、GIMP、Directus の脆弱性もあります。EPSS が 0.1 以上のものは今日はありませんが、公開直後の CVE は EPSS が低いことが多いため、危険度が低いことを意味しません。国内向けには、総務省の会計帳簿・収支報告書等作成ソフトの XSS が JPCERT/CC 調整のもとで公開されています。",
+  "entries": [
+    {
+      "key": "CVE-2026-145693",
+      "cves": [
+        "CVE-2026-145693"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-145693",
+          "source": "kev",
+          "title": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+          "description": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-145693"
+          ],
+          "products": [
+            "Microsoft Exchange Server"
+          ],
+          "published": "2026-12-07",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-12-10",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-79"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Exchange Server の OWA における XSS（悪用確認済み）",
+        "summary_ja": "Microsoft Exchange Server の Outlook on the web に、入力の不適切な無害化によるクロスサイトスクリプティングの脆弱性があります。認証されていない攻撃者が細工したメールを送り、ユーザーが OWA で閲覧すると、そのユーザーのセッションでスクリプトが実行され、メールの閲覧や送信が行われるおそれがあります。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "Microsoft Exchange Server（具体的なバージョンは情報源に記載がなく不明）",
+        "action_ja": "ベンダーの案内に従って緩和策・修正を適用してください。KEV の対応期限は 2026-12-10 です。ランサムウェアでの悪用は不明です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-108183",
+      "cves": [
+        "CVE-2026-108183"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046621",
+          "source": "jvn",
+          "title": "IBMのIBM iにおける認証の欠如に関する脆弱性",
+          "description": "IBM i 7.3、7.4、7.5、および7.6には、認証されていないリモートの攻撃者がAdvanced Job Scheduler for i上で任意のコマンドを実行できる可能性があります。悪意のある攻撃者は、特別に細工されたネットワークリクエストをサービスに送信することで、この脆弱性を悪用し、任意のオペレーティングシステムコマンドを実行することが可能です。",
+          "severity": "critical",
+          "cvss": 9.8,
+          "cves": [
+            "CVE-2026-108183"
+          ],
+          "products": [
+            "IBM IBM i"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046621.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-108183",
+              "score": 0.01198,
+              "percentile": 0.69217,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "IBM i の Advanced Job Scheduler における認証の欠如",
+        "summary_ja": "IBM i の Advanced Job Scheduler for i に認証の欠如の脆弱性があります。認証されていないリモートの攻撃者が、細工したネットワークリクエストを送ることで任意の OS コマンドを実行できる可能性があります。CVSS は 9.8 です。",
+        "affected_ja": "IBM i 7.3、7.4、7.5、7.6",
+        "action_ja": "IBM の公開情報を確認し、修正を適用してください。修正バージョンは情報源に記載がなく不明です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-59024",
+      "cves": [
+        "CVE-2026-59024"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046600",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおける複数の脆弱性",
+          "description": "impeg2d_i_pic.cのimpeg2d_dec_i_mb_paramsにおいて、コード内の論理エラーにより境界外書き込みが発生する可能性があります。これにより、追加の実行権限を必要とせずにリモートコードが実行される恐れがあります。悪用される際にユーザーの操作は不要です。",
+          "severity": "critical",
+          "cvss": 9.8,
+          "cves": [
+            "CVE-2026-59024"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-12-07T11:08:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046600.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-59024",
+              "score": 0.00627,
+              "percentile": 0.5155,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android の境界外書き込みによるリモートコード実行",
+        "summary_ja": "Android の impeg2d_i_pic.c の impeg2d_dec_i_mb_params に論理エラーがあり、境界外書き込みが発生する可能性があります。追加の実行権限やユーザー操作なしに、リモートからコードが実行されるおそれがあります。CVSS は 9.8 です。",
+        "affected_ja": "Google Android（対象バージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。具体的なパッチレベルは情報源に記載がなく不明です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-131907",
+      "cves": [
+        "CVE-2026-131907"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-000190",
+          "source": "jvn",
+          "title": "会計帳簿・収支報告書等作成ソフトにおけるクロスサイトスクリプティングの脆弱性",
+          "description": "総務省が提供する会計帳簿・収支報告書等作成ソフトには、次の脆弱性が存在します。 クロスサイトスクリプティング（CWE-79）- CVE-2026-131907 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：チームみらい 中原道智 氏",
+          "severity": "medium",
+          "cvss": 5.0,
+          "cves": [
+            "CVE-2026-131907"
+          ],
+          "products": [
+            "総務省 会計帳簿・収支報告書等作成ソフト"
+          ],
+          "published": "2026-12-07T14:06:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000190.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+            "jpcert": true
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "総務省 会計帳簿・収支報告書等作成ソフトの XSS",
+        "summary_ja": "総務省が提供する会計帳簿・収支報告書等作成ソフトに、クロスサイトスクリプティング（CWE-79）の脆弱性があります。JPCERT/CC が開発者と調整して公開した情報で、CVSS は 5.0（ローカル、ユーザー操作が必要）です。",
+        "affected_ja": "総務省 会計帳簿・収支報告書等作成ソフト（対象バージョンは不明）",
+        "action_ja": "総務省および JVN の案内を確認し、修正版があれば適用してください。政治団体などでこのソフトを利用している方は特に確認してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-113970",
+      "cves": [
+        "CVE-2026-113970"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046619",
+          "source": "jvn",
+          "title": "アップルのHomeView Software等の複数製品における解放済みメモリの使用に関する脆弱性",
+          "description": "使用後の解放（Use-after-free）の問題は、メモリ管理の改善によって対処されました。この問題は、HomeViewソフトウェア バージョン27.2、iOS 18.7.12およびiPadOS 18.7.12、iOS 26.7.3およびiPadOS 26.7.3、iOS 27.2.1およびiPadOS 27.2.1、macOS Golden Gate 27.2.1、macOS Sequoia 15.8.3、macOS Tahoe 26.7.3、tvOS 27.2.1、visionOS 27.2.1、watchOS 26.6.1およびwatchOS 27.2.1で修正されています。Bluetoothの範囲内にいる攻撃者がプロセスメモリを破損させる可能性がある問題です。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-113970"
+          ],
+          "products": [
+            "アップル HomeView Software",
+            "アップル iOS",
+            "アップル iPadOS",
+            "アップル macOS",
+            "アップル tvOS",
+            "アップル visionOS",
+            "アップル watchOS"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046619.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-113970",
+              "score": 0.00589,
+              "percentile": 0.49616,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apple 製品の解放済みメモリ使用（Bluetooth 範囲内）",
+        "summary_ja": "HomeView Software や iOS、macOS などの Apple 製品に use-after-free の脆弱性があります。Bluetooth の範囲内にいる攻撃者がプロセスメモリを破損させる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "HomeView Software、iOS、iPadOS、macOS、tvOS、visionOS、watchOS（修正前のバージョン）",
+        "action_ja": "HomeView Software 27.2、iOS/iPadOS 18.7.12・26.7.3・27.2.1、macOS Sequoia 15.8.3・Tahoe 26.7.3・Golden Gate 27.2.1、tvOS/visionOS 27.2.1、watchOS 26.6.1・27.2.1 以降へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-118227",
+      "cves": [
+        "CVE-2026-118227"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046618",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+          "description": "Windows Advanced Rasterization Platform におけるヒープベースのバッファオーバーフローにより、認可された攻撃者がローカルで特権を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-118227"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046618.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-118227",
+              "score": 0.00379,
+              "percentile": 0.33919,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のヒープオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあります。ローカルの認可された攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-118228",
+      "cves": [
+        "CVE-2026-118228"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046617",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+          "description": "Windows Advanced Rasterization Platform におけるヒープベースのバッファオーバーフローの脆弱性により、認証済みの攻撃者がローカルで権限を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-118228"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046617.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-118228",
+              "score": 0.00379,
+              "percentile": 0.3392,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のヒープオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあります。認証済みの攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-118229",
+      "cves": [
+        "CVE-2026-118229"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046616",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+          "description": "Windows Advanced Rasterization Platformにおけるヒープベースのバッファオーバーフローの脆弱性により、認可された攻撃者がローカルで権限を昇格させることが可能となります。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-118229"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046616.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-118229",
+              "score": 0.00379,
+              "percentile": 0.33918,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のヒープオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあります。認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-118232",
+      "cves": [
+        "CVE-2026-118232"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046615",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品における境界外読み取りに関する脆弱性",
+          "description": "Windows Advanced Rasterization Platformにおける境界外読み取りの脆弱性により、認証済みの攻撃者がローカルで権限を昇格させることが可能となります。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-118232"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046615.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-118232",
+              "score": 0.00379,
+              "percentile": 0.33918,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤の境界外読み取り",
+        "summary_ja": "Windows Advanced Rasterization Platform に境界外読み取りの脆弱性があります。認証済みの攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-118277",
+      "cves": [
+        "CVE-2026-118277"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046614",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+          "description": "Windows Advanced Rasterization Platformのヒープベースのバッファオーバーフローにより、認可された攻撃者がローカルで権限を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-118277"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046614.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-118277",
+              "score": 0.00379,
+              "percentile": 0.33911,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のヒープオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあります。認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-118278",
+      "cves": [
+        "CVE-2026-118278"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046613",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品における境界外読み取りに関する脆弱性",
+          "description": "Windows Advanced Rasterization Platformにおける範囲外読み取りの脆弱性により、認可された攻撃者がローカルで権限を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-118278"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046613.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-118278",
+              "score": 0.00379,
+              "percentile": 0.3391,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤の境界外読み取り",
+        "summary_ja": "Windows Advanced Rasterization Platform に範囲外読み取りの脆弱性があります。認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-118279",
+      "cves": [
+        "CVE-2026-118279"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046612",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品における複数の脆弱性",
+          "description": "Windows Advanced Rasterization Platform のヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルで権限を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-118279"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046612.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-118279",
+              "score": 0.00379,
+              "percentile": 0.33911,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のヒープオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあります。認証された攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-118283",
+      "cves": [
+        "CVE-2026-118283"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046610",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品におけるスタックベースのバッファオーバーフローの脆弱性",
+          "description": "Windows Advanced Rasterization Platformにおけるスタックベースのバッファオーバーフローの脆弱性により、認証された攻撃者がローカルで権限を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-118283"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046610.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-118283",
+              "score": 0.00379,
+              "percentile": 0.33911,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のスタックオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にスタックベースのバッファオーバーフローがあります。認証された攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2024-20446",
+      "cves": [
+        "CVE-2024-20446"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2024-030125",
+          "source": "jvn",
+          "title": "シスコシステムズのCisco NX-OSにおけるNULL ポインタデリファレンスに関する脆弱性",
+          "description": "Cisco NX-OS ソフトウェアの DHCPv6 リレーエージェントに存在する脆弱性により、認証されていないリモートの攻撃者が、影響を受けるデバイスでサービス拒否（DoS）状態を引き起こす可能性があります。この脆弱性は、DHCPv6 RELAY-REPLY メッセージ内の特定フィールドが不適切に処理されることが原因です。攻撃者は、影響を受けるデバイスに設定されている任意の IPv6 アドレスに対して細工した DHCPv6 パケットを送信することで、この脆弱性を悪用できます。攻撃が成功すると、dhcp_snoop プロセスがクラッシュして複数回再起動し、影響を受けるデバイスがリロードされてサービス拒否（DoS）状態を引き起こします。",
+          "severity": "high",
+          "cvss": 8.6,
+          "cves": [
+            "CVE-2024-20446"
+          ],
+          "products": [
+            "シスコシステムズ Cisco NX-OS"
+          ],
+          "published": "2026-12-07T11:10:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2024/JVNDB-2024-030125.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2024-20446",
+              "score": 0.00799,
+              "percentile": 0.5794,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Cisco NX-OS の DHCPv6 リレーにおける DoS",
+        "summary_ja": "Cisco NX-OS の DHCPv6 リレーエージェントが RELAY-REPLY メッセージの特定フィールドを不適切に処理します。認証されていないリモートの攻撃者が、細工した DHCPv6 パケットを送ることで dhcp_snoop プロセスを繰り返しクラッシュさせ、デバイスをリロードさせてサービス拒否状態にできます。CVSS は 8.6 です。",
+        "affected_ja": "Cisco NX-OS（対象バージョンは不明）",
+        "action_ja": "Cisco のアドバイザリを確認し、修正版のソフトウェアへ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-59038",
+      "cves": [
+        "CVE-2026-59038"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046598",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおける保護メカニズムの不具合に関する脆弱性",
+          "description": "RemoteViews.java の setCompoundButtonChecked において、コードのロジックエラーにより権限がバイパスされる可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限昇格が引き起こされる可能性があります。悪用にはユーザーの操作が必要ありません。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2026-59038"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-12-07T11:08:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046598.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-59038",
+              "score": 0.00179,
+              "percentile": 0.07715,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android RemoteViews の権限バイパスによる権限昇格",
+        "summary_ja": "Android の RemoteViews.java の setCompoundButtonChecked にロジックエラーがあり、権限がバイパスされる可能性があります。追加の実行権限やユーザー操作なしに、ローカルで権限昇格が起こるおそれがあります。CVSS は 8.4 です。",
+        "affected_ja": "Google Android（対象バージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。具体的なパッチレベルは不明です。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-58999",
+      "cves": [
+        "CVE-2026-58999"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046604",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおけるフィルタリングの回避に関する脆弱性",
+          "description": "複数の箇所で混乱した代理によって権限がバイパスされる可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限昇格が発生する可能性があります。悪用する際にユーザーの操作は必要ありません。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2026-58999"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-12-07T11:08:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046604.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-58999",
+              "score": 0.00164,
+              "percentile": 0.05788,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android の混乱した代理による権限昇格",
+        "summary_ja": "Android の複数の箇所で、混乱した代理（confused deputy）により権限がバイパスされる可能性があります。追加の実行権限やユーザー操作なしに、ローカルで権限昇格が起こるおそれがあります。CVSS は 8.4 です。",
+        "affected_ja": "Google Android（対象バージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。具体的なパッチレベルは不明です。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-59025",
+      "cves": [
+        "CVE-2026-59025"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046599",
+          "source": "jvn",
+          "title": "GoogleのAndroidにおけるフィルタリングの回避に関する脆弱性",
+          "description": "ConnectionServiceWrapper.javaの複数の関数において、混乱した代理権限が原因で権限バイパスが発生する可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限昇格が起こる恐れがあります。悪用するためにはユーザーの操作が必要です。",
+          "severity": "high",
+          "cvss": 8.4,
+          "cves": [
+            "CVE-2026-59025"
+          ],
+          "products": [
+            "Google Android"
+          ],
+          "published": "2026-12-07T11:08:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046599.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-59025",
+              "score": 0.00164,
+              "percentile": 0.05787,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Android ConnectionServiceWrapper の権限昇格",
+        "summary_ja": "Android の ConnectionServiceWrapper.java の複数の関数で、混乱した代理により権限がバイパスされる可能性があります。追加の実行権限なしにローカルで権限昇格が起こるおそれがあり、悪用にはユーザー操作が必要です。CVSS は 8.4 です。",
+        "affected_ja": "Google Android（対象バージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。具体的なパッチレベルは不明です。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-142072",
+      "cves": [
+        "CVE-2026-142072"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046607",
+          "source": "jvn",
+          "title": "Monospace IncのDirectusにおける不正な認証に関する脆弱性",
+          "description": "Directusのバージョン11.0.0から12.4.0未満には、GraphQL WebSocketサブスクリプションの処理において不適切な認証の脆弱性が存在します。この脆弱性では、クライアントのIPアドレス、ユーザーエージェント、またはオリジンが接続の責任追跡に組み込まれていません。そのため、ip_accessで制限されたポリシーは該当の接続を制限なしとみなし、クライアントIPなしでキー付けされたグローバルアクセスキャッシュが同一ユーザーのRESTおよびGraphQL HTTPリクエストにも昇格する結果を引き起こします。ip_accessで制限された認証済みユーザーが、admin_accessまたはapp_accessのポリシーを持つ場合、許可されたネットワーク外からGraphQL WebSocketを通じて接続し管理者権限を取得できます。そして、その行動はIPアドレス・ユーザーエージェント・オリジンなしでログに記録されます。",
+          "severity": "high",
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-142072"
+          ],
+          "products": [
+            "Monospace Inc Directus"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046607.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-142072",
+              "score": 0.00541,
+              "percentile": 0.4698,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Directus の GraphQL WebSocket における認証不備",
+        "summary_ja": "Directus の GraphQL WebSocket サブスクリプション処理で、クライアントの IP アドレス・ユーザーエージェント・オリジンが接続に紐づけられません。そのため、ip_access で制限された管理者権限（admin_access/app_access）を持つ認証済みユーザーが、許可されたネットワークの外から接続して管理者権限を得られます。この操作は IP などが記録されずにログに残ります。CVSS は 8.1 です。",
+        "affected_ja": "Directus 11.0.0 以上 12.4.0 未満",
+        "action_ja": "Directus 12.4.0 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2024-20289",
+      "cves": [
+        "CVE-2024-20289"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2024-030128",
+          "source": "jvn",
+          "title": "シスコシステムズのCisco NX-OSにおけるOS コマンドインジェクションの脆弱性",
+          "description": "Cisco NX-OS ソフトウェアの CLI における脆弱性により、認証済みで権限の低いローカル攻撃者が影響を受けるデバイスの基盤となるオペレーティングシステム上で任意のコマンドを実行できる可能性があります。この脆弱性は、特定の CLI コマンドの引数に対する検証が不十分であることに起因しています。攻撃者は、影響を受けるコマンドの引数に細工された入力を含めることで、この脆弱性を悪用することが可能です。成功した攻撃により、攻撃者は現在ログインしているユーザーの権限で基盤となるオペレーティングシステム上で任意のコマンドを実行できます。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2024-20289"
+          ],
+          "products": [
+            "シスコシステムズ Cisco NX-OS"
+          ],
+          "published": "2026-12-07T11:10:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2024/JVNDB-2024-030128.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2024-20289",
+              "score": 0.0047,
+              "percentile": 0.42287,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Cisco NX-OS の CLI における OS コマンドインジェクション",
+        "summary_ja": "Cisco NX-OS の CLI で、特定コマンドの引数の検証が不十分です。認証済みで権限の低いローカルの攻撃者が、細工した入力により、ログイン中のユーザー権限で基盤 OS 上の任意のコマンドを実行できます。CVSS は 7.8 です。",
+        "affected_ja": "Cisco NX-OS（対象バージョンは不明）",
+        "action_ja": "Cisco のアドバイザリを確認し、修正版のソフトウェアへ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-90949",
+      "cves": [
+        "CVE-2026-90949"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046595",
+          "source": "jvn",
+          "title": "gimp等の複数ベンダの製品における境界外書き込みに関する脆弱性",
+          "description": "GIMPのPSP（Paint Shop Pro）ファイルローダーに脆弱性が発見されました。圧縮された選択チャネルを処理する際に、割り当てられたバッファサイズと解凍されたデータ量が一致しないため、ヒープベースのバッファオーバーフローが発生する可能性があります。リモートの攻撃者は悪意のあるPSPファイルを作成してこの脆弱性を悪用することが可能です。このファイルをGIMPで開くと、クラッシュが発生したり任意のコードが実行されたりする恐れがあります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-90949"
+          ],
+          "products": [
+            "gimp gimp",
+            "レッドハット Red Hat Enterprise Linux"
+          ],
+          "published": "2026-12-07T11:08:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046595.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-90949",
+              "score": 0.00456,
+              "percentile": 0.41301,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "GIMP の PSP ローダーにおけるヒープオーバーフロー",
+        "summary_ja": "GIMP の PSP（Paint Shop Pro）ファイルローダーで、圧縮された選択チャネルの処理時に確保バッファと展開データ量が一致せず、ヒープベースのバッファオーバーフローが起こります。悪意のある PSP ファイルを開くと、クラッシュや任意のコード実行につながるおそれがあります。CVSS は 7.8 です。",
+        "affected_ja": "GIMP、Red Hat Enterprise Linux（対象バージョンは不明）",
+        "action_ja": "GIMP およびディストリビューションの修正版へ更新し、出所の不明な PSP ファイルを開かないでください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-90948",
+      "cves": [
+        "CVE-2026-90948"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046596",
+          "source": "jvn",
+          "title": "gimp等の複数ベンダの製品における境界外書き込みに関する脆弱性",
+          "description": "GIMPのICOファイルローダーに脆弱性が発見されました。埋め込まれたPNG画像を含むICOファイルを処理する際に、必要なバッファサイズの計算中で整数オーバーフローが発生する可能性があります。これにより、不十分なサイズのバッファが割り当てられ、デコードされたピクセルデータが書き込まれる際にヒープベースのバッファオーバーフローが引き起こされます。リモートの攻撃者は、悪意のあるICOファイルを細工してこれを悪用することで、ファイルを開いた際に任意のコードを実行したり、クラッシュを引き起こしたりする可能性があります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-90948"
+          ],
+          "products": [
+            "gimp gimp",
+            "レッドハット Red Hat Enterprise Linux",
+            "レッドハット enterprise linux update services for sap solutions"
+          ],
+          "published": "2026-12-07T11:08:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046596.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-90948",
+              "score": 0.0044,
+              "percentile": 0.40003,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "GIMP の ICO ローダーにおける整数オーバーフロー",
+        "summary_ja": "GIMP の ICO ファイルローダーで、埋め込み PNG を含むファイルを処理する際にバッファサイズ計算で整数オーバーフローが起こり、ヒープベースのバッファオーバーフローにつながります。悪意のある ICO ファイルを開くと、任意のコード実行やクラッシュが起こるおそれがあります。CVSS は 7.8 です。",
+        "affected_ja": "GIMP、Red Hat Enterprise Linux、RHEL Update Services for SAP Solutions（対象バージョンは不明）",
+        "action_ja": "GIMP およびディストリビューションの修正版へ更新し、出所の不明な ICO ファイルを開かないでください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-118280",
+      "cves": [
+        "CVE-2026-118280"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046611",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品における複数の脆弱性",
+          "description": "Windows Advanced Rasterization Platform におけるヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルで権限を昇格させることが可能となります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-118280"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Windows 10 1809",
+            "マイクロソフト Microsoft Windows 10 21h2",
+            "マイクロソフト Microsoft Windows 10 22h2",
+            "マイクロソフト Microsoft Windows 11 23h2",
+            "マイクロソフト Microsoft Windows 11 24h2",
+            "マイクロソフト Microsoft Windows 11 25h2",
+            "マイクロソフト Microsoft Windows 11 26H2",
+            "マイクロソフト Microsoft Windows 11 26h1",
+            "マイクロソフト Microsoft Windows Server 2019",
+            "マイクロソフト Microsoft Windows Server 2022",
+            "マイクロソフト Microsoft Windows Server 2025"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046611.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-118280",
+              "score": 0.003,
+              "percentile": 0.24325,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のヒープオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあります。認証された攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 7.8 で、攻撃条件の複雑さは高いとされています。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-90947",
+      "cves": [
+        "CVE-2026-90947"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046597",
+          "source": "jvn",
+          "title": "gimp等の複数ベンダの製品における境界外書き込みに関する脆弱性",
+          "description": "GIMPに脆弱性が発見されました。特別に細工されたライティングプリセットファイルを処理する際に、ライティングエフェクトフィルターがライトソースの数を適切に検証しません。このため、境界外書き込みが発生し、メモリが破損する可能性があります。攻撃者は悪意のあるプリセットファイルを開かせることで、この脆弱性を悪用し、クラッシュを引き起こしたり、任意のコードを実行したりする恐れがあります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-90947"
+          ],
+          "products": [
+            "gimp gimp",
+            "レッドハット Red Hat Enterprise Linux",
+            "レッドハット enterprise linux update services for sap solutions"
+          ],
+          "published": "2026-12-07T11:08:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046597.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-90947",
+              "score": 0.00268,
+              "percentile": 0.20113,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "GIMP ライティング効果の境界外書き込み",
+        "summary_ja": "GIMP のライティングエフェクトフィルターが、ライティングプリセットファイル内のライトソース数を適切に検証せず、境界外書き込みでメモリが破損します。悪意のあるプリセットファイルを開くと、クラッシュや任意のコード実行が起こるおそれがあります。CVSS は 7.8 です。",
+        "affected_ja": "GIMP、Red Hat Enterprise Linux、RHEL Update Services for SAP Solutions（対象バージョンは不明）",
+        "action_ja": "GIMP およびディストリビューションの修正版へ更新し、出所の不明なプリセットファイルを開かないでください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-113969",
+      "cves": [
+        "CVE-2026-113969"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046620",
+          "source": "jvn",
+          "title": "アップルのHomeView Software等の複数製品における保護メカニズムの不具合に関する脆弱性",
+          "description": "状態管理の改善によりロジックの問題が修正されました。この問題は、HomeViewソフトウェアバージョン27.2、iOS 18.7.12およびiPadOS 18.7.12、iOS 26.7.3およびiPadOS 26.7.3、iOS 27.2.1およびiPadOS 27.2.1、macOS Golden Gate 27.2.1、macOS Sequoia 15.8.3、macOS Tahoe 26.7.3、tvOS 27.2.1、visionOS 27.2.1、watchOS 26.6.1、watchOS 27.2.1で修正されています。同一ネットワーク上の攻撃者は、AirPlayペアリングコード試行のレート制限を回避できる可能性があります。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-113969"
+          ],
+          "products": [
+            "アップル HomeView Software",
+            "アップル iOS",
+            "アップル iPadOS",
+            "アップル macOS",
+            "アップル tvOS",
+            "アップル visionOS",
+            "アップル watchOS"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046620.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-113969",
+              "score": 0.00891,
+              "percentile": 0.6071,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apple 製品の AirPlay ペアリング試行制限の回避",
+        "summary_ja": "HomeView Software や iOS、macOS などの Apple 製品で、状態管理のロジックの問題により、同一ネットワーク上の攻撃者が AirPlay ペアリングコード試行のレート制限を回避できる可能性があります。CVSS は 7.5 です。",
+        "affected_ja": "HomeView Software、iOS、iPadOS、macOS、tvOS、visionOS、watchOS（修正前のバージョン）",
+        "action_ja": "HomeView Software 27.2、iOS/iPadOS 18.7.12・26.7.3・27.2.1、macOS Sequoia 15.8.3・Tahoe 26.7.3・Golden Gate 27.2.1、tvOS/visionOS 27.2.1、watchOS 26.6.1・27.2.1 以降へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-17047",
+      "cves": [
+        "CVE-2026-17047"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046606",
+          "source": "jvn",
+          "title": "IBMのIBM Db2 Mirror for iにおけるクロスサイトリクエストフォージェリの脆弱性",
+          "description": "IBM Db2 Mirror for i 7.4、7.5、および 7.6 において、不適切なリクエスト検証が原因で、リモートの攻撃者が機密情報を取得する可能性があります。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-17047"
+          ],
+          "products": [
+            "IBM IBM Db2 Mirror for i"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046606.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-17047",
+              "score": 0.0013,
+              "percentile": 0.0277,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "IBM Db2 Mirror for i の CSRF による情報漏えい",
+        "summary_ja": "IBM Db2 Mirror for i で、リクエストの検証が不適切なため、リモートの攻撃者が機密情報を取得できる可能性があります。CVSS は 7.5 です。",
+        "affected_ja": "IBM Db2 Mirror for i 7.4、7.5、7.6",
+        "action_ja": "IBM の公開情報を確認し、修正を適用してください。修正バージョンは不明です。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2025-20111",
+      "cves": [
+        "CVE-2025-20111"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2025-026294",
+          "source": "jvn",
+          "title": "シスコシステムズのCisco NX-OSにおけるアクセス制御の不十分な粒度に関する脆弱性",
+          "description": "Cisco Nexus 3000シリーズスイッチおよびCisco Nexus 9000シリーズスイッチのスタンドアロンNX-OSモードにおいて、ヘルスモニタリング診断に脆弱性が存在します。この脆弱性により、認証されていない隣接する攻撃者がデバイスを予期せず再起動させ、サービス拒否（DoS）状態を引き起こす可能性があります。本脆弱性は特定のイーサネットフレームを不適切に処理することが原因です。攻撃者は細工されたイーサネットフレームを一定のレートで影響を受けるデバイスに送信することでこの脆弱性を悪用できます。成功した攻撃により、デバイスを再起動させることが可能となります。",
+          "severity": "high",
+          "cvss": 7.4,
+          "cves": [
+            "CVE-2025-20111"
+          ],
+          "products": [
+            "シスコシステムズ Cisco NX-OS"
+          ],
+          "published": "2026-12-07T11:10:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2025/JVNDB-2025-026294.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2025-20111",
+              "score": 0.00319,
+              "percentile": 0.26806,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Cisco Nexus のヘルスモニタリング診断における DoS",
+        "summary_ja": "Cisco Nexus 3000/9000 シリーズ（スタンドアロン NX-OS モード）のヘルスモニタリング診断が、特定のイーサネットフレームを不適切に処理します。認証されていない隣接の攻撃者が、細工したフレームを一定のレートで送ることでデバイスを再起動させ、サービス拒否状態にできます。CVSS は 7.4 です。",
+        "affected_ja": "Cisco Nexus 3000 シリーズ、9000 シリーズ（スタンドアロン NX-OS モード）",
+        "action_ja": "Cisco のアドバイザリを確認し、修正版のソフトウェアへ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2025-20241",
+      "cves": [
+        "CVE-2025-20241"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2025-026291",
+          "source": "jvn",
+          "title": "シスコシステムズのCisco NX-OSにおけるコンパイラ最適化によるセキュリティ上重要なコードの削除または変更に関する脆弱性",
+          "description": "Cisco Nexus 3000シリーズスイッチおよびCisco Nexus 9000シリーズスイッチのスタンドアロンNX-OSモードにおけるCisco NX-OSソフトウェアのIntermediate System-to-Intermediate System（IS-IS）機能に脆弱性があります。この脆弱性により、認証されていない隣接する攻撃者がIS-ISプロセスを予期せず再起動させる可能性があり、その結果、影響を受けたデバイスがリロードされることがあります。この脆弱性は、着信するIS-ISパケットの解析時に入力検証が不十分であることに起因しています。攻撃者は細工されたIS-ISパケットを影響を受けたデバイスに送信することで、この脆弱性を悪用できます。攻撃が成功すると、攻撃者はIS-ISプロセスの予期しない再起動を引き起こし、影響を受けたデバイスのリロードを招いてサービス拒否（DoS）状態をもたらす可能性があります。注意事項として、IS-ISプロトコルはルーティングプロトコルであることが挙げられます。この脆弱性を悪用するには、攻撃者が影響を受けたデバイスに対してレイヤ2隣接している必要があります。",
+          "severity": "high",
+          "cvss": 7.4,
+          "cves": [
+            "CVE-2025-20241"
+          ],
+          "products": [
+            "シスコシステムズ Cisco NX-OS"
+          ],
+          "published": "2026-12-07T11:10:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2025/JVNDB-2025-026291.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2025-20241",
+              "score": 0.00291,
+              "percentile": 0.23149,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Cisco NX-OS の IS-IS 機能における DoS",
+        "summary_ja": "Cisco Nexus 3000/9000 シリーズ（スタンドアロン NX-OS モード）の IS-IS 機能で、着信パケット解析時の入力検証が不十分です。レイヤ2で隣接する認証されていない攻撃者が、細工した IS-IS パケットを送ることで IS-IS プロセスを再起動させ、デバイスをリロードさせてサービス拒否状態にできます。CVSS は 7.4 です。",
+        "affected_ja": "Cisco Nexus 3000 シリーズ、9000 シリーズ（スタンドアロン NX-OS モード）",
+        "action_ja": "Cisco のアドバイザリを確認し、修正版のソフトウェアへ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2025-20191",
+      "cves": [
+        "CVE-2025-20191"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2025-026292",
+          "source": "jvn",
+          "title": "シスコシステムズのCisco IOS XE等の複数製品における不適切な長さの値によるバッファへのアクセスに関する脆弱性",
+          "description": "Cisco IOSソフトウェア、Cisco IOS XEソフトウェア、Cisco NX-OSソフトウェア、およびCisco Wireless LAN Controller（WLC）AireOSソフトウェアのスイッチ統合セキュリティ機能（SISF）に脆弱性が存在します。この脆弱性により、未認証の隣接する攻撃者が影響を受けるデバイスに対してサービス拒否（DoS）状態を引き起こす可能性があります。本脆弱性はDHCPv6パケットの不適切な処理が原因です。攻撃者は巧妙に作成したDHCPv6パケットを影響を受けるデバイスに送信することで、この脆弱性を悪用できます。攻撃が成功すると、デバイスが再起動してDoS状態を引き起こす可能性があります。",
+          "severity": "high",
+          "cvss": 7.4,
+          "cves": [
+            "CVE-2025-20191"
+          ],
+          "products": [
+            "シスコシステムズ Cisco IOS XE",
+            "シスコシステムズ Cisco NX-OS",
+            "シスコシステムズ Cisco Wireless LAN Controller ソフトウェア"
+          ],
+          "published": "2026-12-07T11:10:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2025/JVNDB-2025-026292.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2025-20191",
+              "score": 0.00248,
+              "percentile": 0.17207,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Cisco IOS XE 等の SISF における DHCPv6 処理の DoS",
+        "summary_ja": "Cisco IOS、IOS XE、NX-OS、Wireless LAN Controller の AireOS のスイッチ統合セキュリティ機能（SISF）に、DHCPv6 パケットの不適切な処理による脆弱性があります。認証されていない隣接の攻撃者が、細工したパケットでデバイスを再起動させ、サービス拒否状態にできます。CVSS は 7.4 です。",
+        "affected_ja": "Cisco IOS XE、Cisco NX-OS、Cisco Wireless LAN Controller ソフトウェア（対象バージョンは不明）",
+        "action_ja": "Cisco のアドバイザリを確認し、修正版のソフトウェアへ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-142071",
+      "cves": [
+        "CVE-2026-142071"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-046608",
+          "source": "jvn",
+          "title": "Monospace IncのDirectusにおけるユーザ制御の鍵による認証回避に関する脆弱性",
+          "description": "Directus 10.13.0から12.1.0未満のバージョンには、CVE-2026-35412に対する不完全な修正が含まれています。この脆弱性では、TUS再開可能アップロードエンドポイントがidアップロードメタデータキーに対してはアイテムレベルのアクセスチェックを行いますが、隣接するreplace_idキーに対してはチェックを行いません。アップロード完了ハンドラーはこのreplace_idキーを使用して、監査されない内部サービスを通じて参照されるファイルを書き換えます。また、クライアントから提供されたfilename_diskの正規化や一意性のチェックも行われていません。認証済みのユーザーで、directus_filesに対して作成および更新の権限を持っている場合には、replace_idに他ユーザーのファイルIDを指定して、そのファイルの保存内容およびメタデータをTUS_ENABLEDが設定されたインスタンス上で上書きできます。",
+          "severity": "high",
+          "cvss": 7.1,
+          "cves": [
+            "CVE-2026-142071"
+          ],
+          "products": [
+            "Monospace Inc Directus"
+          ],
+          "published": "2026-12-07T11:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046608.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-142071",
+              "score": 0.00534,
+              "percentile": 0.4654,
+              "date": "2026-12-06"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Directus の TUS アップロードにおけるファイル上書き",
+        "summary_ja": "Directus の TUS 再開可能アップロードで、id キーにはアクセスチェックがあるものの replace_id キーにはなく、CVE-2026-35412 の修正が不完全です。directus_files の作成・更新権限を持つ認証済みユーザーが、TUS_ENABLED の環境で他ユーザーのファイルの内容とメタデータを上書きできます。CVSS は 7.1 です。",
+        "affected_ja": "Directus 10.13.0 以上 12.1.0 未満（TUS_ENABLED を設定した環境）",
+        "action_ja": "Directus 12.1.0 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [
+    {
+      "item": {
+        "id": "JVNDB-2026-046624",
+        "source": "jvn",
+        "title": "Ping IdentityのPingIDMにおける重要なリソースに対する不適切なパーミッションの割り当てに関する脆弱性",
+        "description": "PingIDMの重要なリソースに対する不適切な権限割り当ての脆弱性により、認証済みユーザーがポリシーオブジェクトの検証を利用してIDMサーバー上で任意のスクリプトを実行できるようになります。これにより、ユーザーがアプリケーションに対して不正な操作権限を取得する可能性があります。バージョン8.1.2、8.0.3、および7.5.4の新規インストールはデフォルトで影響を受けませんが、これらのバージョンにアップグレードする場合は設定の更新が必要です。",
+        "severity": "critical",
+        "cvss": 9.9,
+        "cves": [
+          "CVE-2026-80325"
+        ],
+        "products": [
+          "Ping Identity PingIDM"
+        ],
+        "published": "2026-12-07T11:10:00+09:00",
+        "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046624.html",
+        "extra": {
+          "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+          "jpcert": false,
+          "kev": {
+            "cve": "CVE-2026-80325",
+            "date_added": "2026-12-04",
+            "due_date": "2026-12-07",
+            "ransomware": "Unknown"
+          },
+          "epss": {
+            "cve": "CVE-2026-80325",
+            "score": 0.03063,
+            "percentile": 0.88063,
+            "date": "2026-12-06"
+          }
+        }
+      },
+      "original": {
+        "date": "2026-12-04",
+        "key": "CVE-2026-80325",
+        "cve": "CVE-2026-80325"
+      }
+    },
+    {
+      "item": {
+        "id": "JVNDB-2026-046623",
+        "source": "jvn",
+        "title": "Ping IdentityのPingIDMにおけるパーミッションの不適切な保持に関する脆弱性",
+        "description": "PingIDMにおける権限の不適切な保持の脆弱性により、権限の低いユーザーが管理対象オブジェクトのコピーを通じてフィールドレベルのアクセス制御を回避できる可能性があります。これにより、ユーザーは権限を昇格させたり、アプリケーションを不正に制御したりすることができる恐れがあります。",
+        "severity": "high",
+        "cvss": 8.8,
+        "cves": [
+          "CVE-2026-80326"
+        ],
+        "products": [
+          "Ping Identity PingIDM"
+        ],
+        "published": "2026-12-07T11:10:00+09:00",
+        "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046623.html",
+        "extra": {
+          "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "jpcert": false,
+          "kev": {
+            "cve": "CVE-2026-80326",
+            "date_added": "2026-12-04",
+            "due_date": "2026-12-07",
+            "ransomware": "Unknown"
+          },
+          "epss": {
+            "cve": "CVE-2026-80326",
+            "score": 0.02527,
+            "percentile": 0.85449,
+            "date": "2026-12-06"
+          }
+        }
+      },
+      "original": {
+        "date": "2026-12-04",
+        "key": "CVE-2026-80326",
+        "cve": "CVE-2026-80326"
+      }
+    },
+    {
+      "item": {
+        "id": "JVNDB-2026-046609",
+        "source": "jvn",
+        "title": "マイクロソフトのAzure API Management (APIM)における不正な認証に関する脆弱性",
+        "description": "Azure API Managementの不適切な認可により、不正な攻撃者がネットワーク上で権限を昇格させることが可能になります。",
+        "severity": "critical",
+        "cvss": 9.8,
+        "cves": [
+          "CVE-2026-139934"
+        ],
+        "products": [
+          "マイクロソフト Azure API Management (APIM)"
+        ],
+        "published": "2026-12-07T11:09:00+09:00",
+        "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046609.html",
+        "extra": {
+          "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "jpcert": false,
+          "kev": {
+            "cve": "CVE-2026-139934",
+            "date_added": "2026-12-04",
+            "due_date": "2026-12-07",
+            "ransomware": "Unknown"
+          },
+          "epss": {
+            "cve": "CVE-2026-139934",
+            "score": 0.02827,
+            "percentile": 0.8708,
+            "date": "2026-12-06"
+          }
+        }
+      },
+      "original": {
+        "date": "2026-12-04",
+        "key": "CVE-2026-139934",
+        "cve": "CVE-2026-139934"
+      }
+    }
+  ],
   "overflow_entries": [],
   "errors": [],
-  "items": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-12-06"
+  },
+  "rebuilt": true,
+  "items": [
+    {
+      "id": "CVE-2026-145693",
+      "source": "kev",
+      "title": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+      "description": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-145693"
+      ],
+      "products": [
+        "Microsoft Exchange Server"
+      ],
+      "published": "2026-12-07",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-12-10",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-79"
+        ]
+      },
+      "summary": {
+        "title_ja": "Exchange Server の OWA における XSS（悪用確認済み）",
+        "summary_ja": "Microsoft Exchange Server の Outlook on the web に、入力の不適切な無害化によるクロスサイトスクリプティングの脆弱性があります。認証されていない攻撃者が細工したメールを送り、ユーザーが OWA で閲覧すると、そのユーザーのセッションでスクリプトが実行され、メールの閲覧や送信が行われるおそれがあります。CISA KEV に掲載されており、実際に悪用が確認されています。",
+        "affected_ja": "Microsoft Exchange Server（具体的なバージョンは情報源に記載がなく不明）",
+        "action_ja": "ベンダーの案内に従って緩和策・修正を適用してください。KEV の対応期限は 2026-12-10 です。ランサムウェアでの悪用は不明です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-145693"
+    },
+    {
+      "id": "JVNDB-2026-046621",
+      "source": "jvn",
+      "title": "IBMのIBM iにおける認証の欠如に関する脆弱性",
+      "description": "IBM i 7.3、7.4、7.5、および7.6には、認証されていないリモートの攻撃者がAdvanced Job Scheduler for i上で任意のコマンドを実行できる可能性があります。悪意のある攻撃者は、特別に細工されたネットワークリクエストをサービスに送信することで、この脆弱性を悪用し、任意のオペレーティングシステムコマンドを実行することが可能です。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-108183"
+      ],
+      "products": [
+        "IBM IBM i"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046621.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-108183",
+          "score": 0.01198,
+          "percentile": 0.69217,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "IBM i の Advanced Job Scheduler における認証の欠如",
+        "summary_ja": "IBM i の Advanced Job Scheduler for i に認証の欠如の脆弱性があります。認証されていないリモートの攻撃者が、細工したネットワークリクエストを送ることで任意の OS コマンドを実行できる可能性があります。CVSS は 9.8 です。",
+        "affected_ja": "IBM i 7.3、7.4、7.5、7.6",
+        "action_ja": "IBM の公開情報を確認し、修正を適用してください。修正バージョンは情報源に記載がなく不明です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-108183"
+    },
+    {
+      "id": "JVNDB-2026-046600",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおける複数の脆弱性",
+      "description": "impeg2d_i_pic.cのimpeg2d_dec_i_mb_paramsにおいて、コード内の論理エラーにより境界外書き込みが発生する可能性があります。これにより、追加の実行権限を必要とせずにリモートコードが実行される恐れがあります。悪用される際にユーザーの操作は不要です。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-59024"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-12-07T11:08:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046600.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-59024",
+          "score": 0.00627,
+          "percentile": 0.5155,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Android の境界外書き込みによるリモートコード実行",
+        "summary_ja": "Android の impeg2d_i_pic.c の impeg2d_dec_i_mb_params に論理エラーがあり、境界外書き込みが発生する可能性があります。追加の実行権限やユーザー操作なしに、リモートからコードが実行されるおそれがあります。CVSS は 9.8 です。",
+        "affected_ja": "Google Android（対象バージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。具体的なパッチレベルは情報源に記載がなく不明です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-59024"
+    },
+    {
+      "id": "JVNDB-2026-000190",
+      "source": "jvn",
+      "title": "会計帳簿・収支報告書等作成ソフトにおけるクロスサイトスクリプティングの脆弱性",
+      "description": "総務省が提供する会計帳簿・収支報告書等作成ソフトには、次の脆弱性が存在します。 クロスサイトスクリプティング（CWE-79）- CVE-2026-131907 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：チームみらい 中原道智 氏",
+      "severity": "medium",
+      "cvss": 5.0,
+      "cves": [
+        "CVE-2026-131907"
+      ],
+      "products": [
+        "総務省 会計帳簿・収支報告書等作成ソフト"
+      ],
+      "published": "2026-12-07T14:06:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000190.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "jpcert": true
+      },
+      "summary": {
+        "title_ja": "総務省 会計帳簿・収支報告書等作成ソフトの XSS",
+        "summary_ja": "総務省が提供する会計帳簿・収支報告書等作成ソフトに、クロスサイトスクリプティング（CWE-79）の脆弱性があります。JPCERT/CC が開発者と調整して公開した情報で、CVSS は 5.0（ローカル、ユーザー操作が必要）です。",
+        "affected_ja": "総務省 会計帳簿・収支報告書等作成ソフト（対象バージョンは不明）",
+        "action_ja": "総務省および JVN の案内を確認し、修正版があれば適用してください。政治団体などでこのソフトを利用している方は特に確認してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "_entry": "CVE-2026-131907"
+    },
+    {
+      "id": "JVNDB-2026-046619",
+      "source": "jvn",
+      "title": "アップルのHomeView Software等の複数製品における解放済みメモリの使用に関する脆弱性",
+      "description": "使用後の解放（Use-after-free）の問題は、メモリ管理の改善によって対処されました。この問題は、HomeViewソフトウェア バージョン27.2、iOS 18.7.12およびiPadOS 18.7.12、iOS 26.7.3およびiPadOS 26.7.3、iOS 27.2.1およびiPadOS 27.2.1、macOS Golden Gate 27.2.1、macOS Sequoia 15.8.3、macOS Tahoe 26.7.3、tvOS 27.2.1、visionOS 27.2.1、watchOS 26.6.1およびwatchOS 27.2.1で修正されています。Bluetoothの範囲内にいる攻撃者がプロセスメモリを破損させる可能性がある問題です。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-113970"
+      ],
+      "products": [
+        "アップル HomeView Software",
+        "アップル iOS",
+        "アップル iPadOS",
+        "アップル macOS",
+        "アップル tvOS",
+        "アップル visionOS",
+        "アップル watchOS"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046619.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-113970",
+          "score": 0.00589,
+          "percentile": 0.49616,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Apple 製品の解放済みメモリ使用（Bluetooth 範囲内）",
+        "summary_ja": "HomeView Software や iOS、macOS などの Apple 製品に use-after-free の脆弱性があります。Bluetooth の範囲内にいる攻撃者がプロセスメモリを破損させる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "HomeView Software、iOS、iPadOS、macOS、tvOS、visionOS、watchOS（修正前のバージョン）",
+        "action_ja": "HomeView Software 27.2、iOS/iPadOS 18.7.12・26.7.3・27.2.1、macOS Sequoia 15.8.3・Tahoe 26.7.3・Golden Gate 27.2.1、tvOS/visionOS 27.2.1、watchOS 26.6.1・27.2.1 以降へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-113970"
+    },
+    {
+      "id": "JVNDB-2026-046618",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+      "description": "Windows Advanced Rasterization Platform におけるヒープベースのバッファオーバーフローにより、認可された攻撃者がローカルで特権を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-118227"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046618.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-118227",
+          "score": 0.00379,
+          "percentile": 0.33919,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のヒープオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあります。ローカルの認可された攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-118227"
+    },
+    {
+      "id": "JVNDB-2026-046617",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+      "description": "Windows Advanced Rasterization Platform におけるヒープベースのバッファオーバーフローの脆弱性により、認証済みの攻撃者がローカルで権限を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-118228"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046617.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-118228",
+          "score": 0.00379,
+          "percentile": 0.3392,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のヒープオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあります。認証済みの攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-118228"
+    },
+    {
+      "id": "JVNDB-2026-046616",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+      "description": "Windows Advanced Rasterization Platformにおけるヒープベースのバッファオーバーフローの脆弱性により、認可された攻撃者がローカルで権限を昇格させることが可能となります。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-118229"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046616.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-118229",
+          "score": 0.00379,
+          "percentile": 0.33918,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のヒープオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあります。認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-118229"
+    },
+    {
+      "id": "JVNDB-2026-046615",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品における境界外読み取りに関する脆弱性",
+      "description": "Windows Advanced Rasterization Platformにおける境界外読み取りの脆弱性により、認証済みの攻撃者がローカルで権限を昇格させることが可能となります。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-118232"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046615.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-118232",
+          "score": 0.00379,
+          "percentile": 0.33918,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤の境界外読み取り",
+        "summary_ja": "Windows Advanced Rasterization Platform に境界外読み取りの脆弱性があります。認証済みの攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-118232"
+    },
+    {
+      "id": "JVNDB-2026-046614",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+      "description": "Windows Advanced Rasterization Platformのヒープベースのバッファオーバーフローにより、認可された攻撃者がローカルで権限を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-118277"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046614.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-118277",
+          "score": 0.00379,
+          "percentile": 0.33911,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のヒープオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあります。認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-118277"
+    },
+    {
+      "id": "JVNDB-2026-046613",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品における境界外読み取りに関する脆弱性",
+      "description": "Windows Advanced Rasterization Platformにおける範囲外読み取りの脆弱性により、認可された攻撃者がローカルで権限を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-118278"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046613.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-118278",
+          "score": 0.00379,
+          "percentile": 0.3391,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤の境界外読み取り",
+        "summary_ja": "Windows Advanced Rasterization Platform に範囲外読み取りの脆弱性があります。認可された攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-118278"
+    },
+    {
+      "id": "JVNDB-2026-046612",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品における複数の脆弱性",
+      "description": "Windows Advanced Rasterization Platform のヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルで権限を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-118279"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046612.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-118279",
+          "score": 0.00379,
+          "percentile": 0.33911,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のヒープオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあります。認証された攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-118279"
+    },
+    {
+      "id": "JVNDB-2026-046610",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品におけるスタックベースのバッファオーバーフローの脆弱性",
+      "description": "Windows Advanced Rasterization Platformにおけるスタックベースのバッファオーバーフローの脆弱性により、認証された攻撃者がローカルで権限を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-118283"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046610.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-118283",
+          "score": 0.00379,
+          "percentile": 0.33911,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のスタックオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にスタックベースのバッファオーバーフローがあります。認証された攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 8.8 です。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-118283"
+    },
+    {
+      "id": "JVNDB-2024-030125",
+      "source": "jvn",
+      "title": "シスコシステムズのCisco NX-OSにおけるNULL ポインタデリファレンスに関する脆弱性",
+      "description": "Cisco NX-OS ソフトウェアの DHCPv6 リレーエージェントに存在する脆弱性により、認証されていないリモートの攻撃者が、影響を受けるデバイスでサービス拒否（DoS）状態を引き起こす可能性があります。この脆弱性は、DHCPv6 RELAY-REPLY メッセージ内の特定フィールドが不適切に処理されることが原因です。攻撃者は、影響を受けるデバイスに設定されている任意の IPv6 アドレスに対して細工した DHCPv6 パケットを送信することで、この脆弱性を悪用できます。攻撃が成功すると、dhcp_snoop プロセスがクラッシュして複数回再起動し、影響を受けるデバイスがリロードされてサービス拒否（DoS）状態を引き起こします。",
+      "severity": "high",
+      "cvss": 8.6,
+      "cves": [
+        "CVE-2024-20446"
+      ],
+      "products": [
+        "シスコシステムズ Cisco NX-OS"
+      ],
+      "published": "2026-12-07T11:10:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2024/JVNDB-2024-030125.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2024-20446",
+          "score": 0.00799,
+          "percentile": 0.5794,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Cisco NX-OS の DHCPv6 リレーにおける DoS",
+        "summary_ja": "Cisco NX-OS の DHCPv6 リレーエージェントが RELAY-REPLY メッセージの特定フィールドを不適切に処理します。認証されていないリモートの攻撃者が、細工した DHCPv6 パケットを送ることで dhcp_snoop プロセスを繰り返しクラッシュさせ、デバイスをリロードさせてサービス拒否状態にできます。CVSS は 8.6 です。",
+        "affected_ja": "Cisco NX-OS（対象バージョンは不明）",
+        "action_ja": "Cisco のアドバイザリを確認し、修正版のソフトウェアへ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2024-20446"
+    },
+    {
+      "id": "JVNDB-2026-046598",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおける保護メカニズムの不具合に関する脆弱性",
+      "description": "RemoteViews.java の setCompoundButtonChecked において、コードのロジックエラーにより権限がバイパスされる可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限昇格が引き起こされる可能性があります。悪用にはユーザーの操作が必要ありません。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2026-59038"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-12-07T11:08:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046598.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-59038",
+          "score": 0.00179,
+          "percentile": 0.07715,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Android RemoteViews の権限バイパスによる権限昇格",
+        "summary_ja": "Android の RemoteViews.java の setCompoundButtonChecked にロジックエラーがあり、権限がバイパスされる可能性があります。追加の実行権限やユーザー操作なしに、ローカルで権限昇格が起こるおそれがあります。CVSS は 8.4 です。",
+        "affected_ja": "Google Android（対象バージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。具体的なパッチレベルは不明です。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-59038"
+    },
+    {
+      "id": "JVNDB-2026-046604",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおけるフィルタリングの回避に関する脆弱性",
+      "description": "複数の箇所で混乱した代理によって権限がバイパスされる可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限昇格が発生する可能性があります。悪用する際にユーザーの操作は必要ありません。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2026-58999"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-12-07T11:08:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046604.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-58999",
+          "score": 0.00164,
+          "percentile": 0.05788,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Android の混乱した代理による権限昇格",
+        "summary_ja": "Android の複数の箇所で、混乱した代理（confused deputy）により権限がバイパスされる可能性があります。追加の実行権限やユーザー操作なしに、ローカルで権限昇格が起こるおそれがあります。CVSS は 8.4 です。",
+        "affected_ja": "Google Android（対象バージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。具体的なパッチレベルは不明です。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-58999"
+    },
+    {
+      "id": "JVNDB-2026-046599",
+      "source": "jvn",
+      "title": "GoogleのAndroidにおけるフィルタリングの回避に関する脆弱性",
+      "description": "ConnectionServiceWrapper.javaの複数の関数において、混乱した代理権限が原因で権限バイパスが発生する可能性があります。これにより、追加の実行権限を必要とせずにローカルで権限昇格が起こる恐れがあります。悪用するためにはユーザーの操作が必要です。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cves": [
+        "CVE-2026-59025"
+      ],
+      "products": [
+        "Google Android"
+      ],
+      "published": "2026-12-07T11:08:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046599.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-59025",
+          "score": 0.00164,
+          "percentile": 0.05787,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Android ConnectionServiceWrapper の権限昇格",
+        "summary_ja": "Android の ConnectionServiceWrapper.java の複数の関数で、混乱した代理により権限がバイパスされる可能性があります。追加の実行権限なしにローカルで権限昇格が起こるおそれがあり、悪用にはユーザー操作が必要です。CVSS は 8.4 です。",
+        "affected_ja": "Google Android（対象バージョンは不明）",
+        "action_ja": "Android のセキュリティパッチを適用してください。具体的なパッチレベルは不明です。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-59025"
+    },
+    {
+      "id": "JVNDB-2026-046607",
+      "source": "jvn",
+      "title": "Monospace IncのDirectusにおける不正な認証に関する脆弱性",
+      "description": "Directusのバージョン11.0.0から12.4.0未満には、GraphQL WebSocketサブスクリプションの処理において不適切な認証の脆弱性が存在します。この脆弱性では、クライアントのIPアドレス、ユーザーエージェント、またはオリジンが接続の責任追跡に組み込まれていません。そのため、ip_accessで制限されたポリシーは該当の接続を制限なしとみなし、クライアントIPなしでキー付けされたグローバルアクセスキャッシュが同一ユーザーのRESTおよびGraphQL HTTPリクエストにも昇格する結果を引き起こします。ip_accessで制限された認証済みユーザーが、admin_accessまたはapp_accessのポリシーを持つ場合、許可されたネットワーク外からGraphQL WebSocketを通じて接続し管理者権限を取得できます。そして、その行動はIPアドレス・ユーザーエージェント・オリジンなしでログに記録されます。",
+      "severity": "high",
+      "cvss": 8.1,
+      "cves": [
+        "CVE-2026-142072"
+      ],
+      "products": [
+        "Monospace Inc Directus"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046607.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-142072",
+          "score": 0.00541,
+          "percentile": 0.4698,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Directus の GraphQL WebSocket における認証不備",
+        "summary_ja": "Directus の GraphQL WebSocket サブスクリプション処理で、クライアントの IP アドレス・ユーザーエージェント・オリジンが接続に紐づけられません。そのため、ip_access で制限された管理者権限（admin_access/app_access）を持つ認証済みユーザーが、許可されたネットワークの外から接続して管理者権限を得られます。この操作は IP などが記録されずにログに残ります。CVSS は 8.1 です。",
+        "affected_ja": "Directus 11.0.0 以上 12.4.0 未満",
+        "action_ja": "Directus 12.4.0 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-142072"
+    },
+    {
+      "id": "JVNDB-2024-030128",
+      "source": "jvn",
+      "title": "シスコシステムズのCisco NX-OSにおけるOS コマンドインジェクションの脆弱性",
+      "description": "Cisco NX-OS ソフトウェアの CLI における脆弱性により、認証済みで権限の低いローカル攻撃者が影響を受けるデバイスの基盤となるオペレーティングシステム上で任意のコマンドを実行できる可能性があります。この脆弱性は、特定の CLI コマンドの引数に対する検証が不十分であることに起因しています。攻撃者は、影響を受けるコマンドの引数に細工された入力を含めることで、この脆弱性を悪用することが可能です。成功した攻撃により、攻撃者は現在ログインしているユーザーの権限で基盤となるオペレーティングシステム上で任意のコマンドを実行できます。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2024-20289"
+      ],
+      "products": [
+        "シスコシステムズ Cisco NX-OS"
+      ],
+      "published": "2026-12-07T11:10:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2024/JVNDB-2024-030128.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2024-20289",
+          "score": 0.0047,
+          "percentile": 0.42287,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Cisco NX-OS の CLI における OS コマンドインジェクション",
+        "summary_ja": "Cisco NX-OS の CLI で、特定コマンドの引数の検証が不十分です。認証済みで権限の低いローカルの攻撃者が、細工した入力により、ログイン中のユーザー権限で基盤 OS 上の任意のコマンドを実行できます。CVSS は 7.8 です。",
+        "affected_ja": "Cisco NX-OS（対象バージョンは不明）",
+        "action_ja": "Cisco のアドバイザリを確認し、修正版のソフトウェアへ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2024-20289"
+    },
+    {
+      "id": "JVNDB-2026-046595",
+      "source": "jvn",
+      "title": "gimp等の複数ベンダの製品における境界外書き込みに関する脆弱性",
+      "description": "GIMPのPSP（Paint Shop Pro）ファイルローダーに脆弱性が発見されました。圧縮された選択チャネルを処理する際に、割り当てられたバッファサイズと解凍されたデータ量が一致しないため、ヒープベースのバッファオーバーフローが発生する可能性があります。リモートの攻撃者は悪意のあるPSPファイルを作成してこの脆弱性を悪用することが可能です。このファイルをGIMPで開くと、クラッシュが発生したり任意のコードが実行されたりする恐れがあります。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-90949"
+      ],
+      "products": [
+        "gimp gimp",
+        "レッドハット Red Hat Enterprise Linux"
+      ],
+      "published": "2026-12-07T11:08:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046595.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-90949",
+          "score": 0.00456,
+          "percentile": 0.41301,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "GIMP の PSP ローダーにおけるヒープオーバーフロー",
+        "summary_ja": "GIMP の PSP（Paint Shop Pro）ファイルローダーで、圧縮された選択チャネルの処理時に確保バッファと展開データ量が一致せず、ヒープベースのバッファオーバーフローが起こります。悪意のある PSP ファイルを開くと、クラッシュや任意のコード実行につながるおそれがあります。CVSS は 7.8 です。",
+        "affected_ja": "GIMP、Red Hat Enterprise Linux（対象バージョンは不明）",
+        "action_ja": "GIMP およびディストリビューションの修正版へ更新し、出所の不明な PSP ファイルを開かないでください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-90949"
+    },
+    {
+      "id": "JVNDB-2026-046596",
+      "source": "jvn",
+      "title": "gimp等の複数ベンダの製品における境界外書き込みに関する脆弱性",
+      "description": "GIMPのICOファイルローダーに脆弱性が発見されました。埋め込まれたPNG画像を含むICOファイルを処理する際に、必要なバッファサイズの計算中で整数オーバーフローが発生する可能性があります。これにより、不十分なサイズのバッファが割り当てられ、デコードされたピクセルデータが書き込まれる際にヒープベースのバッファオーバーフローが引き起こされます。リモートの攻撃者は、悪意のあるICOファイルを細工してこれを悪用することで、ファイルを開いた際に任意のコードを実行したり、クラッシュを引き起こしたりする可能性があります。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-90948"
+      ],
+      "products": [
+        "gimp gimp",
+        "レッドハット Red Hat Enterprise Linux",
+        "レッドハット enterprise linux update services for sap solutions"
+      ],
+      "published": "2026-12-07T11:08:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046596.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-90948",
+          "score": 0.0044,
+          "percentile": 0.40003,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "GIMP の ICO ローダーにおける整数オーバーフロー",
+        "summary_ja": "GIMP の ICO ファイルローダーで、埋め込み PNG を含むファイルを処理する際にバッファサイズ計算で整数オーバーフローが起こり、ヒープベースのバッファオーバーフローにつながります。悪意のある ICO ファイルを開くと、任意のコード実行やクラッシュが起こるおそれがあります。CVSS は 7.8 です。",
+        "affected_ja": "GIMP、Red Hat Enterprise Linux、RHEL Update Services for SAP Solutions（対象バージョンは不明）",
+        "action_ja": "GIMP およびディストリビューションの修正版へ更新し、出所の不明な ICO ファイルを開かないでください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-90948"
+    },
+    {
+      "id": "JVNDB-2026-046611",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft Windows 10 1809等の複数製品における複数の脆弱性",
+      "description": "Windows Advanced Rasterization Platform におけるヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルで権限を昇格させることが可能となります。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-118280"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Windows 10 1809",
+        "マイクロソフト Microsoft Windows 10 21h2",
+        "マイクロソフト Microsoft Windows 10 22h2",
+        "マイクロソフト Microsoft Windows 11 23h2",
+        "マイクロソフト Microsoft Windows 11 24h2",
+        "マイクロソフト Microsoft Windows 11 25h2",
+        "マイクロソフト Microsoft Windows 11 26H2",
+        "マイクロソフト Microsoft Windows 11 26h1",
+        "マイクロソフト Microsoft Windows Server 2019",
+        "マイクロソフト Microsoft Windows Server 2022",
+        "マイクロソフト Microsoft Windows Server 2025"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046611.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-118280",
+          "score": 0.003,
+          "percentile": 0.24325,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Windows 高度ラスタライズ基盤のヒープオーバーフロー",
+        "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあります。認証された攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 7.8 で、攻撃条件の複雑さは高いとされています。",
+        "affected_ja": "Windows 10 1809/21H2/22H2、Windows 11 23H2/24H2/25H2/26H1/26H2、Windows Server 2019/2022/2025",
+        "action_ja": "Microsoft の最新のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-118280"
+    },
+    {
+      "id": "JVNDB-2026-046597",
+      "source": "jvn",
+      "title": "gimp等の複数ベンダの製品における境界外書き込みに関する脆弱性",
+      "description": "GIMPに脆弱性が発見されました。特別に細工されたライティングプリセットファイルを処理する際に、ライティングエフェクトフィルターがライトソースの数を適切に検証しません。このため、境界外書き込みが発生し、メモリが破損する可能性があります。攻撃者は悪意のあるプリセットファイルを開かせることで、この脆弱性を悪用し、クラッシュを引き起こしたり、任意のコードを実行したりする恐れがあります。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-90947"
+      ],
+      "products": [
+        "gimp gimp",
+        "レッドハット Red Hat Enterprise Linux",
+        "レッドハット enterprise linux update services for sap solutions"
+      ],
+      "published": "2026-12-07T11:08:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046597.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-90947",
+          "score": 0.00268,
+          "percentile": 0.20113,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "GIMP ライティング効果の境界外書き込み",
+        "summary_ja": "GIMP のライティングエフェクトフィルターが、ライティングプリセットファイル内のライトソース数を適切に検証せず、境界外書き込みでメモリが破損します。悪意のあるプリセットファイルを開くと、クラッシュや任意のコード実行が起こるおそれがあります。CVSS は 7.8 です。",
+        "affected_ja": "GIMP、Red Hat Enterprise Linux、RHEL Update Services for SAP Solutions（対象バージョンは不明）",
+        "action_ja": "GIMP およびディストリビューションの修正版へ更新し、出所の不明なプリセットファイルを開かないでください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-90947"
+    },
+    {
+      "id": "JVNDB-2026-046620",
+      "source": "jvn",
+      "title": "アップルのHomeView Software等の複数製品における保護メカニズムの不具合に関する脆弱性",
+      "description": "状態管理の改善によりロジックの問題が修正されました。この問題は、HomeViewソフトウェアバージョン27.2、iOS 18.7.12およびiPadOS 18.7.12、iOS 26.7.3およびiPadOS 26.7.3、iOS 27.2.1およびiPadOS 27.2.1、macOS Golden Gate 27.2.1、macOS Sequoia 15.8.3、macOS Tahoe 26.7.3、tvOS 27.2.1、visionOS 27.2.1、watchOS 26.6.1、watchOS 27.2.1で修正されています。同一ネットワーク上の攻撃者は、AirPlayペアリングコード試行のレート制限を回避できる可能性があります。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-113969"
+      ],
+      "products": [
+        "アップル HomeView Software",
+        "アップル iOS",
+        "アップル iPadOS",
+        "アップル macOS",
+        "アップル tvOS",
+        "アップル visionOS",
+        "アップル watchOS"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046620.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-113969",
+          "score": 0.00891,
+          "percentile": 0.6071,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Apple 製品の AirPlay ペアリング試行制限の回避",
+        "summary_ja": "HomeView Software や iOS、macOS などの Apple 製品で、状態管理のロジックの問題により、同一ネットワーク上の攻撃者が AirPlay ペアリングコード試行のレート制限を回避できる可能性があります。CVSS は 7.5 です。",
+        "affected_ja": "HomeView Software、iOS、iPadOS、macOS、tvOS、visionOS、watchOS（修正前のバージョン）",
+        "action_ja": "HomeView Software 27.2、iOS/iPadOS 18.7.12・26.7.3・27.2.1、macOS Sequoia 15.8.3・Tahoe 26.7.3・Golden Gate 27.2.1、tvOS/visionOS 27.2.1、watchOS 26.6.1・27.2.1 以降へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-113969"
+    },
+    {
+      "id": "JVNDB-2026-046606",
+      "source": "jvn",
+      "title": "IBMのIBM Db2 Mirror for iにおけるクロスサイトリクエストフォージェリの脆弱性",
+      "description": "IBM Db2 Mirror for i 7.4、7.5、および 7.6 において、不適切なリクエスト検証が原因で、リモートの攻撃者が機密情報を取得する可能性があります。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-17047"
+      ],
+      "products": [
+        "IBM IBM Db2 Mirror for i"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046606.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-17047",
+          "score": 0.0013,
+          "percentile": 0.0277,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "IBM Db2 Mirror for i の CSRF による情報漏えい",
+        "summary_ja": "IBM Db2 Mirror for i で、リクエストの検証が不適切なため、リモートの攻撃者が機密情報を取得できる可能性があります。CVSS は 7.5 です。",
+        "affected_ja": "IBM Db2 Mirror for i 7.4、7.5、7.6",
+        "action_ja": "IBM の公開情報を確認し、修正を適用してください。修正バージョンは不明です。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-17047"
+    },
+    {
+      "id": "JVNDB-2025-026294",
+      "source": "jvn",
+      "title": "シスコシステムズのCisco NX-OSにおけるアクセス制御の不十分な粒度に関する脆弱性",
+      "description": "Cisco Nexus 3000シリーズスイッチおよびCisco Nexus 9000シリーズスイッチのスタンドアロンNX-OSモードにおいて、ヘルスモニタリング診断に脆弱性が存在します。この脆弱性により、認証されていない隣接する攻撃者がデバイスを予期せず再起動させ、サービス拒否（DoS）状態を引き起こす可能性があります。本脆弱性は特定のイーサネットフレームを不適切に処理することが原因です。攻撃者は細工されたイーサネットフレームを一定のレートで影響を受けるデバイスに送信することでこの脆弱性を悪用できます。成功した攻撃により、デバイスを再起動させることが可能となります。",
+      "severity": "high",
+      "cvss": 7.4,
+      "cves": [
+        "CVE-2025-20111"
+      ],
+      "products": [
+        "シスコシステムズ Cisco NX-OS"
+      ],
+      "published": "2026-12-07T11:10:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2025/JVNDB-2025-026294.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2025-20111",
+          "score": 0.00319,
+          "percentile": 0.26806,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Cisco Nexus のヘルスモニタリング診断における DoS",
+        "summary_ja": "Cisco Nexus 3000/9000 シリーズ（スタンドアロン NX-OS モード）のヘルスモニタリング診断が、特定のイーサネットフレームを不適切に処理します。認証されていない隣接の攻撃者が、細工したフレームを一定のレートで送ることでデバイスを再起動させ、サービス拒否状態にできます。CVSS は 7.4 です。",
+        "affected_ja": "Cisco Nexus 3000 シリーズ、9000 シリーズ（スタンドアロン NX-OS モード）",
+        "action_ja": "Cisco のアドバイザリを確認し、修正版のソフトウェアへ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2025-20111"
+    },
+    {
+      "id": "JVNDB-2025-026291",
+      "source": "jvn",
+      "title": "シスコシステムズのCisco NX-OSにおけるコンパイラ最適化によるセキュリティ上重要なコードの削除または変更に関する脆弱性",
+      "description": "Cisco Nexus 3000シリーズスイッチおよびCisco Nexus 9000シリーズスイッチのスタンドアロンNX-OSモードにおけるCisco NX-OSソフトウェアのIntermediate System-to-Intermediate System（IS-IS）機能に脆弱性があります。この脆弱性により、認証されていない隣接する攻撃者がIS-ISプロセスを予期せず再起動させる可能性があり、その結果、影響を受けたデバイスがリロードされることがあります。この脆弱性は、着信するIS-ISパケットの解析時に入力検証が不十分であることに起因しています。攻撃者は細工されたIS-ISパケットを影響を受けたデバイスに送信することで、この脆弱性を悪用できます。攻撃が成功すると、攻撃者はIS-ISプロセスの予期しない再起動を引き起こし、影響を受けたデバイスのリロードを招いてサービス拒否（DoS）状態をもたらす可能性があります。注意事項として、IS-ISプロトコルはルーティングプロトコルであることが挙げられます。この脆弱性を悪用するには、攻撃者が影響を受けたデバイスに対してレイヤ2隣接している必要があります。",
+      "severity": "high",
+      "cvss": 7.4,
+      "cves": [
+        "CVE-2025-20241"
+      ],
+      "products": [
+        "シスコシステムズ Cisco NX-OS"
+      ],
+      "published": "2026-12-07T11:10:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2025/JVNDB-2025-026291.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2025-20241",
+          "score": 0.00291,
+          "percentile": 0.23149,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Cisco NX-OS の IS-IS 機能における DoS",
+        "summary_ja": "Cisco Nexus 3000/9000 シリーズ（スタンドアロン NX-OS モード）の IS-IS 機能で、着信パケット解析時の入力検証が不十分です。レイヤ2で隣接する認証されていない攻撃者が、細工した IS-IS パケットを送ることで IS-IS プロセスを再起動させ、デバイスをリロードさせてサービス拒否状態にできます。CVSS は 7.4 です。",
+        "affected_ja": "Cisco Nexus 3000 シリーズ、9000 シリーズ（スタンドアロン NX-OS モード）",
+        "action_ja": "Cisco のアドバイザリを確認し、修正版のソフトウェアへ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2025-20241"
+    },
+    {
+      "id": "JVNDB-2025-026292",
+      "source": "jvn",
+      "title": "シスコシステムズのCisco IOS XE等の複数製品における不適切な長さの値によるバッファへのアクセスに関する脆弱性",
+      "description": "Cisco IOSソフトウェア、Cisco IOS XEソフトウェア、Cisco NX-OSソフトウェア、およびCisco Wireless LAN Controller（WLC）AireOSソフトウェアのスイッチ統合セキュリティ機能（SISF）に脆弱性が存在します。この脆弱性により、未認証の隣接する攻撃者が影響を受けるデバイスに対してサービス拒否（DoS）状態を引き起こす可能性があります。本脆弱性はDHCPv6パケットの不適切な処理が原因です。攻撃者は巧妙に作成したDHCPv6パケットを影響を受けるデバイスに送信することで、この脆弱性を悪用できます。攻撃が成功すると、デバイスが再起動してDoS状態を引き起こす可能性があります。",
+      "severity": "high",
+      "cvss": 7.4,
+      "cves": [
+        "CVE-2025-20191"
+      ],
+      "products": [
+        "シスコシステムズ Cisco IOS XE",
+        "シスコシステムズ Cisco NX-OS",
+        "シスコシステムズ Cisco Wireless LAN Controller ソフトウェア"
+      ],
+      "published": "2026-12-07T11:10:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2025/JVNDB-2025-026292.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2025-20191",
+          "score": 0.00248,
+          "percentile": 0.17207,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Cisco IOS XE 等の SISF における DHCPv6 処理の DoS",
+        "summary_ja": "Cisco IOS、IOS XE、NX-OS、Wireless LAN Controller の AireOS のスイッチ統合セキュリティ機能（SISF）に、DHCPv6 パケットの不適切な処理による脆弱性があります。認証されていない隣接の攻撃者が、細工したパケットでデバイスを再起動させ、サービス拒否状態にできます。CVSS は 7.4 です。",
+        "affected_ja": "Cisco IOS XE、Cisco NX-OS、Cisco Wireless LAN Controller ソフトウェア（対象バージョンは不明）",
+        "action_ja": "Cisco のアドバイザリを確認し、修正版のソフトウェアへ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2025-20191"
+    },
+    {
+      "id": "JVNDB-2026-046608",
+      "source": "jvn",
+      "title": "Monospace IncのDirectusにおけるユーザ制御の鍵による認証回避に関する脆弱性",
+      "description": "Directus 10.13.0から12.1.0未満のバージョンには、CVE-2026-35412に対する不完全な修正が含まれています。この脆弱性では、TUS再開可能アップロードエンドポイントがidアップロードメタデータキーに対してはアイテムレベルのアクセスチェックを行いますが、隣接するreplace_idキーに対してはチェックを行いません。アップロード完了ハンドラーはこのreplace_idキーを使用して、監査されない内部サービスを通じて参照されるファイルを書き換えます。また、クライアントから提供されたfilename_diskの正規化や一意性のチェックも行われていません。認証済みのユーザーで、directus_filesに対して作成および更新の権限を持っている場合には、replace_idに他ユーザーのファイルIDを指定して、そのファイルの保存内容およびメタデータをTUS_ENABLEDが設定されたインスタンス上で上書きできます。",
+      "severity": "high",
+      "cvss": 7.1,
+      "cves": [
+        "CVE-2026-142071"
+      ],
+      "products": [
+        "Monospace Inc Directus"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046608.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-142071",
+          "score": 0.00534,
+          "percentile": 0.4654,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Directus の TUS アップロードにおけるファイル上書き",
+        "summary_ja": "Directus の TUS 再開可能アップロードで、id キーにはアクセスチェックがあるものの replace_id キーにはなく、CVE-2026-35412 の修正が不完全です。directus_files の作成・更新権限を持つ認証済みユーザーが、TUS_ENABLED の環境で他ユーザーのファイルの内容とメタデータを上書きできます。CVSS は 7.1 です。",
+        "affected_ja": "Directus 10.13.0 以上 12.1.0 未満（TUS_ENABLED を設定した環境）",
+        "action_ja": "Directus 12.1.0 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-142071"
+    },
+    {
+      "id": "JVNDB-2026-046624",
+      "source": "jvn",
+      "title": "Ping IdentityのPingIDMにおける重要なリソースに対する不適切なパーミッションの割り当てに関する脆弱性",
+      "description": "PingIDMの重要なリソースに対する不適切な権限割り当ての脆弱性により、認証済みユーザーがポリシーオブジェクトの検証を利用してIDMサーバー上で任意のスクリプトを実行できるようになります。これにより、ユーザーがアプリケーションに対して不正な操作権限を取得する可能性があります。バージョン8.1.2、8.0.3、および7.5.4の新規インストールはデフォルトで影響を受けませんが、これらのバージョンにアップグレードする場合は設定の更新が必要です。",
+      "severity": "critical",
+      "cvss": 9.9,
+      "cves": [
+        "CVE-2026-80325"
+      ],
+      "products": [
+        "Ping Identity PingIDM"
+      ],
+      "published": "2026-12-07T11:10:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046624.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false,
+        "kev": {
+          "cve": "CVE-2026-80325",
+          "date_added": "2026-12-04",
+          "due_date": "2026-12-07",
+          "ransomware": "Unknown"
+        },
+        "epss": {
+          "cve": "CVE-2026-80325",
+          "score": 0.03063,
+          "percentile": 0.88063,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "priority": "緊急",
+        "title_ja": "Ping IdentityのPingIDMにおける重要なリソースに対する不適切なパーミッションの割り当てに関する脆弱性"
+      },
+      "_followup": {
+        "date": "2026-12-04",
+        "key": "CVE-2026-80325",
+        "cve": "CVE-2026-80325"
+      }
+    },
+    {
+      "id": "JVNDB-2026-046623",
+      "source": "jvn",
+      "title": "Ping IdentityのPingIDMにおけるパーミッションの不適切な保持に関する脆弱性",
+      "description": "PingIDMにおける権限の不適切な保持の脆弱性により、権限の低いユーザーが管理対象オブジェクトのコピーを通じてフィールドレベルのアクセス制御を回避できる可能性があります。これにより、ユーザーは権限を昇格させたり、アプリケーションを不正に制御したりすることができる恐れがあります。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-80326"
+      ],
+      "products": [
+        "Ping Identity PingIDM"
+      ],
+      "published": "2026-12-07T11:10:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046623.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "kev": {
+          "cve": "CVE-2026-80326",
+          "date_added": "2026-12-04",
+          "due_date": "2026-12-07",
+          "ransomware": "Unknown"
+        },
+        "epss": {
+          "cve": "CVE-2026-80326",
+          "score": 0.02527,
+          "percentile": 0.85449,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "priority": "高",
+        "title_ja": "Ping IdentityのPingIDMにおけるパーミッションの不適切な保持に関する脆弱性"
+      },
+      "_followup": {
+        "date": "2026-12-04",
+        "key": "CVE-2026-80326",
+        "cve": "CVE-2026-80326"
+      }
+    },
+    {
+      "id": "JVNDB-2026-046609",
+      "source": "jvn",
+      "title": "マイクロソフトのAzure API Management (APIM)における不正な認証に関する脆弱性",
+      "description": "Azure API Managementの不適切な認可により、不正な攻撃者がネットワーク上で権限を昇格させることが可能になります。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-139934"
+      ],
+      "products": [
+        "マイクロソフト Azure API Management (APIM)"
+      ],
+      "published": "2026-12-07T11:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-046609.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "kev": {
+          "cve": "CVE-2026-139934",
+          "date_added": "2026-12-04",
+          "due_date": "2026-12-07",
+          "ransomware": "Unknown"
+        },
+        "epss": {
+          "cve": "CVE-2026-139934",
+          "score": 0.02827,
+          "percentile": 0.8708,
+          "date": "2026-12-06"
+        }
+      },
+      "summary": {
+        "priority": "緊急",
+        "title_ja": "マイクロソフトのAzure API Management (APIM)における不正な認証に関する脆弱性"
+      },
+      "_followup": {
+        "date": "2026-12-04",
+        "key": "CVE-2026-139934",
+        "cve": "CVE-2026-139934"
+      }
+    }
+  ],
   "overflow_items": []
 }

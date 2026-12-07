@@ -1,7 +1,7 @@
 {
   "version": 2,
   "date": "2026-11-14",
-  "overview": "本日(2026-11-14)検知した10件はすべて GitHub Advisory Database 由来で、CVSS 7.5(High)です。CISA KEV に掲載された悪用確認済みのものや、CVSS 9.0 以上のものはありません。NLTK(pip)の脆弱性が5件と最多で、計算量の増大による CPU 枯渇型の DoS が4件、シンボリックリンクによるコーパスルート外のファイル読み取りが1件です。いずれも 3.10.4 で修正されています。そのほか、ag-psd、dnspython、AutoMapper(2件)、Soup Sieve で、細工した入力によるメモリ・CPU 枯渇やスタックオーバーフローを起こす DoS が報告されています。信頼できない入力をこれらのライブラリに渡しているサービスは、早めにアップデートしてください。",
+  "overview": "今日検知した10件はすべて GitHub Advisory 由来の OSS ライブラリの脆弱性で、CISA KEV への掲載や悪用の確認はなく、EPSS も最大0.006程度と低い状態です（公開直後のため、これを理由に危険度が低いとは言えません）。CVSS 7.5 の DoS 系が中心で、NLTK（pip）は5件が同時に公開され、3.10.4 への更新でまとめて対処できます。AutoMapper（nuget）の2件は StackOverflowException でプロセスが終了する問題で、攻撃者が制御できる深くネストしたデータをマッピングしている場合は優先して更新してください。ほかに dnspython、Soup Sieve、ag-psd で、信頼できない入力を処理する際のリソース枯渇の問題があります。",
   "entries": [
     {
       "key": "CVE-2026-126299",
@@ -36,15 +36,21 @@
             "cwes": [
               "CWE-400",
               "CWE-407"
-            ]
+            ],
+            "epss": {
+              "cve": "CVE-2026-126299",
+              "score": 0.00582,
+              "percentile": 0.48336,
+              "date": "2026-11-13"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "NLTK: CCG 語彙パーサの二次時間 DoS",
-        "summary_ja": "NLTK の nltk.ccg.lexicon.fromstring は、括弧内が長い入力や演算子が連なる入力で処理時間が二乗で増えます。信頼できない CCG 語彙文字列を解析するサービスでは、数MBの入力で数十秒間 CPU を占有されます。認証やユーザー操作は不要です。",
+        "title_ja": "NLTK CCG レキシコンパーサの二次時間 DoS",
+        "summary_ja": "NLTK の nltk.ccg.lexicon.fromstring は、幅の広い括弧内や長い演算子の連鎖を処理する際に計算量が入力幅の二乗になります。信頼できない CCG レキシコン文字列を解析するサービスでは、数 MB の入力で長時間 CPU を占有され、サービス拒否に至る可能性があります。認証やユーザー操作は不要です。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 にアップデートしてください。更新できない場合は、信頼できない CCG 語彙文字列を解析しないでください。",
+        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない入力を CCG レキシコンとして解析しないようにしてください。",
         "priority": "高",
         "generated": true
       },
@@ -83,15 +89,21 @@
             "cwes": [
               "CWE-400",
               "CWE-407"
-            ]
+            ],
+            "epss": {
+              "cve": "CVE-2026-126298",
+              "score": 0.00582,
+              "percentile": 0.48336,
+              "date": "2026-11-13"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "NLTK: Tree.chomsky_normal_form の二次時間 DoS",
-        "summary_ja": "Tree.chomsky_normal_form() は右因子分解のとき list.pop(0) を繰り返すため、子ノードが多いと処理時間が二乗で増えます。攻撃者が用意した幅の広いツリーを変換するアプリケーションでは、数十秒間 CPU を占有されます。認証やユーザー操作は不要です。",
+        "title_ja": "NLTK Tree.chomsky_normal_form の二次時間 DoS",
+        "summary_ja": "NLTK の Tree.chomsky_normal_form() は、既定の右因子化で list.pop(0) を繰り返すため、子ノードが多いノードの処理量が二乗になります。攻撃者が与えた幅広いツリーを変換するアプリケーションでは、CPU を長時間占有されサービス拒否に至る可能性があります。認証やユーザー操作は不要です。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 にアップデートしてください。更新できない場合は、信頼できないツリーを変換しないでください。",
+        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できないツリーの CNF 変換は避けてください。",
         "priority": "高",
         "generated": true
       },
@@ -130,61 +142,73 @@
             "cwes": [
               "CWE-400",
               "CWE-407"
-            ]
+            ],
+            "epss": {
+              "cve": "CVE-2026-126297",
+              "score": 0.00582,
+              "percentile": 0.48333,
+              "date": "2026-11-13"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "NLTK: ConllCorpusReader の SRL 処理で二次時間 DoS",
-        "summary_ja": "ConllCorpusReader.srl_instances() は、述語ごとにすべてのスパン列を再走査するため、処理量が述語数の二乗に比例します。攻撃者が用意した CoNLL SRL コーパスを読み込むアプリケーションでは、数十秒間 CPU を占有されます。認証やユーザー操作は不要です。",
+        "title_ja": "NLTK ConllCorpusReader の SRL 処理で二次時間 DoS",
+        "summary_ja": "NLTK の ConllCorpusReader.srl_instances() は、述語ごとにスパン列を再走査するため、計算量が述語数の二乗に比例します。攻撃者が用意した CoNLL SRL コーパスを読み込むアプリケーションでは、CPU を長時間占有されサービス拒否に至る可能性があります。認証やユーザー操作は不要です。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 にアップデートしてください。更新できない場合は、信頼できない CoNLL コーパスを読み込まないでください。",
+        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない CoNLL コーパスの読み込みは避けてください。",
         "priority": "高",
         "generated": true
       },
       "previous": []
     },
     {
-      "key": "CVE-2026-62297",
+      "key": "CVE-2026-126304",
       "cves": [
-        "CVE-2026-62297"
+        "CVE-2026-126304"
       ],
       "sources": [
         {
-          "id": "GHSA-qfx6-q44v-9qqw",
+          "id": "GHSA-qg35-44qx-7vrr",
           "source": "ghsa",
-          "title": "ag-psd can exhaust memory when parsing crafted PSD dimensions",
-          "description": "### Summary readPsd() commits the image/layer buffers from the declared header geometry (width x height x channels x depth, and per-layer rectangles) before validating those values against the actual data. A tiny crafted PSD declaring huge geometry forces a multi-gigabyte allocation. ### Impact On ag-psd 30.2.0, Node 24, a 52-byte PSD makes readPsd(buf) commit ~3.17 GB (measured peak RSS) in ~0.45 s before throwing a catchable RangeError (\"Offset is outside the bounds of the DataView\") — about 61,000,000x amplification. Because the buffer is committed before validation, the allocation OOM-kills the process before the error on essentially any host (uncatchable), and concurrent requests exhaust memory. Any service reading untrusted PSDs with ag-psd is exposed to a remote DoS. This is distinct from #39 and #206, which involve genuinely large PSDs (memory proportional to real data). Here the input is 52 bytes: the file declares enormous geometry that is never present, so the allocation is driven by an unvalidated header field, not by actual content, an uncontrolled-allocation denial-of-service vulnerability, not proportional memory use. ### Steps to reproduce The PoC is a 52-byte PSD (sha256 a1146a6fabdfef289472f99a56851249e7a46e8d19d4d8bf85fe833e2f0158b6). Reconstruct with: base64 -d > poc.psd <<'EOF' OEJQUwABAAAAAAAAAA0AADcuAAA58wAgAAMAAAAAAAAAAAAAAAAAAdEgNZv+i9bc9ygd2A== EOF Then (commits ~3.17 GB before throwing a catchable RangeError): const { readPsd } = require('ag-psd'); …",
+          "title": "NLTK: Symlink escape in YCOECorpusReader lets a psd/pos directory symlink read files outside the corpus root within the data sandbox",
+          "description": "## Summary `YCOECorpusReader` builds two nested corpus sub-readers whose roots are derived from `self.root.join(\"psd\")` and `self.root.join(\"pos\")` (nltk/corpus/reader/ycoe.py). Because `FileSystemPathPointer.join()` (nltk/data.py) performs a purely lexical containment check and never resolves symlinks, and because `CorpusReader.__init__` (nltk/corpus/reader/api.py) validates a sub-reader root only against the global NLTK data sandbox and not against the enclosing corpus root, a directory symlink named `psd` or `pos` planted inside a YCOE corpus lets the reader anchor its nested sub-readers outside the YCOE corpus root. An attacker who controls the contents of a YCOE corpus loaded under `pathsec.ENFORCE=True` can make `parsed_sents()`, `tagged_words()`, and related methods return file content from other locations inside the allowed data sandbox, defeating the per-corpus-root containment boundary the pathsec controls are meant to enforce. ## Root Cause NLTK's pathsec controls are designed to keep each corpus reader confined to its own corpus root. The scoped containment is enforced through `validate_path(..., required_root=self._root)` at read time. However, the containment invariant is violated at reader-construction time for nested readers: - `FileSystemPathPointer.join()` accepts a component that is a directory symlink because it only checks the joined string lexically (`os.path.normpath` plus a `startswith` prefix test) and never calls `resolve()`. - `CorpusReader.__init__…",
           "severity": "high",
           "cvss": 7.5,
           "cves": [
-            "CVE-2026-62297"
+            "CVE-2026-126304"
           ],
           "products": [
-            "npm:ag-psd"
+            "pip:nltk"
           ],
-          "published": "2026-11-13T23:19:38Z",
-          "url": "https://github.com/advisories/GHSA-qfx6-q44v-9qqw",
+          "published": "2026-11-13T20:55:16Z",
+          "url": "https://github.com/advisories/GHSA-qg35-44qx-7vrr",
           "extra": {
             "packages": [
               {
-                "ecosystem": "npm",
-                "name": "ag-psd",
-                "vulnerable": "< 31.0.0",
-                "patched": "31.0.0"
+                "ecosystem": "pip",
+                "name": "nltk",
+                "vulnerable": ">= 3.10.0, <= 3.10.3",
+                "patched": "3.10.4"
               }
             ],
             "cwes": [
-              "CWE-789"
-            ]
+              "CWE-59"
+            ],
+            "epss": {
+              "cve": "CVE-2026-126304",
+              "score": 0.00522,
+              "percentile": 0.44888,
+              "date": "2026-11-13"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "ag-psd: 細工した PSD でメモリ枯渇 DoS",
-        "summary_ja": "ag-psd の readPsd() は、ヘッダに書かれた幅や高さをデータと照合する前にバッファを確保します。52バイトの細工した PSD で約3GBを確保させられ、プロセスが OOM で停止することがあります。信頼できない PSD を読み込むサービスはリモートから DoS を受ける恐れがあります。",
-        "affected_ja": "npm: ag-psd 31.0.0 未満",
-        "action_ja": "ag-psd 31.0.0 にアップデートしてください。",
+        "title_ja": "NLTK YCOECorpusReader のシンボリックリンク回避",
+        "summary_ja": "NLTK の YCOECorpusReader は、psd / pos ディレクトリがシンボリックリンクでも解決せず受け入れます。そのため、攻撃者が細工した YCOE コーパスを pathsec.ENFORCE=True で読み込んでも、コーパスのルート外にあるデータサンドボックス内のファイル内容を読み出される可能性があります。",
+        "affected_ja": "pip: nltk 3.10.0 以上 3.10.3 以下",
+        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない YCOE コーパスは読み込まないでください。",
         "priority": "高",
         "generated": true
       },
@@ -223,61 +247,125 @@
             "cwes": [
               "CWE-400",
               "CWE-407"
-            ]
+            ],
+            "epss": {
+              "cve": "CVE-2026-126303",
+              "score": 0.00488,
+              "percentile": 0.42562,
+              "date": "2026-11-13"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "NLTK: SteppingRecursiveDescentParser の CPU 無制限消費",
-        "summary_ja": "SteppingRecursiveDescentParser.parse() には時間や手数の上限がなく、曖昧な文法や自己埋め込みの文法では探索が終わりません。文法に影響を与えられる攻撃者は、短い入力で CPU を占有させ DoS にできます。基底クラスにある max_time の制限はこのクラスでは働かず、コンストラクタにも max_time を渡せません。",
+        "title_ja": "NLTK SteppingRecursiveDescentParser の CPU 無制限消費",
+        "summary_ja": "NLTK の SteppingRecursiveDescentParser.parse() には時間やステップ数の上限がありません。あいまい、または自己埋め込みの文法を与えられると、1回の parse() が CPU を占有し続け、サービス拒否に至る可能性があります。基底クラスの max_time による保護はこのクラスでは有効にできません。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 にアップデートしてください。更新できない場合は、信頼できない文法でこのパーサを使わないでください。",
+        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない文法をこのパーサに渡さないようにしてください。",
         "priority": "高",
         "generated": true
       },
       "previous": []
     },
     {
-      "key": "CVE-2026-126304",
+      "key": "CVE-2026-126191",
       "cves": [
-        "CVE-2026-126304"
+        "CVE-2026-126191"
       ],
       "sources": [
         {
-          "id": "GHSA-qg35-44qx-7vrr",
+          "id": "GHSA-6655-6qjp-jx7x",
           "source": "ghsa",
-          "title": "NLTK: Symlink escape in YCOECorpusReader lets a psd/pos directory symlink read files outside the corpus root within the data sandbox",
-          "description": "## Summary `YCOECorpusReader` builds two nested corpus sub-readers whose roots are derived from `self.root.join(\"psd\")` and `self.root.join(\"pos\")` (nltk/corpus/reader/ycoe.py). Because `FileSystemPathPointer.join()` (nltk/data.py) performs a purely lexical containment check and never resolves symlinks, and because `CorpusReader.__init__` (nltk/corpus/reader/api.py) validates a sub-reader root only against the global NLTK data sandbox and not against the enclosing corpus root, a directory symlink named `psd` or `pos` planted inside a YCOE corpus lets the reader anchor its nested sub-readers outside the YCOE corpus root. An attacker who controls the contents of a YCOE corpus loaded under `pathsec.ENFORCE=True` can make `parsed_sents()`, `tagged_words()`, and related methods return file content from other locations inside the allowed data sandbox, defeating the per-corpus-root containment boundary the pathsec controls are meant to enforce. ## Root Cause NLTK's pathsec controls are designed to keep each corpus reader confined to its own corpus root. The scoped containment is enforced through `validate_path(..., required_root=self._root)` at read time. However, the containment invariant is violated at reader-construction time for nested readers: - `FileSystemPathPointer.join()` accepts a component that is a directory symlink because it only checks the joined string lexically (`os.path.normpath` plus a `startswith` prefix test) and never calls `resolve()`. - `CorpusReader.__init__…",
+          "title": "Soup Sieve: Exponential ReDoS in selector compilation via \\9-run in CSS_ESCAPES/IDENTIFIER",
+          "description": "### Summary The IDENTIFIER/CSS_ESCAPES regex (css_parser.py:119-124) exhibits exponential backtracking on a run of ambiguous digit-escapes (`\\9`) in an attribute-name or tag position of an otherwise well-formed selector. It fires at compile time (before the SELECTOR_LIMIT guard) via the public `soupsieve.compile()` and BeautifulSoup `.select()`. ### PoC (verified on soupsieve 2.9.2) import soupsieve as sv sv.compile('[a' + '\\\\9'*26 + '=x]') # ~57 bytes -> ~10s; ~16x time per +4 chars ### Novelty Distinct from the patched GHSA-836r-... (VALUE regex) and GHSA-2wc2-... (comma-list) advisories, which are fixed in 2.9.2; this is a different regex/vector. ### Reachability CSS selectors are usually developer-controlled, so exposure requires an application that compiles UNTRUSTED selector strings (web-scraping-as-a-service, no-code/query builders, user-defined extraction rules). Where selectors are user-supplied, a ~60-byte string hangs the worker. ### Note This issue was fixed in version 3.0.0, which has been yanked from the PyPI registry. Use versions 3.0.2 and above to upgrade.",
           "severity": "high",
           "cvss": 7.5,
           "cves": [
-            "CVE-2026-126304"
+            "CVE-2026-126191"
           ],
           "products": [
-            "pip:nltk"
+            "pip:soupsieve"
           ],
-          "published": "2026-11-13T20:55:16Z",
-          "url": "https://github.com/advisories/GHSA-qg35-44qx-7vrr",
+          "published": "2026-11-13T16:39:43Z",
+          "url": "https://github.com/advisories/GHSA-6655-6qjp-jx7x",
           "extra": {
             "packages": [
               {
                 "ecosystem": "pip",
-                "name": "nltk",
-                "vulnerable": ">= 3.10.0, <= 3.10.3",
-                "patched": "3.10.4"
+                "name": "soupsieve",
+                "vulnerable": "<= 2.10",
+                "patched": "3.0.2"
               }
             ],
             "cwes": [
-              "CWE-59"
-            ]
+              "CWE-1333"
+            ],
+            "epss": {
+              "cve": "CVE-2026-126191",
+              "score": 0.00434,
+              "percentile": 0.38224,
+              "date": "2026-11-13"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "NLTK: YCOE リーダーのシンボリックリンク回避",
-        "summary_ja": "YCOECorpusReader は psd・pos ディレクトリのシンボリックリンクを解決せずに検証するため、サブリーダーのルートがコーパス外を指すことがあります。内容を操作できる YCOE コーパスを pathsec.ENFORCE=True で読み込んでも、データサンドボックス内の別の場所のファイル内容を parsed_sents() などで読み出せます。コーパスごとの閉じ込めが破られます。",
-        "affected_ja": "pip: nltk 3.10.0 以上 3.10.3 以下",
-        "action_ja": "nltk 3.10.4 にアップデートしてください。更新できない場合は、信頼できない YCOE コーパスを読み込まないでください。",
+        "title_ja": "Soup Sieve セレクタ解析の指数的 ReDoS",
+        "summary_ja": "Soup Sieve の CSS セレクタ用正規表現は、曖昧な数字エスケープ（\\9）が連続すると指数的なバックトラックを起こします。soupsieve.compile() や BeautifulSoup の .select() に信頼できないセレクタ文字列を渡すアプリケーションでは、約60バイトの文字列でワーカーが長時間停止する可能性があります。",
+        "affected_ja": "pip: soupsieve 2.10 以前",
+        "action_ja": "soupsieve 3.0.2 以降へアップデートしてください。3.0.0 は PyPI から取り下げられているため使用しないでください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-62297",
+      "cves": [
+        "CVE-2026-62297"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-qfx6-q44v-9qqw",
+          "source": "ghsa",
+          "title": "ag-psd can exhaust memory when parsing crafted PSD dimensions",
+          "description": "### Summary readPsd() commits the image/layer buffers from the declared header geometry (width x height x channels x depth, and per-layer rectangles) before validating those values against the actual data. A tiny crafted PSD declaring huge geometry forces a multi-gigabyte allocation. ### Impact On ag-psd 30.2.0, Node 24, a 52-byte PSD makes readPsd(buf) commit ~3.17 GB (measured peak RSS) in ~0.45 s before throwing a catchable RangeError (\"Offset is outside the bounds of the DataView\") — about 61,000,000x amplification. Because the buffer is committed before validation, the allocation OOM-kills the process before the error on essentially any host (uncatchable), and concurrent requests exhaust memory. Any service reading untrusted PSDs with ag-psd is exposed to a remote DoS. This is distinct from #39 and #206, which involve genuinely large PSDs (memory proportional to real data). Here the input is 52 bytes: the file declares enormous geometry that is never present, so the allocation is driven by an unvalidated header field, not by actual content, an uncontrolled-allocation denial-of-service vulnerability, not proportional memory use. ### Steps to reproduce The PoC is a 52-byte PSD (sha256 a1146a6fabdfef289472f99a56851249e7a46e8d19d4d8bf85fe833e2f0158b6). Reconstruct with: base64 -d > poc.psd <<'EOF' OEJQUwABAAAAAAAAAA0AADcuAAA58wAgAAMAAAAAAAAAAAAAAAAAAdEgNZv+i9bc9ygd2A== EOF Then (commits ~3.17 GB before throwing a catchable RangeError): const { readPsd } = require('ag-psd'); …",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-62297"
+          ],
+          "products": [
+            "npm:ag-psd"
+          ],
+          "published": "2026-11-13T23:19:38Z",
+          "url": "https://github.com/advisories/GHSA-qfx6-q44v-9qqw",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "ag-psd",
+                "vulnerable": "< 31.0.0",
+                "patched": "31.0.0"
+              }
+            ],
+            "cwes": [
+              "CWE-789"
+            ],
+            "epss": {
+              "cve": "CVE-2026-62297",
+              "score": 0.00339,
+              "percentile": 0.27709,
+              "date": "2026-11-13"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "ag-psd 細工した PSD によるメモリ枯渇",
+        "summary_ja": "ag-psd の readPsd() は、ヘッダに宣言された幅・高さなどの値を検証する前にバッファを確保します。52バイトの細工した PSD で約3GB のメモリが確保され、プロセスが OOM で終了する可能性があります。信頼できない PSD を読み込むサービスはリモートから DoS を受けるおそれがあります。",
+        "affected_ja": "npm: ag-psd 31.0.0 未満",
+        "action_ja": "ag-psd 31.0.0 以降へアップデートしてください。",
         "priority": "高",
         "generated": true
       },
@@ -321,10 +409,10 @@
         }
       ],
       "summary": {
-        "title_ja": "dnspython: WKS レコードによるメモリ・CPU 過大消費",
-        "summary_ja": "dnspython の from_text() は、WKS レコードのサービス番号が 0〜65535 の範囲か確認せず、その値に合わせてビットマップを拡張します。細工したゾーンファイルを読み込むと、メモリと CPU を過大に消費し、メモリ枯渇でプロセスが終了することがあります。攻撃者がゾーンファイルのタイプと rdata を操作できる場合に影響します。",
+        "title_ja": "dnspython WKS レコードによるメモリ・CPU 過剰消費",
+        "summary_ja": "dnspython の from_text() は、WKS レコードのサービス番号が 0〜65535 の範囲内か検証せず、その値でビットマップを拡張します。攻撃者がゾーンファイルの種別とデータを制御できる場合、過大なメモリ確保や CPU 浪費でサービス拒否に至る可能性があります。",
         "affected_ja": "pip: dnspython 2.9.2 未満",
-        "action_ja": "dnspython 2.9.2 にアップデートしてください。",
+        "action_ja": "dnspython 2.9.2 以降へアップデートしてください。",
         "priority": "高",
         "generated": true
       },
@@ -374,10 +462,10 @@
         }
       ],
       "summary": {
-        "title_ja": "AutoMapper: コンストラクタ引数経由の無制限再帰",
-        "summary_ja": "AutoMapper では、コンストラクタ引数(positional record など)を通る再帰に MaxDepth が効きません。深くネストしたデータをマッピングすると StackOverflowException が発生し、捕捉できずにプロセスが終了します。CVE-2026-32933 の対策を回避する形です。",
-        "affected_ja": "NuGet: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
-        "action_ja": "15.x 系は 15.1.4、16.x 系は 16.3.0 にアップデートしてください。",
+        "title_ja": "AutoMapper コンストラクタ引数経由の無制限再帰",
+        "summary_ja": "AutoMapper の MaxDepth は、コンストラクタ引数（位置指定 record など）を経由する再帰では適用されません。深くネストしたデータをマッピングすると StackOverflowException が発生し、捕捉できずプロセスが終了します。CVE-2026-32933 の対策を回避する問題です。",
+        "affected_ja": "nuget: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
+        "action_ja": "15.x 系は 15.1.4 以降、16.x 系は 16.3.0 以降へアップデートしてください。",
         "priority": "高",
         "generated": true
       },
@@ -427,56 +515,10 @@
         }
       ],
       "summary": {
-        "title_ja": "AutoMapper: MaxDepth を回避する無制限再帰 DoS",
-        "summary_ja": "CVE-2026-32933 で追加された MaxDepth の制限が、ポリモーフィックマップ、object やインターフェース型のメンバー、Dictionary・ExpandoObject、再帰的な ConvertUsing には適用されません。攻撃者がネストの深いデータを渡すと StackOverflowException が起き、プロセスが終了します。1MB スタックでは数千階層で落ちます。",
-        "affected_ja": "NuGet: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
-        "action_ja": "15.x 系は 15.1.4、16.x 系は 16.3.0 にアップデートしてください。これらでは、スタック不足を捕捉可能な InsufficientExecutionStackException として扱います。",
-        "priority": "高",
-        "generated": true
-      },
-      "previous": []
-    },
-    {
-      "key": "CVE-2026-126191",
-      "cves": [
-        "CVE-2026-126191"
-      ],
-      "sources": [
-        {
-          "id": "GHSA-6655-6qjp-jx7x",
-          "source": "ghsa",
-          "title": "Soup Sieve: Exponential ReDoS in selector compilation via \\9-run in CSS_ESCAPES/IDENTIFIER",
-          "description": "### Summary The IDENTIFIER/CSS_ESCAPES regex (css_parser.py:119-124) exhibits exponential backtracking on a run of ambiguous digit-escapes (`\\9`) in an attribute-name or tag position of an otherwise well-formed selector. It fires at compile time (before the SELECTOR_LIMIT guard) via the public `soupsieve.compile()` and BeautifulSoup `.select()`. ### PoC (verified on soupsieve 2.9.2) import soupsieve as sv sv.compile('[a' + '\\\\9'*26 + '=x]') # ~57 bytes -> ~10s; ~16x time per +4 chars ### Novelty Distinct from the patched GHSA-836r-... (VALUE regex) and GHSA-2wc2-... (comma-list) advisories, which are fixed in 2.9.2; this is a different regex/vector. ### Reachability CSS selectors are usually developer-controlled, so exposure requires an application that compiles UNTRUSTED selector strings (web-scraping-as-a-service, no-code/query builders, user-defined extraction rules). Where selectors are user-supplied, a ~60-byte string hangs the worker. ### Note This issue was fixed in version 3.0.0, which has been yanked from the PyPI registry. Use versions 3.0.2 and above to upgrade.",
-          "severity": "high",
-          "cvss": 7.5,
-          "cves": [
-            "CVE-2026-126191"
-          ],
-          "products": [
-            "pip:soupsieve"
-          ],
-          "published": "2026-11-13T16:39:43Z",
-          "url": "https://github.com/advisories/GHSA-6655-6qjp-jx7x",
-          "extra": {
-            "packages": [
-              {
-                "ecosystem": "pip",
-                "name": "soupsieve",
-                "vulnerable": "<= 2.10",
-                "patched": "3.0.2"
-              }
-            ],
-            "cwes": [
-              "CWE-1333"
-            ]
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "Soup Sieve: セレクタのコンパイルで指数的 ReDoS",
-        "summary_ja": "Soup Sieve の IDENTIFIER/CSS_ESCAPES の正規表現は、\\9 が連続する属性名やタグ名で指数的にバックトラックします。soupsieve.compile() や BeautifulSoup の .select() で、約60バイトの文字列が約10秒の処理を引き起こします。利用者が指定したセレクタを受け付けるサービスが影響を受けます。",
-        "affected_ja": "pip: soupsieve 2.10 以前",
-        "action_ja": "soupsieve 3.0.2 以降にアップデートしてください。3.0.0 は PyPI から取り下げられています。",
+        "title_ja": "AutoMapper MaxDepth を回避する無制限再帰 DoS",
+        "summary_ja": "AutoMapper の MaxDepth は、派生型マップ、object やインターフェース型のメンバー、Dictionary / ExpandoObject、再帰的な型コンバーターでは効きません。攻撃者が与えた深くネストしたデータをこれらの経路でマッピングすると StackOverflowException が発生し、プロセスが終了します。",
+        "affected_ja": "nuget: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
+        "action_ja": "15.x 系は 15.1.4 以降、16.x 系は 16.3.0 以降へアップデートしてください。更新後は深すぎる入力が捕捉可能な例外になります。",
         "priority": "高",
         "generated": true
       },
@@ -486,6 +528,10 @@
   "followups": [],
   "overflow_entries": [],
   "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-11-13"
+  },
   "rebuilt": true,
   "items": [
     {
@@ -515,13 +561,19 @@
         "cwes": [
           "CWE-400",
           "CWE-407"
-        ]
+        ],
+        "epss": {
+          "cve": "CVE-2026-126299",
+          "score": 0.00582,
+          "percentile": 0.48336,
+          "date": "2026-11-13"
+        }
       },
       "summary": {
-        "title_ja": "NLTK: CCG 語彙パーサの二次時間 DoS",
-        "summary_ja": "NLTK の nltk.ccg.lexicon.fromstring は、括弧内が長い入力や演算子が連なる入力で処理時間が二乗で増えます。信頼できない CCG 語彙文字列を解析するサービスでは、数MBの入力で数十秒間 CPU を占有されます。認証やユーザー操作は不要です。",
+        "title_ja": "NLTK CCG レキシコンパーサの二次時間 DoS",
+        "summary_ja": "NLTK の nltk.ccg.lexicon.fromstring は、幅の広い括弧内や長い演算子の連鎖を処理する際に計算量が入力幅の二乗になります。信頼できない CCG レキシコン文字列を解析するサービスでは、数 MB の入力で長時間 CPU を占有され、サービス拒否に至る可能性があります。認証やユーザー操作は不要です。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 にアップデートしてください。更新できない場合は、信頼できない CCG 語彙文字列を解析しないでください。",
+        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない入力を CCG レキシコンとして解析しないようにしてください。",
         "priority": "高",
         "generated": true
       },
@@ -554,13 +606,19 @@
         "cwes": [
           "CWE-400",
           "CWE-407"
-        ]
+        ],
+        "epss": {
+          "cve": "CVE-2026-126298",
+          "score": 0.00582,
+          "percentile": 0.48336,
+          "date": "2026-11-13"
+        }
       },
       "summary": {
-        "title_ja": "NLTK: Tree.chomsky_normal_form の二次時間 DoS",
-        "summary_ja": "Tree.chomsky_normal_form() は右因子分解のとき list.pop(0) を繰り返すため、子ノードが多いと処理時間が二乗で増えます。攻撃者が用意した幅の広いツリーを変換するアプリケーションでは、数十秒間 CPU を占有されます。認証やユーザー操作は不要です。",
+        "title_ja": "NLTK Tree.chomsky_normal_form の二次時間 DoS",
+        "summary_ja": "NLTK の Tree.chomsky_normal_form() は、既定の右因子化で list.pop(0) を繰り返すため、子ノードが多いノードの処理量が二乗になります。攻撃者が与えた幅広いツリーを変換するアプリケーションでは、CPU を長時間占有されサービス拒否に至る可能性があります。認証やユーザー操作は不要です。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 にアップデートしてください。更新できない場合は、信頼できないツリーを変換しないでください。",
+        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できないツリーの CNF 変換は避けてください。",
         "priority": "高",
         "generated": true
       },
@@ -593,55 +651,67 @@
         "cwes": [
           "CWE-400",
           "CWE-407"
-        ]
+        ],
+        "epss": {
+          "cve": "CVE-2026-126297",
+          "score": 0.00582,
+          "percentile": 0.48333,
+          "date": "2026-11-13"
+        }
       },
       "summary": {
-        "title_ja": "NLTK: ConllCorpusReader の SRL 処理で二次時間 DoS",
-        "summary_ja": "ConllCorpusReader.srl_instances() は、述語ごとにすべてのスパン列を再走査するため、処理量が述語数の二乗に比例します。攻撃者が用意した CoNLL SRL コーパスを読み込むアプリケーションでは、数十秒間 CPU を占有されます。認証やユーザー操作は不要です。",
+        "title_ja": "NLTK ConllCorpusReader の SRL 処理で二次時間 DoS",
+        "summary_ja": "NLTK の ConllCorpusReader.srl_instances() は、述語ごとにスパン列を再走査するため、計算量が述語数の二乗に比例します。攻撃者が用意した CoNLL SRL コーパスを読み込むアプリケーションでは、CPU を長時間占有されサービス拒否に至る可能性があります。認証やユーザー操作は不要です。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 にアップデートしてください。更新できない場合は、信頼できない CoNLL コーパスを読み込まないでください。",
+        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない CoNLL コーパスの読み込みは避けてください。",
         "priority": "高",
         "generated": true
       },
       "_entry": "CVE-2026-126297"
     },
     {
-      "id": "GHSA-qfx6-q44v-9qqw",
+      "id": "GHSA-qg35-44qx-7vrr",
       "source": "ghsa",
-      "title": "ag-psd can exhaust memory when parsing crafted PSD dimensions",
-      "description": "### Summary readPsd() commits the image/layer buffers from the declared header geometry (width x height x channels x depth, and per-layer rectangles) before validating those values against the actual data. A tiny crafted PSD declaring huge geometry forces a multi-gigabyte allocation. ### Impact On ag-psd 30.2.0, Node 24, a 52-byte PSD makes readPsd(buf) commit ~3.17 GB (measured peak RSS) in ~0.45 s before throwing a catchable RangeError (\"Offset is outside the bounds of the DataView\") — about 61,000,000x amplification. Because the buffer is committed before validation, the allocation OOM-kills the process before the error on essentially any host (uncatchable), and concurrent requests exhaust memory. Any service reading untrusted PSDs with ag-psd is exposed to a remote DoS. This is distinct from #39 and #206, which involve genuinely large PSDs (memory proportional to real data). Here the input is 52 bytes: the file declares enormous geometry that is never present, so the allocation is driven by an unvalidated header field, not by actual content, an uncontrolled-allocation denial-of-service vulnerability, not proportional memory use. ### Steps to reproduce The PoC is a 52-byte PSD (sha256 a1146a6fabdfef289472f99a56851249e7a46e8d19d4d8bf85fe833e2f0158b6). Reconstruct with: base64 -d > poc.psd <<'EOF' OEJQUwABAAAAAAAAAA0AADcuAAA58wAgAAMAAAAAAAAAAAAAAAAAAdEgNZv+i9bc9ygd2A== EOF Then (commits ~3.17 GB before throwing a catchable RangeError): const { readPsd } = require('ag-psd'); …",
+      "title": "NLTK: Symlink escape in YCOECorpusReader lets a psd/pos directory symlink read files outside the corpus root within the data sandbox",
+      "description": "## Summary `YCOECorpusReader` builds two nested corpus sub-readers whose roots are derived from `self.root.join(\"psd\")` and `self.root.join(\"pos\")` (nltk/corpus/reader/ycoe.py). Because `FileSystemPathPointer.join()` (nltk/data.py) performs a purely lexical containment check and never resolves symlinks, and because `CorpusReader.__init__` (nltk/corpus/reader/api.py) validates a sub-reader root only against the global NLTK data sandbox and not against the enclosing corpus root, a directory symlink named `psd` or `pos` planted inside a YCOE corpus lets the reader anchor its nested sub-readers outside the YCOE corpus root. An attacker who controls the contents of a YCOE corpus loaded under `pathsec.ENFORCE=True` can make `parsed_sents()`, `tagged_words()`, and related methods return file content from other locations inside the allowed data sandbox, defeating the per-corpus-root containment boundary the pathsec controls are meant to enforce. ## Root Cause NLTK's pathsec controls are designed to keep each corpus reader confined to its own corpus root. The scoped containment is enforced through `validate_path(..., required_root=self._root)` at read time. However, the containment invariant is violated at reader-construction time for nested readers: - `FileSystemPathPointer.join()` accepts a component that is a directory symlink because it only checks the joined string lexically (`os.path.normpath` plus a `startswith` prefix test) and never calls `resolve()`. - `CorpusReader.__init__…",
       "severity": "high",
       "cvss": 7.5,
       "cves": [
-        "CVE-2026-62297"
+        "CVE-2026-126304"
       ],
       "products": [
-        "npm:ag-psd"
+        "pip:nltk"
       ],
-      "published": "2026-11-13T23:19:38Z",
-      "url": "https://github.com/advisories/GHSA-qfx6-q44v-9qqw",
+      "published": "2026-11-13T20:55:16Z",
+      "url": "https://github.com/advisories/GHSA-qg35-44qx-7vrr",
       "extra": {
         "packages": [
           {
-            "ecosystem": "npm",
-            "name": "ag-psd",
-            "vulnerable": "< 31.0.0",
-            "patched": "31.0.0"
+            "ecosystem": "pip",
+            "name": "nltk",
+            "vulnerable": ">= 3.10.0, <= 3.10.3",
+            "patched": "3.10.4"
           }
         ],
         "cwes": [
-          "CWE-789"
-        ]
+          "CWE-59"
+        ],
+        "epss": {
+          "cve": "CVE-2026-126304",
+          "score": 0.00522,
+          "percentile": 0.44888,
+          "date": "2026-11-13"
+        }
       },
       "summary": {
-        "title_ja": "ag-psd: 細工した PSD でメモリ枯渇 DoS",
-        "summary_ja": "ag-psd の readPsd() は、ヘッダに書かれた幅や高さをデータと照合する前にバッファを確保します。52バイトの細工した PSD で約3GBを確保させられ、プロセスが OOM で停止することがあります。信頼できない PSD を読み込むサービスはリモートから DoS を受ける恐れがあります。",
-        "affected_ja": "npm: ag-psd 31.0.0 未満",
-        "action_ja": "ag-psd 31.0.0 にアップデートしてください。",
+        "title_ja": "NLTK YCOECorpusReader のシンボリックリンク回避",
+        "summary_ja": "NLTK の YCOECorpusReader は、psd / pos ディレクトリがシンボリックリンクでも解決せず受け入れます。そのため、攻撃者が細工した YCOE コーパスを pathsec.ENFORCE=True で読み込んでも、コーパスのルート外にあるデータサンドボックス内のファイル内容を読み出される可能性があります。",
+        "affected_ja": "pip: nltk 3.10.0 以上 3.10.3 以下",
+        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない YCOE コーパスは読み込まないでください。",
         "priority": "高",
         "generated": true
       },
-      "_entry": "CVE-2026-62297"
+      "_entry": "CVE-2026-126304"
     },
     {
       "id": "GHSA-8fx7-8jr8-84rv",
@@ -670,55 +740,111 @@
         "cwes": [
           "CWE-400",
           "CWE-407"
-        ]
+        ],
+        "epss": {
+          "cve": "CVE-2026-126303",
+          "score": 0.00488,
+          "percentile": 0.42562,
+          "date": "2026-11-13"
+        }
       },
       "summary": {
-        "title_ja": "NLTK: SteppingRecursiveDescentParser の CPU 無制限消費",
-        "summary_ja": "SteppingRecursiveDescentParser.parse() には時間や手数の上限がなく、曖昧な文法や自己埋め込みの文法では探索が終わりません。文法に影響を与えられる攻撃者は、短い入力で CPU を占有させ DoS にできます。基底クラスにある max_time の制限はこのクラスでは働かず、コンストラクタにも max_time を渡せません。",
+        "title_ja": "NLTK SteppingRecursiveDescentParser の CPU 無制限消費",
+        "summary_ja": "NLTK の SteppingRecursiveDescentParser.parse() には時間やステップ数の上限がありません。あいまい、または自己埋め込みの文法を与えられると、1回の parse() が CPU を占有し続け、サービス拒否に至る可能性があります。基底クラスの max_time による保護はこのクラスでは有効にできません。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 にアップデートしてください。更新できない場合は、信頼できない文法でこのパーサを使わないでください。",
+        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない文法をこのパーサに渡さないようにしてください。",
         "priority": "高",
         "generated": true
       },
       "_entry": "CVE-2026-126303"
     },
     {
-      "id": "GHSA-qg35-44qx-7vrr",
+      "id": "GHSA-6655-6qjp-jx7x",
       "source": "ghsa",
-      "title": "NLTK: Symlink escape in YCOECorpusReader lets a psd/pos directory symlink read files outside the corpus root within the data sandbox",
-      "description": "## Summary `YCOECorpusReader` builds two nested corpus sub-readers whose roots are derived from `self.root.join(\"psd\")` and `self.root.join(\"pos\")` (nltk/corpus/reader/ycoe.py). Because `FileSystemPathPointer.join()` (nltk/data.py) performs a purely lexical containment check and never resolves symlinks, and because `CorpusReader.__init__` (nltk/corpus/reader/api.py) validates a sub-reader root only against the global NLTK data sandbox and not against the enclosing corpus root, a directory symlink named `psd` or `pos` planted inside a YCOE corpus lets the reader anchor its nested sub-readers outside the YCOE corpus root. An attacker who controls the contents of a YCOE corpus loaded under `pathsec.ENFORCE=True` can make `parsed_sents()`, `tagged_words()`, and related methods return file content from other locations inside the allowed data sandbox, defeating the per-corpus-root containment boundary the pathsec controls are meant to enforce. ## Root Cause NLTK's pathsec controls are designed to keep each corpus reader confined to its own corpus root. The scoped containment is enforced through `validate_path(..., required_root=self._root)` at read time. However, the containment invariant is violated at reader-construction time for nested readers: - `FileSystemPathPointer.join()` accepts a component that is a directory symlink because it only checks the joined string lexically (`os.path.normpath` plus a `startswith` prefix test) and never calls `resolve()`. - `CorpusReader.__init__…",
+      "title": "Soup Sieve: Exponential ReDoS in selector compilation via \\9-run in CSS_ESCAPES/IDENTIFIER",
+      "description": "### Summary The IDENTIFIER/CSS_ESCAPES regex (css_parser.py:119-124) exhibits exponential backtracking on a run of ambiguous digit-escapes (`\\9`) in an attribute-name or tag position of an otherwise well-formed selector. It fires at compile time (before the SELECTOR_LIMIT guard) via the public `soupsieve.compile()` and BeautifulSoup `.select()`. ### PoC (verified on soupsieve 2.9.2) import soupsieve as sv sv.compile('[a' + '\\\\9'*26 + '=x]') # ~57 bytes -> ~10s; ~16x time per +4 chars ### Novelty Distinct from the patched GHSA-836r-... (VALUE regex) and GHSA-2wc2-... (comma-list) advisories, which are fixed in 2.9.2; this is a different regex/vector. ### Reachability CSS selectors are usually developer-controlled, so exposure requires an application that compiles UNTRUSTED selector strings (web-scraping-as-a-service, no-code/query builders, user-defined extraction rules). Where selectors are user-supplied, a ~60-byte string hangs the worker. ### Note This issue was fixed in version 3.0.0, which has been yanked from the PyPI registry. Use versions 3.0.2 and above to upgrade.",
       "severity": "high",
       "cvss": 7.5,
       "cves": [
-        "CVE-2026-126304"
+        "CVE-2026-126191"
       ],
       "products": [
-        "pip:nltk"
+        "pip:soupsieve"
       ],
-      "published": "2026-11-13T20:55:16Z",
-      "url": "https://github.com/advisories/GHSA-qg35-44qx-7vrr",
+      "published": "2026-11-13T16:39:43Z",
+      "url": "https://github.com/advisories/GHSA-6655-6qjp-jx7x",
       "extra": {
         "packages": [
           {
             "ecosystem": "pip",
-            "name": "nltk",
-            "vulnerable": ">= 3.10.0, <= 3.10.3",
-            "patched": "3.10.4"
+            "name": "soupsieve",
+            "vulnerable": "<= 2.10",
+            "patched": "3.0.2"
           }
         ],
         "cwes": [
-          "CWE-59"
-        ]
+          "CWE-1333"
+        ],
+        "epss": {
+          "cve": "CVE-2026-126191",
+          "score": 0.00434,
+          "percentile": 0.38224,
+          "date": "2026-11-13"
+        }
       },
       "summary": {
-        "title_ja": "NLTK: YCOE リーダーのシンボリックリンク回避",
-        "summary_ja": "YCOECorpusReader は psd・pos ディレクトリのシンボリックリンクを解決せずに検証するため、サブリーダーのルートがコーパス外を指すことがあります。内容を操作できる YCOE コーパスを pathsec.ENFORCE=True で読み込んでも、データサンドボックス内の別の場所のファイル内容を parsed_sents() などで読み出せます。コーパスごとの閉じ込めが破られます。",
-        "affected_ja": "pip: nltk 3.10.0 以上 3.10.3 以下",
-        "action_ja": "nltk 3.10.4 にアップデートしてください。更新できない場合は、信頼できない YCOE コーパスを読み込まないでください。",
+        "title_ja": "Soup Sieve セレクタ解析の指数的 ReDoS",
+        "summary_ja": "Soup Sieve の CSS セレクタ用正規表現は、曖昧な数字エスケープ（\\9）が連続すると指数的なバックトラックを起こします。soupsieve.compile() や BeautifulSoup の .select() に信頼できないセレクタ文字列を渡すアプリケーションでは、約60バイトの文字列でワーカーが長時間停止する可能性があります。",
+        "affected_ja": "pip: soupsieve 2.10 以前",
+        "action_ja": "soupsieve 3.0.2 以降へアップデートしてください。3.0.0 は PyPI から取り下げられているため使用しないでください。",
         "priority": "高",
         "generated": true
       },
-      "_entry": "CVE-2026-126304"
+      "_entry": "CVE-2026-126191"
+    },
+    {
+      "id": "GHSA-qfx6-q44v-9qqw",
+      "source": "ghsa",
+      "title": "ag-psd can exhaust memory when parsing crafted PSD dimensions",
+      "description": "### Summary readPsd() commits the image/layer buffers from the declared header geometry (width x height x channels x depth, and per-layer rectangles) before validating those values against the actual data. A tiny crafted PSD declaring huge geometry forces a multi-gigabyte allocation. ### Impact On ag-psd 30.2.0, Node 24, a 52-byte PSD makes readPsd(buf) commit ~3.17 GB (measured peak RSS) in ~0.45 s before throwing a catchable RangeError (\"Offset is outside the bounds of the DataView\") — about 61,000,000x amplification. Because the buffer is committed before validation, the allocation OOM-kills the process before the error on essentially any host (uncatchable), and concurrent requests exhaust memory. Any service reading untrusted PSDs with ag-psd is exposed to a remote DoS. This is distinct from #39 and #206, which involve genuinely large PSDs (memory proportional to real data). Here the input is 52 bytes: the file declares enormous geometry that is never present, so the allocation is driven by an unvalidated header field, not by actual content, an uncontrolled-allocation denial-of-service vulnerability, not proportional memory use. ### Steps to reproduce The PoC is a 52-byte PSD (sha256 a1146a6fabdfef289472f99a56851249e7a46e8d19d4d8bf85fe833e2f0158b6). Reconstruct with: base64 -d > poc.psd <<'EOF' OEJQUwABAAAAAAAAAA0AADcuAAA58wAgAAMAAAAAAAAAAAAAAAAAAdEgNZv+i9bc9ygd2A== EOF Then (commits ~3.17 GB before throwing a catchable RangeError): const { readPsd } = require('ag-psd'); …",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-62297"
+      ],
+      "products": [
+        "npm:ag-psd"
+      ],
+      "published": "2026-11-13T23:19:38Z",
+      "url": "https://github.com/advisories/GHSA-qfx6-q44v-9qqw",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "ag-psd",
+            "vulnerable": "< 31.0.0",
+            "patched": "31.0.0"
+          }
+        ],
+        "cwes": [
+          "CWE-789"
+        ],
+        "epss": {
+          "cve": "CVE-2026-62297",
+          "score": 0.00339,
+          "percentile": 0.27709,
+          "date": "2026-11-13"
+        }
+      },
+      "summary": {
+        "title_ja": "ag-psd 細工した PSD によるメモリ枯渇",
+        "summary_ja": "ag-psd の readPsd() は、ヘッダに宣言された幅・高さなどの値を検証する前にバッファを確保します。52バイトの細工した PSD で約3GB のメモリが確保され、プロセスが OOM で終了する可能性があります。信頼できない PSD を読み込むサービスはリモートから DoS を受けるおそれがあります。",
+        "affected_ja": "npm: ag-psd 31.0.0 未満",
+        "action_ja": "ag-psd 31.0.0 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-62297"
     },
     {
       "id": "GHSA-vvf4-9x63-8xvv",
@@ -750,10 +876,10 @@
         ]
       },
       "summary": {
-        "title_ja": "dnspython: WKS レコードによるメモリ・CPU 過大消費",
-        "summary_ja": "dnspython の from_text() は、WKS レコードのサービス番号が 0〜65535 の範囲か確認せず、その値に合わせてビットマップを拡張します。細工したゾーンファイルを読み込むと、メモリと CPU を過大に消費し、メモリ枯渇でプロセスが終了することがあります。攻撃者がゾーンファイルのタイプと rdata を操作できる場合に影響します。",
+        "title_ja": "dnspython WKS レコードによるメモリ・CPU 過剰消費",
+        "summary_ja": "dnspython の from_text() は、WKS レコードのサービス番号が 0〜65535 の範囲内か検証せず、その値でビットマップを拡張します。攻撃者がゾーンファイルの種別とデータを制御できる場合、過大なメモリ確保や CPU 浪費でサービス拒否に至る可能性があります。",
         "affected_ja": "pip: dnspython 2.9.2 未満",
-        "action_ja": "dnspython 2.9.2 にアップデートしてください。",
+        "action_ja": "dnspython 2.9.2 以降へアップデートしてください。",
         "priority": "高",
         "generated": true
       },
@@ -795,10 +921,10 @@
         ]
       },
       "summary": {
-        "title_ja": "AutoMapper: コンストラクタ引数経由の無制限再帰",
-        "summary_ja": "AutoMapper では、コンストラクタ引数(positional record など)を通る再帰に MaxDepth が効きません。深くネストしたデータをマッピングすると StackOverflowException が発生し、捕捉できずにプロセスが終了します。CVE-2026-32933 の対策を回避する形です。",
-        "affected_ja": "NuGet: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
-        "action_ja": "15.x 系は 15.1.4、16.x 系は 16.3.0 にアップデートしてください。",
+        "title_ja": "AutoMapper コンストラクタ引数経由の無制限再帰",
+        "summary_ja": "AutoMapper の MaxDepth は、コンストラクタ引数（位置指定 record など）を経由する再帰では適用されません。深くネストしたデータをマッピングすると StackOverflowException が発生し、捕捉できずプロセスが終了します。CVE-2026-32933 の対策を回避する問題です。",
+        "affected_ja": "nuget: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
+        "action_ja": "15.x 系は 15.1.4 以降、16.x 系は 16.3.0 以降へアップデートしてください。",
         "priority": "高",
         "generated": true
       },
@@ -840,52 +966,14 @@
         ]
       },
       "summary": {
-        "title_ja": "AutoMapper: MaxDepth を回避する無制限再帰 DoS",
-        "summary_ja": "CVE-2026-32933 で追加された MaxDepth の制限が、ポリモーフィックマップ、object やインターフェース型のメンバー、Dictionary・ExpandoObject、再帰的な ConvertUsing には適用されません。攻撃者がネストの深いデータを渡すと StackOverflowException が起き、プロセスが終了します。1MB スタックでは数千階層で落ちます。",
-        "affected_ja": "NuGet: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
-        "action_ja": "15.x 系は 15.1.4、16.x 系は 16.3.0 にアップデートしてください。これらでは、スタック不足を捕捉可能な InsufficientExecutionStackException として扱います。",
+        "title_ja": "AutoMapper MaxDepth を回避する無制限再帰 DoS",
+        "summary_ja": "AutoMapper の MaxDepth は、派生型マップ、object やインターフェース型のメンバー、Dictionary / ExpandoObject、再帰的な型コンバーターでは効きません。攻撃者が与えた深くネストしたデータをこれらの経路でマッピングすると StackOverflowException が発生し、プロセスが終了します。",
+        "affected_ja": "nuget: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
+        "action_ja": "15.x 系は 15.1.4 以降、16.x 系は 16.3.0 以降へアップデートしてください。更新後は深すぎる入力が捕捉可能な例外になります。",
         "priority": "高",
         "generated": true
       },
       "_entry": "CVE-2026-128081"
-    },
-    {
-      "id": "GHSA-6655-6qjp-jx7x",
-      "source": "ghsa",
-      "title": "Soup Sieve: Exponential ReDoS in selector compilation via \\9-run in CSS_ESCAPES/IDENTIFIER",
-      "description": "### Summary The IDENTIFIER/CSS_ESCAPES regex (css_parser.py:119-124) exhibits exponential backtracking on a run of ambiguous digit-escapes (`\\9`) in an attribute-name or tag position of an otherwise well-formed selector. It fires at compile time (before the SELECTOR_LIMIT guard) via the public `soupsieve.compile()` and BeautifulSoup `.select()`. ### PoC (verified on soupsieve 2.9.2) import soupsieve as sv sv.compile('[a' + '\\\\9'*26 + '=x]') # ~57 bytes -> ~10s; ~16x time per +4 chars ### Novelty Distinct from the patched GHSA-836r-... (VALUE regex) and GHSA-2wc2-... (comma-list) advisories, which are fixed in 2.9.2; this is a different regex/vector. ### Reachability CSS selectors are usually developer-controlled, so exposure requires an application that compiles UNTRUSTED selector strings (web-scraping-as-a-service, no-code/query builders, user-defined extraction rules). Where selectors are user-supplied, a ~60-byte string hangs the worker. ### Note This issue was fixed in version 3.0.0, which has been yanked from the PyPI registry. Use versions 3.0.2 and above to upgrade.",
-      "severity": "high",
-      "cvss": 7.5,
-      "cves": [
-        "CVE-2026-126191"
-      ],
-      "products": [
-        "pip:soupsieve"
-      ],
-      "published": "2026-11-13T16:39:43Z",
-      "url": "https://github.com/advisories/GHSA-6655-6qjp-jx7x",
-      "extra": {
-        "packages": [
-          {
-            "ecosystem": "pip",
-            "name": "soupsieve",
-            "vulnerable": "<= 2.10",
-            "patched": "3.0.2"
-          }
-        ],
-        "cwes": [
-          "CWE-1333"
-        ]
-      },
-      "summary": {
-        "title_ja": "Soup Sieve: セレクタのコンパイルで指数的 ReDoS",
-        "summary_ja": "Soup Sieve の IDENTIFIER/CSS_ESCAPES の正規表現は、\\9 が連続する属性名やタグ名で指数的にバックトラックします。soupsieve.compile() や BeautifulSoup の .select() で、約60バイトの文字列が約10秒の処理を引き起こします。利用者が指定したセレクタを受け付けるサービスが影響を受けます。",
-        "affected_ja": "pip: soupsieve 2.10 以前",
-        "action_ja": "soupsieve 3.0.2 以降にアップデートしてください。3.0.0 は PyPI から取り下げられています。",
-        "priority": "高",
-        "generated": true
-      },
-      "_entry": "CVE-2026-126191"
     }
   ],
   "overflow_items": []

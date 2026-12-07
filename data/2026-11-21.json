@@ -1,7 +1,7 @@
 {
   "version": 2,
   "date": "2026-11-21",
-  "overview": "今回検知した6件はいずれも GitHub Advisory Database 由来で、CISA KEV に掲載された（悪用確認済み）ものはありません。最も注意すべきは AIT-GUI（CVE-2026-77309）で、認証なしでリモートから任意の Python コードを実行される恐れがあり、2.5.1 で修正されています。Budibase では認証なしの管理者作成（CVE-2026-122247）とビルダー画面への格納型 XSS（CVE-2026-122244）が報告されましたが、どちらも修正バージョンは不明です。Contao の権限昇格（CVE-2026-104883）、svglib と Aedes のサービス拒否も含め、全件が CVSS 7.0 以上です。",
+  "overview": "今日新たに検知した6件はすべて GitHub Advisory Database 由来で、CISA KEV への掲載（悪用確認）や EPSS 0.1 以上のものはありません。ただし EPSS がないことは危険度が低いことを意味しません。特に注意すべきは、認証なしで任意の Python コードを実行できる AIT-GUI (CVE-2026-77309、CVSS 8.8) と、認証なしでグローバル管理者を作成できる Budibase (CVE-2026-122247、CVSS 8.2) です。Budibase は同日にもう1件 (CVE-2026-122244) が公開されており、いずれも修正版が未提供です。Contao の権限昇格、Aedes と svglib の DoS も、該当する環境ではアップデートを推奨します。",
   "entries": [
     {
       "key": "CVE-2026-77309",
@@ -41,10 +41,10 @@
         }
       ],
       "summary": {
-        "title_ja": "AIT-GUI: 認証なしで Python を実行される脆弱性",
-        "summary_ja": "AIT-GUI のルート処理に問題があり、認証されていない攻撃者が任意の Python スクリプトをサーバー上で実行できます。セッションクッキーを取得したうえで /tlm/query により書き込んだファイルを /script/run で指定すると、スクリプトディレクトリの制限を回避して実行されます。これにより、サーバープロセスの権限で任意のコードが実行されます。",
-        "affected_ja": "pip の ait-gui 1.0.0 以上 2.5.0 以下",
-        "action_ja": "ait-gui を 2.5.1 以降にアップデートしてください。",
+        "title_ja": "AIT-GUI: 認証なしで任意の Python コードを実行される脆弱性",
+        "summary_ja": "AIT-GUI のサーバーで、認証されていない攻撃者が任意の Python スクリプトを実行させられる問題です。/tlm/query で書き込ませたファイルを、パスの制限がない /script/run で実行する流れで悪用されます。ネットワーク経由で到達できる攻撃者は、サーバープロセスの権限で任意のコードを実行できます。",
+        "affected_ja": "pip パッケージ ait-gui 1.0.0 以上 2.5.0 以下",
+        "action_ja": "2.5.1 にアップデートしてください。アップデートまでは、AIT-GUI へのネットワークアクセスを信頼できる範囲に制限してください。",
         "priority": "高",
         "generated": true
       },
@@ -90,10 +90,10 @@
         }
       ],
       "summary": {
-        "title_ja": "Budibase: 初期化ガード回避による認証なし管理者作成",
-        "summary_ja": "単一テナントで運用中の Budibase で、公開されている POST /api/global/users/init の「初期化済み」チェックを回避できます。攻撃者がリクエストに未使用のテナント名を指定すると、認証も CSRF トークンもなしに新しいデータベースとグローバル管理者ユーザーが作られます。不正な管理者アカウントの作成や、データベースの大量作成によるサービス拒否につながります。",
-        "affected_ja": "npm の @budibase/server 3.38.1 以下（セルフホストの単一テナント構成）",
-        "action_ja": "修正バージョンは不明です（提供情報に記載なし）。公開元の情報を確認し、修正版が出るまでは /api/global/users/init へのアクセスを制限してください。",
+        "title_ja": "Budibase: 初期化エンドポイントの回避で管理者を作成される",
+        "summary_ja": "自己ホスト型でシングルテナントの Budibase では、初期設定用の POST /api/global/users/init が導入後も悪用できます。攻撃者が未使用の tenantId を指定すると「初期化済み」の確認を回避でき、認証なしでグローバル管理者ユーザーと新規データベースを作成できます。大量のデータベース作成による CouchDB のリソース枯渇（DoS）も起こりえます。",
+        "affected_ja": "npm パッケージ @budibase/server 3.38.1 以下の自己ホスト型シングルテナント環境 (multiTenancy:false)",
+        "action_ja": "修正バージョンはまだ公開されていません。公式の情報を確認し、それまでは /api/global/users/init へのアクセスをリバースプロキシなどで遮断してください。",
         "priority": "高",
         "generated": true
       },
@@ -138,10 +138,63 @@
         }
       ],
       "summary": {
-        "title_ja": "Budibase: ビルダー画面での格納型 XSS",
-        "summary_ja": "Budibase の jsonFormatter.format() にある HTML エスケープ処理が実質的に機能しておらず、行データに仕込んだ HTML や JavaScript が、ビルダーや管理者の画面で実行されます。アプリの一般ユーザー（公開フォームでは未認証の訪問者）が攻撃を仕掛けられ、ビルダー画面には CSP も設定されていません。成功すると、管理者権限でワークスペースを乗っ取られる恐れがあります。",
-        "affected_ja": "npm の @budibase/server 3.38.1 以下",
-        "action_ja": "修正バージョンは不明です（提供情報に記載なし）。公開元の情報を確認して修正版へ更新し、それまでは信頼できないユーザーにデータ入力を許す公開フォームの利用に注意してください。",
+        "title_ja": "Budibase: Builder 画面での権限をまたぐ格納型 XSS",
+        "summary_ja": "jsonFormatter.format() のエスケープ処理が機能しておらず、行データに格納された HTML や JavaScript が Builder 上でそのまま描画されます。低権限のエンドユーザー（公開フォームでは未認証の訪問者）が仕込んだスクリプトが、ビルダーや管理者の画面で実行されます。Builder には CSP がないため、管理者セッションを使ったワークスペースの乗っ取りにつながります。",
+        "affected_ja": "npm パッケージ @budibase/server 3.38.1 以下",
+        "action_ja": "修正バージョンはまだ公開されていません。公式の情報を確認してください。それまでは、Builder でテーブルの内容や Formula のプレビューを開くことを控え、公開フォームを制限してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-63341",
+      "cves": [
+        "CVE-2026-63341"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-xxqp-5qx8-gj5q",
+          "source": "ghsa",
+          "title": "Aedes has Uncaught Exception and Uncontrolled Resource Consumption",
+          "description": "### Summary A remote Denial of Service (DoS) vulnerability, allows any remote client to cause a complete crash of the Aedes MQTT broker process. This is achieved by sending a specially crafted MQTT message (via PUBLISH or SUBSCRIBE), or by setting a Will message with such a topic, containing a highly recursive topic string (e.g., with thousands of '/' delimiters). The lack of input validation and error handling leads to an uncaught exception in an internal routing library, terminating the entire Node.js application. ### Details The Aedes broker fails to enforce limits on the depth or structural complexity of MQTT topic strings. When a client publishes to or subscribes to a topic with excessive levels of recursion, the internal routing logic cascading into the qlobber library (via mqemitter) reaches an hard-coded limit within the qlobber._split_words function. This function throws a hard Error: too many words (found in lib/qlobber.js:604). Crucially, Aedes does not wrap the calls to these internal modules (such as in handlers/subscribe.js or the publishing logic) in try-catch blocks. Consequently, this exception propagates up to the main Node.js event loop as an unhandled exception, causing the entire broker process to crash immediately. This vulnerability affects all stable versions of Aedes due to the underlying dependency behavior and missing perimetral validation. Stack Trace from Crash: ```Plaintext aedes-broker | /app/node_modules/mqemitter/node_modules/qlobber/lib/qlobb…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-63341"
+          ],
+          "products": [
+            "npm:aedes"
+          ],
+          "published": "2026-11-20T23:32:35Z",
+          "url": "https://github.com/advisories/GHSA-xxqp-5qx8-gj5q",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "aedes",
+                "vulnerable": "< 1.1.1",
+                "patched": "1.1.1"
+              }
+            ],
+            "cwes": [
+              "CWE-248",
+              "CWE-400"
+            ],
+            "epss": {
+              "cve": "CVE-2026-63341",
+              "score": 0.00365,
+              "percentile": 0.31083,
+              "date": "2026-11-20"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Aedes: 細工した MQTT トピックでブローカーが停止する",
+        "summary_ja": "Aedes MQTT ブローカーは、'/' が大量に含まれる深い階層のトピックを検証していません。PUBLISH、SUBSCRIBE、Will メッセージのいずれかでこのトピックを送ると、内部ライブラリが未処理の例外を投げ、ブローカーのプロセス全体が停止します。リモートの任意のクライアントから DoS を起こせます。EPSS は 0.004 と低いですが、公開直後のため低いことを理由に危険度を低く見るべきではありません。",
+        "affected_ja": "npm パッケージ aedes 1.1.1 未満",
+        "action_ja": "aedes 1.1.1 にアップデートしてください。",
         "priority": "高",
         "generated": true
       },
@@ -185,57 +238,10 @@
         }
       ],
       "summary": {
-        "title_ja": "svglib: use 参照の入れ子によるリソース枯渇",
-        "summary_ja": "svglib の svg2rlg() は、SVG の use 参照を展開する回数に上限がなく、直接の循環参照しか検出しません。約1.4KB の細工した SVG で10万以上のノードが複製・描画され、数十秒の CPU 時間と数百 MiB のメモリを消費します。信頼できない SVG を処理するアプリケーションでサービス拒否が起こり得ます。",
-        "affected_ja": "pip の svglib 2.3.0 以下",
-        "action_ja": "svglib を 2.3.1 以降にアップデートしてください。",
-        "priority": "高",
-        "generated": true
-      },
-      "previous": []
-    },
-    {
-      "key": "CVE-2026-63341",
-      "cves": [
-        "CVE-2026-63341"
-      ],
-      "sources": [
-        {
-          "id": "GHSA-xxqp-5qx8-gj5q",
-          "source": "ghsa",
-          "title": "Aedes has Uncaught Exception and Uncontrolled Resource Consumption",
-          "description": "### Summary A remote Denial of Service (DoS) vulnerability, allows any remote client to cause a complete crash of the Aedes MQTT broker process. This is achieved by sending a specially crafted MQTT message (via PUBLISH or SUBSCRIBE), or by setting a Will message with such a topic, containing a highly recursive topic string (e.g., with thousands of '/' delimiters). The lack of input validation and error handling leads to an uncaught exception in an internal routing library, terminating the entire Node.js application. ### Details The Aedes broker fails to enforce limits on the depth or structural complexity of MQTT topic strings. When a client publishes to or subscribes to a topic with excessive levels of recursion, the internal routing logic cascading into the qlobber library (via mqemitter) reaches an hard-coded limit within the qlobber._split_words function. This function throws a hard Error: too many words (found in lib/qlobber.js:604). Crucially, Aedes does not wrap the calls to these internal modules (such as in handlers/subscribe.js or the publishing logic) in try-catch blocks. Consequently, this exception propagates up to the main Node.js event loop as an unhandled exception, causing the entire broker process to crash immediately. This vulnerability affects all stable versions of Aedes due to the underlying dependency behavior and missing perimetral validation. Stack Trace from Crash: ```Plaintext aedes-broker | /app/node_modules/mqemitter/node_modules/qlobber/lib/qlobb…",
-          "severity": "high",
-          "cvss": 7.5,
-          "cves": [
-            "CVE-2026-63341"
-          ],
-          "products": [
-            "npm:aedes"
-          ],
-          "published": "2026-11-20T23:32:35Z",
-          "url": "https://github.com/advisories/GHSA-xxqp-5qx8-gj5q",
-          "extra": {
-            "packages": [
-              {
-                "ecosystem": "npm",
-                "name": "aedes",
-                "vulnerable": "< 1.1.1",
-                "patched": "1.1.1"
-              }
-            ],
-            "cwes": [
-              "CWE-248",
-              "CWE-400"
-            ]
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "Aedes: 細工したトピックで MQTT ブローカーが停止",
-        "summary_ja": "Aedes は MQTT のトピックの階層数を制限しておらず、'/' が非常に多いトピックを PUBLISH や SUBSCRIBE、または Will メッセージに使うと、内部の qlobber が例外を投げます。この例外が捕捉されないため、ブローカーのプロセス全体が停止します。リモートの任意のクライアントがサービス拒否を引き起こせます。",
-        "affected_ja": "npm の aedes 1.1.1 未満",
-        "action_ja": "aedes を 1.1.1 以降にアップデートしてください。",
+        "title_ja": "svglib: ネストした <use> 参照による資源枯渇 (DoS)",
+        "summary_ja": "svg2rlg() は <use> 参照の展開回数に上限がなく、直接の循環参照しか検出しません。そのため、約1.4KB の SVG でも10万個以上のノードが複製・描画され、数十秒の CPU 時間と数百 MiB のメモリを消費します。信頼できない SVG を処理するアプリケーションが DoS を受けるおそれがあります。",
+        "affected_ja": "pip パッケージ svglib 2.3.0 以下",
+        "action_ja": "svglib 2.3.1 にアップデートしてください。",
         "priority": "高",
         "generated": true
       },
@@ -286,10 +292,10 @@
         }
       ],
       "summary": {
-        "title_ja": "Contao: 非管理者が自分に管理者相当の権限を付与可能",
-        "summary_ja": "Contao の core-bundle で、5.7.3 のテンプレートエディタ対策が themes フィールドの theme_import には適用されていません。ユーザーやグループを管理できる非管理者が、自分のアカウントに theme_import を付与できます。その結果、サーバー上で任意の PHP を実行でき、サイト全体が侵害される恐れがあります。",
-        "affected_ja": "composer の contao/core-bundle 5.0.0 以上 5.3.50 未満、および 5.4.0-RC1 以上 5.7.12 未満",
-        "action_ja": "5.3 系は 5.3.50 以降、5.4 から 5.7 系は 5.7.12 以降にアップデートしてください。",
+        "title_ja": "Contao core-bundle: 非管理者が自身に権限を付与し PHP 実行可能",
+        "summary_ja": "Contao では、5.7.3 でテンプレートエディタ (tpl_editor) の自己付与を防ぐ対策が入りましたが、同様に PHP を実行できる theme_import 権限（themes フィールド）は対象外でした。ユーザーやグループを管理できる非管理者が、自分のアカウントに theme_import を追加することで、サーバー上で任意の PHP を実行できます。",
+        "affected_ja": "composer パッケージ contao/core-bundle 5.0.0 以上 5.3.50 未満、および 5.4.0-RC1 以上 5.7.12 未満",
+        "action_ja": "5.3.50（5.3 系）または 5.7.12（5.4 以降）にアップデートしてください。",
         "priority": "高",
         "generated": true
       },
@@ -299,6 +305,10 @@
   "followups": [],
   "overflow_entries": [],
   "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-11-20"
+  },
   "rebuilt": true,
   "items": [
     {
@@ -331,10 +341,10 @@
         ]
       },
       "summary": {
-        "title_ja": "AIT-GUI: 認証なしで Python を実行される脆弱性",
-        "summary_ja": "AIT-GUI のルート処理に問題があり、認証されていない攻撃者が任意の Python スクリプトをサーバー上で実行できます。セッションクッキーを取得したうえで /tlm/query により書き込んだファイルを /script/run で指定すると、スクリプトディレクトリの制限を回避して実行されます。これにより、サーバープロセスの権限で任意のコードが実行されます。",
-        "affected_ja": "pip の ait-gui 1.0.0 以上 2.5.0 以下",
-        "action_ja": "ait-gui を 2.5.1 以降にアップデートしてください。",
+        "title_ja": "AIT-GUI: 認証なしで任意の Python コードを実行される脆弱性",
+        "summary_ja": "AIT-GUI のサーバーで、認証されていない攻撃者が任意の Python スクリプトを実行させられる問題です。/tlm/query で書き込ませたファイルを、パスの制限がない /script/run で実行する流れで悪用されます。ネットワーク経由で到達できる攻撃者は、サーバープロセスの権限で任意のコードを実行できます。",
+        "affected_ja": "pip パッケージ ait-gui 1.0.0 以上 2.5.0 以下",
+        "action_ja": "2.5.1 にアップデートしてください。アップデートまでは、AIT-GUI へのネットワークアクセスを信頼できる範囲に制限してください。",
         "priority": "高",
         "generated": true
       },
@@ -372,10 +382,10 @@
         ]
       },
       "summary": {
-        "title_ja": "Budibase: 初期化ガード回避による認証なし管理者作成",
-        "summary_ja": "単一テナントで運用中の Budibase で、公開されている POST /api/global/users/init の「初期化済み」チェックを回避できます。攻撃者がリクエストに未使用のテナント名を指定すると、認証も CSRF トークンもなしに新しいデータベースとグローバル管理者ユーザーが作られます。不正な管理者アカウントの作成や、データベースの大量作成によるサービス拒否につながります。",
-        "affected_ja": "npm の @budibase/server 3.38.1 以下（セルフホストの単一テナント構成）",
-        "action_ja": "修正バージョンは不明です（提供情報に記載なし）。公開元の情報を確認し、修正版が出るまでは /api/global/users/init へのアクセスを制限してください。",
+        "title_ja": "Budibase: 初期化エンドポイントの回避で管理者を作成される",
+        "summary_ja": "自己ホスト型でシングルテナントの Budibase では、初期設定用の POST /api/global/users/init が導入後も悪用できます。攻撃者が未使用の tenantId を指定すると「初期化済み」の確認を回避でき、認証なしでグローバル管理者ユーザーと新規データベースを作成できます。大量のデータベース作成による CouchDB のリソース枯渇（DoS）も起こりえます。",
+        "affected_ja": "npm パッケージ @budibase/server 3.38.1 以下の自己ホスト型シングルテナント環境 (multiTenancy:false)",
+        "action_ja": "修正バージョンはまだ公開されていません。公式の情報を確認し、それまでは /api/global/users/init へのアクセスをリバースプロキシなどで遮断してください。",
         "priority": "高",
         "generated": true
       },
@@ -412,14 +422,59 @@
         ]
       },
       "summary": {
-        "title_ja": "Budibase: ビルダー画面での格納型 XSS",
-        "summary_ja": "Budibase の jsonFormatter.format() にある HTML エスケープ処理が実質的に機能しておらず、行データに仕込んだ HTML や JavaScript が、ビルダーや管理者の画面で実行されます。アプリの一般ユーザー（公開フォームでは未認証の訪問者）が攻撃を仕掛けられ、ビルダー画面には CSP も設定されていません。成功すると、管理者権限でワークスペースを乗っ取られる恐れがあります。",
-        "affected_ja": "npm の @budibase/server 3.38.1 以下",
-        "action_ja": "修正バージョンは不明です（提供情報に記載なし）。公開元の情報を確認して修正版へ更新し、それまでは信頼できないユーザーにデータ入力を許す公開フォームの利用に注意してください。",
+        "title_ja": "Budibase: Builder 画面での権限をまたぐ格納型 XSS",
+        "summary_ja": "jsonFormatter.format() のエスケープ処理が機能しておらず、行データに格納された HTML や JavaScript が Builder 上でそのまま描画されます。低権限のエンドユーザー（公開フォームでは未認証の訪問者）が仕込んだスクリプトが、ビルダーや管理者の画面で実行されます。Builder には CSP がないため、管理者セッションを使ったワークスペースの乗っ取りにつながります。",
+        "affected_ja": "npm パッケージ @budibase/server 3.38.1 以下",
+        "action_ja": "修正バージョンはまだ公開されていません。公式の情報を確認してください。それまでは、Builder でテーブルの内容や Formula のプレビューを開くことを控え、公開フォームを制限してください。",
         "priority": "高",
         "generated": true
       },
       "_entry": "CVE-2026-122244"
+    },
+    {
+      "id": "GHSA-xxqp-5qx8-gj5q",
+      "source": "ghsa",
+      "title": "Aedes has Uncaught Exception and Uncontrolled Resource Consumption",
+      "description": "### Summary A remote Denial of Service (DoS) vulnerability, allows any remote client to cause a complete crash of the Aedes MQTT broker process. This is achieved by sending a specially crafted MQTT message (via PUBLISH or SUBSCRIBE), or by setting a Will message with such a topic, containing a highly recursive topic string (e.g., with thousands of '/' delimiters). The lack of input validation and error handling leads to an uncaught exception in an internal routing library, terminating the entire Node.js application. ### Details The Aedes broker fails to enforce limits on the depth or structural complexity of MQTT topic strings. When a client publishes to or subscribes to a topic with excessive levels of recursion, the internal routing logic cascading into the qlobber library (via mqemitter) reaches an hard-coded limit within the qlobber._split_words function. This function throws a hard Error: too many words (found in lib/qlobber.js:604). Crucially, Aedes does not wrap the calls to these internal modules (such as in handlers/subscribe.js or the publishing logic) in try-catch blocks. Consequently, this exception propagates up to the main Node.js event loop as an unhandled exception, causing the entire broker process to crash immediately. This vulnerability affects all stable versions of Aedes due to the underlying dependency behavior and missing perimetral validation. Stack Trace from Crash: ```Plaintext aedes-broker | /app/node_modules/mqemitter/node_modules/qlobber/lib/qlobb…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-63341"
+      ],
+      "products": [
+        "npm:aedes"
+      ],
+      "published": "2026-11-20T23:32:35Z",
+      "url": "https://github.com/advisories/GHSA-xxqp-5qx8-gj5q",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "aedes",
+            "vulnerable": "< 1.1.1",
+            "patched": "1.1.1"
+          }
+        ],
+        "cwes": [
+          "CWE-248",
+          "CWE-400"
+        ],
+        "epss": {
+          "cve": "CVE-2026-63341",
+          "score": 0.00365,
+          "percentile": 0.31083,
+          "date": "2026-11-20"
+        }
+      },
+      "summary": {
+        "title_ja": "Aedes: 細工した MQTT トピックでブローカーが停止する",
+        "summary_ja": "Aedes MQTT ブローカーは、'/' が大量に含まれる深い階層のトピックを検証していません。PUBLISH、SUBSCRIBE、Will メッセージのいずれかでこのトピックを送ると、内部ライブラリが未処理の例外を投げ、ブローカーのプロセス全体が停止します。リモートの任意のクライアントから DoS を起こせます。EPSS は 0.004 と低いですが、公開直後のため低いことを理由に危険度を低く見るべきではありません。",
+        "affected_ja": "npm パッケージ aedes 1.1.1 未満",
+        "action_ja": "aedes 1.1.1 にアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-63341"
     },
     {
       "id": "GHSA-555j-qj3j-c8jv",
@@ -451,53 +506,14 @@
         ]
       },
       "summary": {
-        "title_ja": "svglib: use 参照の入れ子によるリソース枯渇",
-        "summary_ja": "svglib の svg2rlg() は、SVG の use 参照を展開する回数に上限がなく、直接の循環参照しか検出しません。約1.4KB の細工した SVG で10万以上のノードが複製・描画され、数十秒の CPU 時間と数百 MiB のメモリを消費します。信頼できない SVG を処理するアプリケーションでサービス拒否が起こり得ます。",
-        "affected_ja": "pip の svglib 2.3.0 以下",
-        "action_ja": "svglib を 2.3.1 以降にアップデートしてください。",
+        "title_ja": "svglib: ネストした <use> 参照による資源枯渇 (DoS)",
+        "summary_ja": "svg2rlg() は <use> 参照の展開回数に上限がなく、直接の循環参照しか検出しません。そのため、約1.4KB の SVG でも10万個以上のノードが複製・描画され、数十秒の CPU 時間と数百 MiB のメモリを消費します。信頼できない SVG を処理するアプリケーションが DoS を受けるおそれがあります。",
+        "affected_ja": "pip パッケージ svglib 2.3.0 以下",
+        "action_ja": "svglib 2.3.1 にアップデートしてください。",
         "priority": "高",
         "generated": true
       },
       "_entry": "CVE-2026-132275"
-    },
-    {
-      "id": "GHSA-xxqp-5qx8-gj5q",
-      "source": "ghsa",
-      "title": "Aedes has Uncaught Exception and Uncontrolled Resource Consumption",
-      "description": "### Summary A remote Denial of Service (DoS) vulnerability, allows any remote client to cause a complete crash of the Aedes MQTT broker process. This is achieved by sending a specially crafted MQTT message (via PUBLISH or SUBSCRIBE), or by setting a Will message with such a topic, containing a highly recursive topic string (e.g., with thousands of '/' delimiters). The lack of input validation and error handling leads to an uncaught exception in an internal routing library, terminating the entire Node.js application. ### Details The Aedes broker fails to enforce limits on the depth or structural complexity of MQTT topic strings. When a client publishes to or subscribes to a topic with excessive levels of recursion, the internal routing logic cascading into the qlobber library (via mqemitter) reaches an hard-coded limit within the qlobber._split_words function. This function throws a hard Error: too many words (found in lib/qlobber.js:604). Crucially, Aedes does not wrap the calls to these internal modules (such as in handlers/subscribe.js or the publishing logic) in try-catch blocks. Consequently, this exception propagates up to the main Node.js event loop as an unhandled exception, causing the entire broker process to crash immediately. This vulnerability affects all stable versions of Aedes due to the underlying dependency behavior and missing perimetral validation. Stack Trace from Crash: ```Plaintext aedes-broker | /app/node_modules/mqemitter/node_modules/qlobber/lib/qlobb…",
-      "severity": "high",
-      "cvss": 7.5,
-      "cves": [
-        "CVE-2026-63341"
-      ],
-      "products": [
-        "npm:aedes"
-      ],
-      "published": "2026-11-20T23:32:35Z",
-      "url": "https://github.com/advisories/GHSA-xxqp-5qx8-gj5q",
-      "extra": {
-        "packages": [
-          {
-            "ecosystem": "npm",
-            "name": "aedes",
-            "vulnerable": "< 1.1.1",
-            "patched": "1.1.1"
-          }
-        ],
-        "cwes": [
-          "CWE-248",
-          "CWE-400"
-        ]
-      },
-      "summary": {
-        "title_ja": "Aedes: 細工したトピックで MQTT ブローカーが停止",
-        "summary_ja": "Aedes は MQTT のトピックの階層数を制限しておらず、'/' が非常に多いトピックを PUBLISH や SUBSCRIBE、または Will メッセージに使うと、内部の qlobber が例外を投げます。この例外が捕捉されないため、ブローカーのプロセス全体が停止します。リモートの任意のクライアントがサービス拒否を引き起こせます。",
-        "affected_ja": "npm の aedes 1.1.1 未満",
-        "action_ja": "aedes を 1.1.1 以降にアップデートしてください。",
-        "priority": "高",
-        "generated": true
-      },
-      "_entry": "CVE-2026-63341"
     },
     {
       "id": "GHSA-r9qp-pqx5-8369",
@@ -536,10 +552,10 @@
         ]
       },
       "summary": {
-        "title_ja": "Contao: 非管理者が自分に管理者相当の権限を付与可能",
-        "summary_ja": "Contao の core-bundle で、5.7.3 のテンプレートエディタ対策が themes フィールドの theme_import には適用されていません。ユーザーやグループを管理できる非管理者が、自分のアカウントに theme_import を付与できます。その結果、サーバー上で任意の PHP を実行でき、サイト全体が侵害される恐れがあります。",
-        "affected_ja": "composer の contao/core-bundle 5.0.0 以上 5.3.50 未満、および 5.4.0-RC1 以上 5.7.12 未満",
-        "action_ja": "5.3 系は 5.3.50 以降、5.4 から 5.7 系は 5.7.12 以降にアップデートしてください。",
+        "title_ja": "Contao core-bundle: 非管理者が自身に権限を付与し PHP 実行可能",
+        "summary_ja": "Contao では、5.7.3 でテンプレートエディタ (tpl_editor) の自己付与を防ぐ対策が入りましたが、同様に PHP を実行できる theme_import 権限（themes フィールド）は対象外でした。ユーザーやグループを管理できる非管理者が、自分のアカウントに theme_import を追加することで、サーバー上で任意の PHP を実行できます。",
+        "affected_ja": "composer パッケージ contao/core-bundle 5.0.0 以上 5.3.50 未満、および 5.4.0-RC1 以上 5.7.12 未満",
+        "action_ja": "5.3.50（5.3 系）または 5.7.12（5.4 以降）にアップデートしてください。",
         "priority": "高",
         "generated": true
       },

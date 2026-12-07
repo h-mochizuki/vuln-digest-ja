@@ -3,10 +3,148 @@
   "date": "2026-11-22",
   "overview": null,
   "entries": [],
-  "followups": [],
+  "followups": [
+    {
+      "item": {
+        "id": "EPSS:CVE-2026-98432:2026-11-22",
+        "source": "epss",
+        "title": "EPSS が 82.1%（上位 1%未満）に上昇（50% 以上）",
+        "description": "",
+        "severity": null,
+        "cvss": null,
+        "cves": [
+          "CVE-2026-98432"
+        ],
+        "products": [],
+        "published": "2026-11-21",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98432",
+        "extra": {
+          "epss": {
+            "cve": "CVE-2026-98432",
+            "score": 0.8213,
+            "percentile": 0.99664,
+            "date": "2026-11-21"
+          },
+          "level": 2,
+          "priority_from": "緊急",
+          "priority_to": "緊急"
+        }
+      },
+      "original": {
+        "date": "2026-11-13",
+        "key": "CVE-2026-98432",
+        "cve": "CVE-2026-98432"
+      }
+    },
+    {
+      "item": {
+        "id": "EPSS:CVE-2026-119618:2026-11-22",
+        "source": "epss",
+        "title": "EPSS が 15.8%（上位 3%）に上昇（10% 以上）",
+        "description": "",
+        "severity": null,
+        "cvss": null,
+        "cves": [
+          "CVE-2026-119618"
+        ],
+        "products": [],
+        "published": "2026-11-21",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119618",
+        "extra": {
+          "epss": {
+            "cve": "CVE-2026-119618",
+            "score": 0.15822,
+            "percentile": 0.96954,
+            "date": "2026-11-21"
+          },
+          "level": 1,
+          "priority_from": "高",
+          "priority_to": "高"
+        }
+      },
+      "original": {
+        "date": "2026-11-16",
+        "key": "CVE-2026-119618",
+        "cve": "CVE-2026-119618"
+      }
+    }
+  ],
   "overflow_entries": [],
   "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-11-21"
+  },
   "rebuilt": true,
-  "items": [],
+  "items": [
+    {
+      "id": "EPSS:CVE-2026-98432:2026-11-22",
+      "source": "epss",
+      "title": "EPSS が 82.1%（上位 1%未満）に上昇（50% 以上）",
+      "description": "",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-98432"
+      ],
+      "products": [],
+      "published": "2026-11-21",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98432",
+      "extra": {
+        "epss": {
+          "cve": "CVE-2026-98432",
+          "score": 0.8213,
+          "percentile": 0.99664,
+          "date": "2026-11-21"
+        },
+        "level": 2,
+        "priority_from": "緊急",
+        "priority_to": "緊急"
+      },
+      "summary": {
+        "priority": "緊急",
+        "title_ja": "EPSS が 82.1%（上位 1%未満）に上昇（50% 以上）"
+      },
+      "_followup": {
+        "date": "2026-11-13",
+        "key": "CVE-2026-98432",
+        "cve": "CVE-2026-98432"
+      }
+    },
+    {
+      "id": "EPSS:CVE-2026-119618:2026-11-22",
+      "source": "epss",
+      "title": "EPSS が 15.8%（上位 3%）に上昇（10% 以上）",
+      "description": "",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-119618"
+      ],
+      "products": [],
+      "published": "2026-11-21",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119618",
+      "extra": {
+        "epss": {
+          "cve": "CVE-2026-119618",
+          "score": 0.15822,
+          "percentile": 0.96954,
+          "date": "2026-11-21"
+        },
+        "level": 1,
+        "priority_from": "高",
+        "priority_to": "高"
+      },
+      "summary": {
+        "priority": "高",
+        "title_ja": "EPSS が 15.8%（上位 3%）に上昇（10% 以上）"
+      },
+      "_followup": {
+        "date": "2026-11-16",
+        "key": "CVE-2026-119618",
+        "cve": "CVE-2026-119618"
+      }
+    }
+  ],
   "overflow_items": []
 }
