@@ -3,6 +3,8 @@
 
 - 既読管理は state/seen.json。更新後の状態は work/seen.next.json に書き、
   render.py がレポート生成に成功した時点で state/seen.json に反映する。
+- EPSS の全件（CSV.gz）を work/epss_scores.csv.gz に保存し、各項目に extra.epss を付ける
+  （prepare.py が、以前に載せた項目の EPSS の続報を判定するのにも使う）
 - 標準ライブラリのみで動作する。
 """
 from __future__ import annotations
@@ -17,6 +19,9 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import epss as P  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -298,6 +303,19 @@ def main() -> int:
         print(f"[info] {name}: {len(items)} new item(s)")
 
     WORK.mkdir(exist_ok=True)
+    epss_path = WORK / "epss_scores.csv.gz"
+    epss_path.unlink(missing_ok=True)
+    if P.ENABLED:
+        try:  # 取得に失敗しても、EPSS なしで続ける
+            P.download(P.CFG["url"], epss_path)
+            data = P.load(epss_path)
+            P.annotate(all_items, data)
+            print(f"[info] epss: {data['score_date']}（{data['model_version']}）{len(data['scores'])}件")
+        except Exception as e:
+            epss_path.unlink(missing_ok=True)
+            errors.append(f"epss: {type(e).__name__}: {e}")
+            print(f"[warn] epss failed: {e}", file=sys.stderr)
+
     (WORK / "new_items.json").write_text(json.dumps({
         "date": TODAY,
         "generated_at": NOW.isoformat(),

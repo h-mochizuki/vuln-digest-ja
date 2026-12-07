@@ -7,6 +7,8 @@
 
 - KEV は追加日、JVN は公開日（年ごとの RSS）、GitHub Advisory は公開日で、日本時間の日付に振り分ける
 - 古い日から順に作るので、別の日に載せた CVE は「続報」になる
+- EPSS は、毎朝の定期実行と同じく前日の日付のスコア（過去分の CSV）を使う。以前に載せた項目の EPSS が
+  上の段階に上がった日は続報にし、元の日の項目にも書き足す（作り直す期間の分は、作り直す前に消す）
 - 要約は手元の claude コマンド（Claude サブスクリプション）で1日ずつ行う
 - 最後に、取得した ID を state/seen.json に記録する（翌朝の定期実行で再び新着として出さないため）
 """
@@ -25,6 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import collect as C  # noqa: E402
 import entries as E  # noqa: E402
+import epss as P  # noqa: E402
 import render as R  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -115,6 +118,22 @@ def fetch_ghsa(start: str, end: str, seen: dict) -> list[dict]:
     return items
 
 
+def load_epss(day: str) -> dict | None:
+    """day の朝の定期実行で使うはずだった EPSS（前日の日付のスコア）を読む。"""
+    if not P.ENABLED:
+        return None
+    prev = (Date.fromisoformat(day) - timedelta(days=1)).isoformat()
+    path = CACHE / "epss" / f"epss_scores-{prev}.csv.gz"
+    try:
+        if not path.exists():
+            P.download(P.CFG["archive_url"].format(date=prev), path)
+        return P.load(path)
+    except Exception as e:
+        path.unlink(missing_ok=True)
+        print(f"[warn] {day}: EPSS（{prev}）を取得できませんでした: {e}", file=sys.stderr)
+        return None
+
+
 def summarize(model: str) -> dict | None:
     out = WORK / "summaries.json"
     for attempt in (1, 2):
@@ -157,6 +176,8 @@ def main() -> int:
         for day in days:
             for p in (R.DATA / f"{day}.json", R.REPORTS / f"{day}.md"):
                 p.unlink(missing_ok=True)
+        for d in E.remove_updates_since(R.DATA, args.start):  # 作り直す期間に出した EPSS の続報を、元の日から消す
+            R.rerender_day(d)
 
     reported = E.reported_index(R.DATA, args.start)
     WORK.mkdir(exist_ok=True)
@@ -168,9 +189,15 @@ def main() -> int:
             E.add_to_index(reported, existing)
             print(f"[info] {day}: 作り直し済みのため飛ばします")
             continue
+        epss = load_epss(day)
+        P.annotate(by_day.get(day, []), epss)
         doc, todo = E.build_day(day, by_day.get(day, []), None, reported, R.MAX_ENTRIES)
+        n_epss = E.add_epss_followups(doc, R.DATA, epss)
         doc["rebuilt"] = True
-        doc["_new_errors"] = []
+        doc["_new_errors"] = [] if epss or not P.ENABLED else [f"epss: {day} の前日分を取得できませんでした"]
+        doc["errors"] = list(doc["_new_errors"])
+        if n_epss:
+            print(f"[info] {day}: EPSS の続報 {n_epss}件")
         summaries = None
         if todo and not args.no_claude:
             (WORK / "new_entries.json").write_text(
