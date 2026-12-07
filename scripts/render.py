@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import entries as E  # noqa: E402
+import epss as P  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "work"
@@ -48,7 +49,32 @@ def sort_entries(entries: list[dict]) -> list[dict]:
     return sorted(entries, key=lambda e: (E.PRIORITY_ORDER[e["summary"]["priority"]], E.entry_rank(e)))
 
 
-FOLLOWUP_KIND = {"kev": "🚨 CISA KEV に追加（悪用を確認）", "jvn": "JVN iPedia に掲載", "ghsa": "GitHub Advisory に掲載"}
+FOLLOWUP_KIND = {"kev": "🚨 CISA KEV に追加（悪用を確認）", "jvn": "JVN iPedia に掲載", "ghsa": "GitHub Advisory に掲載",
+                 "epss": "📈 EPSS が上昇（悪用の可能性が上昇）"}
+
+
+def short_date(d: str) -> str:
+    return f"{int(d[5:7])}/{int(d[8:10])}"
+
+
+def epss_updates(entry: dict) -> list[dict]:
+    return [u for u in entry.get("updates") or [] if u.get("kind") == "epss"]
+
+
+def raised_priority(entry: dict) -> str | None:
+    """後日の続報で引き上げた優先度（引き上げていなければ None）。"""
+    prio = None
+    for u in epss_updates(entry):
+        if u["priority_to"] != u["priority_from"]:
+            prio = E.higher(u["priority_to"], prio)
+    return prio
+
+
+def update_note(u: dict) -> str:
+    change = (f'優先度を {PRIORITY_BADGE[u["priority_from"]]} から {PRIORITY_BADGE[u["priority_to"]]} に引き上げ'
+              if u["priority_to"] != u["priority_from"] else f'優先度は {PRIORITY_BADGE[u["priority_to"]]} のまま')
+    return (f'[{short_date(u["date"])}]({u["date"]}.html#followups) に {esc(u["cve"])} の EPSS が '
+            f'{P.fmt(u)}に上昇し、{change}')
 
 
 def esc(text) -> str:
@@ -137,6 +163,20 @@ def render_report(doc: dict) -> str:
                          f'[{o["date"]}]({o["date"]}.html#{anchor(o["key"])}) |')
         lines.append("")
 
+    epss_followups = [f for f in followups if f["item"]["source"] == "epss"]
+    if epss_followups:
+        lines += ["## 📈 以前に載せた脆弱性で、悪用される可能性が高まりました", "",
+                  "EPSS（今後30日以内に悪用される確率の推定値）が上の段階に上がった項目です。", "",
+                  "| CVE | EPSS | 優先度 | 最初に載せた日 |", "|---|---|---|---|"]
+        for f in epss_followups:
+            it, o = f["item"], f["original"]
+            ex = it["extra"]
+            prio = (f'{PRIORITY_BADGE[ex["priority_from"]]} → {PRIORITY_BADGE[ex["priority_to"]]}'
+                    if ex["priority_from"] != ex["priority_to"] else f'{PRIORITY_BADGE[ex["priority_to"]]}（変わらず）')
+            lines.append(f'| [{esc(o["cve"])}]({it["url"]}) | {P.fmt(ex["epss"])} | {prio} | '
+                         f'[{o["date"]}]({o["date"]}.html#{anchor(o["key"])}) |')
+        lines.append("")
+
     if doc.get("overview"):
         lines += ["## 今日のポイント", "", esc(doc["overview"]), ""]
 
@@ -144,7 +184,10 @@ def render_report(doc: dict) -> str:
         lines += ['<h2 id="list">一覧</h2>', "", "| 優先度 | CVE / ID | 概要 | 情報源 |", "|---|---|---|---|"]
         for e in entries:
             s = e["summary"]
-            lines.append(f'| {priority_cell(s["priority"])} | [{esc(e["key"])}](#{anchor(e["key"])}) | '
+            raised = raised_priority(e)
+            prio = priority_cell(s["priority"]) + (f' → {PRIORITY_BADGE[raised]}（{short_date(epss_updates(e)[-1]["date"])}）'
+                                                   if raised and raised != s["priority"] else "")
+            lines.append(f'| {prio} | [{esc(e["key"])}](#{anchor(e["key"])}) | '
                          f'{esc(s["title_ja"])} | {sources_cell(e)} |')
         lines += ["", "## 詳細", ""]
         for e in entries:
@@ -168,7 +211,9 @@ def render_report(doc: dict) -> str:
             cvss = max((s.get("cvss") or 0) for s in e["sources"]) or "-"
             links = " ".join(f'[{esc(s["id"])}]({s["url"]})' for s in e["sources"])
             # 続報からリンクできるように、行にもアンカーを付ける
-            lines.append(f'| {cvss} | <a id="{esc(anchor(e["key"]))}"></a>{esc(e["key"])}（{links}） | {esc(first["title"])} | {sources_cell(e)} |')
+            notes = "".join(f"<br>📈 {update_note(u)}" for u in epss_updates(e))
+            lines.append(f'| {cvss} | <a id="{esc(anchor(e["key"]))}"></a>{esc(e["key"])}（{links}） | '
+                         f'{esc(first["title"])}{notes} | {sources_cell(e)} |')
         lines.append("")
     lines.append(SORT_SCRIPT.format(prefix="../"))
     return "\n".join(lines) + "\n"
@@ -192,6 +237,9 @@ def source_count_table(entries: list[dict], followups: list[dict], overflow: lis
         if overflow:
             row += f" {sum(has(e, src) for e in overflow)} |"
         lines.append(row)
+    n_epss = sum(f["item"]["source"] == "epss" for f in followups)
+    if n_epss:
+        lines.append(f"| EPSS（悪用の可能性の上昇） | - | {n_epss} |" + (" - |" if overflow else ""))
     return lines + ["", "※ 1つの CVE が複数の情報源に載っている場合は、それぞれの情報源で数えています。", ""]
 
 
@@ -209,6 +257,11 @@ def render_entry(e: dict) -> list[str]:
     if k:
         lines.append(f'- **🚨 CISA KEV 掲載（悪用確認済み）**: {esc(k.get("cve"))} は {esc(k.get("date_added"))} に追加 ／ '
                      f'CISA 対応期限 {esc(k.get("due_date"))} ／ ランサムウェアでの悪用: {esc(k.get("ransomware"))}')
+    ee = E.entry_epss(e)
+    if ee:
+        lines.append(f'- **EPSS**: {esc(ee["cve"])} は {P.fmt(ee)}（{esc(ee["date"])} 時点。今後30日以内に悪用される確率の推定値）')
+    for u in epss_updates(e):
+        lines.append(f"- **📈 続報**: {update_note(u)}")
     if any((x.get("extra") or {}).get("jpcert") for x in e["sources"]):
         lines.append("- **JPCERT/CC 調整済み**: 開発者と JPCERT/CC が調整して公開した情報です（国内製品が中心のため CVSS によらず掲載）")
     pkgs = [p for x in e["sources"] for p in (x.get("extra") or {}).get("packages") or []]
@@ -342,6 +395,9 @@ def finalize_day(draft: dict, summaries: dict | None) -> tuple[dict, list[str]]:
     DATA.mkdir(exist_ok=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
     (DATA / f'{doc["date"]}.json').write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    for d in E.apply_followup_updates(doc, DATA):  # EPSS の続報を元の日にも書き足す
+        rerender_day(d)
+        print(f"[info] EPSS の続報を {d} の項目に書き足しました")
     report = REPORTS / f'{doc["date"]}.md'
     if doc["entries"] or doc["followups"] or doc["overflow_entries"]:
         report.write_text(render_report(doc), encoding="utf-8")
@@ -372,6 +428,12 @@ def write_problems(day: str, problems: list[str]) -> None:
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
             f.write(f"problems={'true' if problems else 'false'}\n")
+
+
+def rerender_day(day: str) -> None:
+    doc = load_json(DATA / f"{day}.json")
+    if doc and doc.get("version") == E.VERSION and (doc["entries"] or doc["followups"] or doc["overflow_entries"]):
+        (REPORTS / f"{day}.md").write_text(render_report(doc), encoding="utf-8")
 
 
 def rerender_all() -> int:

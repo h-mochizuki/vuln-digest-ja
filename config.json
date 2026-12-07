@@ -23,5 +23,21 @@
       ],
       "seen_retention_days": 120
     }
+  },
+  "epss": {
+    "enabled": true,
+    "url": "https://epss.empiricalsecurity.com/epss_scores-current.csv.gz",
+    "archive_url": "https://epss.empiricalsecurity.com/epss_scores-{date}.csv.gz",
+    "levels": [
+      {
+        "min": 0.1,
+        "priority": "高"
+      },
+      {
+        "min": 0.5,
+        "priority": "緊急"
+      }
+    ],
+    "watch_days": 180
   }
 }

@@ -4,7 +4,8 @@
 - 同じ日に既にある entry と CVE が重なれば、その entry に情報源を足す
 - 前の日に既に載せた CVE だけからなる項目は「続報（followup）」にする（要約しない）
 - 1日に要約する entry は max_entries 件まで。超えた分は overflow_entries（要約なし）にする
-  （KEV 掲載・critical を含む entry は上限に関係なく要約する）
+  （KEV 掲載・critical・EPSS がしきい値以上の entry は上限に関係なく要約する）
+- 以前に載せた entry の EPSS が上の段階に上がったら「続報（source: epss）」にし、元の entry に updates を追記する
 
 data/YYYY-MM-DD.json（version 2）の形:
   entries / followups / overflow_entries に加え、vuln-check-local 互換の items / overflow_items も持つ。
@@ -12,7 +13,12 @@ data/YYYY-MM-DD.json（version 2）の形:
 from __future__ import annotations
 
 import json
+import sys
+from datetime import date as Date, timedelta
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import epss as P  # noqa: E402
 
 VERSION = 2
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
@@ -24,22 +30,49 @@ def is_kev(item: dict) -> bool:
     return item["source"] == "kev" or bool((item.get("extra") or {}).get("kev"))
 
 
+def item_epss(item: dict) -> dict | None:
+    return (item.get("extra") or {}).get("epss")
+
+
+def entry_epss(entry: dict) -> dict | None:
+    """entry の EPSS（情報源の中で最も高いもの）。"""
+    found = [e for e in (item_epss(s) for s in entry["sources"]) if e]
+    return max(found, key=lambda e: e["score"]) if found else None
+
+
+def epss_level(item: dict) -> int:
+    e = item_epss(item)
+    return P.level(e["score"]) if e else 0
+
+
+def higher(a: str, b: str | None) -> str:
+    """優先度の高いほう。"""
+    return a if b is None or PRIORITY_ORDER[a] <= PRIORITY_ORDER[b] else b
+
+
 def item_rank(item: dict) -> tuple:
-    """上限で切るときの優先順。KEV 掲載 → JPCERT/CC 調整分 → 深刻度 → CVSS。"""
-    return (not is_kev(item), not (item.get("extra") or {}).get("jpcert"),
-            SEVERITY_ORDER.get(item.get("severity"), 4), -(item.get("cvss") or 0))
+    """上限で切るときの優先順。KEV 掲載 → EPSS の段階 → JPCERT/CC 調整分 → 深刻度 → CVSS → EPSS。"""
+    e = item_epss(item)
+    return (not is_kev(item), -epss_level(item), not (item.get("extra") or {}).get("jpcert"),
+            SEVERITY_ORDER.get(item.get("severity"), 4), -(item.get("cvss") or 0), -(e["score"] if e else 0))
 
 
 def must_summarize(entry: dict) -> bool:
-    """上限に関係なく要約する entry（KEV 掲載、または critical の情報源を含む）。"""
-    return any(is_kev(s) or s.get("severity") == "critical" for s in entry["sources"])
+    """上限に関係なく要約する entry（KEV 掲載、critical、または EPSS がしきい値以上の情報源を含む）。"""
+    return any(is_kev(s) or s.get("severity") == "critical" or epss_level(s) > 0 for s in entry["sources"])
+
+
+def priority_floor(item: dict) -> str | None:
+    """KEV・EPSS から決まる優先度の下限。"""
+    floor = P.level_priority(epss_level(item))
+    if is_kev(item):
+        floor = higher("高", floor)  # 悪用確認済みは高以上
+    return floor
 
 
 def default_priority(item: dict) -> str:
     prio = {"critical": "緊急", "high": "高", "medium": "中"}.get(item.get("severity"), "低")
-    if is_kev(item):
-        return "緊急" if prio == "緊急" else "高"  # 悪用確認済みは高以上
-    return prio
+    return higher(prio, priority_floor(item))
 
 
 def entry_default_priority(entry: dict) -> str:
@@ -47,10 +80,12 @@ def entry_default_priority(entry: dict) -> str:
 
 
 def enforce_priority(entry: dict) -> None:
-    """KEV を含む entry は、要約の優先度に関係なく「高」以上にする。"""
+    """KEV・EPSS から決まる下限より、要約の優先度を下げない（KEV は高以上、EPSS は段階ごとの優先度以上）。"""
     s = entry.get("summary")
-    if s and any(is_kev(x) for x in entry["sources"]) and PRIORITY_ORDER.get(s.get("priority"), 9) > PRIORITY_ORDER["高"]:
-        s["priority"] = "高"
+    if not s or s.get("priority") not in PRIORITY_ORDER:
+        return
+    for x in entry["sources"]:
+        s["priority"] = higher(s["priority"], priority_floor(x))
 
 
 def group_items(items: list[dict]) -> list[list[dict]]:
@@ -204,6 +239,147 @@ def claude_input(entries: list[dict]) -> list[dict]:
             for e in entries]
 
 
+# ---------------------------------------------------------------- EPSS の続報
+
+def epss_tracking(data_dir: Path, before: str) -> tuple[dict[str, dict], str | None]:
+    """before より前の日のデータから、EPSS を見張る entry の一覧と、直近に使った EPSS のモデルを返す。
+
+    戻り値の1つ目: "日付|key" → {date, key, cves, level（通知済みの段階）, priority（今の優先度）}
+    - 見張るのは watch_days 日以内に載せた entry（要約なしを含む）。KEV 掲載済み・CVE なしは除く
+    - 通知済みの段階は、載せた時点の EPSS・その後の続報（updates）・モデル更新時の基準（epss.rebaseline）の最大
+    """
+    since = (Date.fromisoformat(before) - timedelta(days=P.WATCH_DAYS)).isoformat()
+    tracked: dict[str, dict] = {}
+    kev_cves: set[str] = set()
+    model = None
+    for path in sorted(data_dir.glob("*.json")):
+        if path.stem >= before:
+            continue
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        meta = doc.get("epss") or {}
+        model = meta.get("model_version") or model
+        for f in doc.get("followups") or []:
+            if f["item"]["source"] == "kev":
+                kev_cves.update(f["item"].get("cves") or [])
+        if path.stem >= since:
+            for e in (doc.get("entries") or []) + (doc.get("overflow_entries") or []):
+                old = {p["cve"] for p in e.get("previous") or []}
+                cves = [c for c in e.get("cves") or [] if c not in old]
+                if not cves or any(is_kev(s) for s in e["sources"]):
+                    continue
+                ee = entry_epss(e)
+                t = {"date": doc["date"], "key": e["key"], "cves": cves, "level": P.level(ee["score"]) if ee else 0,
+                     "priority": (e.get("summary") or {}).get("priority") or entry_default_priority(e)}
+                for u in e.get("updates") or []:
+                    if u.get("kind") == "epss" and u["date"] < before:
+                        t["level"] = max(t["level"], u["level"])
+                        t["priority"] = higher(t["priority"], u["priority_to"])
+                tracked[f'{doc["date"]}|{e["key"]}'] = t
+        for k, lv in (meta.get("rebaseline") or {}).items():
+            if k in tracked:
+                tracked[k]["level"] = max(tracked[k]["level"], lv)
+    return {k: t for k, t in tracked.items() if not set(t["cves"]) & kev_cves}, model
+
+
+def add_epss_followups(doc: dict, data_dir: Path, data: dict | None) -> int:
+    """以前に載せた entry の EPSS が上の段階に上がっていれば、doc に続報を足す。足した件数を返す。
+
+    EPSS のモデルが前回と変わった日（初回を含む）は、スコアが一斉に変わるため通知せず、
+    今の段階を基準として doc["epss"]["rebaseline"] に記録する。
+    """
+    if not data:
+        return 0
+    tracked, prev_model = epss_tracking(data_dir, doc["date"])
+    meta = doc.setdefault("epss", {})
+    meta.update({"model_version": data["model_version"], "score_date": data["score_date"]})
+    raised = []
+    for k, t in tracked.items():
+        e = P.best(t["cves"], data)
+        if e and P.level(e["score"]) > t["level"]:
+            raised.append((k, t, e))
+    if prev_model != data["model_version"]:
+        base = meta.setdefault("rebaseline", {})
+        for k, _, e in raised:
+            base[k] = max(base.get(k, 0), P.level(e["score"]))
+        print(f"[info] EPSS のモデルが {prev_model} から {data['model_version']} に変わったため、"
+              f"続報は出さずに基準を更新しました（{len(raised)}件）")
+        return 0
+    present = {f["item"]["id"] for f in doc["followups"]}
+    added = 0
+    for k, t, e in sorted(raised, key=lambda x: -x[2]["score"]):
+        lv = P.level(e["score"])
+        new_prio = higher(t["priority"], P.level_priority(lv))
+        item = {
+            "id": f'EPSS:{e["cve"]}:{doc["date"]}',
+            "source": "epss",
+            "title": f'EPSS が {P.fmt(e)}に上昇（{P.LEVELS[lv - 1]["min"] * 100:.0f}% 以上）',
+            "description": "",
+            "severity": None,
+            "cvss": None,
+            "cves": [e["cve"]],
+            "products": [],
+            "published": e["date"],
+            "url": f'https://nvd.nist.gov/vuln/detail/{e["cve"]}',
+            "extra": {"epss": e, "level": lv, "priority_from": t["priority"], "priority_to": new_prio},
+        }
+        if item["id"] in present:
+            continue
+        doc["followups"].append({"item": item, "original": {"date": t["date"], "key": t["key"], "cve": e["cve"]}})
+        added += 1
+    return added
+
+
+def apply_followup_updates(doc: dict, data_dir: Path) -> list[str]:
+    """EPSS の続報を、元の日の entry の updates に追記する（同じものは足さない）。書き換えた日付を返す。"""
+    changed: dict[str, dict] = {}
+    for f in doc.get("followups") or []:
+        it, o = f["item"], f["original"]
+        if it["source"] != "epss" or o["date"] >= doc["date"]:
+            continue
+        path = data_dir / f'{o["date"]}.json'
+        if o["date"] not in changed:
+            if not path.exists():
+                continue
+            changed[o["date"]] = json.loads(path.read_text(encoding="utf-8"))
+        target = changed[o["date"]]
+        ex = it["extra"]
+        update = {"date": doc["date"], "kind": "epss", "cve": o["cve"], "score": ex["epss"]["score"],
+                  "percentile": ex["epss"]["percentile"], "level": ex["level"],
+                  "priority_from": ex["priority_from"], "priority_to": ex["priority_to"]}
+        for e in (target.get("entries") or []) + (target.get("overflow_entries") or []):
+            if e["key"] == o["key"]:
+                ups = e.setdefault("updates", [])
+                if not any(u["date"] == update["date"] and u["kind"] == "epss" and u["cve"] == update["cve"] for u in ups):
+                    ups.append(update)
+                break
+    for d, target in changed.items():
+        (data_dir / f"{d}.json").write_text(json.dumps(target, ensure_ascii=False, indent=2), encoding="utf-8")
+    return sorted(changed)
+
+
+def remove_updates_since(data_dir: Path, start: str) -> list[str]:
+    """start 以降の日付で追記した updates を、start より前の日のデータから消す（作り直す前に使う）。"""
+    changed = []
+    for path in sorted(data_dir.glob("*.json")):
+        if path.stem >= start:
+            continue
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        hit = False
+        for e in (doc.get("entries") or []) + (doc.get("overflow_entries") or []):
+            if any(u["date"] >= start for u in e.get("updates") or []):
+                e["updates"] = [u for u in e["updates"] if u["date"] < start]
+                if not e["updates"]:
+                    del e["updates"]
+                hit = True
+        if hit:
+            path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+            changed.append(path.stem)
+    return changed
+
+
 def finalize_doc(doc: dict) -> dict:
     """保存用に、vuln-check-local 互換の items / overflow_items を付ける。"""
     items = []
@@ -212,7 +388,8 @@ def finalize_doc(doc: dict) -> dict:
             items.append({**s, "summary": e["summary"], "_entry": e["key"]})
     for f in doc["followups"]:
         it = f["item"]
-        items.append({**it, "summary": {"priority": default_priority(it), "title_ja": it["title"]}, "_followup": f["original"]})
+        prio = it["extra"]["priority_to"] if it["source"] == "epss" else default_priority(it)
+        items.append({**it, "summary": {"priority": prio, "title_ja": it["title"]}, "_followup": f["original"]})
     overflow_items = [{**s, "_entry": e["key"]} for e in doc["overflow_entries"] for s in e["sources"]]
     doc["items"] = items
     doc["overflow_items"] = overflow_items
