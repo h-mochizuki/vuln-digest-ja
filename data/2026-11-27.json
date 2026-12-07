@@ -1,8 +1,55 @@
 {
   "version": 2,
   "date": "2026-11-27",
-  "overview": "CISA KEV に、OSGeo GeoServer の脆弱性2件（CVE-2026-120705、CVE-2026-129243）と Drupal Core の脆弱性1件（CVE-2026-136716）が追加され、いずれも実際に悪用が確認されています。GeoServer の2件は、CVE-2026-129244、CVE-2026-129245、CVE-2026-129242 とあわせて連鎖させると、認証なしでリモートコード実行に至るとされています。Drupal Core は、インストーラーが公開されたままの特定の状態で、認証なしのサイト乗っ取りが可能です。このほか、JPCERT/CC が調整した EspoCRM のクロスサイトスクリプティングと、デジタル庁「マイナアプリ」の入力制限不備（3件）が公開されています。KEV の3件は CISA の対応期限が 2026-11-30 で、早急な確認が必要です。",
+  "overview": "今日は CISA KEV に新規掲載された、実際に悪用が確認されている脆弱性が3件あります。特に OSGeo GeoServer の CVE-2026-120705（XML インジェクション）と CVE-2026-129243（認可不備）は、他の関連 CVE と連鎖させると認証なしでリモートコード実行に至るため、GeoServer を公開している環境は最優先で対応してください。Drupal Core のインストーラ経由のサイト乗っ取り（CVE-2026-136716）も悪用が確認されています。EPSS は 0.01 と低めですが、公開直後の CVE では低く出ることが多く、危険度が低いことを意味しません。そのほか、JPCERT/CC 調整の JVN 情報として EspoCRM の XSS と、デジタル庁「マイナアプリ」の入力制限不備による複数の脆弱性が公開されています。",
   "entries": [
+    {
+      "key": "CVE-2026-136716",
+      "cves": [
+        "CVE-2026-136716"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-136716",
+          "source": "kev",
+          "title": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+          "description": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-136716"
+          ],
+          "products": [
+            "Drupal Core"
+          ],
+          "published": "2026-11-27",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-11-30",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-754"
+            ],
+            "epss": {
+              "cve": "CVE-2026-136716",
+              "score": 0.01014,
+              "percentile": 0.62273,
+              "date": "2026-11-26"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Drupal Core のインストーラ経由でのサイト乗っ取り",
+        "summary_ja": "Drupal Core で、通常と異なる状態や不完全なインストール状態にあるときの条件チェックが不適切で、公開されたインストーラを悪用できます。認証なしのリモートの攻撃者がサイトを乗っ取れる可能性があり、CISA KEV で悪用が確認されています。EPSS は 0.010（パーセンタイル 0.62）です。",
+        "affected_ja": "Drupal Core（影響を受けるバージョンは不明。通常と異なる、または不完全なインストール状態のサイト）",
+        "action_ja": "ベンダーの案内に従って緩和策や修正を適用してください。適用できない場合は製品の利用中止を検討してください。KEV の対応期限は 2026-11-30 です。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
     {
       "key": "CVE-2026-120705",
       "cves": [
@@ -37,10 +84,10 @@
         }
       ],
       "summary": {
-        "title_ja": "OSGeo GeoServer の XML インジェクション",
-        "summary_ja": "WFS 2.0 の GetFeatureById ストアドクエリで、細工した ID パラメータを送ると XML インジェクションが起こります。認証なしのリモート攻撃者が、GeoServer プロセスから読める任意のテキストファイルを読み取らせたり、攻撃者指定の HTTP/HTTPS URL にサーバーからアクセスさせたりできます。CVE-2026-129244、CVE-2026-129243、CVE-2026-129245、CVE-2026-129242 と連鎖させると、認証なしでリモートコード実行に至るとされています。CISA KEV に掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "title_ja": "OSGeo GeoServer の XML インジェクション（WFS 2.0）",
+        "summary_ja": "GeoServer の WFS 2.0 GetFeatureById ストアドクエリで、細工した ID パラメータにより XML インジェクションが起きます。認証なしのリモートの攻撃者は、GeoServer プロセスが読めるローカルのテキストファイルを読み取らせたり、任意の HTTP/HTTPS URL を取得させたりできます。CVE-2026-129244、CVE-2026-129243、CVE-2026-129245、CVE-2026-129242 と連鎖すると、認証なしのリモートコード実行に至ります。CISA KEV で悪用が確認されています。",
         "affected_ja": "OSGeo GeoServer（影響を受けるバージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。インターネットに公開している場合は特に急いでください。緩和策がなければ利用の中止を検討してください。CISA の対応期限は 2026-11-30 です。",
+        "action_ja": "ベンダーの案内に従って緩和策や修正を適用し、連鎖する関連 CVE も合わせて対応してください。インターネットへの公開状況を確認し、適用できない場合は製品の利用中止を検討してください。KEV の対応期限は 2026-11-30 です。",
         "priority": "緊急",
         "generated": true
       },
@@ -78,51 +125,10 @@
         }
       ],
       "summary": {
-        "title_ja": "OSGeo GeoServer の不適切な認可",
-        "summary_ja": "service パラメータに接頭辞を付けたリクエストを送ると、サービス単位のロール確認を回避できます。認証なしのリモート攻撃者が、そのロール確認だけで保護されている操作を実行できます。CVE-2026-129244、CVE-2026-120705、CVE-2026-129245、CVE-2026-129242 と連鎖させると、認証なしでリモートコード実行に至るとされています。CISA KEV に掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "title_ja": "OSGeo GeoServer の認可不備（サービス権限チェック回避）",
+        "summary_ja": "GeoServer で、プレフィックス付きの service パラメータを含むリクエストにより、サービス単位のロールチェックを回避できます。認証なしのリモートの攻撃者は、そのチェックだけで保護されている操作を実行できます。CVE-2026-129244、CVE-2026-120705、CVE-2026-129245、CVE-2026-129242 と連鎖すると、認証なしのリモートコード実行に至ります。CISA KEV で悪用が確認されています。",
         "affected_ja": "OSGeo GeoServer（影響を受けるバージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。あわせて、連鎖に使われる関連 CVE も対応済みか確認してください。CISA の対応期限は 2026-11-30 です。",
-        "priority": "緊急",
-        "generated": true
-      },
-      "previous": []
-    },
-    {
-      "key": "CVE-2026-136716",
-      "cves": [
-        "CVE-2026-136716"
-      ],
-      "sources": [
-        {
-          "id": "CVE-2026-136716",
-          "source": "kev",
-          "title": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
-          "description": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
-          "severity": null,
-          "cvss": null,
-          "cves": [
-            "CVE-2026-136716"
-          ],
-          "products": [
-            "Drupal Core"
-          ],
-          "published": "2026-11-27",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
-          "extra": {
-            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-            "due_date": "2026-11-30",
-            "ransomware": "Unknown",
-            "cwes": [
-              "CWE-754"
-            ]
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "Drupal Core のインストーラー経由のサイト乗っ取り",
-        "summary_ja": "例外的な状態や未完了のインストール状態にあるサイトで、公開されたままの Drupal インストーラーを悪用できます。認証なしのリモート攻撃者がサイトを乗っ取れます。CISA KEV に掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
-        "affected_ja": "Drupal Core（影響を受けるバージョンは不明。例外的または未完了のインストール状態のサイトが対象）",
-        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。インストーラーに外部からアクセスできないか、サイトがインストール途中の状態でないかも確認してください。CISA の対応期限は 2026-11-30 です。",
+        "action_ja": "ベンダーの案内に従って緩和策や修正を適用し、連鎖する関連 CVE も合わせて対応してください。インターネットへの公開状況を確認し、適用できない場合は製品の利用中止を検討してください。KEV の対応期限は 2026-11-30 です。",
         "priority": "緊急",
         "generated": true
       },
@@ -151,15 +157,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000182.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-            "jpcert": true
+            "jpcert": true,
+            "epss": {
+              "cve": "CVE-2026-105831",
+              "score": 0.00373,
+              "percentile": 0.23248,
+              "date": "2026-11-26"
+            }
           }
         }
       ],
       "summary": {
         "title_ja": "EspoCRM のクロスサイトスクリプティング",
-        "summary_ja": "EspoCRM にクロスサイトスクリプティング（CWE-79）の脆弱性があります。ユーザーが細工されたコンテンツを操作すると、ブラウザー上で攻撃者のスクリプトが実行される可能性があります。JPCERT/CC が開発者と調整して公開した情報です。CVSS は 6.1（中）です。",
+        "summary_ja": "EspoCRM にクロスサイトスクリプティング（CWE-79）の脆弱性があります。ユーザーが細工されたコンテンツを操作すると、攻撃者が用意したスクリプトがブラウザー上で実行される可能性があります。JPCERT/CC が開発者と調整して公開した情報で、CVSS は 6.1（中）、EPSS は 0.004 です。",
         "affected_ja": "EspoCRM（影響を受けるバージョンは不明）",
-        "action_ja": "JVN の情報を確認し、開発者が提供する修正版にアップデートしてください。具体的なバージョンは JVN を参照してください。",
+        "action_ja": "開発者が公開する最新版へのアップデートを確認し、適用してください。詳細は JVN の情報を参照してください。",
         "priority": "中",
         "generated": true
       },
@@ -198,10 +210,10 @@
         }
       ],
       "summary": {
-        "title_ja": "デジタル庁「マイナアプリ」の入力制限不備（複数）",
-        "summary_ja": "デジタル庁のスマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」に、入力リストによる制限が不十分（CWE-183）な脆弱性が3件あります（CVE-2026-130398、CVE-2026-130399、CVE-2026-130400）。ユーザーの操作を介して、整合性への低い影響が生じる可能性があります。JPCERT/CC が開発者と調整して公開した情報で、CVSS は 4.3（中）です。",
-        "affected_ja": "デジタル庁 Android 版および iOS 版「マイナアプリ（旧マイナポータルアプリ）」（影響を受けるバージョンは不明）",
-        "action_ja": "アプリを最新版にアップデートしてください。対象バージョンの詳細は JVN を参照してください。",
+        "title_ja": "マイナアプリ（Android/iOS）の入力制限不備による複数の脆弱性",
+        "summary_ja": "デジタル庁が提供するスマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」に、入力リストによる制限が不十分（CWE-183）な脆弱性が3件（CVE-2026-130398、CVE-2026-130399、CVE-2026-130400）あります。具体的な攻撃内容は記載がなく不明ですが、CVSS の評価では、ユーザーの操作を介して完全性への影響（低）が生じる可能性があります。JPCERT/CC が開発者と調整して公開した情報で、CVSS は 4.3（中）です。",
+        "affected_ja": "デジタル庁 Android アプリ・iOS アプリ「マイナアプリ（旧マイナポータルアプリ）」（影響を受けるバージョンは不明）",
+        "action_ja": "アプリを最新版にアップデートしてください。詳細は JVN の情報を参照してください。",
         "priority": "中",
         "generated": true
       },
@@ -211,8 +223,51 @@
   "followups": [],
   "overflow_entries": [],
   "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-11-26"
+  },
   "rebuilt": true,
   "items": [
+    {
+      "id": "CVE-2026-136716",
+      "source": "kev",
+      "title": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+      "description": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-136716"
+      ],
+      "products": [
+        "Drupal Core"
+      ],
+      "published": "2026-11-27",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-11-30",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-754"
+        ],
+        "epss": {
+          "cve": "CVE-2026-136716",
+          "score": 0.01014,
+          "percentile": 0.62273,
+          "date": "2026-11-26"
+        }
+      },
+      "summary": {
+        "title_ja": "Drupal Core のインストーラ経由でのサイト乗っ取り",
+        "summary_ja": "Drupal Core で、通常と異なる状態や不完全なインストール状態にあるときの条件チェックが不適切で、公開されたインストーラを悪用できます。認証なしのリモートの攻撃者がサイトを乗っ取れる可能性があり、CISA KEV で悪用が確認されています。EPSS は 0.010（パーセンタイル 0.62）です。",
+        "affected_ja": "Drupal Core（影響を受けるバージョンは不明。通常と異なる、または不完全なインストール状態のサイト）",
+        "action_ja": "ベンダーの案内に従って緩和策や修正を適用してください。適用できない場合は製品の利用中止を検討してください。KEV の対応期限は 2026-11-30 です。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-136716"
+    },
     {
       "id": "CVE-2026-120705",
       "source": "kev",
@@ -239,10 +294,10 @@
         ]
       },
       "summary": {
-        "title_ja": "OSGeo GeoServer の XML インジェクション",
-        "summary_ja": "WFS 2.0 の GetFeatureById ストアドクエリで、細工した ID パラメータを送ると XML インジェクションが起こります。認証なしのリモート攻撃者が、GeoServer プロセスから読める任意のテキストファイルを読み取らせたり、攻撃者指定の HTTP/HTTPS URL にサーバーからアクセスさせたりできます。CVE-2026-129244、CVE-2026-129243、CVE-2026-129245、CVE-2026-129242 と連鎖させると、認証なしでリモートコード実行に至るとされています。CISA KEV に掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "title_ja": "OSGeo GeoServer の XML インジェクション（WFS 2.0）",
+        "summary_ja": "GeoServer の WFS 2.0 GetFeatureById ストアドクエリで、細工した ID パラメータにより XML インジェクションが起きます。認証なしのリモートの攻撃者は、GeoServer プロセスが読めるローカルのテキストファイルを読み取らせたり、任意の HTTP/HTTPS URL を取得させたりできます。CVE-2026-129244、CVE-2026-129243、CVE-2026-129245、CVE-2026-129242 と連鎖すると、認証なしのリモートコード実行に至ります。CISA KEV で悪用が確認されています。",
         "affected_ja": "OSGeo GeoServer（影響を受けるバージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。インターネットに公開している場合は特に急いでください。緩和策がなければ利用の中止を検討してください。CISA の対応期限は 2026-11-30 です。",
+        "action_ja": "ベンダーの案内に従って緩和策や修正を適用し、連鎖する関連 CVE も合わせて対応してください。インターネットへの公開状況を確認し、適用できない場合は製品の利用中止を検討してください。KEV の対応期限は 2026-11-30 です。",
         "priority": "緊急",
         "generated": true
       },
@@ -272,47 +327,14 @@
         ]
       },
       "summary": {
-        "title_ja": "OSGeo GeoServer の不適切な認可",
-        "summary_ja": "service パラメータに接頭辞を付けたリクエストを送ると、サービス単位のロール確認を回避できます。認証なしのリモート攻撃者が、そのロール確認だけで保護されている操作を実行できます。CVE-2026-129244、CVE-2026-120705、CVE-2026-129245、CVE-2026-129242 と連鎖させると、認証なしでリモートコード実行に至るとされています。CISA KEV に掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
+        "title_ja": "OSGeo GeoServer の認可不備（サービス権限チェック回避）",
+        "summary_ja": "GeoServer で、プレフィックス付きの service パラメータを含むリクエストにより、サービス単位のロールチェックを回避できます。認証なしのリモートの攻撃者は、そのチェックだけで保護されている操作を実行できます。CVE-2026-129244、CVE-2026-120705、CVE-2026-129245、CVE-2026-129242 と連鎖すると、認証なしのリモートコード実行に至ります。CISA KEV で悪用が確認されています。",
         "affected_ja": "OSGeo GeoServer（影響を受けるバージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。あわせて、連鎖に使われる関連 CVE も対応済みか確認してください。CISA の対応期限は 2026-11-30 です。",
+        "action_ja": "ベンダーの案内に従って緩和策や修正を適用し、連鎖する関連 CVE も合わせて対応してください。インターネットへの公開状況を確認し、適用できない場合は製品の利用中止を検討してください。KEV の対応期限は 2026-11-30 です。",
         "priority": "緊急",
         "generated": true
       },
       "_entry": "CVE-2026-129243"
-    },
-    {
-      "id": "CVE-2026-136716",
-      "source": "kev",
-      "title": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
-      "description": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
-      "severity": null,
-      "cvss": null,
-      "cves": [
-        "CVE-2026-136716"
-      ],
-      "products": [
-        "Drupal Core"
-      ],
-      "published": "2026-11-27",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
-      "extra": {
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-11-30",
-        "ransomware": "Unknown",
-        "cwes": [
-          "CWE-754"
-        ]
-      },
-      "summary": {
-        "title_ja": "Drupal Core のインストーラー経由のサイト乗っ取り",
-        "summary_ja": "例外的な状態や未完了のインストール状態にあるサイトで、公開されたままの Drupal インストーラーを悪用できます。認証なしのリモート攻撃者がサイトを乗っ取れます。CISA KEV に掲載されており、悪用が確認されています。ランサムウェアでの悪用は不明です。",
-        "affected_ja": "Drupal Core（影響を受けるバージョンは不明。例外的または未完了のインストール状態のサイトが対象）",
-        "action_ja": "ベンダーの指示に従って緩和策や修正を適用してください。インストーラーに外部からアクセスできないか、サイトがインストール途中の状態でないかも確認してください。CISA の対応期限は 2026-11-30 です。",
-        "priority": "緊急",
-        "generated": true
-      },
-      "_entry": "CVE-2026-136716"
     },
     {
       "id": "JVNDB-2026-000182",
@@ -331,13 +353,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000182.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-        "jpcert": true
+        "jpcert": true,
+        "epss": {
+          "cve": "CVE-2026-105831",
+          "score": 0.00373,
+          "percentile": 0.23248,
+          "date": "2026-11-26"
+        }
       },
       "summary": {
         "title_ja": "EspoCRM のクロスサイトスクリプティング",
-        "summary_ja": "EspoCRM にクロスサイトスクリプティング（CWE-79）の脆弱性があります。ユーザーが細工されたコンテンツを操作すると、ブラウザー上で攻撃者のスクリプトが実行される可能性があります。JPCERT/CC が開発者と調整して公開した情報です。CVSS は 6.1（中）です。",
+        "summary_ja": "EspoCRM にクロスサイトスクリプティング（CWE-79）の脆弱性があります。ユーザーが細工されたコンテンツを操作すると、攻撃者が用意したスクリプトがブラウザー上で実行される可能性があります。JPCERT/CC が開発者と調整して公開した情報で、CVSS は 6.1（中）、EPSS は 0.004 です。",
         "affected_ja": "EspoCRM（影響を受けるバージョンは不明）",
-        "action_ja": "JVN の情報を確認し、開発者が提供する修正版にアップデートしてください。具体的なバージョンは JVN を参照してください。",
+        "action_ja": "開発者が公開する最新版へのアップデートを確認し、適用してください。詳細は JVN の情報を参照してください。",
         "priority": "中",
         "generated": true
       },
@@ -366,10 +394,10 @@
         "jpcert": true
       },
       "summary": {
-        "title_ja": "デジタル庁「マイナアプリ」の入力制限不備（複数）",
-        "summary_ja": "デジタル庁のスマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」に、入力リストによる制限が不十分（CWE-183）な脆弱性が3件あります（CVE-2026-130398、CVE-2026-130399、CVE-2026-130400）。ユーザーの操作を介して、整合性への低い影響が生じる可能性があります。JPCERT/CC が開発者と調整して公開した情報で、CVSS は 4.3（中）です。",
-        "affected_ja": "デジタル庁 Android 版および iOS 版「マイナアプリ（旧マイナポータルアプリ）」（影響を受けるバージョンは不明）",
-        "action_ja": "アプリを最新版にアップデートしてください。対象バージョンの詳細は JVN を参照してください。",
+        "title_ja": "マイナアプリ（Android/iOS）の入力制限不備による複数の脆弱性",
+        "summary_ja": "デジタル庁が提供するスマートフォンアプリ「マイナアプリ（旧マイナポータルアプリ）」に、入力リストによる制限が不十分（CWE-183）な脆弱性が3件（CVE-2026-130398、CVE-2026-130399、CVE-2026-130400）あります。具体的な攻撃内容は記載がなく不明ですが、CVSS の評価では、ユーザーの操作を介して完全性への影響（低）が生じる可能性があります。JPCERT/CC が開発者と調整して公開した情報で、CVSS は 4.3（中）です。",
+        "affected_ja": "デジタル庁 Android アプリ・iOS アプリ「マイナアプリ（旧マイナポータルアプリ）」（影響を受けるバージョンは不明）",
+        "action_ja": "アプリを最新版にアップデートしてください。詳細は JVN の情報を参照してください。",
         "priority": "中",
         "generated": true
       },

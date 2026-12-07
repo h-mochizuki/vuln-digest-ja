@@ -1,45 +1,8 @@
 {
   "version": 2,
   "date": "2026-11-12",
-  "overview": "本日は Oracle 製品の脆弱性が大半を占め、KEV 掲載（悪用確認済み）のものはありません。特に Oracle E-Business Suite の Workflow（CVSS 10.0、認証不要）、Business Process Management Suite（CVSS 9.8、認証不要）、Communications BRM の Elastic Charging Engine（CVSS 9.8）と BRM サーバー（CVSS 9.1）は認証なしでネットワークから悪用でき、緊急度が高いものです。SOA Suite や BPM Suite には CVSS 9.9 の脆弱性もあり、低権限の認証が必要ですが影響範囲が他製品に及ぶ可能性があります。JPCERT/CC が調整した国内製品として、ソフトバンクの Airターミナル6 の OS コマンドインジェクション（CVSS 8.8、同一ネットワークから悪用可能）も公開されています。Oracle 製品の利用組織は、提供されているパッチの適用状況を優先的に確認してください。",
+  "overview": "今日は Oracle 製品（E-Business Suite、Fusion Middleware、Communications BRM、JD Edwards）の脆弱性が大量に公開されました。KEV に掲載された悪用確認済みのものはなく、EPSS もすべて 0.01 未満ですが、公開直後で EPSS が低いことは危険度が低い根拠にはなりません。特に CVSS 10.0 の Oracle Workflow（CVE-2026-101809）、認証なしで RMI/HTTP から悪用できる Oracle Communications BRM Elastic Charging Engine（CVE-2026-101763）、Oracle BPM Suite（CVE-2026-91220）、Oracle Communications BRM（CVE-2026-101765）は Critical で、優先的な対応が必要です。そのほか、CVSS 9.9 の SOA Suite・BPM Suite の脆弱性（低権限の攻撃者が悪用可能）も注意が必要です。国内では、JPCERT/CC が調整したソフトバンク製 Airターミナル6 の OS コマンドインジェクション（CVE-2026-101107）が公開されています。",
   "entries": [
-    {
-      "key": "CVE-2026-101107",
-      "cves": [
-        "CVE-2026-101107"
-      ],
-      "sources": [
-        {
-          "id": "JVNDB-2026-000172",
-          "source": "jvn",
-          "title": "SoftBank製Airターミナル6におけるOSコマンドインジェクションの脆弱性",
-          "description": "ソフトバンク株式会社が提供するAirターミナル6には、次の脆弱性が存在します。 OSコマンドインジェクション（CWE-78）- CVE-2026-101107 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：大平 剛 氏、socho 氏、京都工芸繊維大学 栗山 樹 氏、豊中市立第十一中学校 小川 智也 氏",
-          "severity": "high",
-          "cvss": 8.8,
-          "cves": [
-            "CVE-2026-101107"
-          ],
-          "products": [
-            "ソフトバンク株式会社 Airターミナル6"
-          ],
-          "published": "2026-11-12T12:26:00+09:00",
-          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000172.html",
-          "extra": {
-            "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": true
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "Airターミナル6のOSコマンドインジェクション",
-        "summary_ja": "ソフトバンク提供の Airターミナル6 に OS コマンドインジェクション（CWE-78）の脆弱性があります。隣接ネットワークから認証なしで悪用でき、任意のコマンドを実行されるおそれがあります（CVSS 8.8）。JPCERT/CC が開発者と調整して公開した情報です。",
-        "affected_ja": "ソフトバンク株式会社 Airターミナル6（影響を受けるバージョンは不明）",
-        "action_ja": "ソフトバンクが提供する情報を確認し、修正版ファームウェアがあれば適用してください。修正バージョンは記載がなく不明です。",
-        "priority": "高",
-        "generated": true
-      },
-      "previous": []
-    },
     {
       "key": "CVE-2026-101809",
       "cves": [
@@ -63,16 +26,65 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043145.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101809",
+              "score": 0.00565,
+              "percentile": 0.47406,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle Workflowのアクセス制御の脆弱性",
-        "summary_ja": "Oracle E-Business Suite の Workflow（Workflow Notification Mailer）に脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、Workflow の制御を奪取され、影響が他の製品にも及ぶ可能性があります（CVSS 10.0）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Workflow 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。具体的な修正バージョンは記載がなく不明です。",
+        "title_ja": "Oracle Workflow のアクセス制御不備（CVSS 10.0）",
+        "summary_ja": "Oracle E-Business Suite の Workflow（Workflow Notification Mailer）にアクセス制御の脆弱性があります。認証なしの攻撃者がネットワーク経由の HTTP アクセスで容易に悪用でき、Workflow の制御を奪取される可能性があります。スコープが変更されるため、他の製品にも大きな影響が及ぶ場合があります。",
+        "affected_ja": "Oracle E-Business Suite の Oracle Workflow 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を速やかに適用してください。",
         "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-91222",
+      "cves": [
+        "CVE-2026-91222"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-043103",
+          "source": "jvn",
+          "title": "オラクルのOracle Business Process Management Suiteにおける認証に関する脆弱性",
+          "description": "Oracle Fusion MiddlewareのOracle Business Process Management Suite製品（コンポーネント：Human Workflow（11g以降））に脆弱性があります。影響を受けるサポート対象のバージョンは12.2.1.4.0および14.1.2.0.0です。ネットワークアクセス権を持つ低権限の攻撃者がSOAP経由でこの脆弱性を容易に悪用することで、Oracle Business Process Management Suiteを侵害できる可能性があります。脆弱性はOracle Business Process Management Suiteに存在しますが、攻撃は追加製品に大きな影響を与える可能性があります（範囲が変更されます）。この脆弱性が成功裏に攻撃された場合、Oracle Business Process Management Suiteを乗っ取られる可能性があります。CVSS 3.1 ベーススコアは9.9であり、機密性、完全性、可用性に影響を与えます。CVSSベクターは次のとおりです：(CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H)。",
+          "severity": "critical",
+          "cvss": 9.9,
+          "cves": [
+            "CVE-2026-91222"
+          ],
+          "products": [
+            "オラクル Oracle Business Process Management Suite"
+          ],
+          "published": "2026-11-12T13:07:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043103.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-91222",
+              "score": 0.00403,
+              "percentile": 0.35006,
+              "date": "2026-11-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Oracle BPM Suite の認証に関する脆弱性（CVSS 9.9）",
+        "summary_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite（Human Workflow）に認証に関する脆弱性があります。ネットワークアクセス権を持つ低権限の攻撃者が SOAP 経由で容易に悪用でき、製品を乗っ取られる可能性があります。スコープが変更されるため、他の製品にも影響が及ぶ場合があります。",
+        "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -100,15 +112,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043099.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-91251",
+              "score": 0.00402,
+              "percentile": 0.34946,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle SOA Suiteのアクセス制御の脆弱性",
-        "summary_ja": "Oracle SOA Suite のアダプターに脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、SOA Suite の制御を奪取され、他の製品にも影響が及ぶ可能性があります（CVSS 9.9）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle SOA Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle SOA Suite のアクセス制御不備（CVSS 9.9）",
+        "summary_ja": "Oracle Fusion Middleware の Oracle SOA Suite（アダプター）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品の制御を奪取される可能性があります。スコープが変更されるため、他の製品にも影響が及ぶ場合があります。",
+        "affected_ja": "Oracle SOA Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -137,90 +155,22 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043100.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-91250",
+              "score": 0.00402,
+              "percentile": 0.34946,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle SOA Suiteの権限管理の脆弱性",
-        "summary_ja": "Oracle SOA Suite のアダプターに脆弱性があります。複数のプロトコル経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、SOA Suite を乗っ取られ、他の製品にも影響が及ぶ可能性があります（CVSS 9.9）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle SOA Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle SOA Suite の権限管理の脆弱性（CVSS 9.9）",
+        "summary_ja": "Oracle Fusion Middleware の Oracle SOA Suite（アダプター）に権限管理の脆弱性があります。複数のプロトコル経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品を乗っ取られる可能性があります。スコープが変更されるため、他の製品にも影響が及ぶ場合があります。",
+        "affected_ja": "Oracle SOA Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
-        "generated": true
-      },
-      "previous": []
-    },
-    {
-      "key": "CVE-2026-91222",
-      "cves": [
-        "CVE-2026-91222"
-      ],
-      "sources": [
-        {
-          "id": "JVNDB-2026-043103",
-          "source": "jvn",
-          "title": "オラクルのOracle Business Process Management Suiteにおける認証に関する脆弱性",
-          "description": "Oracle Fusion MiddlewareのOracle Business Process Management Suite製品（コンポーネント：Human Workflow（11g以降））に脆弱性があります。影響を受けるサポート対象のバージョンは12.2.1.4.0および14.1.2.0.0です。ネットワークアクセス権を持つ低権限の攻撃者がSOAP経由でこの脆弱性を容易に悪用することで、Oracle Business Process Management Suiteを侵害できる可能性があります。脆弱性はOracle Business Process Management Suiteに存在しますが、攻撃は追加製品に大きな影響を与える可能性があります（範囲が変更されます）。この脆弱性が成功裏に攻撃された場合、Oracle Business Process Management Suiteを乗っ取られる可能性があります。CVSS 3.1 ベーススコアは9.9であり、機密性、完全性、可用性に影響を与えます。CVSSベクターは次のとおりです：(CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H)。",
-          "severity": "critical",
-          "cvss": 9.9,
-          "cves": [
-            "CVE-2026-91222"
-          ],
-          "products": [
-            "オラクル Oracle Business Process Management Suite"
-          ],
-          "published": "2026-11-12T13:07:00+09:00",
-          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043103.html",
-          "extra": {
-            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-            "jpcert": false
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "Oracle BPM Suiteの認証の脆弱性（Human Workflow）",
-        "summary_ja": "Oracle Business Process Management Suite の Human Workflow に脆弱性があります。SOAP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、BPM Suite を乗っ取られ、他の製品にも影響が及ぶ可能性があります（CVSS 9.9）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
-        "priority": "高",
-        "generated": true
-      },
-      "previous": []
-    },
-    {
-      "key": "CVE-2026-91220",
-      "cves": [
-        "CVE-2026-91220"
-      ],
-      "sources": [
-        {
-          "id": "JVNDB-2026-043104",
-          "source": "jvn",
-          "title": "オラクルのOracle Business Process Management Suiteにおける複数の脆弱性",
-          "description": "Oracle Fusion MiddlewareのOracle Business Process Management Suite製品（コンポーネント：Human Workflow）における脆弱性があります。影響を受けるサポート対象バージョンは12.2.1.4.0および14.1.2.0.0です。ネットワーク経由でHTTPアクセスが可能な未認証の攻撃者により、この脆弱性は容易に悪用される可能性があり、Oracle Business Process Management Suiteが侵害される恐れがあります。この脆弱性を悪用した成功した攻撃は、Oracle Business Process Management Suiteの乗っ取りにつながる可能性があります。CVSS 3.1基本スコアは9.8（機密性、完全性、可用性に影響します）。CVSSベクターは以下の通りです：(CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H)。",
-          "severity": "critical",
-          "cvss": 9.8,
-          "cves": [
-            "CVE-2026-91220"
-          ],
-          "products": [
-            "オラクル Oracle Business Process Management Suite"
-          ],
-          "published": "2026-11-12T13:07:00+09:00",
-          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043104.html",
-          "extra": {
-            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "Oracle BPM Suiteの脆弱性（Human Workflow）",
-        "summary_ja": "Oracle Business Process Management Suite の Human Workflow に脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、BPM Suite を乗っ取られるおそれがあります（CVSS 9.8）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。具体的な修正バージョンは不明です。",
-        "priority": "緊急",
         "generated": true
       },
       "previous": []
@@ -248,15 +198,64 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043155.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101763",
+              "score": 0.00526,
+              "percentile": 0.45054,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle BRM ECEの脆弱性（RMI経由）",
-        "summary_ja": "Oracle Communications BRM の Elastic Charging Engine（Cloud native deployment）に脆弱性があります。認証されていない攻撃者が RMI 経由で容易に悪用でき、Elastic Charging Engine を乗っ取られるおそれがあります（CVSS 9.8）。",
+        "title_ja": "Oracle BRM Elastic Charging Engine の脆弱性（CVSS 9.8）",
+        "summary_ja": "Oracle Communications BRM - Elastic Charging Engine（Cloud native deployment）に脆弱性があります。認証なしの攻撃者が RMI 経由のネットワークアクセスで容易に悪用でき、製品を乗っ取られる可能性があります。",
         "affected_ja": "Oracle Communications BRM - Elastic Charging Engine 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。具体的な修正バージョンは不明です。",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を速やかに適用してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-91220",
+      "cves": [
+        "CVE-2026-91220"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-043104",
+          "source": "jvn",
+          "title": "オラクルのOracle Business Process Management Suiteにおける複数の脆弱性",
+          "description": "Oracle Fusion MiddlewareのOracle Business Process Management Suite製品（コンポーネント：Human Workflow）における脆弱性があります。影響を受けるサポート対象バージョンは12.2.1.4.0および14.1.2.0.0です。ネットワーク経由でHTTPアクセスが可能な未認証の攻撃者により、この脆弱性は容易に悪用される可能性があり、Oracle Business Process Management Suiteが侵害される恐れがあります。この脆弱性を悪用した成功した攻撃は、Oracle Business Process Management Suiteの乗っ取りにつながる可能性があります。CVSS 3.1基本スコアは9.8（機密性、完全性、可用性に影響します）。CVSSベクターは以下の通りです：(CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H)。",
+          "severity": "critical",
+          "cvss": 9.8,
+          "cves": [
+            "CVE-2026-91220"
+          ],
+          "products": [
+            "オラクル Oracle Business Process Management Suite"
+          ],
+          "published": "2026-11-12T13:07:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043104.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-91220",
+              "score": 0.00474,
+              "percentile": 0.41409,
+              "date": "2026-11-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Oracle BPM Suite の脆弱性（認証不要・CVSS 9.8）",
+        "summary_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite（Human Workflow）に脆弱性があります。認証なしの攻撃者が HTTP 経由で容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を速やかに適用してください。",
         "priority": "緊急",
         "generated": true
       },
@@ -285,15 +284,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043101.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-91243",
+              "score": 0.00337,
+              "percentile": 0.27466,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle BPM Suiteのアクセス制御の脆弱性",
-        "summary_ja": "Oracle Business Process Management Suite の Fabric Layer に脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、データの不正な閲覧・作成・変更・削除が行われ、他の製品にも影響が及ぶ可能性があります（CVSS 9.6）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle BPM Suite のアクセス制御不備（CVSS 9.6）",
+        "summary_ja": "Oracle Business Process Management Suite（Fabric Layer）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、アクセス可能なデータの不正な作成・削除・変更や、全データへの不正アクセスが行われる可能性があります。スコープが変更されるため、他の製品にも影響が及ぶ場合があります。",
+        "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -322,16 +327,59 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043153.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101765",
+              "score": 0.00441,
+              "percentile": 0.38793,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle BRMサーバーの脆弱性（データ改ざん・漏えい）",
-        "summary_ja": "Oracle Communications Billing and Revenue Management の BRM サーバーに脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、アクセス可能なデータの不正な閲覧・作成・変更・削除が行われるおそれがあります（CVSS 9.1）。",
+        "title_ja": "Oracle Communications BRM の脆弱性（認証不要・CVSS 9.1）",
+        "summary_ja": "Oracle Communications Billing and Revenue Management（BRM サーバー）に脆弱性があります。認証なしの攻撃者が HTTP 経由で容易に悪用でき、アクセス可能なデータの不正な作成・削除・変更や、重要データへの不正アクセスが行われる可能性があります。",
         "affected_ja": "Oracle Communications Billing and Revenue Management 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。具体的な修正バージョンは不明です。",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を速やかに適用してください。",
         "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-101107",
+      "cves": [
+        "CVE-2026-101107"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-000172",
+          "source": "jvn",
+          "title": "SoftBank製Airターミナル6におけるOSコマンドインジェクションの脆弱性",
+          "description": "ソフトバンク株式会社が提供するAirターミナル6には、次の脆弱性が存在します。 OSコマンドインジェクション（CWE-78）- CVE-2026-101107 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：大平 剛 氏、socho 氏、京都工芸繊維大学 栗山 樹 氏、豊中市立第十一中学校 小川 智也 氏",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-101107"
+          ],
+          "products": [
+            "ソフトバンク株式会社 Airターミナル6"
+          ],
+          "published": "2026-11-12T12:26:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000172.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": true
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "ソフトバンク Airターミナル6 の OS コマンドインジェクション",
+        "summary_ja": "ソフトバンクが提供する Airターミナル6 に OS コマンドインジェクション（CWE-78）の脆弱性があります。JPCERT/CC が開発者と調整して公開した情報です。CVSS ベクターでは隣接ネットワークから認証なしで悪用でき、機密性・完全性・可用性への影響が大きいとされています。",
+        "affected_ja": "ソフトバンク株式会社 Airターミナル6（影響を受けるバージョンは不明）",
+        "action_ja": "ソフトバンクおよび JVN の情報を確認し、提供されている修正版や回避策を適用してください。",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -359,15 +407,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043105.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-91213",
+              "score": 0.00402,
+              "percentile": 0.34941,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle BPM Suiteの認証の脆弱性（BPM Composer）",
-        "summary_ja": "Oracle Business Process Management Suite の BPM Composer に脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、BPM Suite の制御を奪われるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle BPM Suite の認証に関する脆弱性（CVSS 8.8）",
+        "summary_ja": "Oracle Business Process Management Suite（BPM Composer）に認証に関する脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品の制御を奪われる可能性があります。",
+        "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -396,15 +450,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043106.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-87420",
+              "score": 0.00402,
+              "percentile": 0.34947,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle Service Busのアクセス制御の脆弱性",
-        "summary_ja": "Oracle Service Bus の Core に脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、Service Bus を完全に乗っ取られるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Service Bus 14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Service Bus のアクセス制御不備（CVSS 8.8）",
+        "summary_ja": "Oracle Fusion Middleware の Oracle Service Bus（Core）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品を完全に乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Service Bus 14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -433,15 +493,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043107.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-87419",
+              "score": 0.00402,
+              "percentile": 0.34945,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle Service Busの認証欠如の脆弱性",
-        "summary_ja": "Oracle Service Bus の Core に、重要な機能に対する認証の欠如に関する脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、Service Bus を乗っ取られるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Service Bus 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Service Bus の認証欠如の脆弱性（CVSS 8.8）",
+        "summary_ja": "Oracle Service Bus（Core）に、重要な機能に対する認証が欠如している脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Service Bus 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -470,15 +536,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043129.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-87313",
+              "score": 0.00402,
+              "percentile": 0.34943,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "JD Edwards EnterpriseOne Toolsの認証欠如の脆弱性",
-        "summary_ja": "JD Edwards EnterpriseOne Tools の Interoperability SEC に、重要な機能に対する認証の欠如に関する脆弱性があります。JDENET 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品を乗っ取られるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle JD Edwards EnterpriseOne Tools 9.2.0.0 から 9.2.26.5",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "JD Edwards EnterpriseOne Tools の認証欠如（CVSS 8.8）",
+        "summary_ja": "Oracle JD Edwards EnterpriseOne Tools（Interoperability SEC）に、重要な機能に対する認証が欠如している脆弱性があります。JDENET 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -507,15 +579,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043131.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-87310",
+              "score": 0.00402,
+              "percentile": 0.34943,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "JD Edwards EnterpriseOne Toolsのアクセス制御の脆弱性",
-        "summary_ja": "JD Edwards EnterpriseOne Tools の Database and Comm SEC に脆弱性があります。JDENET 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品の制御を奪われるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle JD Edwards EnterpriseOne Tools 9.2.0.0 から 9.2.26.5",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "JD Edwards EnterpriseOne Tools のアクセス制御不備（8.8）",
+        "summary_ja": "Oracle JD Edwards EnterpriseOne Tools（Database and Comm SEC）にアクセス制御の脆弱性があります。JDENET 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品の制御を奪われる可能性があります。",
+        "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -544,15 +622,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043134.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101854",
+              "score": 0.00402,
+              "percentile": 0.34948,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle Product Hubのアクセス制御の脆弱性（1）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（内部操作）に脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、Product Hub の制御を乗っ取られるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Product Hub 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Product Hub のアクセス制御不備（CVSS 8.8）",
+        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（内部操作）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品の制御を乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -581,15 +665,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043135.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101853",
+              "score": 0.00402,
+              "percentile": 0.34948,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle Product Hubのアクセス制御の脆弱性（2）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（Internal Operations）に脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、Product Hub の制御権を奪取されるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Product Hub 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Product Hub のアクセス制御不備（CVSS 8.8）",
+        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（Internal Operations）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品の制御権を奪取される可能性があります。",
+        "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -618,15 +708,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043136.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101852",
+              "score": 0.00402,
+              "percentile": 0.34949,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle Product Hubのアクセス制御の脆弱性（3）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（内部操作）に脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、Product Hub を乗っ取られるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Product Hub 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Product Hub のアクセス制御不備（CVSS 8.8）",
+        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（内部操作）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -655,15 +751,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043098.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-91355",
+              "score": 0.00176,
+              "percentile": 0.07208,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle Outside In Technologyの権限管理の脆弱性",
-        "summary_ja": "Oracle Outside In Technology の Outside In Clean Content SDK に脆弱性があります。実行環境にログオンできる認証されていない攻撃者（ローカル）が容易に悪用でき、製品を乗っ取られるおそれがあります（CVSS 8.4）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Outside In Technology 8.5.8",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Outside In Technology の権限管理の脆弱性（8.4）",
+        "summary_ja": "Oracle Fusion Middleware の Oracle Outside In Technology（Outside In Clean Content SDK）に権限管理の脆弱性があります。製品が動作する環境にログオンできる攻撃者（ローカル）が容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Outside In Technology 8.5.8",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -692,15 +794,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043096.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-91358",
+              "score": 0.00338,
+              "percentile": 0.27513,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle BPM Suiteの認証欠如の脆弱性（ケース管理）",
-        "summary_ja": "Oracle Business Process Management Suite のケース管理サービスに、重要な機能に対する認証の欠如に関する脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、データの不正な閲覧や一部データの更新・削除が行われるおそれがあります（CVSS 8.2）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle BPM Suite の認証欠如の脆弱性（認証不要・8.2）",
+        "summary_ja": "Oracle Business Process Management Suite（ケース管理サービス）に、重要な機能に対する認証が欠如している脆弱性があります。認証なしの攻撃者が HTTP 経由で容易に悪用でき、アクセス可能なデータの閲覧や一部データの更新・挿入・削除が行われる可能性があります。",
+        "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -729,15 +837,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043141.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101834",
+              "score": 0.00366,
+              "percentile": 0.30823,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle Shipping Executionのアクセス制御の脆弱性（1）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Shipping Execution（Workflow Events）に脆弱性があります。悪用の難易度は高いものの、認証されていない攻撃者が HTTP 経由で製品を乗っ取れる可能性があります（CVSS 8.1）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Shipping Execution 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Shipping Execution のアクセス制御不備（8.1）",
+        "summary_ja": "Oracle E-Business Suite の Oracle Shipping Execution（Workflow Events）にアクセス制御の脆弱性があります。悪用の難易度は高いものの、認証なしの攻撃者が HTTP 経由で悪用し、製品を乗っ取る可能性があります。",
+        "affected_ja": "Oracle Shipping Execution 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -766,15 +880,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043150.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101791",
+              "score": 0.00337,
+              "percentile": 0.27466,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle BRM ECEのアクセス制御の脆弱性",
-        "summary_ja": "Oracle Communications BRM の Elastic Charging Engine（セキュリティ）に脆弱性があります。TLS 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、アクセス可能なデータの不正な閲覧・作成・変更・削除が行われるおそれがあります（CVSS 8.1）。",
+        "title_ja": "Oracle BRM Elastic Charging Engine のアクセス制御不備（8.1）",
+        "summary_ja": "Oracle Communications BRM - Elastic Charging Engine（セキュリティ）にアクセス制御の脆弱性があります。TLS 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、アクセス可能なデータの不正な作成・削除・変更や、全データへの不正アクセスが行われる可能性があります。",
         "affected_ja": "Oracle Communications BRM - Elastic Charging Engine 15.2.0.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -803,15 +923,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043093.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-91627",
+              "score": 0.00161,
+              "percentile": 0.05326,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle BRMの権限管理の脆弱性（ローカル）",
-        "summary_ja": "Oracle Communications Billing and Revenue Management のプラットフォームに脆弱性があります。実行環境にログオンできる低権限の攻撃者（ローカル）が容易に悪用でき、製品を乗っ取られるおそれがあります（CVSS 7.8）。",
+        "title_ja": "Oracle Communications BRM の権限管理の脆弱性（7.8）",
+        "summary_ja": "Oracle Communications Billing and Revenue Management（プラットフォーム）に権限管理の脆弱性があります。製品が動作する環境にログオンできる低権限の攻撃者（ローカル）が容易に悪用でき、製品を乗っ取られる可能性があります。",
         "affected_ja": "Oracle Communications Billing and Revenue Management 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -840,52 +966,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043126.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-87316",
+              "score": 0.0015,
+              "percentile": 0.04224,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "JD Edwards EnterpriseOne Toolsのアクセス制御の脆弱性（ローカル）",
-        "summary_ja": "JD Edwards EnterpriseOne Tools の Enterprise Infrastructure SEC に脆弱性があります。実行環境にログオンできる低権限の攻撃者（ローカル）が悪用でき、製品を乗っ取られるおそれがあります（CVSS 7.8）。",
-        "affected_ja": "Oracle JD Edwards EnterpriseOne Tools 9.2.0.0 から 9.2.26.5",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
-        "priority": "高",
-        "generated": true
-      },
-      "previous": []
-    },
-    {
-      "key": "CVE-2026-101837",
-      "cves": [
-        "CVE-2026-101837"
-      ],
-      "sources": [
-        {
-          "id": "JVNDB-2026-043139",
-          "source": "jvn",
-          "title": "オラクルのOracle Shipping Executionにおけるアクセス制御に関する脆弱性",
-          "description": "Oracle E-Business SuiteのOracle Shipping Execution製品（コンポーネント：Workflow Events）には脆弱性があります。影響を受けるサポート対象バージョンは12.2.3から12.2.15です。この脆弱性は悪用が難しいものの、HTTP経由でネットワークアクセスを持つ低権限の攻撃者がOracle Shipping Executionを侵害する可能性があります。脆弱性はOracle Shipping Executionにありますが、攻撃は他の製品にも大きな影響を及ぼす可能性があります（対象範囲が変更されています）。この脆弱性を悪用した場合、Oracle Shipping Executionがハングしたり、頻繁に再現可能なクラッシュ（完全なDoS）を引き起こしたりする不正な能力のほか、一部のOracle Shipping Executionでアクセス可能なデータに対して不正な更新、挿入、削除アクセスが行われることや、一部のデータに対して不正な読み取りアクセスが可能になる場合があります。CVSS 3.1基本スコアは7.7（機密性、完全性、可用性に影響があります）。CVSSベクターは次のとおりです：(CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:H)。",
-          "severity": "high",
-          "cvss": 7.7,
-          "cves": [
-            "CVE-2026-101837"
-          ],
-          "products": [
-            "オラクル Oracle Shipping Execution"
-          ],
-          "published": "2026-11-12T13:09:00+09:00",
-          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043139.html",
-          "extra": {
-            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:H",
-            "jpcert": false
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "Oracle Shipping Executionのアクセス制御の脆弱性（2）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Shipping Execution（Workflow Events）に脆弱性があります。悪用の難易度は高いものの、低権限の攻撃者が HTTP 経由でサービス停止、データの更新・読み取りを行える可能性があり、他の製品にも影響が及ぶ可能性があります（CVSS 7.7）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Shipping Execution 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "JD Edwards EnterpriseOne Tools のアクセス制御不備（7.8）",
+        "summary_ja": "Oracle JD Edwards EnterpriseOne Tools（Enterprise Infrastructure SEC）にアクセス制御の脆弱性があります。製品が動作する環境にログオンできる低権限の攻撃者（ローカル）が容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -914,126 +1009,64 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043143.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:L",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101818",
+              "score": 0.00237,
+              "percentile": 0.14911,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle Product Hubのアクセス制御の脆弱性（Item Catalog）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（Item Catalog）に脆弱性があります。悪用の難易度は高いものの、低権限の攻撃者が HTTP 経由で全データへのアクセスや更新、部分的なサービス拒否を行える可能性があり、他の製品にも影響が及ぶ可能性があります（CVSS 7.7）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Product Hub 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Product Hub のアクセス制御不備（CVSS 7.7）",
+        "summary_ja": "Oracle Product Hub（Item Catalog）にアクセス制御の脆弱性があります。悪用の難易度は高いものの、HTTP 経由でネットワークアクセスできる低権限の攻撃者により、データへの不正アクセスや更新・削除、部分的なサービス拒否が起こる可能性があります。スコープが変更されるため、他の製品にも影響が及ぶ場合があります。",
+        "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
       "previous": []
     },
     {
-      "key": "CVE-2026-87315",
+      "key": "CVE-2026-101837",
       "cves": [
-        "CVE-2026-87315"
+        "CVE-2026-101837"
       ],
       "sources": [
         {
-          "id": "JVNDB-2026-043127",
-          "source": "jvn",
-          "title": "オラクルのJD Edwards EnterpriseOne Toolsにおけるアクセス制御に関する脆弱性",
-          "description": "Oracle JD EdwardsのJD Edwards EnterpriseOne Tools製品（コンポーネント：Enterprise Infrastructure SEC）における脆弱性です。影響を受けるサポート対象バージョンは9.2.0.0から9.2.26.5までとなっています。簡単に悪用可能なこの脆弱性により、HTTPを介してネットワークアクセスが可能な認証されていない攻撃者がJD Edwards EnterpriseOne Toolsを侵害できます。この脆弱性を突いた攻撃が成功すると、重要なデータやJD Edwards EnterpriseOne Toolsでアクセス可能なすべてのデータに対して、無許可の作成、削除、変更のアクセスが発生する可能性があります。CVSS 3.1 基本スコアは7.5（整合性への影響）です。CVSSベクターは次の通りです：（CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N）。",
-          "severity": "high",
-          "cvss": 7.5,
-          "cves": [
-            "CVE-2026-87315"
-          ],
-          "products": [
-            "オラクル JD Edwards EnterpriseOne Tools"
-          ],
-          "published": "2026-11-12T13:08:00+09:00",
-          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043127.html",
-          "extra": {
-            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-            "jpcert": false
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "JD Edwards EnterpriseOne Toolsのアクセス制御の脆弱性（改ざん）",
-        "summary_ja": "JD Edwards EnterpriseOne Tools の Enterprise Infrastructure SEC に脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、アクセス可能なデータを不正に作成・削除・変更されるおそれがあります（CVSS 7.5）。",
-        "affected_ja": "Oracle JD Edwards EnterpriseOne Tools 9.2.0.0 から 9.2.26.5",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
-        "priority": "高",
-        "generated": true
-      },
-      "previous": []
-    },
-    {
-      "key": "CVE-2026-87312",
-      "cves": [
-        "CVE-2026-87312"
-      ],
-      "sources": [
-        {
-          "id": "JVNDB-2026-043130",
-          "source": "jvn",
-          "title": "オラクルのJD Edwards EnterpriseOne Toolsにおけるアクセス制御に関する脆弱性",
-          "description": "Oracle JD EdwardsのJD Edwards EnterpriseOne Tools製品（コンポーネント：Enterprise Infrastructure SEC）における脆弱性です。影響を受けるサポート対象バージョンは9.2.0.0から9.2.26.5までです。悪用が困難な脆弱性であり、JDENETを介してネットワークアクセス権を持つ権限の低い攻撃者がJD Edwards EnterpriseOne Toolsを侵害する可能性があります。この脆弱性が成功裏に攻撃された場合、JD Edwards EnterpriseOne Toolsが乗っ取られる可能性があります。CVSS 3.1ベーススコアは7.5であり、機密性、完全性、可用性に影響を及ぼします。CVSSベクターは次の通りです。(CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H)",
-          "severity": "high",
-          "cvss": 7.5,
-          "cves": [
-            "CVE-2026-87312"
-          ],
-          "products": [
-            "オラクル JD Edwards EnterpriseOne Tools"
-          ],
-          "published": "2026-11-12T13:09:00+09:00",
-          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043130.html",
-          "extra": {
-            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "JD Edwards EnterpriseOne Toolsのアクセス制御の脆弱性（JDENET）",
-        "summary_ja": "JD Edwards EnterpriseOne Tools の Enterprise Infrastructure SEC に脆弱性があります。悪用の難易度は高いものの、JDENET 経由でネットワークアクセスできる低権限の攻撃者が製品を乗っ取れる可能性があります（CVSS 7.5）。",
-        "affected_ja": "Oracle JD Edwards EnterpriseOne Tools 9.2.0.0 から 9.2.26.5",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
-        "priority": "高",
-        "generated": true
-      },
-      "previous": []
-    },
-    {
-      "key": "CVE-2026-101835",
-      "cves": [
-        "CVE-2026-101835"
-      ],
-      "sources": [
-        {
-          "id": "JVNDB-2026-043140",
+          "id": "JVNDB-2026-043139",
           "source": "jvn",
           "title": "オラクルのOracle Shipping Executionにおけるアクセス制御に関する脆弱性",
-          "description": "Oracle E-Business SuiteのOracle Shipping Execution製品（コンポーネント：Workflow Events）における脆弱性です。影響を受けるサポート対象バージョンは12.2.3から12.2.15までとなっています。容易に悪用可能なこの脆弱性により、HTTPを介したネットワークアクセスを持つ認証されていない攻撃者がOracle Shipping Executionを侵害できる可能性があります。この脆弱性が悪用されると、重要なデータへの不正アクセスや、Oracle Shipping Executionがアクセス可能なすべてのデータに完全にアクセスされる結果となることがあります。CVSS 3.1基本スコアは7.5（機密性への影響）です。CVSSベクターは（CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N）です。",
+          "description": "Oracle E-Business SuiteのOracle Shipping Execution製品（コンポーネント：Workflow Events）には脆弱性があります。影響を受けるサポート対象バージョンは12.2.3から12.2.15です。この脆弱性は悪用が難しいものの、HTTP経由でネットワークアクセスを持つ低権限の攻撃者がOracle Shipping Executionを侵害する可能性があります。脆弱性はOracle Shipping Executionにありますが、攻撃は他の製品にも大きな影響を及ぼす可能性があります（対象範囲が変更されています）。この脆弱性を悪用した場合、Oracle Shipping Executionがハングしたり、頻繁に再現可能なクラッシュ（完全なDoS）を引き起こしたりする不正な能力のほか、一部のOracle Shipping Executionでアクセス可能なデータに対して不正な更新、挿入、削除アクセスが行われることや、一部のデータに対して不正な読み取りアクセスが可能になる場合があります。CVSS 3.1基本スコアは7.7（機密性、完全性、可用性に影響があります）。CVSSベクターは次のとおりです：(CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:H)。",
           "severity": "high",
-          "cvss": 7.5,
+          "cvss": 7.7,
           "cves": [
-            "CVE-2026-101835"
+            "CVE-2026-101837"
           ],
           "products": [
             "オラクル Oracle Shipping Execution"
           ],
           "published": "2026-11-12T13:09:00+09:00",
-          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043140.html",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043139.html",
           "extra": {
-            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-            "jpcert": false
+            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101837",
+              "score": 0.00221,
+              "percentile": 0.12782,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle Shipping Executionのアクセス制御の脆弱性（3）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Shipping Execution（Workflow Events）に脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、アクセス可能な全データを閲覧されるおそれがあります（CVSS 7.5）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Shipping Execution 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Shipping Execution のアクセス制御不備（7.7）",
+        "summary_ja": "Oracle Shipping Execution（Workflow Events）にアクセス制御の脆弱性があります。悪用の難易度は高いものの、HTTP 経由でネットワークアクセスできる低権限の攻撃者により、製品のハングやクラッシュ（完全な DoS）、一部データの不正な読み取りや更新・削除が起こる可能性があります。スコープが変更されるため、他の製品にも影響が及ぶ場合があります。",
+        "affected_ja": "Oracle Shipping Execution 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1062,15 +1095,150 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043156.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101759",
+              "score": 0.00441,
+              "percentile": 0.38793,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle BRMサーバーのアクセス制御の脆弱性（情報漏えい）",
-        "summary_ja": "Oracle Communications Billing and Revenue Management の BRM サーバーに脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、アクセス可能な全データを閲覧されるおそれがあります（CVSS 7.5）。",
+        "title_ja": "Oracle Communications BRM のアクセス制御不備（7.5）",
+        "summary_ja": "Oracle Communications Billing and Revenue Management（BRM サーバー）にアクセス制御の脆弱性があります。認証なしの攻撃者が HTTP 経由で容易に悪用でき、重要データや製品がアクセス可能な全データへの不正アクセスが行われる可能性があります。",
         "affected_ja": "Oracle Communications Billing and Revenue Management 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-101835",
+      "cves": [
+        "CVE-2026-101835"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-043140",
+          "source": "jvn",
+          "title": "オラクルのOracle Shipping Executionにおけるアクセス制御に関する脆弱性",
+          "description": "Oracle E-Business SuiteのOracle Shipping Execution製品（コンポーネント：Workflow Events）における脆弱性です。影響を受けるサポート対象バージョンは12.2.3から12.2.15までとなっています。容易に悪用可能なこの脆弱性により、HTTPを介したネットワークアクセスを持つ認証されていない攻撃者がOracle Shipping Executionを侵害できる可能性があります。この脆弱性が悪用されると、重要なデータへの不正アクセスや、Oracle Shipping Executionがアクセス可能なすべてのデータに完全にアクセスされる結果となることがあります。CVSS 3.1基本スコアは7.5（機密性への影響）です。CVSSベクターは（CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N）です。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-101835"
+          ],
+          "products": [
+            "オラクル Oracle Shipping Execution"
+          ],
+          "published": "2026-11-12T13:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043140.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101835",
+              "score": 0.00396,
+              "percentile": 0.34297,
+              "date": "2026-11-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Oracle Shipping Execution のアクセス制御不備（7.5）",
+        "summary_ja": "Oracle Shipping Execution（Workflow Events）にアクセス制御の脆弱性があります。認証なしの攻撃者が HTTP 経由で容易に悪用でき、アクセス可能な全データに不正アクセスされる可能性があります。",
+        "affected_ja": "Oracle Shipping Execution 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-87315",
+      "cves": [
+        "CVE-2026-87315"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-043127",
+          "source": "jvn",
+          "title": "オラクルのJD Edwards EnterpriseOne Toolsにおけるアクセス制御に関する脆弱性",
+          "description": "Oracle JD EdwardsのJD Edwards EnterpriseOne Tools製品（コンポーネント：Enterprise Infrastructure SEC）における脆弱性です。影響を受けるサポート対象バージョンは9.2.0.0から9.2.26.5までとなっています。簡単に悪用可能なこの脆弱性により、HTTPを介してネットワークアクセスが可能な認証されていない攻撃者がJD Edwards EnterpriseOne Toolsを侵害できます。この脆弱性を突いた攻撃が成功すると、重要なデータやJD Edwards EnterpriseOne Toolsでアクセス可能なすべてのデータに対して、無許可の作成、削除、変更のアクセスが発生する可能性があります。CVSS 3.1 基本スコアは7.5（整合性への影響）です。CVSSベクターは次の通りです：（CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N）。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-87315"
+          ],
+          "products": [
+            "オラクル JD Edwards EnterpriseOne Tools"
+          ],
+          "published": "2026-11-12T13:08:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043127.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-87315",
+              "score": 0.0033,
+              "percentile": 0.26476,
+              "date": "2026-11-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "JD Edwards EnterpriseOne Tools のアクセス制御不備（7.5）",
+        "summary_ja": "Oracle JD Edwards EnterpriseOne Tools（Enterprise Infrastructure SEC）にアクセス制御の脆弱性があります。認証なしの攻撃者が HTTP 経由で容易に悪用でき、アクセス可能なデータの不正な作成・削除・変更が行われる可能性があります。",
+        "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-87312",
+      "cves": [
+        "CVE-2026-87312"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-043130",
+          "source": "jvn",
+          "title": "オラクルのJD Edwards EnterpriseOne Toolsにおけるアクセス制御に関する脆弱性",
+          "description": "Oracle JD EdwardsのJD Edwards EnterpriseOne Tools製品（コンポーネント：Enterprise Infrastructure SEC）における脆弱性です。影響を受けるサポート対象バージョンは9.2.0.0から9.2.26.5までです。悪用が困難な脆弱性であり、JDENETを介してネットワークアクセス権を持つ権限の低い攻撃者がJD Edwards EnterpriseOne Toolsを侵害する可能性があります。この脆弱性が成功裏に攻撃された場合、JD Edwards EnterpriseOne Toolsが乗っ取られる可能性があります。CVSS 3.1ベーススコアは7.5であり、機密性、完全性、可用性に影響を及ぼします。CVSSベクターは次の通りです。(CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H)",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-87312"
+          ],
+          "products": [
+            "オラクル JD Edwards EnterpriseOne Tools"
+          ],
+          "published": "2026-11-12T13:09:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043130.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-87312",
+              "score": 0.00311,
+              "percentile": 0.24294,
+              "date": "2026-11-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "JD Edwards EnterpriseOne Tools のアクセス制御不備（7.5）",
+        "summary_ja": "Oracle JD Edwards EnterpriseOne Tools（Enterprise Infrastructure SEC）にアクセス制御の脆弱性があります。悪用の難易度は高いものの、JDENET 経由でネットワークアクセスできる低権限の攻撃者により、製品を乗っ取られる可能性があります。",
+        "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1099,15 +1267,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043128.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-87314",
+              "score": 0.00317,
+              "percentile": 0.24925,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "JD Edwards EnterpriseOne Toolsの認証欠如の脆弱性（TLS）",
-        "summary_ja": "JD Edwards EnterpriseOne Tools の Interoperability SEC に、重要な機能に対する認証の欠如に関する脆弱性があります。悪用の難易度は高いものの、認証されていない攻撃者が TLS 経由でデータの不正な閲覧・作成・変更・削除を行える可能性があります（CVSS 7.4）。",
-        "affected_ja": "Oracle JD Edwards EnterpriseOne Tools 9.2.0.0 から 9.2.26.5",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "JD Edwards EnterpriseOne Tools の認証欠如（CVSS 7.4）",
+        "summary_ja": "Oracle JD Edwards EnterpriseOne Tools（Interoperability SEC）に、重要な機能に対する認証が欠如している脆弱性があります。悪用の難易度は高いものの、TLS 経由でネットワークアクセスできる認証なしの攻撃者により、アクセス可能なデータの不正な作成・削除・変更や全データへの不正アクセスが行われる可能性があります。",
+        "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1136,15 +1310,21 @@
           "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043144.html",
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false
+            "jpcert": false,
+            "epss": {
+              "cve": "CVE-2026-101816",
+              "score": 0.00453,
+              "percentile": 0.39749,
+              "date": "2026-11-11"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Oracle Product Hubのアクセス制御の脆弱性（高権限）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（Internal Operations）に脆弱性があります。HTTP 経由でネットワークアクセスできる高権限の攻撃者が容易に悪用でき、Product Hub を乗っ取られるおそれがあります（CVSS 7.2）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Product Hub 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Product Hub のアクセス制御不備（CVSS 7.2）",
+        "summary_ja": "Oracle Product Hub（Internal Operations）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる高権限の攻撃者が容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1154,37 +1334,12 @@
   "followups": [],
   "overflow_entries": [],
   "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-11-11"
+  },
   "rebuilt": true,
   "items": [
-    {
-      "id": "JVNDB-2026-000172",
-      "source": "jvn",
-      "title": "SoftBank製Airターミナル6におけるOSコマンドインジェクションの脆弱性",
-      "description": "ソフトバンク株式会社が提供するAirターミナル6には、次の脆弱性が存在します。 OSコマンドインジェクション（CWE-78）- CVE-2026-101107 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：大平 剛 氏、socho 氏、京都工芸繊維大学 栗山 樹 氏、豊中市立第十一中学校 小川 智也 氏",
-      "severity": "high",
-      "cvss": 8.8,
-      "cves": [
-        "CVE-2026-101107"
-      ],
-      "products": [
-        "ソフトバンク株式会社 Airターミナル6"
-      ],
-      "published": "2026-11-12T12:26:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000172.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": true
-      },
-      "summary": {
-        "title_ja": "Airターミナル6のOSコマンドインジェクション",
-        "summary_ja": "ソフトバンク提供の Airターミナル6 に OS コマンドインジェクション（CWE-78）の脆弱性があります。隣接ネットワークから認証なしで悪用でき、任意のコマンドを実行されるおそれがあります（CVSS 8.8）。JPCERT/CC が開発者と調整して公開した情報です。",
-        "affected_ja": "ソフトバンク株式会社 Airターミナル6（影響を受けるバージョンは不明）",
-        "action_ja": "ソフトバンクが提供する情報を確認し、修正版ファームウェアがあれば適用してください。修正バージョンは記載がなく不明です。",
-        "priority": "高",
-        "generated": true
-      },
-      "_entry": "CVE-2026-101107"
-    },
     {
       "id": "JVNDB-2026-043145",
       "source": "jvn",
@@ -1202,17 +1357,58 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043145.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101809",
+          "score": 0.00565,
+          "percentile": 0.47406,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle Workflowのアクセス制御の脆弱性",
-        "summary_ja": "Oracle E-Business Suite の Workflow（Workflow Notification Mailer）に脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、Workflow の制御を奪取され、影響が他の製品にも及ぶ可能性があります（CVSS 10.0）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Workflow 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。具体的な修正バージョンは記載がなく不明です。",
+        "title_ja": "Oracle Workflow のアクセス制御不備（CVSS 10.0）",
+        "summary_ja": "Oracle E-Business Suite の Workflow（Workflow Notification Mailer）にアクセス制御の脆弱性があります。認証なしの攻撃者がネットワーク経由の HTTP アクセスで容易に悪用でき、Workflow の制御を奪取される可能性があります。スコープが変更されるため、他の製品にも大きな影響が及ぶ場合があります。",
+        "affected_ja": "Oracle E-Business Suite の Oracle Workflow 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を速やかに適用してください。",
         "priority": "緊急",
         "generated": true
       },
       "_entry": "CVE-2026-101809"
+    },
+    {
+      "id": "JVNDB-2026-043103",
+      "source": "jvn",
+      "title": "オラクルのOracle Business Process Management Suiteにおける認証に関する脆弱性",
+      "description": "Oracle Fusion MiddlewareのOracle Business Process Management Suite製品（コンポーネント：Human Workflow（11g以降））に脆弱性があります。影響を受けるサポート対象のバージョンは12.2.1.4.0および14.1.2.0.0です。ネットワークアクセス権を持つ低権限の攻撃者がSOAP経由でこの脆弱性を容易に悪用することで、Oracle Business Process Management Suiteを侵害できる可能性があります。脆弱性はOracle Business Process Management Suiteに存在しますが、攻撃は追加製品に大きな影響を与える可能性があります（範囲が変更されます）。この脆弱性が成功裏に攻撃された場合、Oracle Business Process Management Suiteを乗っ取られる可能性があります。CVSS 3.1 ベーススコアは9.9であり、機密性、完全性、可用性に影響を与えます。CVSSベクターは次のとおりです：(CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H)。",
+      "severity": "critical",
+      "cvss": 9.9,
+      "cves": [
+        "CVE-2026-91222"
+      ],
+      "products": [
+        "オラクル Oracle Business Process Management Suite"
+      ],
+      "published": "2026-11-12T13:07:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043103.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-91222",
+          "score": 0.00403,
+          "percentile": 0.35006,
+          "date": "2026-11-11"
+        }
+      },
+      "summary": {
+        "title_ja": "Oracle BPM Suite の認証に関する脆弱性（CVSS 9.9）",
+        "summary_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite（Human Workflow）に認証に関する脆弱性があります。ネットワークアクセス権を持つ低権限の攻撃者が SOAP 経由で容易に悪用でき、製品を乗っ取られる可能性があります。スコープが変更されるため、他の製品にも影響が及ぶ場合があります。",
+        "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-91222"
     },
     {
       "id": "JVNDB-2026-043099",
@@ -1231,13 +1427,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043099.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-91251",
+          "score": 0.00402,
+          "percentile": 0.34946,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle SOA Suiteのアクセス制御の脆弱性",
-        "summary_ja": "Oracle SOA Suite のアダプターに脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、SOA Suite の制御を奪取され、他の製品にも影響が及ぶ可能性があります（CVSS 9.9）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle SOA Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle SOA Suite のアクセス制御不備（CVSS 9.9）",
+        "summary_ja": "Oracle Fusion Middleware の Oracle SOA Suite（アダプター）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品の制御を奪取される可能性があります。スコープが変更されるため、他の製品にも影響が及ぶ場合があります。",
+        "affected_ja": "Oracle SOA Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1260,75 +1462,23 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043100.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-91250",
+          "score": 0.00402,
+          "percentile": 0.34946,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle SOA Suiteの権限管理の脆弱性",
-        "summary_ja": "Oracle SOA Suite のアダプターに脆弱性があります。複数のプロトコル経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、SOA Suite を乗っ取られ、他の製品にも影響が及ぶ可能性があります（CVSS 9.9）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle SOA Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle SOA Suite の権限管理の脆弱性（CVSS 9.9）",
+        "summary_ja": "Oracle Fusion Middleware の Oracle SOA Suite（アダプター）に権限管理の脆弱性があります。複数のプロトコル経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品を乗っ取られる可能性があります。スコープが変更されるため、他の製品にも影響が及ぶ場合があります。",
+        "affected_ja": "Oracle SOA Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
       "_entry": "CVE-2026-91250"
-    },
-    {
-      "id": "JVNDB-2026-043103",
-      "source": "jvn",
-      "title": "オラクルのOracle Business Process Management Suiteにおける認証に関する脆弱性",
-      "description": "Oracle Fusion MiddlewareのOracle Business Process Management Suite製品（コンポーネント：Human Workflow（11g以降））に脆弱性があります。影響を受けるサポート対象のバージョンは12.2.1.4.0および14.1.2.0.0です。ネットワークアクセス権を持つ低権限の攻撃者がSOAP経由でこの脆弱性を容易に悪用することで、Oracle Business Process Management Suiteを侵害できる可能性があります。脆弱性はOracle Business Process Management Suiteに存在しますが、攻撃は追加製品に大きな影響を与える可能性があります（範囲が変更されます）。この脆弱性が成功裏に攻撃された場合、Oracle Business Process Management Suiteを乗っ取られる可能性があります。CVSS 3.1 ベーススコアは9.9であり、機密性、完全性、可用性に影響を与えます。CVSSベクターは次のとおりです：(CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H)。",
-      "severity": "critical",
-      "cvss": 9.9,
-      "cves": [
-        "CVE-2026-91222"
-      ],
-      "products": [
-        "オラクル Oracle Business Process Management Suite"
-      ],
-      "published": "2026-11-12T13:07:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043103.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "jpcert": false
-      },
-      "summary": {
-        "title_ja": "Oracle BPM Suiteの認証の脆弱性（Human Workflow）",
-        "summary_ja": "Oracle Business Process Management Suite の Human Workflow に脆弱性があります。SOAP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、BPM Suite を乗っ取られ、他の製品にも影響が及ぶ可能性があります（CVSS 9.9）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
-        "priority": "高",
-        "generated": true
-      },
-      "_entry": "CVE-2026-91222"
-    },
-    {
-      "id": "JVNDB-2026-043104",
-      "source": "jvn",
-      "title": "オラクルのOracle Business Process Management Suiteにおける複数の脆弱性",
-      "description": "Oracle Fusion MiddlewareのOracle Business Process Management Suite製品（コンポーネント：Human Workflow）における脆弱性があります。影響を受けるサポート対象バージョンは12.2.1.4.0および14.1.2.0.0です。ネットワーク経由でHTTPアクセスが可能な未認証の攻撃者により、この脆弱性は容易に悪用される可能性があり、Oracle Business Process Management Suiteが侵害される恐れがあります。この脆弱性を悪用した成功した攻撃は、Oracle Business Process Management Suiteの乗っ取りにつながる可能性があります。CVSS 3.1基本スコアは9.8（機密性、完全性、可用性に影響します）。CVSSベクターは以下の通りです：(CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H)。",
-      "severity": "critical",
-      "cvss": 9.8,
-      "cves": [
-        "CVE-2026-91220"
-      ],
-      "products": [
-        "オラクル Oracle Business Process Management Suite"
-      ],
-      "published": "2026-11-12T13:07:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043104.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
-      },
-      "summary": {
-        "title_ja": "Oracle BPM Suiteの脆弱性（Human Workflow）",
-        "summary_ja": "Oracle Business Process Management Suite の Human Workflow に脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、BPM Suite を乗っ取られるおそれがあります（CVSS 9.8）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。具体的な修正バージョンは不明です。",
-        "priority": "緊急",
-        "generated": true
-      },
-      "_entry": "CVE-2026-91220"
     },
     {
       "id": "JVNDB-2026-043155",
@@ -1347,17 +1497,58 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043155.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101763",
+          "score": 0.00526,
+          "percentile": 0.45054,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle BRM ECEの脆弱性（RMI経由）",
-        "summary_ja": "Oracle Communications BRM の Elastic Charging Engine（Cloud native deployment）に脆弱性があります。認証されていない攻撃者が RMI 経由で容易に悪用でき、Elastic Charging Engine を乗っ取られるおそれがあります（CVSS 9.8）。",
+        "title_ja": "Oracle BRM Elastic Charging Engine の脆弱性（CVSS 9.8）",
+        "summary_ja": "Oracle Communications BRM - Elastic Charging Engine（Cloud native deployment）に脆弱性があります。認証なしの攻撃者が RMI 経由のネットワークアクセスで容易に悪用でき、製品を乗っ取られる可能性があります。",
         "affected_ja": "Oracle Communications BRM - Elastic Charging Engine 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。具体的な修正バージョンは不明です。",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を速やかに適用してください。",
         "priority": "緊急",
         "generated": true
       },
       "_entry": "CVE-2026-101763"
+    },
+    {
+      "id": "JVNDB-2026-043104",
+      "source": "jvn",
+      "title": "オラクルのOracle Business Process Management Suiteにおける複数の脆弱性",
+      "description": "Oracle Fusion MiddlewareのOracle Business Process Management Suite製品（コンポーネント：Human Workflow）における脆弱性があります。影響を受けるサポート対象バージョンは12.2.1.4.0および14.1.2.0.0です。ネットワーク経由でHTTPアクセスが可能な未認証の攻撃者により、この脆弱性は容易に悪用される可能性があり、Oracle Business Process Management Suiteが侵害される恐れがあります。この脆弱性を悪用した成功した攻撃は、Oracle Business Process Management Suiteの乗っ取りにつながる可能性があります。CVSS 3.1基本スコアは9.8（機密性、完全性、可用性に影響します）。CVSSベクターは以下の通りです：(CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H)。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-91220"
+      ],
+      "products": [
+        "オラクル Oracle Business Process Management Suite"
+      ],
+      "published": "2026-11-12T13:07:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043104.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-91220",
+          "score": 0.00474,
+          "percentile": 0.41409,
+          "date": "2026-11-11"
+        }
+      },
+      "summary": {
+        "title_ja": "Oracle BPM Suite の脆弱性（認証不要・CVSS 9.8）",
+        "summary_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite（Human Workflow）に脆弱性があります。認証なしの攻撃者が HTTP 経由で容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を速やかに適用してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-91220"
     },
     {
       "id": "JVNDB-2026-043101",
@@ -1376,13 +1567,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043101.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-91243",
+          "score": 0.00337,
+          "percentile": 0.27466,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle BPM Suiteのアクセス制御の脆弱性",
-        "summary_ja": "Oracle Business Process Management Suite の Fabric Layer に脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、データの不正な閲覧・作成・変更・削除が行われ、他の製品にも影響が及ぶ可能性があります（CVSS 9.6）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle BPM Suite のアクセス制御不備（CVSS 9.6）",
+        "summary_ja": "Oracle Business Process Management Suite（Fabric Layer）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、アクセス可能なデータの不正な作成・削除・変更や、全データへの不正アクセスが行われる可能性があります。スコープが変更されるため、他の製品にも影響が及ぶ場合があります。",
+        "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1405,17 +1602,52 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043153.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101765",
+          "score": 0.00441,
+          "percentile": 0.38793,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle BRMサーバーの脆弱性（データ改ざん・漏えい）",
-        "summary_ja": "Oracle Communications Billing and Revenue Management の BRM サーバーに脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、アクセス可能なデータの不正な閲覧・作成・変更・削除が行われるおそれがあります（CVSS 9.1）。",
+        "title_ja": "Oracle Communications BRM の脆弱性（認証不要・CVSS 9.1）",
+        "summary_ja": "Oracle Communications Billing and Revenue Management（BRM サーバー）に脆弱性があります。認証なしの攻撃者が HTTP 経由で容易に悪用でき、アクセス可能なデータの不正な作成・削除・変更や、重要データへの不正アクセスが行われる可能性があります。",
         "affected_ja": "Oracle Communications Billing and Revenue Management 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。具体的な修正バージョンは不明です。",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を速やかに適用してください。",
         "priority": "緊急",
         "generated": true
       },
       "_entry": "CVE-2026-101765"
+    },
+    {
+      "id": "JVNDB-2026-000172",
+      "source": "jvn",
+      "title": "SoftBank製Airターミナル6におけるOSコマンドインジェクションの脆弱性",
+      "description": "ソフトバンク株式会社が提供するAirターミナル6には、次の脆弱性が存在します。 OSコマンドインジェクション（CWE-78）- CVE-2026-101107 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：大平 剛 氏、socho 氏、京都工芸繊維大学 栗山 樹 氏、豊中市立第十一中学校 小川 智也 氏",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-101107"
+      ],
+      "products": [
+        "ソフトバンク株式会社 Airターミナル6"
+      ],
+      "published": "2026-11-12T12:26:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-000172.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": true
+      },
+      "summary": {
+        "title_ja": "ソフトバンク Airターミナル6 の OS コマンドインジェクション",
+        "summary_ja": "ソフトバンクが提供する Airターミナル6 に OS コマンドインジェクション（CWE-78）の脆弱性があります。JPCERT/CC が開発者と調整して公開した情報です。CVSS ベクターでは隣接ネットワークから認証なしで悪用でき、機密性・完全性・可用性への影響が大きいとされています。",
+        "affected_ja": "ソフトバンク株式会社 Airターミナル6（影響を受けるバージョンは不明）",
+        "action_ja": "ソフトバンクおよび JVN の情報を確認し、提供されている修正版や回避策を適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-101107"
     },
     {
       "id": "JVNDB-2026-043105",
@@ -1434,13 +1666,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043105.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-91213",
+          "score": 0.00402,
+          "percentile": 0.34941,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle BPM Suiteの認証の脆弱性（BPM Composer）",
-        "summary_ja": "Oracle Business Process Management Suite の BPM Composer に脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、BPM Suite の制御を奪われるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle BPM Suite の認証に関する脆弱性（CVSS 8.8）",
+        "summary_ja": "Oracle Business Process Management Suite（BPM Composer）に認証に関する脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品の制御を奪われる可能性があります。",
+        "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1463,13 +1701,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043106.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-87420",
+          "score": 0.00402,
+          "percentile": 0.34947,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle Service Busのアクセス制御の脆弱性",
-        "summary_ja": "Oracle Service Bus の Core に脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、Service Bus を完全に乗っ取られるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Service Bus 14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Service Bus のアクセス制御不備（CVSS 8.8）",
+        "summary_ja": "Oracle Fusion Middleware の Oracle Service Bus（Core）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品を完全に乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Service Bus 14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1492,13 +1736,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043107.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-87419",
+          "score": 0.00402,
+          "percentile": 0.34945,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle Service Busの認証欠如の脆弱性",
-        "summary_ja": "Oracle Service Bus の Core に、重要な機能に対する認証の欠如に関する脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、Service Bus を乗っ取られるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Service Bus 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Service Bus の認証欠如の脆弱性（CVSS 8.8）",
+        "summary_ja": "Oracle Service Bus（Core）に、重要な機能に対する認証が欠如している脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Service Bus 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1521,13 +1771,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043129.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-87313",
+          "score": 0.00402,
+          "percentile": 0.34943,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "JD Edwards EnterpriseOne Toolsの認証欠如の脆弱性",
-        "summary_ja": "JD Edwards EnterpriseOne Tools の Interoperability SEC に、重要な機能に対する認証の欠如に関する脆弱性があります。JDENET 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品を乗っ取られるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle JD Edwards EnterpriseOne Tools 9.2.0.0 から 9.2.26.5",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "JD Edwards EnterpriseOne Tools の認証欠如（CVSS 8.8）",
+        "summary_ja": "Oracle JD Edwards EnterpriseOne Tools（Interoperability SEC）に、重要な機能に対する認証が欠如している脆弱性があります。JDENET 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1550,13 +1806,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043131.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-87310",
+          "score": 0.00402,
+          "percentile": 0.34943,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "JD Edwards EnterpriseOne Toolsのアクセス制御の脆弱性",
-        "summary_ja": "JD Edwards EnterpriseOne Tools の Database and Comm SEC に脆弱性があります。JDENET 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品の制御を奪われるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle JD Edwards EnterpriseOne Tools 9.2.0.0 から 9.2.26.5",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "JD Edwards EnterpriseOne Tools のアクセス制御不備（8.8）",
+        "summary_ja": "Oracle JD Edwards EnterpriseOne Tools（Database and Comm SEC）にアクセス制御の脆弱性があります。JDENET 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品の制御を奪われる可能性があります。",
+        "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1579,13 +1841,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043134.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101854",
+          "score": 0.00402,
+          "percentile": 0.34948,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle Product Hubのアクセス制御の脆弱性（1）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（内部操作）に脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、Product Hub の制御を乗っ取られるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Product Hub 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Product Hub のアクセス制御不備（CVSS 8.8）",
+        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（内部操作）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品の制御を乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1608,13 +1876,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043135.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101853",
+          "score": 0.00402,
+          "percentile": 0.34948,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle Product Hubのアクセス制御の脆弱性（2）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（Internal Operations）に脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、Product Hub の制御権を奪取されるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Product Hub 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Product Hub のアクセス制御不備（CVSS 8.8）",
+        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（Internal Operations）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品の制御権を奪取される可能性があります。",
+        "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1637,13 +1911,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043136.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101852",
+          "score": 0.00402,
+          "percentile": 0.34949,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle Product Hubのアクセス制御の脆弱性（3）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（内部操作）に脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、Product Hub を乗っ取られるおそれがあります（CVSS 8.8）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Product Hub 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Product Hub のアクセス制御不備（CVSS 8.8）",
+        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（内部操作）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1666,13 +1946,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043098.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-91355",
+          "score": 0.00176,
+          "percentile": 0.07208,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle Outside In Technologyの権限管理の脆弱性",
-        "summary_ja": "Oracle Outside In Technology の Outside In Clean Content SDK に脆弱性があります。実行環境にログオンできる認証されていない攻撃者（ローカル）が容易に悪用でき、製品を乗っ取られるおそれがあります（CVSS 8.4）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Outside In Technology 8.5.8",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Outside In Technology の権限管理の脆弱性（8.4）",
+        "summary_ja": "Oracle Fusion Middleware の Oracle Outside In Technology（Outside In Clean Content SDK）に権限管理の脆弱性があります。製品が動作する環境にログオンできる攻撃者（ローカル）が容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Outside In Technology 8.5.8",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1695,13 +1981,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043096.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-91358",
+          "score": 0.00338,
+          "percentile": 0.27513,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle BPM Suiteの認証欠如の脆弱性（ケース管理）",
-        "summary_ja": "Oracle Business Process Management Suite のケース管理サービスに、重要な機能に対する認証の欠如に関する脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、データの不正な閲覧や一部データの更新・削除が行われるおそれがあります（CVSS 8.2）。",
-        "affected_ja": "Oracle Fusion Middleware の Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle BPM Suite の認証欠如の脆弱性（認証不要・8.2）",
+        "summary_ja": "Oracle Business Process Management Suite（ケース管理サービス）に、重要な機能に対する認証が欠如している脆弱性があります。認証なしの攻撃者が HTTP 経由で容易に悪用でき、アクセス可能なデータの閲覧や一部データの更新・挿入・削除が行われる可能性があります。",
+        "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1724,13 +2016,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043141.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101834",
+          "score": 0.00366,
+          "percentile": 0.30823,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle Shipping Executionのアクセス制御の脆弱性（1）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Shipping Execution（Workflow Events）に脆弱性があります。悪用の難易度は高いものの、認証されていない攻撃者が HTTP 経由で製品を乗っ取れる可能性があります（CVSS 8.1）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Shipping Execution 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Shipping Execution のアクセス制御不備（8.1）",
+        "summary_ja": "Oracle E-Business Suite の Oracle Shipping Execution（Workflow Events）にアクセス制御の脆弱性があります。悪用の難易度は高いものの、認証なしの攻撃者が HTTP 経由で悪用し、製品を乗っ取る可能性があります。",
+        "affected_ja": "Oracle Shipping Execution 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1753,13 +2051,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043150.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101791",
+          "score": 0.00337,
+          "percentile": 0.27466,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle BRM ECEのアクセス制御の脆弱性",
-        "summary_ja": "Oracle Communications BRM の Elastic Charging Engine（セキュリティ）に脆弱性があります。TLS 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、アクセス可能なデータの不正な閲覧・作成・変更・削除が行われるおそれがあります（CVSS 8.1）。",
+        "title_ja": "Oracle BRM Elastic Charging Engine のアクセス制御不備（8.1）",
+        "summary_ja": "Oracle Communications BRM - Elastic Charging Engine（セキュリティ）にアクセス制御の脆弱性があります。TLS 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用でき、アクセス可能なデータの不正な作成・削除・変更や、全データへの不正アクセスが行われる可能性があります。",
         "affected_ja": "Oracle Communications BRM - Elastic Charging Engine 15.2.0.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1782,13 +2086,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043093.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-91627",
+          "score": 0.00161,
+          "percentile": 0.05326,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle BRMの権限管理の脆弱性（ローカル）",
-        "summary_ja": "Oracle Communications Billing and Revenue Management のプラットフォームに脆弱性があります。実行環境にログオンできる低権限の攻撃者（ローカル）が容易に悪用でき、製品を乗っ取られるおそれがあります（CVSS 7.8）。",
+        "title_ja": "Oracle Communications BRM の権限管理の脆弱性（7.8）",
+        "summary_ja": "Oracle Communications Billing and Revenue Management（プラットフォーム）に権限管理の脆弱性があります。製品が動作する環境にログオンできる低権限の攻撃者（ローカル）が容易に悪用でき、製品を乗っ取られる可能性があります。",
         "affected_ja": "Oracle Communications Billing and Revenue Management 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1811,46 +2121,23 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043126.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-87316",
+          "score": 0.0015,
+          "percentile": 0.04224,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "JD Edwards EnterpriseOne Toolsのアクセス制御の脆弱性（ローカル）",
-        "summary_ja": "JD Edwards EnterpriseOne Tools の Enterprise Infrastructure SEC に脆弱性があります。実行環境にログオンできる低権限の攻撃者（ローカル）が悪用でき、製品を乗っ取られるおそれがあります（CVSS 7.8）。",
-        "affected_ja": "Oracle JD Edwards EnterpriseOne Tools 9.2.0.0 から 9.2.26.5",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "JD Edwards EnterpriseOne Tools のアクセス制御不備（7.8）",
+        "summary_ja": "Oracle JD Edwards EnterpriseOne Tools（Enterprise Infrastructure SEC）にアクセス制御の脆弱性があります。製品が動作する環境にログオンできる低権限の攻撃者（ローカル）が容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
       "_entry": "CVE-2026-87316"
-    },
-    {
-      "id": "JVNDB-2026-043139",
-      "source": "jvn",
-      "title": "オラクルのOracle Shipping Executionにおけるアクセス制御に関する脆弱性",
-      "description": "Oracle E-Business SuiteのOracle Shipping Execution製品（コンポーネント：Workflow Events）には脆弱性があります。影響を受けるサポート対象バージョンは12.2.3から12.2.15です。この脆弱性は悪用が難しいものの、HTTP経由でネットワークアクセスを持つ低権限の攻撃者がOracle Shipping Executionを侵害する可能性があります。脆弱性はOracle Shipping Executionにありますが、攻撃は他の製品にも大きな影響を及ぼす可能性があります（対象範囲が変更されています）。この脆弱性を悪用した場合、Oracle Shipping Executionがハングしたり、頻繁に再現可能なクラッシュ（完全なDoS）を引き起こしたりする不正な能力のほか、一部のOracle Shipping Executionでアクセス可能なデータに対して不正な更新、挿入、削除アクセスが行われることや、一部のデータに対して不正な読み取りアクセスが可能になる場合があります。CVSS 3.1基本スコアは7.7（機密性、完全性、可用性に影響があります）。CVSSベクターは次のとおりです：(CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:H)。",
-      "severity": "high",
-      "cvss": 7.7,
-      "cves": [
-        "CVE-2026-101837"
-      ],
-      "products": [
-        "オラクル Oracle Shipping Execution"
-      ],
-      "published": "2026-11-12T13:09:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043139.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:H",
-        "jpcert": false
-      },
-      "summary": {
-        "title_ja": "Oracle Shipping Executionのアクセス制御の脆弱性（2）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Shipping Execution（Workflow Events）に脆弱性があります。悪用の難易度は高いものの、低権限の攻撃者が HTTP 経由でサービス停止、データの更新・読み取りを行える可能性があり、他の製品にも影響が及ぶ可能性があります（CVSS 7.7）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Shipping Execution 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
-        "priority": "高",
-        "generated": true
-      },
-      "_entry": "CVE-2026-101837"
     },
     {
       "id": "JVNDB-2026-043143",
@@ -1869,17 +2156,128 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043143.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:L",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101818",
+          "score": 0.00237,
+          "percentile": 0.14911,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle Product Hubのアクセス制御の脆弱性（Item Catalog）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（Item Catalog）に脆弱性があります。悪用の難易度は高いものの、低権限の攻撃者が HTTP 経由で全データへのアクセスや更新、部分的なサービス拒否を行える可能性があり、他の製品にも影響が及ぶ可能性があります（CVSS 7.7）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Product Hub 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Product Hub のアクセス制御不備（CVSS 7.7）",
+        "summary_ja": "Oracle Product Hub（Item Catalog）にアクセス制御の脆弱性があります。悪用の難易度は高いものの、HTTP 経由でネットワークアクセスできる低権限の攻撃者により、データへの不正アクセスや更新・削除、部分的なサービス拒否が起こる可能性があります。スコープが変更されるため、他の製品にも影響が及ぶ場合があります。",
+        "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
       "_entry": "CVE-2026-101818"
+    },
+    {
+      "id": "JVNDB-2026-043139",
+      "source": "jvn",
+      "title": "オラクルのOracle Shipping Executionにおけるアクセス制御に関する脆弱性",
+      "description": "Oracle E-Business SuiteのOracle Shipping Execution製品（コンポーネント：Workflow Events）には脆弱性があります。影響を受けるサポート対象バージョンは12.2.3から12.2.15です。この脆弱性は悪用が難しいものの、HTTP経由でネットワークアクセスを持つ低権限の攻撃者がOracle Shipping Executionを侵害する可能性があります。脆弱性はOracle Shipping Executionにありますが、攻撃は他の製品にも大きな影響を及ぼす可能性があります（対象範囲が変更されています）。この脆弱性を悪用した場合、Oracle Shipping Executionがハングしたり、頻繁に再現可能なクラッシュ（完全なDoS）を引き起こしたりする不正な能力のほか、一部のOracle Shipping Executionでアクセス可能なデータに対して不正な更新、挿入、削除アクセスが行われることや、一部のデータに対して不正な読み取りアクセスが可能になる場合があります。CVSS 3.1基本スコアは7.7（機密性、完全性、可用性に影響があります）。CVSSベクターは次のとおりです：(CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:H)。",
+      "severity": "high",
+      "cvss": 7.7,
+      "cves": [
+        "CVE-2026-101837"
+      ],
+      "products": [
+        "オラクル Oracle Shipping Execution"
+      ],
+      "published": "2026-11-12T13:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043139.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:H",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101837",
+          "score": 0.00221,
+          "percentile": 0.12782,
+          "date": "2026-11-11"
+        }
+      },
+      "summary": {
+        "title_ja": "Oracle Shipping Execution のアクセス制御不備（7.7）",
+        "summary_ja": "Oracle Shipping Execution（Workflow Events）にアクセス制御の脆弱性があります。悪用の難易度は高いものの、HTTP 経由でネットワークアクセスできる低権限の攻撃者により、製品のハングやクラッシュ（完全な DoS）、一部データの不正な読み取りや更新・削除が起こる可能性があります。スコープが変更されるため、他の製品にも影響が及ぶ場合があります。",
+        "affected_ja": "Oracle Shipping Execution 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-101837"
+    },
+    {
+      "id": "JVNDB-2026-043156",
+      "source": "jvn",
+      "title": "オラクルのOracle Communications Billing and Revenue Managementにおけるアクセス制御に関する脆弱性",
+      "description": "Oracle CommunicationsのOracle Communications Billing and Revenue Management製品における脆弱性（コンポーネント：BRMサーバー）について説明します。影響を受けるサポート対象バージョンは15.0.0.0.0、15.0.1.0.0、15.1.0.0.0および15.2.0.0.0です。HTTP経由のネットワークアクセスを持つ認証されていない攻撃者によって簡単に悪用可能な脆弱性であり、この脆弱性によってOracle Communications Billing and Revenue Managementが侵害される恐れがあります。脆弱性が成功裏に攻撃されると、重要なデータへの不正アクセスや、Oracle Communications Billing and Revenue Managementでアクセス可能なすべてのデータへの完全なアクセスが引き起こされる可能性があります。CVSS 3.1 基本スコアは7.5（機密性への影響）であり、CVSSベクターは次の通りです：(CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N)。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-101759"
+      ],
+      "products": [
+        "オラクル Oracle Communications Billing and Revenue Management"
+      ],
+      "published": "2026-11-12T13:10:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043156.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101759",
+          "score": 0.00441,
+          "percentile": 0.38793,
+          "date": "2026-11-11"
+        }
+      },
+      "summary": {
+        "title_ja": "Oracle Communications BRM のアクセス制御不備（7.5）",
+        "summary_ja": "Oracle Communications Billing and Revenue Management（BRM サーバー）にアクセス制御の脆弱性があります。認証なしの攻撃者が HTTP 経由で容易に悪用でき、重要データや製品がアクセス可能な全データへの不正アクセスが行われる可能性があります。",
+        "affected_ja": "Oracle Communications Billing and Revenue Management 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-101759"
+    },
+    {
+      "id": "JVNDB-2026-043140",
+      "source": "jvn",
+      "title": "オラクルのOracle Shipping Executionにおけるアクセス制御に関する脆弱性",
+      "description": "Oracle E-Business SuiteのOracle Shipping Execution製品（コンポーネント：Workflow Events）における脆弱性です。影響を受けるサポート対象バージョンは12.2.3から12.2.15までとなっています。容易に悪用可能なこの脆弱性により、HTTPを介したネットワークアクセスを持つ認証されていない攻撃者がOracle Shipping Executionを侵害できる可能性があります。この脆弱性が悪用されると、重要なデータへの不正アクセスや、Oracle Shipping Executionがアクセス可能なすべてのデータに完全にアクセスされる結果となることがあります。CVSS 3.1基本スコアは7.5（機密性への影響）です。CVSSベクターは（CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N）です。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-101835"
+      ],
+      "products": [
+        "オラクル Oracle Shipping Execution"
+      ],
+      "published": "2026-11-12T13:09:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043140.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101835",
+          "score": 0.00396,
+          "percentile": 0.34297,
+          "date": "2026-11-11"
+        }
+      },
+      "summary": {
+        "title_ja": "Oracle Shipping Execution のアクセス制御不備（7.5）",
+        "summary_ja": "Oracle Shipping Execution（Workflow Events）にアクセス制御の脆弱性があります。認証なしの攻撃者が HTTP 経由で容易に悪用でき、アクセス可能な全データに不正アクセスされる可能性があります。",
+        "affected_ja": "Oracle Shipping Execution 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-101835"
     },
     {
       "id": "JVNDB-2026-043127",
@@ -1898,13 +2296,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043127.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-87315",
+          "score": 0.0033,
+          "percentile": 0.26476,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "JD Edwards EnterpriseOne Toolsのアクセス制御の脆弱性（改ざん）",
-        "summary_ja": "JD Edwards EnterpriseOne Tools の Enterprise Infrastructure SEC に脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、アクセス可能なデータを不正に作成・削除・変更されるおそれがあります（CVSS 7.5）。",
-        "affected_ja": "Oracle JD Edwards EnterpriseOne Tools 9.2.0.0 から 9.2.26.5",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "JD Edwards EnterpriseOne Tools のアクセス制御不備（7.5）",
+        "summary_ja": "Oracle JD Edwards EnterpriseOne Tools（Enterprise Infrastructure SEC）にアクセス制御の脆弱性があります。認証なしの攻撃者が HTTP 経由で容易に悪用でき、アクセス可能なデータの不正な作成・削除・変更が行われる可能性があります。",
+        "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1927,75 +2331,23 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043130.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-87312",
+          "score": 0.00311,
+          "percentile": 0.24294,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "JD Edwards EnterpriseOne Toolsのアクセス制御の脆弱性（JDENET）",
-        "summary_ja": "JD Edwards EnterpriseOne Tools の Enterprise Infrastructure SEC に脆弱性があります。悪用の難易度は高いものの、JDENET 経由でネットワークアクセスできる低権限の攻撃者が製品を乗っ取れる可能性があります（CVSS 7.5）。",
-        "affected_ja": "Oracle JD Edwards EnterpriseOne Tools 9.2.0.0 から 9.2.26.5",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "JD Edwards EnterpriseOne Tools のアクセス制御不備（7.5）",
+        "summary_ja": "Oracle JD Edwards EnterpriseOne Tools（Enterprise Infrastructure SEC）にアクセス制御の脆弱性があります。悪用の難易度は高いものの、JDENET 経由でネットワークアクセスできる低権限の攻撃者により、製品を乗っ取られる可能性があります。",
+        "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
       "_entry": "CVE-2026-87312"
-    },
-    {
-      "id": "JVNDB-2026-043140",
-      "source": "jvn",
-      "title": "オラクルのOracle Shipping Executionにおけるアクセス制御に関する脆弱性",
-      "description": "Oracle E-Business SuiteのOracle Shipping Execution製品（コンポーネント：Workflow Events）における脆弱性です。影響を受けるサポート対象バージョンは12.2.3から12.2.15までとなっています。容易に悪用可能なこの脆弱性により、HTTPを介したネットワークアクセスを持つ認証されていない攻撃者がOracle Shipping Executionを侵害できる可能性があります。この脆弱性が悪用されると、重要なデータへの不正アクセスや、Oracle Shipping Executionがアクセス可能なすべてのデータに完全にアクセスされる結果となることがあります。CVSS 3.1基本スコアは7.5（機密性への影響）です。CVSSベクターは（CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N）です。",
-      "severity": "high",
-      "cvss": 7.5,
-      "cves": [
-        "CVE-2026-101835"
-      ],
-      "products": [
-        "オラクル Oracle Shipping Execution"
-      ],
-      "published": "2026-11-12T13:09:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043140.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "jpcert": false
-      },
-      "summary": {
-        "title_ja": "Oracle Shipping Executionのアクセス制御の脆弱性（3）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Shipping Execution（Workflow Events）に脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、アクセス可能な全データを閲覧されるおそれがあります（CVSS 7.5）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Shipping Execution 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
-        "priority": "高",
-        "generated": true
-      },
-      "_entry": "CVE-2026-101835"
-    },
-    {
-      "id": "JVNDB-2026-043156",
-      "source": "jvn",
-      "title": "オラクルのOracle Communications Billing and Revenue Managementにおけるアクセス制御に関する脆弱性",
-      "description": "Oracle CommunicationsのOracle Communications Billing and Revenue Management製品における脆弱性（コンポーネント：BRMサーバー）について説明します。影響を受けるサポート対象バージョンは15.0.0.0.0、15.0.1.0.0、15.1.0.0.0および15.2.0.0.0です。HTTP経由のネットワークアクセスを持つ認証されていない攻撃者によって簡単に悪用可能な脆弱性であり、この脆弱性によってOracle Communications Billing and Revenue Managementが侵害される恐れがあります。脆弱性が成功裏に攻撃されると、重要なデータへの不正アクセスや、Oracle Communications Billing and Revenue Managementでアクセス可能なすべてのデータへの完全なアクセスが引き起こされる可能性があります。CVSS 3.1 基本スコアは7.5（機密性への影響）であり、CVSSベクターは次の通りです：(CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N)。",
-      "severity": "high",
-      "cvss": 7.5,
-      "cves": [
-        "CVE-2026-101759"
-      ],
-      "products": [
-        "オラクル Oracle Communications Billing and Revenue Management"
-      ],
-      "published": "2026-11-12T13:10:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043156.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "jpcert": false
-      },
-      "summary": {
-        "title_ja": "Oracle BRMサーバーのアクセス制御の脆弱性（情報漏えい）",
-        "summary_ja": "Oracle Communications Billing and Revenue Management の BRM サーバーに脆弱性があります。認証されていない攻撃者が HTTP 経由で容易に悪用でき、アクセス可能な全データを閲覧されるおそれがあります（CVSS 7.5）。",
-        "affected_ja": "Oracle Communications Billing and Revenue Management 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
-        "priority": "高",
-        "generated": true
-      },
-      "_entry": "CVE-2026-101759"
     },
     {
       "id": "JVNDB-2026-043128",
@@ -2014,13 +2366,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043128.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-87314",
+          "score": 0.00317,
+          "percentile": 0.24925,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "JD Edwards EnterpriseOne Toolsの認証欠如の脆弱性（TLS）",
-        "summary_ja": "JD Edwards EnterpriseOne Tools の Interoperability SEC に、重要な機能に対する認証の欠如に関する脆弱性があります。悪用の難易度は高いものの、認証されていない攻撃者が TLS 経由でデータの不正な閲覧・作成・変更・削除を行える可能性があります（CVSS 7.4）。",
-        "affected_ja": "Oracle JD Edwards EnterpriseOne Tools 9.2.0.0 から 9.2.26.5",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "JD Edwards EnterpriseOne Tools の認証欠如（CVSS 7.4）",
+        "summary_ja": "Oracle JD Edwards EnterpriseOne Tools（Interoperability SEC）に、重要な機能に対する認証が欠如している脆弱性があります。悪用の難易度は高いものの、TLS 経由でネットワークアクセスできる認証なしの攻撃者により、アクセス可能なデータの不正な作成・削除・変更や全データへの不正アクセスが行われる可能性があります。",
+        "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -2043,13 +2401,19 @@
       "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-043144.html",
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false
+        "jpcert": false,
+        "epss": {
+          "cve": "CVE-2026-101816",
+          "score": 0.00453,
+          "percentile": 0.39749,
+          "date": "2026-11-11"
+        }
       },
       "summary": {
-        "title_ja": "Oracle Product Hubのアクセス制御の脆弱性（高権限）",
-        "summary_ja": "Oracle E-Business Suite の Oracle Product Hub（Internal Operations）に脆弱性があります。HTTP 経由でネットワークアクセスできる高権限の攻撃者が容易に悪用でき、Product Hub を乗っ取られるおそれがあります（CVSS 7.2）。",
-        "affected_ja": "Oracle E-Business Suite の Oracle Product Hub 12.2.3 から 12.2.15",
-        "action_ja": "Oracle が提供するセキュリティパッチを適用してください。具体的な修正バージョンは不明です。",
+        "title_ja": "Oracle Product Hub のアクセス制御不備（CVSS 7.2）",
+        "summary_ja": "Oracle Product Hub（Internal Operations）にアクセス制御の脆弱性があります。HTTP 経由でネットワークアクセスできる高権限の攻撃者が容易に悪用でき、製品を乗っ取られる可能性があります。",
+        "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
+        "action_ja": "Oracle が提供するセキュリティパッチ（Critical Patch Update）を適用してください。",
         "priority": "高",
         "generated": true
       },

@@ -6,6 +6,11 @@
   "followups": [],
   "overflow_entries": [],
   "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-10-31",
+    "rebaseline": {}
+  },
   "rebuilt": true,
   "items": [],
   "overflow_items": []
