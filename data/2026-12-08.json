@@ -1,0 +1,409 @@
+{
+  "version": 2,
+  "date": "2026-12-08",
+  "overview": "本日の新規 4 件はいずれも OSS パッケージの脆弱性で、CISA KEV への掲載（悪用確認）はありません。EPSS が 0.1 以上のものもありません（公開直後のため低い値でも危険度が低いとは限りません）。最も注意すべきは、深刻度 Critical とされる OpenBao のトークン不正発行（v2.6.2 で修正）です。EverOS のパストラバーサル（CVSS 8.2）は、外部由来のドキュメントを取り込む環境で影響します。npm の tar には、細工したアーカイブで Node.js プロセスを異常終了させる DoS が 2 件あり、どちらも 8.0.0 で修正されています。",
+  "entries": [
+    {
+      "key": "CVE-2026-104088",
+      "cves": [
+        "CVE-2026-104088"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-rh46-vc3j-w2w3",
+          "source": "ghsa",
+          "title": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
+          "description": "### Impact OpenBao's request handling mechanism did not validate operation type when non-HTTP API requests were created, such as with inline authentication and workflows. Certain internal operation types would result in token issues when handled as a login request. While these operations would by default not specify policies, identity entity resolution would still occur, potentially leading to attached policies on this token. All existing community-maintained plugins did not perform policy resolution on any internal operations and thus token scope would be limited. ### Patches This has been patched in v2.6.2. ### Credits Gia Bui (@yabeow) from Calif.io reported the inline auth problem and expanded impact was disclosed by @cipherboy.",
+          "severity": "critical",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-104088"
+          ],
+          "products": [
+            "go:github.com/openbao/openbao",
+            "go:github.com/openbao/openbao/v2"
+          ],
+          "published": "2026-12-07T20:15:04Z",
+          "url": "https://github.com/advisories/GHSA-rh46-vc3j-w2w3",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "github.com/openbao/openbao",
+                "vulnerable": "<= 1.1.5",
+                "patched": null
+              },
+              {
+                "ecosystem": "go",
+                "name": "github.com/openbao/openbao/v2",
+                "vulnerable": "< 2.6.2",
+                "patched": "2.6.2"
+              }
+            ],
+            "cwes": [
+              "CWE-863"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "OpenBao: 内部操作の処理不備によるトークン不正発行",
+        "summary_ja": "OpenBao のリクエスト処理が、HTTP 以外の API リクエスト（インライン認証やワークフローなど）を作成する際に操作種別を検証していません。一部の内部操作がログインリクエストとして処理されるとトークンが発行され、ID エンティティの解決によりポリシーが付与される可能性があります。既存のコミュニティ製プラグインは内部操作でポリシー解決を行わないため、現時点ではトークンの権限範囲は限定的とされています。",
+        "affected_ja": "OpenBao（Go モジュール github.com/openbao/openbao/v2）2.6.2 未満、および github.com/openbao/openbao 1.1.5 以下。",
+        "action_ja": "OpenBao v2.6.2 以降にアップデートしてください。v1 系（github.com/openbao/openbao）には修正バージョンの記載がありません。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-115875",
+      "cves": [
+        "CVE-2026-115875"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-grm3-hcqf-hm28",
+          "source": "ghsa",
+          "title": "EverOS: Path traversal in the knowledge document upload via unvalidated filename",
+          "description": "**Action: upgrade to `everos` 1.2.1.** Every release except `1.1.4` is affected — see the table below for the exact ranges. ### Impact The knowledge document upload used the client-supplied filename to build the path where the original file is stored, without validating it. A filename containing `..` or an absolute path could therefore place the uploaded bytes outside the document directory — anywhere the server process is able to write. Affected endpoints — the document create and replace routes under `/knowledge/documents`, on whichever API prefix a given release serves (`/api/v1` in all affected versions, `/api/v2` additionally from 1.2.0): - `POST /knowledge/documents` - `PUT /knowledge/documents/{doc_id}` The trigger is the filename itself, so an installation is affected whenever it ingests documents from a source it does not control. ### Affected versions Version numbers refer to the `everos` releases on **PyPI**. | Version | Status | |---|---| | ` = 1.2.1` | fixed | The fix first shipped in `1.1.4`. `1.2.0` was built without it and reintroduced the issue; `1.2.1` restores it. This is why the affected range is not simply \"everything before 1.2.1\" — `1.1.4` users are already protected, and `1.2.0` users are not. ### Patches Upgrade to **1.2.1**: ``` pip install --upgrade everos ``` Installing from source: check out `v1.2.1` or later. The uploaded filename is now reduced to a safe basename, and the resolved target is verified to stay inside the document's `_original/` dir…",
+          "severity": "high",
+          "cvss": 8.2,
+          "cves": [
+            "CVE-2026-115875"
+          ],
+          "products": [
+            "pip:everos",
+            "pip:everos"
+          ],
+          "published": "2026-12-07T20:17:25Z",
+          "url": "https://github.com/advisories/GHSA-grm3-hcqf-hm28",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "pip",
+                "name": "everos",
+                "vulnerable": "< 1.1.4",
+                "patched": "1.1.4"
+              },
+              {
+                "ecosystem": "pip",
+                "name": "everos",
+                "vulnerable": ">= 1.2.0rc1, < 1.2.1",
+                "patched": "1.2.1"
+              }
+            ],
+            "cwes": [
+              "CWE-22"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "EverOS: ドキュメントアップロードのパストラバーサル",
+        "summary_ja": "ナレッジドキュメントのアップロード処理が、クライアントから渡されたファイル名を検証せずに保存先パスの生成に使っています。`..` や絶対パスを含むファイル名により、サーバープロセスが書き込める任意の場所にファイルを置かれる可能性があります。管理外の送信元からドキュメントを取り込む環境が影響を受けます。",
+        "affected_ja": "PyPI の everos 1.1.4 未満、および 1.2.0rc1 以上 1.2.1 未満（1.2.0 は修正が抜けており影響を受けます。1.1.4 は影響を受けません）。",
+        "action_ja": "everos を 1.2.1 にアップデートしてください（`pip install --upgrade everos`）。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140119",
+      "cves": [
+        "CVE-2026-140119"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-5qxq-cgm8-6j7r",
+          "source": "ghsa",
+          "title": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+          "description": "## Summary node-tar's default asynchronous extractor (`tar.extract({file})` and the `Unpack` stream) serializes overlapping filesystem operations through a `PathReservations` system. For a symbolic-link or hardlink entry, the filesystem check reserves both the entry path and its link target (`entry.linkpath`), and `reserve()` expands every reserved path into its full chain of ancestor directories via the `getDirs` helper in `src/path-reservations.ts`. `getDirs` rebuilds a growing path prefix with `join()` once per path segment, so it costs O(N^2) time and retains O(N^2) memory in the number of segments. The depth limit that bounds how deep an entry may be (added when the folders-depth denial-of-service issue was remediated) is applied only to `entry.path`; `entry.linkpath` is passed through the absolute-path stripper, which only rejects `..`. An unauthenticated attacker who supplies a crafted archive whose single member is a symlink with a very deep `linkpath` of the form `a/a/a/...` reaches `getDirs` with no depth bound. Because the quadratic blowup runs synchronously inside the parser write path and exhausts the heap, it aborts the Node.js process with an uncatchable fatal out-of-memory error. A 26 KB archive is sufficient on a default (about 2 GB) heap. ## Root Cause The extractor enforces a depth invariant (`maxDepth`, default 1024) to prevent path-component-depth resource exhaustion, but it enforces that invariant on only one of the two attacker-controlled path fields. T…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-140119"
+          ],
+          "products": [
+            "npm:tar"
+          ],
+          "published": "2026-12-07T15:34:40Z",
+          "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "tar",
+                "vulnerable": "< 8.0.0",
+                "patched": "8.0.0"
+              }
+            ],
+            "cwes": [
+              "CWE-400",
+              "CWE-407"
+            ],
+            "epss": {
+              "cve": "CVE-2026-140119",
+              "score": 0.00774,
+              "percentile": 0.57207,
+              "date": "2026-12-07"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "node-tar: 深いシンボリックリンクによる OOM の DoS",
+        "summary_ja": "node-tar の非同期展開では、シンボリックリンクの linkpath に深さの上限が適用されていません。深い linkpath を持つ細工したアーカイブ（26KB 程度）を展開すると、二次的な計算量とメモリ消費でヒープが枯渇します。この結果、Node.js プロセスがキャッチできない致命的エラーで終了します。認証なしの攻撃者がアーカイブを渡せる場合に悪用されます。",
+        "affected_ja": "npm パッケージ tar 8.0.0 未満。",
+        "action_ja": "tar を 8.0.0 以降にアップデートしてください。信頼できないアーカイブの展開は避けてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-140118",
+      "cves": [
+        "CVE-2026-140118"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-343g-5v7x-x325",
+          "source": "ghsa",
+          "title": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+          "description": "## Summary `tar`'s asynchronous extract path (`tar.x`, `tar.extract`, `new Unpack()`) runs an uncapped, quadratic `PathReservations.getDirs()` over `entry.linkpath`. An attacker who supplies a tar archive with a deeply-nested link target (delivered via a GNU `'K'` long-linkpath meta entry, bounded only by `maxMetaEntrySize` = 1 MB) causes O(n^2) CPU work and unbounded transient memory on the main thread, freezing the event loop and then triggering an **uncatchable** `FATAL ERROR: heap out of memory` that kills the whole Node process. A ~42 KB archive reliably crashes a default-heap Node process (verified: exit code 134 / SIGABRT; neither `try/catch` nor `process.on('uncaughtException')` intercepts). ## Root Cause The CVE-2024-28863 fix (GHSA-f5x3-32g6-xq36) added a `maxDepth` (default 1024) component-count cap in `Unpack[CHECKPATH]` (`src/unpack.ts:342`), but the cap is computed from `entry.path` ONLY — `parts = normalizeWindowsPath(entry.path).split('/')` (`src/unpack.ts:321-322`). `entry.linkpath` never enters that computation; its only sanitizer is `[STRIPABSOLUTEPATH]` (`src/unpack.ts:254-317`), which rejects `parts.includes('..')` but imposes no depth or length bound. In the default async unpack path, `[ONENTRY]` routes both `Link` and `SymbolicLink` entries to `[CHECKFS]`, which pushes BOTH `entry.path` and `entry.linkpath` into `reservations.reserve()` (`src/unpack.ts:730-734`). `PathReservations.reserve()` calls `paths.map(getDirs)` (`src/path-reservations.ts:62`). `g…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-140118"
+          ],
+          "products": [
+            "npm:tar"
+          ],
+          "published": "2026-12-07T15:34:18Z",
+          "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "tar",
+                "vulnerable": "< 8.0.0",
+                "patched": "8.0.0"
+              }
+            ],
+            "cwes": [
+              "CWE-400",
+              "CWE-407"
+            ],
+            "epss": {
+              "cve": "CVE-2026-140118",
+              "score": 0.00517,
+              "percentile": 0.45548,
+              "date": "2026-12-07"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "node-tar: linkpath 無制限による OOM の DoS",
+        "summary_ja": "node-tar の非同期展開では、リンク先（linkpath）の深さが制限されず、パス予約処理が二次的な計算量で動作します。深くネストしたリンク先を持つ細工したアーカイブ（42KB 程度）でイベントループが停止し、メモリ不足により Node.js プロセスが異常終了します。この終了は try/catch などでは捕捉できません。",
+        "affected_ja": "npm パッケージ tar 8.0.0 未満。",
+        "action_ja": "tar を 8.0.0 以降にアップデートしてください。信頼できないアーカイブの展開は避けてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [],
+  "overflow_entries": [],
+  "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-12-07"
+  },
+  "items": [
+    {
+      "id": "GHSA-rh46-vc3j-w2w3",
+      "source": "ghsa",
+      "title": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
+      "description": "### Impact OpenBao's request handling mechanism did not validate operation type when non-HTTP API requests were created, such as with inline authentication and workflows. Certain internal operation types would result in token issues when handled as a login request. While these operations would by default not specify policies, identity entity resolution would still occur, potentially leading to attached policies on this token. All existing community-maintained plugins did not perform policy resolution on any internal operations and thus token scope would be limited. ### Patches This has been patched in v2.6.2. ### Credits Gia Bui (@yabeow) from Calif.io reported the inline auth problem and expanded impact was disclosed by @cipherboy.",
+      "severity": "critical",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-104088"
+      ],
+      "products": [
+        "go:github.com/openbao/openbao",
+        "go:github.com/openbao/openbao/v2"
+      ],
+      "published": "2026-12-07T20:15:04Z",
+      "url": "https://github.com/advisories/GHSA-rh46-vc3j-w2w3",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "github.com/openbao/openbao",
+            "vulnerable": "<= 1.1.5",
+            "patched": null
+          },
+          {
+            "ecosystem": "go",
+            "name": "github.com/openbao/openbao/v2",
+            "vulnerable": "< 2.6.2",
+            "patched": "2.6.2"
+          }
+        ],
+        "cwes": [
+          "CWE-863"
+        ]
+      },
+      "summary": {
+        "title_ja": "OpenBao: 内部操作の処理不備によるトークン不正発行",
+        "summary_ja": "OpenBao のリクエスト処理が、HTTP 以外の API リクエスト（インライン認証やワークフローなど）を作成する際に操作種別を検証していません。一部の内部操作がログインリクエストとして処理されるとトークンが発行され、ID エンティティの解決によりポリシーが付与される可能性があります。既存のコミュニティ製プラグインは内部操作でポリシー解決を行わないため、現時点ではトークンの権限範囲は限定的とされています。",
+        "affected_ja": "OpenBao（Go モジュール github.com/openbao/openbao/v2）2.6.2 未満、および github.com/openbao/openbao 1.1.5 以下。",
+        "action_ja": "OpenBao v2.6.2 以降にアップデートしてください。v1 系（github.com/openbao/openbao）には修正バージョンの記載がありません。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-104088"
+    },
+    {
+      "id": "GHSA-grm3-hcqf-hm28",
+      "source": "ghsa",
+      "title": "EverOS: Path traversal in the knowledge document upload via unvalidated filename",
+      "description": "**Action: upgrade to `everos` 1.2.1.** Every release except `1.1.4` is affected — see the table below for the exact ranges. ### Impact The knowledge document upload used the client-supplied filename to build the path where the original file is stored, without validating it. A filename containing `..` or an absolute path could therefore place the uploaded bytes outside the document directory — anywhere the server process is able to write. Affected endpoints — the document create and replace routes under `/knowledge/documents`, on whichever API prefix a given release serves (`/api/v1` in all affected versions, `/api/v2` additionally from 1.2.0): - `POST /knowledge/documents` - `PUT /knowledge/documents/{doc_id}` The trigger is the filename itself, so an installation is affected whenever it ingests documents from a source it does not control. ### Affected versions Version numbers refer to the `everos` releases on **PyPI**. | Version | Status | |---|---| | ` = 1.2.1` | fixed | The fix first shipped in `1.1.4`. `1.2.0` was built without it and reintroduced the issue; `1.2.1` restores it. This is why the affected range is not simply \"everything before 1.2.1\" — `1.1.4` users are already protected, and `1.2.0` users are not. ### Patches Upgrade to **1.2.1**: ``` pip install --upgrade everos ``` Installing from source: check out `v1.2.1` or later. The uploaded filename is now reduced to a safe basename, and the resolved target is verified to stay inside the document's `_original/` dir…",
+      "severity": "high",
+      "cvss": 8.2,
+      "cves": [
+        "CVE-2026-115875"
+      ],
+      "products": [
+        "pip:everos",
+        "pip:everos"
+      ],
+      "published": "2026-12-07T20:17:25Z",
+      "url": "https://github.com/advisories/GHSA-grm3-hcqf-hm28",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "everos",
+            "vulnerable": "< 1.1.4",
+            "patched": "1.1.4"
+          },
+          {
+            "ecosystem": "pip",
+            "name": "everos",
+            "vulnerable": ">= 1.2.0rc1, < 1.2.1",
+            "patched": "1.2.1"
+          }
+        ],
+        "cwes": [
+          "CWE-22"
+        ]
+      },
+      "summary": {
+        "title_ja": "EverOS: ドキュメントアップロードのパストラバーサル",
+        "summary_ja": "ナレッジドキュメントのアップロード処理が、クライアントから渡されたファイル名を検証せずに保存先パスの生成に使っています。`..` や絶対パスを含むファイル名により、サーバープロセスが書き込める任意の場所にファイルを置かれる可能性があります。管理外の送信元からドキュメントを取り込む環境が影響を受けます。",
+        "affected_ja": "PyPI の everos 1.1.4 未満、および 1.2.0rc1 以上 1.2.1 未満（1.2.0 は修正が抜けており影響を受けます。1.1.4 は影響を受けません）。",
+        "action_ja": "everos を 1.2.1 にアップデートしてください（`pip install --upgrade everos`）。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-115875"
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
+      "source": "ghsa",
+      "title": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+      "description": "## Summary node-tar's default asynchronous extractor (`tar.extract({file})` and the `Unpack` stream) serializes overlapping filesystem operations through a `PathReservations` system. For a symbolic-link or hardlink entry, the filesystem check reserves both the entry path and its link target (`entry.linkpath`), and `reserve()` expands every reserved path into its full chain of ancestor directories via the `getDirs` helper in `src/path-reservations.ts`. `getDirs` rebuilds a growing path prefix with `join()` once per path segment, so it costs O(N^2) time and retains O(N^2) memory in the number of segments. The depth limit that bounds how deep an entry may be (added when the folders-depth denial-of-service issue was remediated) is applied only to `entry.path`; `entry.linkpath` is passed through the absolute-path stripper, which only rejects `..`. An unauthenticated attacker who supplies a crafted archive whose single member is a symlink with a very deep `linkpath` of the form `a/a/a/...` reaches `getDirs` with no depth bound. Because the quadratic blowup runs synchronously inside the parser write path and exhausts the heap, it aborts the Node.js process with an uncatchable fatal out-of-memory error. A 26 KB archive is sufficient on a default (about 2 GB) heap. ## Root Cause The extractor enforces a depth invariant (`maxDepth`, default 1024) to prevent path-component-depth resource exhaustion, but it enforces that invariant on only one of the two attacker-controlled path fields. T…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-140119"
+      ],
+      "products": [
+        "npm:tar"
+      ],
+      "published": "2026-12-07T15:34:40Z",
+      "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "tar",
+            "vulnerable": "< 8.0.0",
+            "patched": "8.0.0"
+          }
+        ],
+        "cwes": [
+          "CWE-400",
+          "CWE-407"
+        ],
+        "epss": {
+          "cve": "CVE-2026-140119",
+          "score": 0.00774,
+          "percentile": 0.57207,
+          "date": "2026-12-07"
+        }
+      },
+      "summary": {
+        "title_ja": "node-tar: 深いシンボリックリンクによる OOM の DoS",
+        "summary_ja": "node-tar の非同期展開では、シンボリックリンクの linkpath に深さの上限が適用されていません。深い linkpath を持つ細工したアーカイブ（26KB 程度）を展開すると、二次的な計算量とメモリ消費でヒープが枯渇します。この結果、Node.js プロセスがキャッチできない致命的エラーで終了します。認証なしの攻撃者がアーカイブを渡せる場合に悪用されます。",
+        "affected_ja": "npm パッケージ tar 8.0.0 未満。",
+        "action_ja": "tar を 8.0.0 以降にアップデートしてください。信頼できないアーカイブの展開は避けてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140119"
+    },
+    {
+      "id": "GHSA-343g-5v7x-x325",
+      "source": "ghsa",
+      "title": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+      "description": "## Summary `tar`'s asynchronous extract path (`tar.x`, `tar.extract`, `new Unpack()`) runs an uncapped, quadratic `PathReservations.getDirs()` over `entry.linkpath`. An attacker who supplies a tar archive with a deeply-nested link target (delivered via a GNU `'K'` long-linkpath meta entry, bounded only by `maxMetaEntrySize` = 1 MB) causes O(n^2) CPU work and unbounded transient memory on the main thread, freezing the event loop and then triggering an **uncatchable** `FATAL ERROR: heap out of memory` that kills the whole Node process. A ~42 KB archive reliably crashes a default-heap Node process (verified: exit code 134 / SIGABRT; neither `try/catch` nor `process.on('uncaughtException')` intercepts). ## Root Cause The CVE-2024-28863 fix (GHSA-f5x3-32g6-xq36) added a `maxDepth` (default 1024) component-count cap in `Unpack[CHECKPATH]` (`src/unpack.ts:342`), but the cap is computed from `entry.path` ONLY — `parts = normalizeWindowsPath(entry.path).split('/')` (`src/unpack.ts:321-322`). `entry.linkpath` never enters that computation; its only sanitizer is `[STRIPABSOLUTEPATH]` (`src/unpack.ts:254-317`), which rejects `parts.includes('..')` but imposes no depth or length bound. In the default async unpack path, `[ONENTRY]` routes both `Link` and `SymbolicLink` entries to `[CHECKFS]`, which pushes BOTH `entry.path` and `entry.linkpath` into `reservations.reserve()` (`src/unpack.ts:730-734`). `PathReservations.reserve()` calls `paths.map(getDirs)` (`src/path-reservations.ts:62`). `g…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-140118"
+      ],
+      "products": [
+        "npm:tar"
+      ],
+      "published": "2026-12-07T15:34:18Z",
+      "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "tar",
+            "vulnerable": "< 8.0.0",
+            "patched": "8.0.0"
+          }
+        ],
+        "cwes": [
+          "CWE-400",
+          "CWE-407"
+        ],
+        "epss": {
+          "cve": "CVE-2026-140118",
+          "score": 0.00517,
+          "percentile": 0.45548,
+          "date": "2026-12-07"
+        }
+      },
+      "summary": {
+        "title_ja": "node-tar: linkpath 無制限による OOM の DoS",
+        "summary_ja": "node-tar の非同期展開では、リンク先（linkpath）の深さが制限されず、パス予約処理が二次的な計算量で動作します。深くネストしたリンク先を持つ細工したアーカイブ（42KB 程度）でイベントループが停止し、メモリ不足により Node.js プロセスが異常終了します。この終了は try/catch などでは捕捉できません。",
+        "affected_ja": "npm パッケージ tar 8.0.0 未満。",
+        "action_ja": "tar を 8.0.0 以降にアップデートしてください。信頼できないアーカイブの展開は避けてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140118"
+    }
+  ],
+  "overflow_items": []
+}
