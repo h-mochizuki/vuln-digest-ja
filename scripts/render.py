@@ -6,7 +6,8 @@
   docs/reports/YYYY-MM-DD.md … 日次レポート（新規・続報・要約なしが1件もない日は作らない）
   docs/index.md              … ホーム（直近30日の一覧と月別アーカイブへのリンク）
   docs/archive/YYYY-MM.md    … 月別アーカイブ
-（docs/how-to-read.md は手書きのページで、ここでは作らない）
+  docs/assets/search-index.json … 検索ページ（docs/search.md）用の全項目のデータ
+（docs/how-to-read.md・docs/search.md は手書きのページで、ここでは作らない）
 最後に work/seen.next.json を state/seen.json に反映する。
 """
 from __future__ import annotations
@@ -140,7 +141,7 @@ def render_report(doc: dict) -> str:
     lines = [
         "---", "layout: default", f'title: "脆弱性情報まとめ {d}"', "---", "",
         f"# 脆弱性情報まとめ {d}", "",
-        f"[← ホームに戻る](../) ／ [{month_label(d[:7])}の一覧](../archive/{d[:7]}.html) ／ [読み方と用語集](../how-to-read.html)", "",
+        f"[← ホームに戻る](../) ／ [{month_label(d[:7])}の一覧](../archive/{d[:7]}.html) ／ [読み方と用語集](../how-to-read.html) ／ [🔍 検索](../search.html)", "",
         "| 区分 | 件数 |", "|---|---|",
         f"| {section_link('新規', len(entries), 'list')}（CVE ごとにまとめた件数） | {len(entries)} |",
         f"| {section_link('続報', len(followups), 'followups')}（以前に載せた CVE の新しい情報） | {len(followups)} |",
@@ -330,6 +331,7 @@ def render_index(days: list[dict], months: dict[str, list[dict]]) -> str:
         "# 脆弱性情報 日次まとめ", "",
         "CISA KEV・JVN iPedia・GitHub Advisory の新着情報を毎日自動で収集し、CVE ごとにまとめて日本語で要約しています。", "",
         "用語や優先度の意味、読む手順は [まとめの読み方と用語集](how-to-read.html) にまとめています。", "",
+        "過去の項目は [🔍 検索ページ](search.html) で CVE 番号・製品名・期間などから探せます。", "",
         f"## 直近{INDEX_RECENT_DAYS}日", "",
         *day_table(recent, ""), "",
         "## 月別アーカイブ", "",
@@ -344,7 +346,7 @@ def render_index(days: list[dict], months: dict[str, list[dict]]) -> str:
 
 def render_month(ym: str, days: list[dict]) -> str:
     lines = front_matter(f"脆弱性情報 {month_label(ym)}") + [
-        f"# 脆弱性情報 {month_label(ym)}", "", "[← ホームに戻る](../)", "", *day_table(days, "../"),
+        f"# 脆弱性情報 {month_label(ym)}", "", "[← ホームに戻る](../) ／ [🔍 検索](../search.html)", "", *day_table(days, "../"),
         "", SORT_SCRIPT.format(prefix="../"),
     ]
     return "\n".join(lines) + "\n"
@@ -365,6 +367,53 @@ def render_site() -> None:
     for ym, ds in months.items():
         (ARCHIVE / f"{ym}.md").write_text(render_month(ym, ds), encoding="utf-8")
     (DOCS / "index.md").write_text(render_index(days, months), encoding="utf-8")
+    write_search_index()
+
+
+# ---------------------------------------------------------------- 検索用データ
+
+def search_record(d: str, e: dict, overflow: bool) -> dict:
+    """検索ページ（docs/search.md）用の1件分。サイズを抑えるため、キーは短くし、原文の説明文は入れない。
+    d: 掲載日, k: キー（アンカーにも使う）, c: CVE, t: 表示用タイトル, x: 検索だけに使う文（要約・影響範囲・
+    原文タイトル・パッケージ名）, p: 優先度（要約なしは空）, v: KEV 掲載, e: EPSS（%）, s: 情報源, o: 要約なし
+    """
+    src_titles = [s.get("title") or "" for s in e["sources"]]
+    pkgs = [p["name"] for s in e["sources"] for p in (s.get("extra") or {}).get("packages") or []]
+    ids = [s["id"] for s in e["sources"]]
+    if overflow:
+        title, extra, prio = src_titles[0], src_titles[1:], ""
+    else:
+        s = e["summary"]
+        title = s["title_ja"]
+        extra = [s.get("summary_ja") or "", s.get("affected_ja") or "", *src_titles]
+        prio = E.higher(s["priority"], raised_priority(e))  # 続報で引き上げていれば、引き上げ後の優先度
+    ee = E.entry_epss(e)
+    rec = {
+        "d": d, "k": e["key"], "c": e["cves"], "t": title,
+        "x": " ".join(dict.fromkeys(x for x in [*extra, *pkgs, *ids] if x)),
+        "p": prio, "s": [src for src in ("kev", "jvn", "ghsa") if any(x["source"] == src for x in e["sources"])],
+    }
+    if any(E.is_kev(x) for x in e["sources"]):
+        rec["v"] = 1
+    if ee:
+        rec["e"] = round(ee["score"] * 100, 1)
+    if overflow:
+        rec["o"] = 1
+    return rec
+
+
+def write_search_index() -> None:
+    """data/*.json の全項目（新規と要約なし）を docs/assets/search-index.json にまとめる（新しい日付順）。"""
+    records = []
+    for path in sorted(DATA.glob("*.json"), reverse=True):
+        doc = load_json(path)
+        if not doc or doc.get("version") != E.VERSION:
+            continue
+        records += [search_record(doc["date"], e, False) for e in sort_entries(doc["entries"])]
+        records += [search_record(doc["date"], e, True) for e in doc["overflow_entries"]]
+    out = DOCS / "assets" / "search-index.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(records, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- 保存

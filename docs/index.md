@@ -9,6 +9,8 @@ CISA KEV・JVN iPedia・GitHub Advisory の新着情報を毎日自動で収集�
 
 用語や優先度の意味、読む手順は [まとめの読み方と用語集](how-to-read.html) にまとめています。
 
+過去の項目は [🔍 検索ページ](search.html) で CVE 番号・製品名・期間などから探せます。
+
 ## 直近30日
 
 | 日付 | 件数 | 🔴 緊急 | 🟠 高 |
