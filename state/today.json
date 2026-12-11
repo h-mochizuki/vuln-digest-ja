@@ -1,0 +1,1301 @@
+{
+  "version": 2,
+  "date": "2026-12-12",
+  "overview": "この日は OSS パッケージの脆弱性 11 件が追加され、CISA KEV 掲載（悪用確認済み）のものはありません。注目は fastCRW（crw-server）の SSRF で、認証なしでリモートから攻撃でき、PoC が公開されており攻撃の自動化も可能とされています。CircleCI MCP Server では、認証なしの CI 内コード実行につながる問題（ネットワーク隣接からの攻撃）とパストラバーサルの 2 件が同時に公開されました。FrontMCP の JWT 検証バイパスや middleware-if-unless の認証回避など、認証・認可を迂回する脆弱性も複数あります。EPSS はいずれも低い（0.1 未満）ですが、公開直後のため危険度が低いとは言えません。",
+  "entries": [
+    {
+      "key": "CVE-2026-87007",
+      "cves": [
+        "CVE-2026-87007"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-5jp3-339h-vxqw",
+          "source": "ghsa",
+          "title": "fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect",
+          "description": "**Summary** In `crw-server`, the SSRF allow/deny-list (`crw_core::url_safety`) is enforced only once, against the caller-supplied `url`, before the request is dispatched to a renderer; the CDP-driven JS-rendering tiers (LightPanda — the default JS renderer — and Chrome) then drive the target page via `Page.navigate` and follow every subsequent redirect, JS-triggered navigation, and in-page XHR/fetch entirely inside the browser's own network stack, with no further call into `url_safety` at any point, allowing an authenticated (or, on a default no-key deployment, unauthenticated) caller who sets `renderJs:true` to pivot the crawler into RFC1918/loopback/link-local address space via a single external open redirect and read back the internal service's response in the API response body. **Product** fastCRW / `crw` — `crw-server` (REST API, also reachable identically through the in-process `crw-mcp` MCP tool layer, which calls the same `crw_server::routes::mcp::call_tool` code path). **Tested Version** Commit `9f1e5ea5555bbf29cd41e454902be0cd804a15e4` (`v0.28.0`, tip of `main` at test time), built and run via the project's own `docker-compose.yml --profile heavy`. **Estimated CVSS v3.1** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N` — **7.5 (High)** - `PR:N`: the shipped self-host default (`config.docker.toml`) has no `[auth]`/`api_keys` section, matching the \"open by design\" default already documented in `GHSA-qq8c-fch4-cxq7`. A deployment that *does* configure API keys downgrade…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-87007"
+          ],
+          "products": [
+            "rust:crw-renderer",
+            "rust:crw-server"
+          ],
+          "published": "2026-12-11T22:24:21Z",
+          "url": "https://github.com/advisories/GHSA-5jp3-339h-vxqw",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "rust",
+                "name": "crw-renderer",
+                "vulnerable": "<= 0.29.0",
+                "patched": "0.30.0"
+              },
+              {
+                "ecosystem": "rust",
+                "name": "crw-server",
+                "vulnerable": "<= 0.29.0",
+                "patched": "0.30.0"
+              }
+            ],
+            "cwes": [
+              "CWE-441",
+              "CWE-918"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "ssvc": {
+              "cve": "CVE-2026-87007",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-12-10"
+            },
+            "epss": {
+              "cve": "CVE-2026-87007",
+              "score": 0.01329,
+              "percentile": 0.72422,
+              "date": "2026-12-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "fastCRW (crw-server) の JS レンダリング経由 SSRF",
+        "summary_ja": "crw-server の SSRF 対策は最初に指定された URL にしか適用されず、JS レンダリング（CDP）層ではリダイレクト先が検証されません。外部のオープンリダイレクトを経由して、攻撃者が内部ネットワーク（RFC1918・ループバック・リンクローカル）へアクセスし、応答内容を取得できます。標準設定では認証なしで悪用でき（AV:N/PR:N/UI:N）、CISA SSVC では PoC あり・自動化可能と評価されています。",
+        "affected_ja": "Rust crate crw-renderer、crw-server 0.29.0 以前",
+        "action_ja": "0.30.0 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-95858",
+      "cves": [
+        "CVE-2026-95858"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-xv5j-cwgj-22r4",
+          "source": "ghsa",
+          "title": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)",
+          "description": "### Summary @circleci/mcp-server-circleci's remote (Streamable HTTP/SSE) transport supports a shared-token deployment mode (REQUIRE_REQUEST_TOKEN=false) where the org's CircleCI Personal API Token lives on the server and callers don't present a credential. This mode is only safe if the port is reachable only from a trusted network — but nothing enforced that. The transport defaults to binding 0.0.0.0, and the only network-facing control on /mcp, a Host/Origin check introduced in 0.17.0 to mitigate browser-based DNS rebinding, validates headers that a non-browser client fully controls. Sending Host: localhost with no Origin satisfies the check. A network-adjacent, unauthenticated attacker could reach /mcp, pass the check, and invoke tools — including run_pipeline, which accepts arbitrary pipeline YAML — using the server's org PAT, yielding code execution in the org's CI with access to its secrets and OIDC identity. This is not a new class of bug for this package: it reopens, for non-browser attackers, the same unauthenticated-network-exposure that the 0.17.0 advisory's Host/Origin guard was meant to close. The guard stops browsers (which can't forge Host); it was never capable of stopping direct clients. ### Impact Under the documented shared-token remote deployment, an unauthenticated, network-adjacent attacker gets code execution in the org's CI environment with access to that CI's secrets and OIDC identity. ### Patches Fixed in 0.19.2 (PR [#185](https://github.com/CircleCI-…",
+          "severity": "critical",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-95858"
+          ],
+          "products": [
+            "npm:@circleci/mcp-server-circleci"
+          ],
+          "published": "2026-12-11T22:26:20Z",
+          "url": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "@circleci/mcp-server-circleci",
+                "vulnerable": ">= 0.16.1, <= 0.19.1",
+                "patched": "0.19.2"
+              }
+            ],
+            "cwes": [
+              "CWE-287",
+              "CWE-1327"
+            ],
+            "cvss_vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "ssvc": {
+              "cve": "CVE-2026-95858",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-10"
+            },
+            "epss": {
+              "cve": "CVE-2026-95858",
+              "score": 0.0034,
+              "percentile": 0.29346,
+              "date": "2026-12-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "CircleCI MCP Server のリモート認証なしアクセス",
+        "summary_ja": "共有トークン方式（REQUIRE_REQUEST_TOKEN=false）で動かす場合、Host/Origin の検査は非ブラウザのクライアントが偽装できるため、ネットワーク隣接の攻撃者が認証なしで /mcp に到達できます。run_pipeline などのツールをサーバーの組織用トークンで実行され、CI 上でのコード実行や、シークレット・OIDC 識別情報へのアクセスにつながります。",
+        "affected_ja": "@circleci/mcp-server-circleci 0.16.1 以上 0.19.1 以下（npm）",
+        "action_ja": "0.19.2 へアップデートしてください。共有トークン方式を使う場合は、信頼できるネットワークからのみ到達できるようにしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-95858"
+    },
+    {
+      "key": "CVE-2026-95857",
+      "cves": [
+        "CVE-2026-95857"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-4pxc-9x5p-39fc",
+          "source": "ghsa",
+          "title": "CircleCI MCP Server: Path Traversal / Arbitrary File Write",
+          "description": "### Impact The get_build_failure_logs and download_usage_api_data tools accept an outputDir parameter that is passed directly to fs.mkdirSync() and fs.writeFileSync() without path validation, allowing arbitrary directory creation and file writes anywhere the MCP server process has filesystem access. The find_underused_resource_classes tool has the same gap on the read side via csvFilePath. Additionally, jobId, startDate, and endDate parameters are interpolated directly into output filenames without sanitization, allowing a caller to escape the output directory via filename components. Any user running mcp-server-circleci is affected. Since MCP servers typically run with the invoking user's privileges, an attacker who controls tool input (for example, via prompt injection to the LLM client, or directly on the HTTP transport) can write files to any path writable by that user — potentially overwriting configuration files, injecting scripts, or writing to other sensitive locations. ### Patches The fix landed in [PR #183](https://github.com/CircleCI-Public/mcp-server-circleci/pull/183), which validates caller-supplied filesystem paths. Users should upgrade to 0.19.1 or later. ### Workarounds There is no workaround other than upgrading. Users who cannot upgrade immediately should avoid using the get_build_failure_logs and download_usage_api_data tools, or restrict the MCP server process's filesystem permissions.",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-95857"
+          ],
+          "products": [
+            "npm:@circleci/mcp-server-circleci"
+          ],
+          "published": "2026-12-11T22:23:03Z",
+          "url": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "@circleci/mcp-server-circleci",
+                "vulnerable": "< 0.19.1",
+                "patched": "0.19.1"
+              }
+            ],
+            "cwes": [
+              "CWE-22"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-95857",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-10"
+            },
+            "epss": {
+              "cve": "CVE-2026-95857",
+              "score": 0.00759,
+              "percentile": 0.57011,
+              "date": "2026-12-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "CircleCI MCP Server のパストラバーサル",
+        "summary_ja": "get_build_failure_logs と download_usage_api_data の outputDir などがパス検証なしでファイル操作に使われ、サーバープロセスが書き込める任意の場所にファイルを作成できます。find_underused_resource_classes では読み取り側にも同様の問題があります。LLM へのプロンプトインジェクションや HTTP トランスポート経由で悪用され得ます。",
+        "affected_ja": "@circleci/mcp-server-circleci 0.19.1 未満（npm）",
+        "action_ja": "0.19.1 以降へアップデートしてください。回避策はなく、更新できない場合は該当ツールの利用を避けるかプロセスの権限を制限してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-95858"
+    },
+    {
+      "key": "CVE-2026-67532",
+      "cves": [
+        "CVE-2026-67532"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-hvvp-67p3-j379",
+          "source": "ghsa",
+          "title": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
+          "description": "### Summary `verifyTransparentToken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified JWT payload and appends it to the issuer allowlist passed to `jose`'s `jwtVerify`. This makes the issuer check a tautology — a token's own claimed issuer is always accepted — allowing any token signed by a configured JWKS key to authenticate regardless of its actual issuer. Additionally, the `session:verify` flow in `@frontmcp/sdk` performs no `aud` claim validation after a successful transparent-mode verification, enabling cross-service token reuse. Both flaws are remotely exploitable by a low-privileged attacker and together allow complete authentication bypass on any MCP/HTTP route protected by transparent auth mode. ### Details **Flaw 1 — Issuer validation bypass (`libs/auth/src/jwks/jwks.service.ts:112–118`)** `verifyTransparentToken()` decodes the JWT payload *before* any cryptographic verification and adds the decoded `iss` claim to the `issuer` array supplied to `jwtVerify`: ```ts // libs/auth/src/jwks/jwks.service.ts:112-118 const draftPayload = decodeJwtPayloadSafe(token); const JWKS = createLocalJWKSet(jwks); const { payload, protectedHeader } = await jwtVerify(token, JWKS, { issuer: [normalizeIssuer(p.issuerUrl)].concat( (draftPayload?.['iss'] ? [draftPayload['iss']] : []) as string[], ), }); ``` Because `token.iss` is always in the set `{configuredIssuer, token.iss}`, the issuer constraint is trivially satisfied for any token that passes signature verifi…",
+          "severity": "high",
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-67532"
+          ],
+          "products": [
+            "npm:@frontmcp/auth",
+            "npm:@frontmcp/sdk"
+          ],
+          "published": "2026-12-11T17:53:21Z",
+          "url": "https://github.com/advisories/GHSA-hvvp-67p3-j379",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "@frontmcp/auth",
+                "vulnerable": "< 1.5.4",
+                "patched": "1.5.4"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@frontmcp/sdk",
+                "vulnerable": "< 1.5.4",
+                "patched": "1.5.4"
+              }
+            ],
+            "cwes": [
+              "CWE-287"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+            "epss": {
+              "cve": "CVE-2026-67532",
+              "score": 0.00419,
+              "percentile": 0.38221,
+              "date": "2026-12-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "FrontMCP の JWT 発行者・audience 検証バイパス",
+        "summary_ja": "transparent モードの verifyTransparentToken() が、未検証の JWT 内の iss を許可リストに追加するため、発行者の検査が常に通ります。さらに audience の検証もなく、設定された JWKS の鍵で署名されたトークンなら発行元を問わず認証を通過し、他サービス向けトークンの再利用も可能です。低権限の攻撃者がリモートから認証を回避できます。",
+        "affected_ja": "@frontmcp/auth および @frontmcp/sdk 1.5.4 未満（npm）",
+        "action_ja": "1.5.4 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-149199",
+      "cves": [
+        "CVE-2026-149199"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-h4rx-7jm8-fr3g",
+          "source": "ghsa",
+          "title": "CliInvoke has argument injection via missing option terminator in RunnerConfigurationFactory non-shell branch",
+          "description": "## Summary The CliInvoke runner factory has a missing argument-terminator flaw on its non-shell runner code path. When a caller uses `RunnerConfigurationFactory.CreateRunnerConfiguration` (v3.x) or the equivalent `RunnerProcessFactory` (v2.x) with a runner that is not detected as PowerShell or cmd (for example, `sudo`, `doas`, `pkexec`, `runas`), the factory composes the runner's argument vector by appending `processConfigToBeRun.TargetFilePath` and its arguments directly after the runner's own arguments, with no `--` option terminator between them. A caller that receives an attacker-influenced `TargetFilePath` starting with `-` causes the value to be delivered to the runner as an option rather than as the positional command name. Against `sudo`, this permits injection of options such as `-i`, `-s`, `-e`, or `--preserve-env=...`, altering privilege-escalation behavior at the OS level. ## Root Cause The non-shell branch of the factory builds the runner's argument list from three sources in order: the runner's own tokenized arguments, `processConfigToBeRun.TargetFilePath`, then `processConfigToBeRun.Arguments`. The intended contract is that the runner exec is the target verbatim (no shell re-parsing), so no shell escaping is required. However, POSIX-style CLIs consume any leading `-`-prefixed argv element as an option until they see the `--` terminator; the factory never inserts that terminator before the caller-supplied `TargetFilePath`. `ShellRewriter` is intentionally exclud…",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-149199"
+          ],
+          "products": [
+            "nuget:CliInvoke",
+            "nuget:CliInvoke",
+            "nuget:CliInvoke",
+            "nuget:CliInvoke",
+            "nuget:CliInvoke",
+            "nuget:CliInvoke",
+            "nuget:AlastairLundy.CliInvoke"
+          ],
+          "published": "2026-12-11T22:31:31Z",
+          "url": "https://github.com/advisories/GHSA-h4rx-7jm8-fr3g",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "nuget",
+                "name": "CliInvoke",
+                "vulnerable": "= 2.8.5",
+                "patched": "2.10.8"
+              },
+              {
+                "ecosystem": "nuget",
+                "name": "CliInvoke",
+                "vulnerable": "= 2.9.4",
+                "patched": "2.10.8"
+              },
+              {
+                "ecosystem": "nuget",
+                "name": "CliInvoke",
+                "vulnerable": ">= 2.10.5, <= 2.10.7",
+                "patched": "2.10.8"
+              },
+              {
+                "ecosystem": "nuget",
+                "name": "CliInvoke",
+                "vulnerable": ">= 2.11.0, <= 2.11.4",
+                "patched": "2.11.5"
+              },
+              {
+                "ecosystem": "nuget",
+                "name": "CliInvoke",
+                "vulnerable": ">= 3.0.0-beta.2, <= 3.0.2",
+                "patched": "3.0.3"
+              },
+              {
+                "ecosystem": "nuget",
+                "name": "CliInvoke",
+                "vulnerable": ">= 3.1.0-alpha.1, <= 3.1.0-beta.1",
+                "patched": "3.1.0-beta.2"
+              },
+              {
+                "ecosystem": "nuget",
+                "name": "AlastairLundy.CliInvoke",
+                "vulnerable": "= 2.0.2",
+                "patched": null
+              }
+            ],
+            "cwes": [
+              "CWE-88"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "CliInvoke の引数インジェクション",
+        "summary_ja": "シェルを使わない実行経路で、runner（sudo、doas、pkexec、runas など）の引数と対象パスの間に「--」が挿入されません。攻撃者が TargetFilePath を操作できる場合、先頭が「-」の値が runner のオプションとして解釈され、sudo の -i や -s などで権限昇格の挙動を変えられます。ローカルでの攻撃（AV:L）が前提です。",
+        "affected_ja": "NuGet の CliInvoke 2.8.5、2.9.4、2.10.5〜2.10.7、2.11.0〜2.11.4、3.0.0-beta.2〜3.0.2、3.1.0-alpha.1〜3.1.0-beta.1、および AlastairLundy.CliInvoke 2.0.2",
+        "action_ja": "2.10.8、2.11.5、3.0.3、3.1.0-beta.2 のうち該当する系列の修正版へアップデートしてください。AlastairLundy.CliInvoke 2.0.2 には修正版がありません。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-85998",
+      "cves": [
+        "CVE-2026-85998"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-g5mh-6738-qgh9",
+          "source": "ghsa",
+          "title": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients",
+          "description": "### Summary A validating sdns instance (dnssec = \"on\") does not isolate the DNSSEC validation state of cached data across the CD (Checking Disabled) bit. A single query with CD=1 for a Bogus (validation-failing) name causes sdns to cache the unvalidated answer and then serve it as NOERROR to subsequent CD=0 queries — which, per DNSSEC, must receive SERVFAIL. The effect is a DNSSEC downgrade / cache-poisoning primitive: on any resolver shared by more than one client, a client that sends CD=1 (or an attacker able to send queries to the resolver) can suppress DNSSEC validation for other clients who did not ask for it. ### Affected version - Confirmed on sdns 1.7.2 (tested via the c1982/sdns:1.7.2 image). ### PoC Minimal validating config sdns.conf: ``` bind = \":53\" dnssec = \"on\" # root trust anchors auto-bootstrap on first start ``` Start a fresh instance (cold cache): ``` docker run --rm -d --name sdns \\ -p 127.0.0.1:1053:53/udp -p 127.0.0.1:1053:53/tcp \\ -v \"$PWD/sdns.conf:/sdns.conf:ro\" c1982/sdns:1.7.2 sleep 6 # let trust anchors bootstrap ``` Test domain: dnssec-failed.org (Verisign's deliberately-Bogus DNSSEC test zone; brokendnssec.net reproduces identically). Baseline — cold cache, CD=0 (proves sdns validates): ``` dig @127.0.0.1 -p 1053 dnssec-failed.org A +noall +comment # → status: SERVFAIL ✅ correctly rejects Bogus ``` Poisoning — fresh cold cache, CD=1 first, then CD=0: ``` # recreate the container to guarantee a cold cache, then: dig @127.0.0.1 -p 1053 dnssec-faile…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-85998"
+          ],
+          "products": [
+            "go:github.com/semihalev/sdns"
+          ],
+          "published": "2026-12-11T17:58:38Z",
+          "url": "https://github.com/advisories/GHSA-g5mh-6738-qgh9",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "github.com/semihalev/sdns",
+                "vulnerable": "< 1.7.3",
+                "patched": "1.7.3"
+              }
+            ],
+            "cwes": [
+              "CWE-345"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+            "epss": {
+              "cve": "CVE-2026-85998",
+              "score": 0.0032,
+              "percentile": 0.26856,
+              "date": "2026-12-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "sdns の CD ビットによる DNS キャッシュ汚染",
+        "summary_ja": "DNSSEC 検証が有効な sdns が、CD（検証無効）ビット付きのクエリで検証に失敗した回答をキャッシュし、その後の通常のクエリ（CD=0）に NOERROR として返します。本来は SERVFAIL とすべき回答が返るため、共有リゾルバー上で他のクライアントの DNSSEC 検証を無効化できます。認証なしでリモートから攻撃できます。",
+        "affected_ja": "github.com/semihalev/sdns 1.7.3 未満（1.7.2 で確認）",
+        "action_ja": "1.7.3 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-85998"
+    },
+    {
+      "key": "CVE-2026-85997",
+      "cves": [
+        "CVE-2026-85997"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-mqfw-f48p-2vc8",
+          "source": "ghsa",
+          "title": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
+          "description": "## Summary There appears to be a ghost-domain behavior in SDNS when cache prefetch is enabled. In a local Docker lab, after the parent zone had already withdrawn the delegation for `loop.ghostzone.` and was returning `NXDOMAIN` for descendants, SDNS still refreshed the former child-side `NS` RRset from the old child authoritative server and continued returning positive answers below the withdrawn child. The key observation is that the refresh/prefetch path did not go back to the parent authority to confirm that `loop.ghostzone.` was still delegated. Instead, SDNS reused the cached nameserver information for `loop.ghostzone.` and sent the refresh query to the former child server. Generative AI tools were used for lab automation and report drafting, but the behavior was manually verified in a Docker lab before writing this issue. ## Tested version ```text sdns v1.7.2 go version: go1.26.5 platform: linux/arm64 ``` The GitHub release/tag checked during the test was: ```text tag: v1.7.2 commit: 5c33725d7cf8d01a30465fd0db63bf1dbba5f326 release: https://github.com/semihalev/sdns/releases/tag/v1.7.2 ``` ## Preconditions and assumptions This report is based on a controlled resolver lab, not an Internet-wide claim about all deployments. The confirmed reproduction used these conditions: - SDNS is acting as a recursive resolver with caching enabled. - `prefetch` is enabled. - DNSSEC validation is disabled for the synthetic test namespace. - QNAME minimization is disabled in the lab (`qna…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-85997"
+          ],
+          "products": [
+            "go:github.com/semihalev/sdns"
+          ],
+          "published": "2026-12-11T17:54:42Z",
+          "url": "https://github.com/advisories/GHSA-mqfw-f48p-2vc8",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "github.com/semihalev/sdns",
+                "vulnerable": "< 1.7.3",
+                "patched": "1.7.3"
+              }
+            ],
+            "cwes": [
+              "CWE-672"
+            ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+            "epss": {
+              "cve": "CVE-2026-85997",
+              "score": 0.00767,
+              "percentile": 0.57252,
+              "date": "2026-12-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "sdns のプリフェッチによるゴーストドメイン問題",
+        "summary_ja": "プリフェッチが有効な場合、親ゾーンが委任を取り消した後も、キャッシュ済みの NS 情報を使って旧子ゾーンのサーバーへ更新クエリを送り続けます。そのため削除済みのドメイン配下に対して肯定的な回答を返し続けます。検証はプリフェッチ有効・DNSSEC 無効などの特定条件のラボ環境で行われたものです。",
+        "affected_ja": "github.com/semihalev/sdns 1.7.3 未満（1.7.2 で確認）",
+        "action_ja": "1.7.3 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-85998"
+    },
+    {
+      "key": "CVE-2026-85710",
+      "cves": [
+        "CVE-2026-85710"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-qh3v-q696-68m4",
+          "source": "ghsa",
+          "title": "middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass",
+          "description": "### Summary The `fastHashEndpoints()` function in `middleware-if-unless` v1.6.0 (`index.js:20–34`) computes router cache keys using only the endpoint array's length, first element, and last element. Two arrays that share the same length, first, and last endpoints but differ in any middle element produce an identical cache key. When a consuming application calls `auth.unless()` twice under the same factory instance with such colliding arrays, the second call retrieves the stale router built for the first call. In the `unless` mode this causes the middleware wrapper to invoke `next()` instead of the protected middleware for routes that should be guarded, achieving a full authentication bypass over the network without any credentials. ### Details **Vulnerable function — `index.js:20–34`** ```js function fastHashEndpoints (endpoints) { if (!Array.isArray(endpoints) || endpoints.length === 0) return '' let hash = endpoints.length.toString() const first = endpoints[0] const last = endpoints[endpoints.length - 1] hash += '|' + (typeof first === 'string' ? first : (first.url || '') + (first.methods ? first.methods.join(',') : '')) hash += '|' + (typeof last === 'string' ? last : (last.url || '') + (last.methods ? last.methods.join(',') : '')) return hash } ``` The function produces the string `\"3|/health|/status\"` for both `['/health', '/admin', '/status']` and `['/health', '/public', '/status']`, colliding on the middle element. **Cache lookup and stale router reuse — `index.js:91–9…",
+          "severity": "high",
+          "cvss": 7.4,
+          "cves": [
+            "CVE-2026-85710"
+          ],
+          "products": [
+            "npm:middleware-if-unless"
+          ],
+          "published": "2026-12-11T17:59:31Z",
+          "url": "https://github.com/advisories/GHSA-qh3v-q696-68m4",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "middleware-if-unless",
+                "vulnerable": "= 1.6.0",
+                "patched": "1.6.1"
+              }
+            ],
+            "cwes": [
+              "CWE-288"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "ssvc": {
+              "cve": "CVE-2026-85710",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-11"
+            },
+            "epss": {
+              "cve": "CVE-2026-85710",
+              "score": 0.00697,
+              "percentile": 0.54797,
+              "date": "2026-12-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "middleware-if-unless のキャッシュ衝突による認証回避",
+        "summary_ja": "ルーターのキャッシュキーが配列の長さ・先頭・末尾の要素だけで作られるため、中間要素だけが異なる配列でキーが衝突します。同じファクトリで unless() を複数回呼ぶと、2 回目に古いルーターが再利用され、保護すべきルートで認証ミドルウェアが飛ばされる場合があります。成立には攻撃の複雑さが高い（AC:H）条件が必要です。",
+        "affected_ja": "middleware-if-unless 1.6.0（npm）",
+        "action_ja": "1.6.1 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-77566",
+      "cves": [
+        "CVE-2026-77566"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-gxhm-8569-26mq",
+          "source": "ghsa",
+          "title": "DevGuard: Cross-tenant webhook hijacking and deletion: missing organization-ownership check on webhook update/delete",
+          "description": "### Impact The webhook update and delete operations resolve the target webhook integration solely by its identifier and never verify that it belongs to the organization in the request path. An authenticated user who is only an administrator of their **own** organization can therefore modify or delete webhook integrations belonging to **any other organization**, given knowledge of the target webhook's UUID. ``` PUT /organizations/{org}/integrations/webhook/{id} DELETE /organizations/{org}/integrations/webhook/{id} ``` Both routes are placed under the organization “update access control” group (router/org_router.go:86, 100, 105), which enforces `NeededScope([\"manage\"])` and `OrganizationAccessControlMiddleware(ObjectOrganization, ActionUpdate)`. These checks only validate that the caller is an admin of the **organization named in the path** — which the attacker satisfies using their organization. The handlers never compare the targeted webhook's owning organization against that path organization: - **Update** (controllers/webhook_controller.go:67-122) reads the webhook ID from the request **body** (`data.ID`), loads the existing record via `GetClientByIntegrationID(uuidID)`, and saves new values. It even copies the original `OrgID`/`ProjectID` from the loaded record (lines 106-107), so a foreign organization's webhook is rewritten in place — with attacker-controlled `URL`, `Secret`, `Name`, `Description`, `SbomEnabled`, and `VulnEnabled`. No ownership check is performed. - **De…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-77566"
+          ],
+          "products": [
+            "go:github.com/l3montree-dev/devguard"
+          ],
+          "published": "2026-12-11T22:28:03Z",
+          "url": "https://github.com/advisories/GHSA-gxhm-8569-26mq",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "github.com/l3montree-dev/devguard",
+                "vulnerable": "< 1.9.1",
+                "patched": "1.9.1"
+              }
+            ],
+            "cwes": [
+              "CWE-285",
+              "CWE-862"
+            ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+            "ssvc": {
+              "cve": "CVE-2026-77566",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-10"
+            },
+            "epss": {
+              "cve": "CVE-2026-77566",
+              "score": 0.00621,
+              "percentile": 0.51506,
+              "date": "2026-12-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "DevGuard の他組織 Webhook の改ざん・削除",
+        "summary_ja": "Webhook の更新・削除処理が、対象 Webhook が URL パスの組織に属するかを確認しません。自組織の管理者権限を持つ認証済みユーザーが、UUID を知っていれば他組織の Webhook の URL やシークレットを書き換えたり削除したりできます。",
+        "affected_ja": "github.com/l3montree-dev/devguard 1.9.1 未満",
+        "action_ja": "1.9.1 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-85280",
+      "cves": [
+        "CVE-2026-85280"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-hwp8-w8pv-xq8f",
+          "source": "ghsa",
+          "title": "go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias expansion in YAMLToJSON (\"billion laughs\") (DoS)",
+          "description": "### Summary `yamlutils.YAMLToJSON` resolves YAML anchor/alias references by re-walking and re-expanding the aliased node tree on every reference (`yamlNode`, case `yaml.AliasNode`), rather than memoizing already-resolved aliases. A YAML document with a short chain of anchors, each does not benefit from the stdlib decoder's built-in max-nesting-depth guard (in place since Go 1.15). The same payload that crashes swag is rejected cleanly by `encoding/json.Unmarshal`. ### Impact Denial of Service: an unauthenticated remote attacker who can get a YAML document parsed by YAMLToJSON `(directly, or via any go-openapi/go-swagger consumer that validates or imports specs) can crash the serving process with a single request. Because the crash is a runtime `fatal error`, it is not recoverable within the process and takes down all in-flight requests being served by that process, not just the attacker's own request.",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-85280"
+          ],
+          "products": [
+            "go:github.com/go-openapi/swag/yamlutils"
+          ],
+          "published": "2026-12-11T22:14:20Z",
+          "url": "https://github.com/advisories/GHSA-hwp8-w8pv-xq8f",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "github.com/go-openapi/swag/yamlutils",
+                "vulnerable": "<= 0.27.0",
+                "patched": "0.27.1"
+              }
+            ],
+            "cwes": [
+              "CWE-400",
+              "CWE-776"
+            ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+            "ssvc": {
+              "cve": "CVE-2026-85280",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "partial",
+              "date": "2026-12-11"
+            },
+            "epss": {
+              "cve": "CVE-2026-85280",
+              "score": 0.00561,
+              "percentile": 0.48283,
+              "date": "2026-12-11"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "go-openapi swag の YAML エイリアス展開による DoS",
+        "summary_ja": "yamlutils.YAMLToJSON が YAML のエイリアス参照を毎回再展開するため、いわゆる「billion laughs」型の文書で資源を使い果たします。認証なしのリモート攻撃者が 1 回のリクエストでプロセスを回復不能なエラーで停止させ、処理中の他のリクエストも巻き込めます。YAML を処理する go-openapi/go-swagger 利用側も影響を受けます。",
+        "affected_ja": "github.com/go-openapi/swag/yamlutils 0.27.0 以前",
+        "action_ja": "0.27.1 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "GHSA-g5c8-w9fp-h5vm",
+      "cves": [],
+      "sources": [
+        {
+          "id": "GHSA-g5c8-w9fp-h5vm",
+          "source": "ghsa",
+          "title": "convex-helpers stream and paginator cursors can bypass index range constraints",
+          "description": "## Summary In `convex-helpers` before 0.1.127, the `paginate()` method of the [`stream` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#composable-querystreams) (`convex-helpers/server/stream`) and the [`paginator` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#manual-pagination) (`convex-helpers/server/pagination`) may not validate the `cursor` / `endCursor` it receives against the index range the query was declared with. When such a cursor falls outside the declared range (for example `q.eq(\"userId\", …)`), the helper may execute queries that escape that range. These cursors are plain JSON-encoded index keys, so a client can supply one that was issued for a different query, or craft one by hand. We rolled out a temporary server-side fix to all Convex cloud deployments that applies the fix at runtime. **We strongly recommend that all users of convex-helpers update to `convex-helpers@0.1.127` (or newer).** ## Proof of concept This is a minimal application that reproduces the issue: ```ts // convex/schema.ts import { defineSchema, defineTable } from \"convex/server\"; import { v } from \"convex/values\"; export default defineSchema({ users: defineTable({ /* … */ }), documents: defineTable({ userId: v.id(\"users\"), title: v.string(), }).index(\"by_user\", [\"userId\"]), }); ``` ```ts // convex/documents.ts import { query } from \"./_generated/server\"; import { paginationOptsValidator } from …",
+          "severity": "high",
+          "cvss": null,
+          "cves": [],
+          "products": [
+            "npm:convex-helpers"
+          ],
+          "published": "2026-12-11T22:28:20Z",
+          "url": "https://github.com/advisories/GHSA-g5c8-w9fp-h5vm",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "convex-helpers",
+                "vulnerable": ">= 0.1.64, < 0.1.127",
+                "patched": "0.1.127"
+              }
+            ],
+            "cwes": [
+              "CWE-20",
+              "CWE-639"
+            ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "convex-helpers のカーソルによる範囲制限の回避",
+        "summary_ja": "stream と paginator の paginate() が、受け取った cursor／endCursor をクエリで宣言したインデックス範囲に照らして検証しません。クライアントが別のクエリ用のカーソルや手作りのカーソルを送ると、userId などの範囲制限を越えたデータを取得される場合があります。Convex のクラウド環境には一時的な修正が適用済みと記載されています。",
+        "affected_ja": "convex-helpers 0.1.64 以上 0.1.127 未満（npm）",
+        "action_ja": "0.1.127 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [],
+  "overflow_entries": [],
+  "groups": {
+    "group-cve-2026-95858": {
+      "product_key": "npm:@circleci/mcp-server-circleci",
+      "kind": "product",
+      "product": "npm:@circleci/mcp-server-circleci",
+      "summary": {
+        "title_ja": "CircleCI MCP Server の認証・パス検証の不備",
+        "summary_ja": "リモート転送で認証なしのアクセスを許す問題（CVE-2026-95858）と、出力先パスの検証がなく任意のファイルを書き込めるパストラバーサル（CVE-2026-95857）が含まれます。特に前者は、CI 上でのコード実行やシークレット窃取につながるおそれがあります。",
+        "action_ja": "@circleci/mcp-server-circleci を 0.19.2 へアップデートすれば、両方の修正が含まれます。",
+        "generated": true
+      }
+    },
+    "group-cve-2026-85998": {
+      "product_key": "go:github.com/semihalev/sdns",
+      "kind": "product",
+      "product": "go:github.com/semihalev/sdns",
+      "summary": {
+        "title_ja": "sdns の DNS キャッシュ・委任処理の不備",
+        "summary_ja": "CD ビット付きクエリで検証に失敗した回答がキャッシュされ他のクライアントに返される問題（CVE-2026-85998）と、プリフェッチで取り消された委任のドメインが残り続ける問題（CVE-2026-85997）が含まれます。共有リゾルバーでは前者の影響が大きくなります。",
+        "action_ja": "github.com/semihalev/sdns を 1.7.3 へアップデートしてください。",
+        "generated": true
+      }
+    }
+  },
+  "alerts": [],
+  "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-12-11"
+  },
+  "items": [
+    {
+      "id": "GHSA-5jp3-339h-vxqw",
+      "source": "ghsa",
+      "title": "fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect",
+      "description": "**Summary** In `crw-server`, the SSRF allow/deny-list (`crw_core::url_safety`) is enforced only once, against the caller-supplied `url`, before the request is dispatched to a renderer; the CDP-driven JS-rendering tiers (LightPanda — the default JS renderer — and Chrome) then drive the target page via `Page.navigate` and follow every subsequent redirect, JS-triggered navigation, and in-page XHR/fetch entirely inside the browser's own network stack, with no further call into `url_safety` at any point, allowing an authenticated (or, on a default no-key deployment, unauthenticated) caller who sets `renderJs:true` to pivot the crawler into RFC1918/loopback/link-local address space via a single external open redirect and read back the internal service's response in the API response body. **Product** fastCRW / `crw` — `crw-server` (REST API, also reachable identically through the in-process `crw-mcp` MCP tool layer, which calls the same `crw_server::routes::mcp::call_tool` code path). **Tested Version** Commit `9f1e5ea5555bbf29cd41e454902be0cd804a15e4` (`v0.28.0`, tip of `main` at test time), built and run via the project's own `docker-compose.yml --profile heavy`. **Estimated CVSS v3.1** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N` — **7.5 (High)** - `PR:N`: the shipped self-host default (`config.docker.toml`) has no `[auth]`/`api_keys` section, matching the \"open by design\" default already documented in `GHSA-qq8c-fch4-cxq7`. A deployment that *does* configure API keys downgrade…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-87007"
+      ],
+      "products": [
+        "rust:crw-renderer",
+        "rust:crw-server"
+      ],
+      "published": "2026-12-11T22:24:21Z",
+      "url": "https://github.com/advisories/GHSA-5jp3-339h-vxqw",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "rust",
+            "name": "crw-renderer",
+            "vulnerable": "<= 0.29.0",
+            "patched": "0.30.0"
+          },
+          {
+            "ecosystem": "rust",
+            "name": "crw-server",
+            "vulnerable": "<= 0.29.0",
+            "patched": "0.30.0"
+          }
+        ],
+        "cwes": [
+          "CWE-441",
+          "CWE-918"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "ssvc": {
+          "cve": "CVE-2026-87007",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-12-10"
+        },
+        "epss": {
+          "cve": "CVE-2026-87007",
+          "score": 0.01329,
+          "percentile": 0.72422,
+          "date": "2026-12-11"
+        }
+      },
+      "summary": {
+        "title_ja": "fastCRW (crw-server) の JS レンダリング経由 SSRF",
+        "summary_ja": "crw-server の SSRF 対策は最初に指定された URL にしか適用されず、JS レンダリング（CDP）層ではリダイレクト先が検証されません。外部のオープンリダイレクトを経由して、攻撃者が内部ネットワーク（RFC1918・ループバック・リンクローカル）へアクセスし、応答内容を取得できます。標準設定では認証なしで悪用でき（AV:N/PR:N/UI:N）、CISA SSVC では PoC あり・自動化可能と評価されています。",
+        "affected_ja": "Rust crate crw-renderer、crw-server 0.29.0 以前",
+        "action_ja": "0.30.0 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-87007"
+    },
+    {
+      "id": "GHSA-xv5j-cwgj-22r4",
+      "source": "ghsa",
+      "title": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)",
+      "description": "### Summary @circleci/mcp-server-circleci's remote (Streamable HTTP/SSE) transport supports a shared-token deployment mode (REQUIRE_REQUEST_TOKEN=false) where the org's CircleCI Personal API Token lives on the server and callers don't present a credential. This mode is only safe if the port is reachable only from a trusted network — but nothing enforced that. The transport defaults to binding 0.0.0.0, and the only network-facing control on /mcp, a Host/Origin check introduced in 0.17.0 to mitigate browser-based DNS rebinding, validates headers that a non-browser client fully controls. Sending Host: localhost with no Origin satisfies the check. A network-adjacent, unauthenticated attacker could reach /mcp, pass the check, and invoke tools — including run_pipeline, which accepts arbitrary pipeline YAML — using the server's org PAT, yielding code execution in the org's CI with access to its secrets and OIDC identity. This is not a new class of bug for this package: it reopens, for non-browser attackers, the same unauthenticated-network-exposure that the 0.17.0 advisory's Host/Origin guard was meant to close. The guard stops browsers (which can't forge Host); it was never capable of stopping direct clients. ### Impact Under the documented shared-token remote deployment, an unauthenticated, network-adjacent attacker gets code execution in the org's CI environment with access to that CI's secrets and OIDC identity. ### Patches Fixed in 0.19.2 (PR [#185](https://github.com/CircleCI-…",
+      "severity": "critical",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-95858"
+      ],
+      "products": [
+        "npm:@circleci/mcp-server-circleci"
+      ],
+      "published": "2026-12-11T22:26:20Z",
+      "url": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "@circleci/mcp-server-circleci",
+            "vulnerable": ">= 0.16.1, <= 0.19.1",
+            "patched": "0.19.2"
+          }
+        ],
+        "cwes": [
+          "CWE-287",
+          "CWE-1327"
+        ],
+        "cvss_vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "ssvc": {
+          "cve": "CVE-2026-95858",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-10"
+        },
+        "epss": {
+          "cve": "CVE-2026-95858",
+          "score": 0.0034,
+          "percentile": 0.29346,
+          "date": "2026-12-11"
+        }
+      },
+      "summary": {
+        "title_ja": "CircleCI MCP Server のリモート認証なしアクセス",
+        "summary_ja": "共有トークン方式（REQUIRE_REQUEST_TOKEN=false）で動かす場合、Host/Origin の検査は非ブラウザのクライアントが偽装できるため、ネットワーク隣接の攻撃者が認証なしで /mcp に到達できます。run_pipeline などのツールをサーバーの組織用トークンで実行され、CI 上でのコード実行や、シークレット・OIDC 識別情報へのアクセスにつながります。",
+        "affected_ja": "@circleci/mcp-server-circleci 0.16.1 以上 0.19.1 以下（npm）",
+        "action_ja": "0.19.2 へアップデートしてください。共有トークン方式を使う場合は、信頼できるネットワークからのみ到達できるようにしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-95858"
+    },
+    {
+      "id": "GHSA-4pxc-9x5p-39fc",
+      "source": "ghsa",
+      "title": "CircleCI MCP Server: Path Traversal / Arbitrary File Write",
+      "description": "### Impact The get_build_failure_logs and download_usage_api_data tools accept an outputDir parameter that is passed directly to fs.mkdirSync() and fs.writeFileSync() without path validation, allowing arbitrary directory creation and file writes anywhere the MCP server process has filesystem access. The find_underused_resource_classes tool has the same gap on the read side via csvFilePath. Additionally, jobId, startDate, and endDate parameters are interpolated directly into output filenames without sanitization, allowing a caller to escape the output directory via filename components. Any user running mcp-server-circleci is affected. Since MCP servers typically run with the invoking user's privileges, an attacker who controls tool input (for example, via prompt injection to the LLM client, or directly on the HTTP transport) can write files to any path writable by that user — potentially overwriting configuration files, injecting scripts, or writing to other sensitive locations. ### Patches The fix landed in [PR #183](https://github.com/CircleCI-Public/mcp-server-circleci/pull/183), which validates caller-supplied filesystem paths. Users should upgrade to 0.19.1 or later. ### Workarounds There is no workaround other than upgrading. Users who cannot upgrade immediately should avoid using the get_build_failure_logs and download_usage_api_data tools, or restrict the MCP server process's filesystem permissions.",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-95857"
+      ],
+      "products": [
+        "npm:@circleci/mcp-server-circleci"
+      ],
+      "published": "2026-12-11T22:23:03Z",
+      "url": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "@circleci/mcp-server-circleci",
+            "vulnerable": "< 0.19.1",
+            "patched": "0.19.1"
+          }
+        ],
+        "cwes": [
+          "CWE-22"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-95857",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-10"
+        },
+        "epss": {
+          "cve": "CVE-2026-95857",
+          "score": 0.00759,
+          "percentile": 0.57011,
+          "date": "2026-12-11"
+        }
+      },
+      "summary": {
+        "title_ja": "CircleCI MCP Server のパストラバーサル",
+        "summary_ja": "get_build_failure_logs と download_usage_api_data の outputDir などがパス検証なしでファイル操作に使われ、サーバープロセスが書き込める任意の場所にファイルを作成できます。find_underused_resource_classes では読み取り側にも同様の問題があります。LLM へのプロンプトインジェクションや HTTP トランスポート経由で悪用され得ます。",
+        "affected_ja": "@circleci/mcp-server-circleci 0.19.1 未満（npm）",
+        "action_ja": "0.19.1 以降へアップデートしてください。回避策はなく、更新できない場合は該当ツールの利用を避けるかプロセスの権限を制限してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-95857"
+    },
+    {
+      "id": "GHSA-hvvp-67p3-j379",
+      "source": "ghsa",
+      "title": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
+      "description": "### Summary `verifyTransparentToken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified JWT payload and appends it to the issuer allowlist passed to `jose`'s `jwtVerify`. This makes the issuer check a tautology — a token's own claimed issuer is always accepted — allowing any token signed by a configured JWKS key to authenticate regardless of its actual issuer. Additionally, the `session:verify` flow in `@frontmcp/sdk` performs no `aud` claim validation after a successful transparent-mode verification, enabling cross-service token reuse. Both flaws are remotely exploitable by a low-privileged attacker and together allow complete authentication bypass on any MCP/HTTP route protected by transparent auth mode. ### Details **Flaw 1 — Issuer validation bypass (`libs/auth/src/jwks/jwks.service.ts:112–118`)** `verifyTransparentToken()` decodes the JWT payload *before* any cryptographic verification and adds the decoded `iss` claim to the `issuer` array supplied to `jwtVerify`: ```ts // libs/auth/src/jwks/jwks.service.ts:112-118 const draftPayload = decodeJwtPayloadSafe(token); const JWKS = createLocalJWKSet(jwks); const { payload, protectedHeader } = await jwtVerify(token, JWKS, { issuer: [normalizeIssuer(p.issuerUrl)].concat( (draftPayload?.['iss'] ? [draftPayload['iss']] : []) as string[], ), }); ``` Because `token.iss` is always in the set `{configuredIssuer, token.iss}`, the issuer constraint is trivially satisfied for any token that passes signature verifi…",
+      "severity": "high",
+      "cvss": 8.1,
+      "cves": [
+        "CVE-2026-67532"
+      ],
+      "products": [
+        "npm:@frontmcp/auth",
+        "npm:@frontmcp/sdk"
+      ],
+      "published": "2026-12-11T17:53:21Z",
+      "url": "https://github.com/advisories/GHSA-hvvp-67p3-j379",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "@frontmcp/auth",
+            "vulnerable": "< 1.5.4",
+            "patched": "1.5.4"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@frontmcp/sdk",
+            "vulnerable": "< 1.5.4",
+            "patched": "1.5.4"
+          }
+        ],
+        "cwes": [
+          "CWE-287"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "epss": {
+          "cve": "CVE-2026-67532",
+          "score": 0.00419,
+          "percentile": 0.38221,
+          "date": "2026-12-11"
+        }
+      },
+      "summary": {
+        "title_ja": "FrontMCP の JWT 発行者・audience 検証バイパス",
+        "summary_ja": "transparent モードの verifyTransparentToken() が、未検証の JWT 内の iss を許可リストに追加するため、発行者の検査が常に通ります。さらに audience の検証もなく、設定された JWKS の鍵で署名されたトークンなら発行元を問わず認証を通過し、他サービス向けトークンの再利用も可能です。低権限の攻撃者がリモートから認証を回避できます。",
+        "affected_ja": "@frontmcp/auth および @frontmcp/sdk 1.5.4 未満（npm）",
+        "action_ja": "1.5.4 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-67532"
+    },
+    {
+      "id": "GHSA-h4rx-7jm8-fr3g",
+      "source": "ghsa",
+      "title": "CliInvoke has argument injection via missing option terminator in RunnerConfigurationFactory non-shell branch",
+      "description": "## Summary The CliInvoke runner factory has a missing argument-terminator flaw on its non-shell runner code path. When a caller uses `RunnerConfigurationFactory.CreateRunnerConfiguration` (v3.x) or the equivalent `RunnerProcessFactory` (v2.x) with a runner that is not detected as PowerShell or cmd (for example, `sudo`, `doas`, `pkexec`, `runas`), the factory composes the runner's argument vector by appending `processConfigToBeRun.TargetFilePath` and its arguments directly after the runner's own arguments, with no `--` option terminator between them. A caller that receives an attacker-influenced `TargetFilePath` starting with `-` causes the value to be delivered to the runner as an option rather than as the positional command name. Against `sudo`, this permits injection of options such as `-i`, `-s`, `-e`, or `--preserve-env=...`, altering privilege-escalation behavior at the OS level. ## Root Cause The non-shell branch of the factory builds the runner's argument list from three sources in order: the runner's own tokenized arguments, `processConfigToBeRun.TargetFilePath`, then `processConfigToBeRun.Arguments`. The intended contract is that the runner exec is the target verbatim (no shell re-parsing), so no shell escaping is required. However, POSIX-style CLIs consume any leading `-`-prefixed argv element as an option until they see the `--` terminator; the factory never inserts that terminator before the caller-supplied `TargetFilePath`. `ShellRewriter` is intentionally exclud…",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-149199"
+      ],
+      "products": [
+        "nuget:CliInvoke",
+        "nuget:CliInvoke",
+        "nuget:CliInvoke",
+        "nuget:CliInvoke",
+        "nuget:CliInvoke",
+        "nuget:CliInvoke",
+        "nuget:AlastairLundy.CliInvoke"
+      ],
+      "published": "2026-12-11T22:31:31Z",
+      "url": "https://github.com/advisories/GHSA-h4rx-7jm8-fr3g",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "nuget",
+            "name": "CliInvoke",
+            "vulnerable": "= 2.8.5",
+            "patched": "2.10.8"
+          },
+          {
+            "ecosystem": "nuget",
+            "name": "CliInvoke",
+            "vulnerable": "= 2.9.4",
+            "patched": "2.10.8"
+          },
+          {
+            "ecosystem": "nuget",
+            "name": "CliInvoke",
+            "vulnerable": ">= 2.10.5, <= 2.10.7",
+            "patched": "2.10.8"
+          },
+          {
+            "ecosystem": "nuget",
+            "name": "CliInvoke",
+            "vulnerable": ">= 2.11.0, <= 2.11.4",
+            "patched": "2.11.5"
+          },
+          {
+            "ecosystem": "nuget",
+            "name": "CliInvoke",
+            "vulnerable": ">= 3.0.0-beta.2, <= 3.0.2",
+            "patched": "3.0.3"
+          },
+          {
+            "ecosystem": "nuget",
+            "name": "CliInvoke",
+            "vulnerable": ">= 3.1.0-alpha.1, <= 3.1.0-beta.1",
+            "patched": "3.1.0-beta.2"
+          },
+          {
+            "ecosystem": "nuget",
+            "name": "AlastairLundy.CliInvoke",
+            "vulnerable": "= 2.0.2",
+            "patched": null
+          }
+        ],
+        "cwes": [
+          "CWE-88"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+      },
+      "summary": {
+        "title_ja": "CliInvoke の引数インジェクション",
+        "summary_ja": "シェルを使わない実行経路で、runner（sudo、doas、pkexec、runas など）の引数と対象パスの間に「--」が挿入されません。攻撃者が TargetFilePath を操作できる場合、先頭が「-」の値が runner のオプションとして解釈され、sudo の -i や -s などで権限昇格の挙動を変えられます。ローカルでの攻撃（AV:L）が前提です。",
+        "affected_ja": "NuGet の CliInvoke 2.8.5、2.9.4、2.10.5〜2.10.7、2.11.0〜2.11.4、3.0.0-beta.2〜3.0.2、3.1.0-alpha.1〜3.1.0-beta.1、および AlastairLundy.CliInvoke 2.0.2",
+        "action_ja": "2.10.8、2.11.5、3.0.3、3.1.0-beta.2 のうち該当する系列の修正版へアップデートしてください。AlastairLundy.CliInvoke 2.0.2 には修正版がありません。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-149199"
+    },
+    {
+      "id": "GHSA-g5mh-6738-qgh9",
+      "source": "ghsa",
+      "title": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients",
+      "description": "### Summary A validating sdns instance (dnssec = \"on\") does not isolate the DNSSEC validation state of cached data across the CD (Checking Disabled) bit. A single query with CD=1 for a Bogus (validation-failing) name causes sdns to cache the unvalidated answer and then serve it as NOERROR to subsequent CD=0 queries — which, per DNSSEC, must receive SERVFAIL. The effect is a DNSSEC downgrade / cache-poisoning primitive: on any resolver shared by more than one client, a client that sends CD=1 (or an attacker able to send queries to the resolver) can suppress DNSSEC validation for other clients who did not ask for it. ### Affected version - Confirmed on sdns 1.7.2 (tested via the c1982/sdns:1.7.2 image). ### PoC Minimal validating config sdns.conf: ``` bind = \":53\" dnssec = \"on\" # root trust anchors auto-bootstrap on first start ``` Start a fresh instance (cold cache): ``` docker run --rm -d --name sdns \\ -p 127.0.0.1:1053:53/udp -p 127.0.0.1:1053:53/tcp \\ -v \"$PWD/sdns.conf:/sdns.conf:ro\" c1982/sdns:1.7.2 sleep 6 # let trust anchors bootstrap ``` Test domain: dnssec-failed.org (Verisign's deliberately-Bogus DNSSEC test zone; brokendnssec.net reproduces identically). Baseline — cold cache, CD=0 (proves sdns validates): ``` dig @127.0.0.1 -p 1053 dnssec-failed.org A +noall +comment # → status: SERVFAIL ✅ correctly rejects Bogus ``` Poisoning — fresh cold cache, CD=1 first, then CD=0: ``` # recreate the container to guarantee a cold cache, then: dig @127.0.0.1 -p 1053 dnssec-faile…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-85998"
+      ],
+      "products": [
+        "go:github.com/semihalev/sdns"
+      ],
+      "published": "2026-12-11T17:58:38Z",
+      "url": "https://github.com/advisories/GHSA-g5mh-6738-qgh9",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "github.com/semihalev/sdns",
+            "vulnerable": "< 1.7.3",
+            "patched": "1.7.3"
+          }
+        ],
+        "cwes": [
+          "CWE-345"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "epss": {
+          "cve": "CVE-2026-85998",
+          "score": 0.0032,
+          "percentile": 0.26856,
+          "date": "2026-12-11"
+        }
+      },
+      "summary": {
+        "title_ja": "sdns の CD ビットによる DNS キャッシュ汚染",
+        "summary_ja": "DNSSEC 検証が有効な sdns が、CD（検証無効）ビット付きのクエリで検証に失敗した回答をキャッシュし、その後の通常のクエリ（CD=0）に NOERROR として返します。本来は SERVFAIL とすべき回答が返るため、共有リゾルバー上で他のクライアントの DNSSEC 検証を無効化できます。認証なしでリモートから攻撃できます。",
+        "affected_ja": "github.com/semihalev/sdns 1.7.3 未満（1.7.2 で確認）",
+        "action_ja": "1.7.3 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-85998"
+    },
+    {
+      "id": "GHSA-mqfw-f48p-2vc8",
+      "source": "ghsa",
+      "title": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
+      "description": "## Summary There appears to be a ghost-domain behavior in SDNS when cache prefetch is enabled. In a local Docker lab, after the parent zone had already withdrawn the delegation for `loop.ghostzone.` and was returning `NXDOMAIN` for descendants, SDNS still refreshed the former child-side `NS` RRset from the old child authoritative server and continued returning positive answers below the withdrawn child. The key observation is that the refresh/prefetch path did not go back to the parent authority to confirm that `loop.ghostzone.` was still delegated. Instead, SDNS reused the cached nameserver information for `loop.ghostzone.` and sent the refresh query to the former child server. Generative AI tools were used for lab automation and report drafting, but the behavior was manually verified in a Docker lab before writing this issue. ## Tested version ```text sdns v1.7.2 go version: go1.26.5 platform: linux/arm64 ``` The GitHub release/tag checked during the test was: ```text tag: v1.7.2 commit: 5c33725d7cf8d01a30465fd0db63bf1dbba5f326 release: https://github.com/semihalev/sdns/releases/tag/v1.7.2 ``` ## Preconditions and assumptions This report is based on a controlled resolver lab, not an Internet-wide claim about all deployments. The confirmed reproduction used these conditions: - SDNS is acting as a recursive resolver with caching enabled. - `prefetch` is enabled. - DNSSEC validation is disabled for the synthetic test namespace. - QNAME minimization is disabled in the lab (`qna…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-85997"
+      ],
+      "products": [
+        "go:github.com/semihalev/sdns"
+      ],
+      "published": "2026-12-11T17:54:42Z",
+      "url": "https://github.com/advisories/GHSA-mqfw-f48p-2vc8",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "github.com/semihalev/sdns",
+            "vulnerable": "< 1.7.3",
+            "patched": "1.7.3"
+          }
+        ],
+        "cwes": [
+          "CWE-672"
+        ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+        "epss": {
+          "cve": "CVE-2026-85997",
+          "score": 0.00767,
+          "percentile": 0.57252,
+          "date": "2026-12-11"
+        }
+      },
+      "summary": {
+        "title_ja": "sdns のプリフェッチによるゴーストドメイン問題",
+        "summary_ja": "プリフェッチが有効な場合、親ゾーンが委任を取り消した後も、キャッシュ済みの NS 情報を使って旧子ゾーンのサーバーへ更新クエリを送り続けます。そのため削除済みのドメイン配下に対して肯定的な回答を返し続けます。検証はプリフェッチ有効・DNSSEC 無効などの特定条件のラボ環境で行われたものです。",
+        "affected_ja": "github.com/semihalev/sdns 1.7.3 未満（1.7.2 で確認）",
+        "action_ja": "1.7.3 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-85997"
+    },
+    {
+      "id": "GHSA-qh3v-q696-68m4",
+      "source": "ghsa",
+      "title": "middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass",
+      "description": "### Summary The `fastHashEndpoints()` function in `middleware-if-unless` v1.6.0 (`index.js:20–34`) computes router cache keys using only the endpoint array's length, first element, and last element. Two arrays that share the same length, first, and last endpoints but differ in any middle element produce an identical cache key. When a consuming application calls `auth.unless()` twice under the same factory instance with such colliding arrays, the second call retrieves the stale router built for the first call. In the `unless` mode this causes the middleware wrapper to invoke `next()` instead of the protected middleware for routes that should be guarded, achieving a full authentication bypass over the network without any credentials. ### Details **Vulnerable function — `index.js:20–34`** ```js function fastHashEndpoints (endpoints) { if (!Array.isArray(endpoints) || endpoints.length === 0) return '' let hash = endpoints.length.toString() const first = endpoints[0] const last = endpoints[endpoints.length - 1] hash += '|' + (typeof first === 'string' ? first : (first.url || '') + (first.methods ? first.methods.join(',') : '')) hash += '|' + (typeof last === 'string' ? last : (last.url || '') + (last.methods ? last.methods.join(',') : '')) return hash } ``` The function produces the string `\"3|/health|/status\"` for both `['/health', '/admin', '/status']` and `['/health', '/public', '/status']`, colliding on the middle element. **Cache lookup and stale router reuse — `index.js:91–9…",
+      "severity": "high",
+      "cvss": 7.4,
+      "cves": [
+        "CVE-2026-85710"
+      ],
+      "products": [
+        "npm:middleware-if-unless"
+      ],
+      "published": "2026-12-11T17:59:31Z",
+      "url": "https://github.com/advisories/GHSA-qh3v-q696-68m4",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "middleware-if-unless",
+            "vulnerable": "= 1.6.0",
+            "patched": "1.6.1"
+          }
+        ],
+        "cwes": [
+          "CWE-288"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "ssvc": {
+          "cve": "CVE-2026-85710",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-11"
+        },
+        "epss": {
+          "cve": "CVE-2026-85710",
+          "score": 0.00697,
+          "percentile": 0.54797,
+          "date": "2026-12-11"
+        }
+      },
+      "summary": {
+        "title_ja": "middleware-if-unless のキャッシュ衝突による認証回避",
+        "summary_ja": "ルーターのキャッシュキーが配列の長さ・先頭・末尾の要素だけで作られるため、中間要素だけが異なる配列でキーが衝突します。同じファクトリで unless() を複数回呼ぶと、2 回目に古いルーターが再利用され、保護すべきルートで認証ミドルウェアが飛ばされる場合があります。成立には攻撃の複雑さが高い（AC:H）条件が必要です。",
+        "affected_ja": "middleware-if-unless 1.6.0（npm）",
+        "action_ja": "1.6.1 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-85710"
+    },
+    {
+      "id": "GHSA-gxhm-8569-26mq",
+      "source": "ghsa",
+      "title": "DevGuard: Cross-tenant webhook hijacking and deletion: missing organization-ownership check on webhook update/delete",
+      "description": "### Impact The webhook update and delete operations resolve the target webhook integration solely by its identifier and never verify that it belongs to the organization in the request path. An authenticated user who is only an administrator of their **own** organization can therefore modify or delete webhook integrations belonging to **any other organization**, given knowledge of the target webhook's UUID. ``` PUT /organizations/{org}/integrations/webhook/{id} DELETE /organizations/{org}/integrations/webhook/{id} ``` Both routes are placed under the organization “update access control” group (router/org_router.go:86, 100, 105), which enforces `NeededScope([\"manage\"])` and `OrganizationAccessControlMiddleware(ObjectOrganization, ActionUpdate)`. These checks only validate that the caller is an admin of the **organization named in the path** — which the attacker satisfies using their organization. The handlers never compare the targeted webhook's owning organization against that path organization: - **Update** (controllers/webhook_controller.go:67-122) reads the webhook ID from the request **body** (`data.ID`), loads the existing record via `GetClientByIntegrationID(uuidID)`, and saves new values. It even copies the original `OrgID`/`ProjectID` from the loaded record (lines 106-107), so a foreign organization's webhook is rewritten in place — with attacker-controlled `URL`, `Secret`, `Name`, `Description`, `SbomEnabled`, and `VulnEnabled`. No ownership check is performed. - **De…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-77566"
+      ],
+      "products": [
+        "go:github.com/l3montree-dev/devguard"
+      ],
+      "published": "2026-12-11T22:28:03Z",
+      "url": "https://github.com/advisories/GHSA-gxhm-8569-26mq",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "github.com/l3montree-dev/devguard",
+            "vulnerable": "< 1.9.1",
+            "patched": "1.9.1"
+          }
+        ],
+        "cwes": [
+          "CWE-285",
+          "CWE-862"
+        ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+        "ssvc": {
+          "cve": "CVE-2026-77566",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-10"
+        },
+        "epss": {
+          "cve": "CVE-2026-77566",
+          "score": 0.00621,
+          "percentile": 0.51506,
+          "date": "2026-12-11"
+        }
+      },
+      "summary": {
+        "title_ja": "DevGuard の他組織 Webhook の改ざん・削除",
+        "summary_ja": "Webhook の更新・削除処理が、対象 Webhook が URL パスの組織に属するかを確認しません。自組織の管理者権限を持つ認証済みユーザーが、UUID を知っていれば他組織の Webhook の URL やシークレットを書き換えたり削除したりできます。",
+        "affected_ja": "github.com/l3montree-dev/devguard 1.9.1 未満",
+        "action_ja": "1.9.1 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-77566"
+    },
+    {
+      "id": "GHSA-hwp8-w8pv-xq8f",
+      "source": "ghsa",
+      "title": "go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias expansion in YAMLToJSON (\"billion laughs\") (DoS)",
+      "description": "### Summary `yamlutils.YAMLToJSON` resolves YAML anchor/alias references by re-walking and re-expanding the aliased node tree on every reference (`yamlNode`, case `yaml.AliasNode`), rather than memoizing already-resolved aliases. A YAML document with a short chain of anchors, each does not benefit from the stdlib decoder's built-in max-nesting-depth guard (in place since Go 1.15). The same payload that crashes swag is rejected cleanly by `encoding/json.Unmarshal`. ### Impact Denial of Service: an unauthenticated remote attacker who can get a YAML document parsed by YAMLToJSON `(directly, or via any go-openapi/go-swagger consumer that validates or imports specs) can crash the serving process with a single request. Because the crash is a runtime `fatal error`, it is not recoverable within the process and takes down all in-flight requests being served by that process, not just the attacker's own request.",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-85280"
+      ],
+      "products": [
+        "go:github.com/go-openapi/swag/yamlutils"
+      ],
+      "published": "2026-12-11T22:14:20Z",
+      "url": "https://github.com/advisories/GHSA-hwp8-w8pv-xq8f",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "github.com/go-openapi/swag/yamlutils",
+            "vulnerable": "<= 0.27.0",
+            "patched": "0.27.1"
+          }
+        ],
+        "cwes": [
+          "CWE-400",
+          "CWE-776"
+        ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "ssvc": {
+          "cve": "CVE-2026-85280",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "partial",
+          "date": "2026-12-11"
+        },
+        "epss": {
+          "cve": "CVE-2026-85280",
+          "score": 0.00561,
+          "percentile": 0.48283,
+          "date": "2026-12-11"
+        }
+      },
+      "summary": {
+        "title_ja": "go-openapi swag の YAML エイリアス展開による DoS",
+        "summary_ja": "yamlutils.YAMLToJSON が YAML のエイリアス参照を毎回再展開するため、いわゆる「billion laughs」型の文書で資源を使い果たします。認証なしのリモート攻撃者が 1 回のリクエストでプロセスを回復不能なエラーで停止させ、処理中の他のリクエストも巻き込めます。YAML を処理する go-openapi/go-swagger 利用側も影響を受けます。",
+        "affected_ja": "github.com/go-openapi/swag/yamlutils 0.27.0 以前",
+        "action_ja": "0.27.1 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-85280"
+    },
+    {
+      "id": "GHSA-g5c8-w9fp-h5vm",
+      "source": "ghsa",
+      "title": "convex-helpers stream and paginator cursors can bypass index range constraints",
+      "description": "## Summary In `convex-helpers` before 0.1.127, the `paginate()` method of the [`stream` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#composable-querystreams) (`convex-helpers/server/stream`) and the [`paginator` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#manual-pagination) (`convex-helpers/server/pagination`) may not validate the `cursor` / `endCursor` it receives against the index range the query was declared with. When such a cursor falls outside the declared range (for example `q.eq(\"userId\", …)`), the helper may execute queries that escape that range. These cursors are plain JSON-encoded index keys, so a client can supply one that was issued for a different query, or craft one by hand. We rolled out a temporary server-side fix to all Convex cloud deployments that applies the fix at runtime. **We strongly recommend that all users of convex-helpers update to `convex-helpers@0.1.127` (or newer).** ## Proof of concept This is a minimal application that reproduces the issue: ```ts // convex/schema.ts import { defineSchema, defineTable } from \"convex/server\"; import { v } from \"convex/values\"; export default defineSchema({ users: defineTable({ /* … */ }), documents: defineTable({ userId: v.id(\"users\"), title: v.string(), }).index(\"by_user\", [\"userId\"]), }); ``` ```ts // convex/documents.ts import { query } from \"./_generated/server\"; import { paginationOptsValidator } from …",
+      "severity": "high",
+      "cvss": null,
+      "cves": [],
+      "products": [
+        "npm:convex-helpers"
+      ],
+      "published": "2026-12-11T22:28:20Z",
+      "url": "https://github.com/advisories/GHSA-g5c8-w9fp-h5vm",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "convex-helpers",
+            "vulnerable": ">= 0.1.64, < 0.1.127",
+            "patched": "0.1.127"
+          }
+        ],
+        "cwes": [
+          "CWE-20",
+          "CWE-639"
+        ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"
+      },
+      "summary": {
+        "title_ja": "convex-helpers のカーソルによる範囲制限の回避",
+        "summary_ja": "stream と paginator の paginate() が、受け取った cursor／endCursor をクエリで宣言したインデックス範囲に照らして検証しません。クライアントが別のクエリ用のカーソルや手作りのカーソルを送ると、userId などの範囲制限を越えたデータを取得される場合があります。Convex のクラウド環境には一時的な修正が適用済みと記載されています。",
+        "affected_ja": "convex-helpers 0.1.64 以上 0.1.127 未満（npm）",
+        "action_ja": "0.1.127 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "GHSA-g5c8-w9fp-h5vm"
+    }
+  ],
+  "overflow_items": [],
+  "generated_at_jst": "07:34"
+}
