@@ -1,7 +1,7 @@
 {
   "version": 2,
   "date": "2026-12-07",
-  "overview": "本日の新規は1件で、CISA KEV に追加された Microsoft Exchange Server の XSS 脆弱性（CVE-2026-145693）です。すでに実際の悪用が確認されており、認証不要の攻撃者が細工したメールを送り、OWA で閲覧したユーザーのセッション上でスクリプトを実行できます。KEV の対応期限は 2026-12-10 です。Exchange Server を運用している組織は、ベンダーの案内に従った緩和策・更新を最優先で確認してください。",
+  "overview": "CISA KEV に Microsoft Exchange Server の OWA におけるクロスサイトスクリプティング（CVE-2026-145693）が追加され、実際の悪用が確認されています（SSVC 評価も active）。細工したメールを OWA で開くだけで攻撃者のスクリプトが実行され、メールの閲覧・送信が可能になるため、Exchange Server を運用している組織は最優先で対応してください。CISA の対応期限は 2026-12-10 とされています。",
   "entries": [
     {
       "key": "CVE-2026-145693",
@@ -36,15 +36,25 @@
               "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
               "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
               "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
-            ]
+            ],
+            "vendors": [
+              "Microsoft"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-145693",
+              "exploitation": "active",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-07"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Microsoft Exchange Server OWA のクロスサイトスクリプティング",
-        "summary_ja": "Microsoft Exchange Server の Outlook on the web (OWA) に、Web ページ生成時の入力の不適切な無害化 (CWE-79、クロスサイトスクリプティング) の脆弱性があります。認証されていない攻撃者が細工したメールを送り、ユーザーが OWA で閲覧すると、そのユーザーのセッション内で攻撃者のスクリプトが実行され、そのユーザーとしてメールの読み取りや送信ができます。CISA KEV に掲載されており、実際に悪用が確認されています（ランサムウェアでの悪用は不明）。",
-        "affected_ja": "Microsoft Exchange Server（Outlook on the web）。影響を受ける具体的なバージョンは不明。",
-        "action_ja": "Microsoft のアドバイザリに従い、緩和策または更新プログラムを直ちに適用してください。CISA の対応期限は 2026-12-10 で、緩和策が使えない場合は製品の利用中止が求められています。侵害の有無の確認（フォレンジック調査）も推奨されます。",
+        "title_ja": "Exchange Server OWA のクロスサイトスクリプティング",
+        "summary_ja": "Microsoft Exchange Server の Outlook on the web (OWA) に、Web ページ生成時の入力の無害化が不適切なクロスサイトスクリプティングの脆弱性があります。認証なしの攻撃者が細工したメールを送り、利用者が OWA で開くと、そのセッション上で攻撃者のスクリプトが実行され、利用者としてメールの閲覧・送信ができてしまいます。CISA KEV に掲載されており、実際に悪用が確認されています（SSVC の exploitation は active、automatable は no）。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "Microsoft Exchange Server（Outlook on the web）。対象バージョンの詳細は不明。",
+        "action_ja": "Microsoft のアドバイザリ（MSRC および Exchange チームのブログ）に従い、緩和策・更新プログラムを適用してください。CISA の対応期限は 2026-12-10 で、緩和策がない場合は製品の利用中止が求められています。",
         "priority": "緊急",
         "generated": true
       },
@@ -54,6 +64,7 @@
   "followups": [],
   "overflow_entries": [],
   "groups": {},
+  "alerts": [],
   "errors": [],
   "epss": {
     "model_version": "v2026.06.15",
@@ -88,13 +99,23 @@
           "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
           "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
           "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
-        ]
+        ],
+        "vendors": [
+          "Microsoft"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-145693",
+          "exploitation": "active",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-07"
+        }
       },
       "summary": {
-        "title_ja": "Microsoft Exchange Server OWA のクロスサイトスクリプティング",
-        "summary_ja": "Microsoft Exchange Server の Outlook on the web (OWA) に、Web ページ生成時の入力の不適切な無害化 (CWE-79、クロスサイトスクリプティング) の脆弱性があります。認証されていない攻撃者が細工したメールを送り、ユーザーが OWA で閲覧すると、そのユーザーのセッション内で攻撃者のスクリプトが実行され、そのユーザーとしてメールの読み取りや送信ができます。CISA KEV に掲載されており、実際に悪用が確認されています（ランサムウェアでの悪用は不明）。",
-        "affected_ja": "Microsoft Exchange Server（Outlook on the web）。影響を受ける具体的なバージョンは不明。",
-        "action_ja": "Microsoft のアドバイザリに従い、緩和策または更新プログラムを直ちに適用してください。CISA の対応期限は 2026-12-10 で、緩和策が使えない場合は製品の利用中止が求められています。侵害の有無の確認（フォレンジック調査）も推奨されます。",
+        "title_ja": "Exchange Server OWA のクロスサイトスクリプティング",
+        "summary_ja": "Microsoft Exchange Server の Outlook on the web (OWA) に、Web ページ生成時の入力の無害化が不適切なクロスサイトスクリプティングの脆弱性があります。認証なしの攻撃者が細工したメールを送り、利用者が OWA で開くと、そのセッション上で攻撃者のスクリプトが実行され、利用者としてメールの閲覧・送信ができてしまいます。CISA KEV に掲載されており、実際に悪用が確認されています（SSVC の exploitation は active、automatable は no）。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "Microsoft Exchange Server（Outlook on the web）。対象バージョンの詳細は不明。",
+        "action_ja": "Microsoft のアドバイザリ（MSRC および Exchange チームのブログ）に従い、緩和策・更新プログラムを適用してください。CISA の対応期限は 2026-12-10 で、緩和策がない場合は製品の利用中止が求められています。",
         "priority": "緊急",
         "generated": true
       },
