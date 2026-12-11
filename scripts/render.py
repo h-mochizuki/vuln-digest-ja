@@ -15,6 +15,7 @@ from __future__ import annotations
 import html
 import json
 import os
+import re
 import shutil
 import sys
 from datetime import date as Date, timedelta
@@ -32,6 +33,8 @@ REPORTS = DOCS / "reports"
 ARCHIVE = DOCS / "archive"
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 MAX_ENTRIES = CONFIG["max_entries_per_day"]
+MAX_SUMMARIES = CONFIG.get("max_summaries_per_day")
+LIMIT_NOTE = f"1日 {MAX_ENTRIES} 件。同じ製品はまとめて1件" + (f"、CVE の総数は {MAX_SUMMARIES} 件まで" if MAX_SUMMARIES else "")
 INDEX_RECENT_DAYS = 30  # ホームに表示する日数（それより前は月別アーカイブから辿る）
 
 SOURCE_LABEL = {"kev": "CISA KEV", "jvn": "JVN iPedia", "ghsa": "GitHub Advisory"}
@@ -118,11 +121,40 @@ def kev_info(entry: dict) -> dict | None:
         if s["source"] == "kev":
             ex = s.get("extra") or {}
             return {"cve": s["id"], "date_added": s.get("published"), "due_date": ex.get("due_date"),
-                    "ransomware": ex.get("ransomware")}
+                    "ransomware": ex.get("ransomware"), "references": ex.get("references") or []}
     for s in entry["sources"]:
         if (s.get("extra") or {}).get("kev"):
             return s["extra"]["kev"]
     return None
+
+
+REMOTE_MARK = "🌐"  # 認証なし・ユーザー操作なしでネットワークから攻撃できる
+
+
+def remote_mark(entries: list[dict]) -> str:
+    """一覧の概要の前に付ける印（いずれかの entry が認証なしでネットワークから攻撃できれば）。"""
+    return f"{REMOTE_MARK} " if any((E.attack_conditions(e) or {}).get("remote_unauth") for e in entries) else ""
+
+
+def link_label(url: str) -> str:
+    """リンクの表示名（ホスト名）。"""
+    host = re.sub(r"^https?://", "", url).split("/")[0]
+    return host.removeprefix("www.") or url
+
+
+def display_units(entries: list[dict]) -> list[tuple[str | None, list[dict]]]:
+    """表示の単位。同じグループの entry は、そのグループで最初に出る位置にまとめる。"""
+    units: list[tuple[str | None, list[dict]]] = []
+    index: dict[str, int] = {}
+    for e in entries:
+        g = e.get("group")
+        if g and g in index:
+            units[index[g]][1].append(e)
+            continue
+        if g:
+            index[g] = len(units)
+        units.append((g, [e]))
+    return [(g if len(es) >= 2 else None, es) for g, es in units]
 
 
 def source_link(s: dict) -> str:
@@ -147,7 +179,7 @@ def render_report(doc: dict) -> str:
         f"| {section_link('続報', len(followups), 'followups')}（以前に載せた CVE の新しい情報） | {len(followups)} |",
     ]
     if overflow:
-        lines.append(f"| {section_link('要約なし', len(overflow), 'overflow')}（1日の上限 {MAX_ENTRIES} 件を超えた分） | {len(overflow)} |")
+        lines.append(f"| {section_link('要約なし', len(overflow), 'overflow')}（上限: {LIMIT_NOTE}） | {len(overflow)} |")
     lines.append("")
     lines += source_count_table(entries, followups, overflow)
     if doc.get("errors"):
@@ -182,17 +214,26 @@ def render_report(doc: dict) -> str:
         lines += ["## 今日のポイント", "", esc(doc["overview"]), ""]
 
     if entries:
-        lines += ['<h2 id="list">一覧</h2>', "", "| 優先度 | CVE / ID | 概要 | 情報源 |", "|---|---|---|---|"]
-        for e in entries:
+        units = display_units(entries)
+        groups = doc.get("groups") or {}
+        lines += ['<h2 id="list">一覧</h2>', "",
+                  f"{REMOTE_MARK} は、認証なし・ユーザー操作なしでネットワークから攻撃できるものです（CVSS による）。"
+                  "同じ製品の項目は1行にまとめています。", "",
+                  "| 優先度 | CVE / ID | 概要 | 情報源 |", "|---|---|---|---|"]
+        for gid, es in units:
+            if gid:
+                lines.append(group_row(gid, groups.get(gid) or {}, es))
+                continue
+            e = es[0]
             s = e["summary"]
             raised = raised_priority(e)
             prio = priority_cell(s["priority"]) + (f' → {PRIORITY_BADGE[raised]}（{short_date(epss_updates(e)[-1]["date"])}）'
                                                    if raised and raised != s["priority"] else "")
             lines.append(f'| {prio} | [{esc(e["key"])}](#{anchor(e["key"])}) | '
-                         f'{esc(s["title_ja"])} | {sources_cell(e)} |')
+                         f'{remote_mark(es)}{esc(s["title_ja"])} | {sources_cell(e)} |')
         lines += ["", "## 詳細", ""]
-        for e in entries:
-            lines += render_entry(e)
+        for gid, es in units:
+            lines += render_group(gid, groups.get(gid) or {}, es) if gid else render_entry(es[0])
 
     if followups:
         lines += ['<h2 id="followups">続報</h2>', "", "以前に載せた CVE について、別の情報源から新しく出た情報です。", "",
@@ -205,7 +246,8 @@ def render_report(doc: dict) -> str:
 
     if overflow:
         lines += ['<h2 id="overflow">上限を超えた項目（要約なし）</h2>', "",
-                  f"1日に要約する件数の上限（{MAX_ENTRIES}件）を超えた分です。原文のタイトルとリンクだけを載せています。", "",
+                  f"1日に要約する件数の上限（{LIMIT_NOTE}）を超えた分です。"
+                  "原文のタイトルとリンクだけを載せています。", "",
                   "| CVSS | CVE / ID | タイトル | 情報源 |", "|---|---|---|---|"]
         for e in sorted(overflow, key=lambda x: -max((s.get("cvss") or 0) for s in x["sources"])):
             first = e["sources"][0]
@@ -244,20 +286,68 @@ def source_count_table(entries: list[dict], followups: list[dict], overflow: lis
     return lines + ["", "※ 1つの CVE が複数の情報源に載っている場合は、それぞれの情報源で数えています。", ""]
 
 
-def render_entry(e: dict) -> list[str]:
+def best_priority(entries: list[dict]) -> str:
+    return min((e["summary"]["priority"] for e in entries), key=E.PRIORITY_ORDER.get)
+
+
+def group_title(g: dict, entries: list[dict]) -> str:
+    title = (g.get("summary") or {}).get("title_ja") or f'{g.get("product") or "同じ製品"} の複数の脆弱性'
+    return f"{title}（{len(entries)}件）"
+
+
+def group_row(gid: str, g: dict, entries: list[dict]) -> str:
+    """一覧で、同じ製品の entry をまとめた1行。"""
+    links = "<br>".join(f'[{esc(e["key"])}](#{anchor(e["key"])})' for e in entries[:3])
+    if len(entries) > 3:
+        links += f'<br>[ほか {len(entries) - 3}件](#{gid})'
+    return (f'| {priority_cell(best_priority(entries))} | {links} | '
+            f'{remote_mark(entries)}[{esc(group_title(g, entries))}](#{gid}) | '
+            f'{sources_cell({"sources": [x for e in entries for x in e["sources"]]})} |')
+
+
+def render_group(gid: str, g: dict, entries: list[dict]) -> list[str]:
+    """同じ製品の entry をまとめた節（グループの要約のあとに、各 entry の詳細を1段下げて並べる）。"""
+    s = g.get("summary") or {}
+    lines = [f'<h3 id="{esc(gid)}">{PRIORITY_BADGE[best_priority(entries)]} {esc(group_title(g, entries))}</h3>', "",
+             f'- **製品**: {esc(g.get("product"))}']
+    if s.get("summary_ja"):
+        lines.append(f'- **全体の概要**: {esc(s["summary_ja"])}')
+    if s.get("action_ja"):
+        lines.append(f'- **全体の対応**: {esc(s["action_ja"])}')
+    lines.append("- **含まれる項目**: " + " ／ ".join(
+        f'{PRIORITY_BADGE[e["summary"]["priority"]]} [{esc(e["key"])}](#{anchor(e["key"])})' for e in entries))
+    lines.append("")
+    for e in entries:
+        lines += render_entry(e, level=4)
+    return lines
+
+
+def render_entry(e: dict, level: int = 3) -> list[str]:
     s = e["summary"]
     lines = [
-        f'<h3 id="{esc(anchor(e["key"]))}">{PRIORITY_BADGE[s["priority"]]} {esc(s["title_ja"])}</h3>', "",
+        f'<h{level} id="{esc(anchor(e["key"]))}">{PRIORITY_BADGE[s["priority"]]} {esc(s["title_ja"])}</h{level}>', "",
         f'- **CVE**: {esc(", ".join(e["cves"])) if e["cves"] else "なし"}',
         f'- **情報源**: {" ／ ".join(source_link(x) for x in e["sources"])}',
         f'- **概要**: {esc(s["summary_ja"])}',
         f'- **影響範囲**: {esc(s["affected_ja"])}',
         f'- **対応**: {esc(s["action_ja"])}',
     ]
+    ac = E.attack_conditions(e)
+    if ac:
+        mark = f"{REMOTE_MARK} " if ac["remote_unauth"] else ""
+        lines.append(f'- **攻撃条件**: {mark}{esc("・".join(ac["labels"]))}（`{esc(ac["vector"])}`）')
+    cwes = E.entry_cwes(e)
+    if cwes:
+        lines.append("- **弱点の種類**: " + "、".join(
+            f'[{esc(c)}](https://cwe.mitre.org/data/definitions/{c.split("-")[-1]}.html)' if re.fullmatch(r"CWE-\d+", c)
+            else esc(c) for c in cwes))
     k = kev_info(e)
     if k:
         lines.append(f'- **🚨 CISA KEV 掲載（悪用確認済み）**: {esc(k.get("cve"))} は {esc(k.get("date_added"))} に追加 ／ '
                      f'CISA 対応期限 {esc(k.get("due_date"))} ／ ランサムウェアでの悪用: {esc(k.get("ransomware"))}')
+        refs = k.get("references") or []
+        if refs:
+            lines.append("- **ベンダー情報**: " + " ／ ".join(f"[{esc(link_label(u))}]({u})" for u in refs))
     ee = E.entry_epss(e)
     if ee:
         lines.append(f'- **EPSS**: {esc(ee["cve"])} は {P.fmt(ee)}（{esc(ee["date"])} 時点。今後30日以内に悪用される確率の推定値）')
@@ -423,12 +513,12 @@ def finalize_day(draft: dict, summaries: dict | None) -> tuple[dict, list[str]]:
     problems: list[str] = []
     pending = [e for e in draft["entries"] if e.get("summary") is None]
     if pending:
-        missing = E.apply_summaries(pending, summaries)
+        missing = E.apply_summaries(pending, summaries) + E.apply_group_summaries(draft, summaries)
         if summaries is None:
             problems.append(f"日本語要約が生成されませんでした（{len(pending)}件すべて原文で掲載）。"
                             "Claude のステップが失敗しています。`CLAUDE_CODE_OAUTH_TOKEN` の期限切れや、利用上限に達した可能性があります。")
         elif missing:
-            problems.append(f"{len(pending)}件中{len(missing)}件の日本語要約が生成されませんでした（原文で掲載）: "
+            problems.append(f"{len(pending)}件（とグループ）のうち{len(missing)}件の日本語要約が生成されませんでした（原文で掲載）: "
                             + ", ".join(missing[:10]) + (" ほか" if len(missing) > 10 else ""))
         new_overview = (summaries or {}).get("overview")
         if draft.get("overview") and new_overview:

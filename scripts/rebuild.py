@@ -47,8 +47,7 @@ def fetch_kev(start: str, end: str, seen: dict) -> list[dict]:
     body, _ = C.http_get(C.CONFIG["sources"]["kev"]["url"])
     items = []
     for v in json.loads(body).get("vulnerabilities", []):
-        C.KEV_CATALOG[v["cveID"]] = {"date_added": v.get("dateAdded"), "due_date": v.get("dueDate"),
-                                     "ransomware": v.get("knownRansomwareCampaignUse")}
+        C.KEV_CATALOG[v["cveID"]] = C.kev_catalog_entry(v)
         if start <= v.get("dateAdded", "") <= end:
             it = C.kev_item(v)
             it["_date"] = v["dateAdded"]
@@ -191,7 +190,8 @@ def main() -> int:
             continue
         epss = load_epss(day)
         P.annotate(by_day.get(day, []), epss)
-        doc, todo = E.build_day(day, by_day.get(day, []), None, reported, R.MAX_ENTRIES)
+        doc, todo = E.build_day(day, by_day.get(day, []), None, reported, R.MAX_ENTRIES,
+                                R.CONFIG.get("max_summaries_per_day"))
         n_epss = E.add_epss_followups(doc, R.DATA, epss)
         doc["rebuilt"] = True
         doc["_new_errors"] = [] if epss or not P.ENABLED else [f"epss: {day} の前日分を取得できませんでした"]
@@ -201,7 +201,8 @@ def main() -> int:
         summaries = None
         if todo and not args.no_claude:
             (WORK / "new_entries.json").write_text(
-                json.dumps({"date": day, "entries": E.claude_input(todo)}, ensure_ascii=False, indent=2), encoding="utf-8")
+                json.dumps({"date": day, "entries": E.claude_input(todo), "groups": E.pending_groups(doc)},
+                           ensure_ascii=False, indent=2), encoding="utf-8")
             started = time.time()
             summaries = summarize(args.model)
             print(f"[info] {day}: {len(todo)}件を要約（{time.time() - started:.0f}秒）")

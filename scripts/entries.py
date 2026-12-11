@@ -5,6 +5,8 @@
 - 前の日に既に載せた CVE だけからなる項目は「続報（followup）」にする（要約しない）
 - 1日に要約する entry は max_entries 件まで。超えた分は overflow_entries（要約なし）にする
   （KEV 掲載・critical・EPSS がしきい値以上の entry は上限に関係なく要約する）
+- 同じ製品（主な情報源の製品の組み合わせが同じ）の entry が同じ回に2件以上あれば「グループ」にまとめ、
+  上限では1件として数える。entry に group（グループの id）を付け、doc["groups"] に製品名と要約を持つ
 - 以前に載せた entry の EPSS が上の段階に上がったら「続報（source: epss）」にし、元の entry に updates を追記する
 
 data/YYYY-MM-DD.json（version 2）の形:
@@ -88,6 +90,125 @@ def enforce_priority(entry: dict) -> None:
         s["priority"] = higher(s["priority"], priority_floor(x))
 
 
+# ---------------------------------------------------------------- 攻撃条件（CVSS ベクタ）
+
+AV_LABEL = {"N": "ネットワーク経由", "A": "隣接ネットワークから", "L": "ローカル", "P": "物理アクセスが必要"}
+PR_LABEL = {"N": "認証不要", "L": "低い権限が必要", "H": "高い権限が必要"}
+UI_LABEL = {"N": "ユーザー操作不要", "R": "ユーザー操作が必要", "P": "ユーザー操作が必要", "A": "ユーザー操作が必要"}
+
+
+def parse_vector(vector: str | None) -> dict[str, str]:
+    """"CVSS:3.1/AV:N/AC:L/..." → {"AV": "N", "AC": "L", ...}。"""
+    out = {}
+    for part in (vector or "").split("/"):
+        k, _, v = part.partition(":")
+        if v and k != "CVSS":
+            out[k] = v
+    return out
+
+
+def attack_conditions(entry: dict) -> dict | None:
+    """entry の攻撃条件。情報源の順（JVN → KEV → GHSA）で最初に CVSS ベクタを持つものを使う。
+    {vector, labels: [ネットワーク経由, 認証不要, ...], remote_unauth: 認証・操作なしでネットワークから攻撃できるか}"""
+    for s in entry["sources"]:
+        vector = (s.get("extra") or {}).get("cvss_vector")
+        m = parse_vector(vector)
+        if "AV" not in m:
+            continue
+        labels = [lab for key, table in (("AV", AV_LABEL), ("PR", PR_LABEL), ("UI", UI_LABEL))
+                  if (lab := table.get(m.get(key, "")))]
+        return {"vector": vector, "labels": labels,
+                "remote_unauth": m.get("AV") == "N" and m.get("PR") == "N" and m.get("UI") == "N"}
+    return None
+
+
+def entry_cwes(entry: dict) -> list[str]:
+    return list(dict.fromkeys(c for s in entry["sources"] for c in (s.get("extra") or {}).get("cwes") or []))
+
+
+# ---------------------------------------------------------------- 同じ製品のグループ
+
+def product_key(entry: dict) -> str | None:
+    """グループ分けに使う製品のキー（主な情報源の製品の組み合わせ。大文字・小文字は区別しない）。"""
+    prods = sorted({p.strip().lower() for p in entry["sources"][0].get("products") or [] if p.strip()})
+    return "\n".join(prods) or None
+
+
+def product_label(entry: dict) -> str:
+    prods = list(dict.fromkeys(entry["sources"][0].get("products") or []))
+    return (prods[0] + (" ほか" if len(prods) > 1 else "")) if prods else "不明な製品"
+
+
+def assign_groups(doc: dict, fresh: list[dict], max_entries: int,
+                  max_total: int | None = None) -> tuple[list[dict], list[dict]]:
+    """fresh（entry_rank 順）を製品ごとの単位に分け、上限の範囲で要約する entry を選ぶ。
+    (要約する entry, 要約しない entry) を返す。同じ製品の entry は max_entries では1件として数える。
+    max_total は要約する entry（CVE）の総数の上限（Claude が一度に書く量を抑える）。必ず要約するものは例外。"""
+    groups = doc.setdefault("groups", {})
+    existing = {g["product_key"]: gid for gid, g in groups.items()}  # 今日すでにあるグループには加えるだけ
+    units: dict[tuple, list[dict]] = {}
+    for e in fresh:
+        pk = product_key(e)
+        units.setdefault(("p", pk) if pk else ("e", e["key"]), []).append(e)
+
+    used = len({e.get("group") or e["key"] for e in doc["entries"]})
+    must_new = sum(1 for (kind, k), u in units.items()
+                   if any(must_summarize(e) for e in u) and not (kind == "p" and k in existing))
+    room = max(0, max_entries - used - must_new)
+    total_room = (max_total - len(doc["entries"])) if max_total else None
+    take, rest = [], []
+    for (kind, k), u in units.items():
+        joins = kind == "p" and k in existing
+        fits = total_room is None or len(u) <= total_room
+        if any(must_summarize(e) for e in u):
+            pass
+        elif joins and fits:
+            pass
+        elif room > 0 and fits:
+            room -= 1
+        else:
+            rest += u
+            continue
+        if total_room is not None:
+            total_room -= len(u)
+        take += u
+        if joins:
+            for e in u:
+                e["group"] = existing[k]
+        elif len(u) >= 2:
+            gid = "group-" + u[0]["key"].lower()
+            groups[gid] = {"product_key": k, "product": product_label(u[0]), "summary": None}
+            for e in u:
+                e["group"] = gid
+    return take, rest
+
+
+def pending_groups(doc: dict) -> list[dict]:
+    """要約がまだないグループ（Claude に渡す形）。"""
+    members: dict[str, list[str]] = {}
+    for e in doc["entries"]:
+        if e.get("group"):
+            members.setdefault(e["group"], []).append(e["key"])
+    return [{"key": gid, "product": g["product"], "entries": members.get(gid, [])}
+            for gid, g in (doc.get("groups") or {}).items() if g.get("summary") is None]
+
+
+def apply_group_summaries(doc: dict, summaries: dict | None) -> list[str]:
+    """グループの要約を入れる。要約が得られなかったグループの id を返す。"""
+    smap = (summaries or {}).get("groups") or {}
+    missing = []
+    for gid, g in (doc.get("groups") or {}).items():
+        if g.get("summary") is not None:
+            continue
+        s = smap.get(gid) or {}
+        fb = {"title_ja": f'{g["product"]} の複数の脆弱性', "summary_ja": "", "action_ja": ""}
+        g["summary"] = {k: s.get(k) or fb[k] for k in fb}
+        g["summary"]["generated"] = bool(s)
+        if not s:
+            missing.append(gid)
+    return missing
+
+
 def group_items(items: list[dict]) -> list[list[dict]]:
     """CVE を共有する項目どうしをまとめる（CVE のない項目は単独）。"""
     parent = list(range(len(items)))
@@ -154,11 +275,11 @@ def add_to_index(index: dict[str, dict], doc: dict) -> None:
 
 def empty_doc(date: str) -> dict:
     return {"version": VERSION, "date": date, "overview": None, "entries": [], "followups": [],
-            "overflow_entries": [], "errors": []}
+            "overflow_entries": [], "groups": {}, "errors": []}
 
 
 def build_day(date: str, new_items: list[dict], prev_doc: dict | None, reported: dict[str, dict],
-              max_entries: int) -> tuple[dict, list[dict]]:
+              max_entries: int, max_total: int | None = None) -> tuple[dict, list[dict]]:
     """その日の doc に新しい項目を組み込み、(doc, 今回要約する entry の一覧) を返す。"""
     doc = prev_doc if prev_doc and prev_doc.get("version") == VERSION else empty_doc(date)
     present = {s["id"] for e in doc["entries"] + doc["overflow_entries"] for s in e["sources"]}
@@ -191,10 +312,7 @@ def build_day(date: str, new_items: list[dict], prev_doc: dict | None, reported:
         fresh.append(make_entry(group, previous))
 
     fresh.sort(key=entry_rank)
-    must = [e for e in fresh if must_summarize(e)]
-    others = [e for e in fresh if not must_summarize(e)]
-    room = max(0, max_entries - len(doc["entries"]) - len(must))
-    to_summarize, overflow = must + others[:room], others[room:]
+    to_summarize, overflow = assign_groups(doc, fresh, max_entries, max_total)
     doc["entries"] += to_summarize
     doc["overflow_entries"] += overflow
     return doc, to_summarize
