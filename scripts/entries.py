@@ -339,6 +339,72 @@ def reported_index(data_dir: Path, before: str) -> dict[str, dict]:
     return index
 
 
+def known_ids(data_dir: Path, exclude: str) -> set[str]:
+    """exclude 以外の日のデータに載っている ID（情報源・続報・国内の注意喚起）。
+
+    対象日より前の日付の項目を「遅れて出てきたもの」として拾うときに、すでに載せたものを除くために使う。
+    """
+    ids: set[str] = set()
+    for path in sorted(data_dir.glob("*.json")):
+        if path.stem == exclude:
+            continue
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        for e in (doc.get("entries") or []) + (doc.get("overflow_entries") or []):
+            ids.update(s["id"] for s in e.get("sources") or [])
+        ids.update(f["item"]["id"] for f in doc.get("followups") or [])
+        ids.update(a["id"] for a in doc.get("alerts") or [] if a.get("id"))
+    return ids
+
+
+def reuse_summaries(doc: dict, olds: list[dict]) -> tuple[int, int, bool]:
+    """以前に作った同じ日のまとめ（olds。先にあるものを優先）から、要約を引き継ぐ。
+
+    - entry: key が同じで、情報源の ID の集まりも同じもの（Claude が書いた要約だけ）
+    - グループ: id と製品が同じで、含まれる entry の key の集まりも同じもの
+    - 全体のまとめ（overview）: 引き継げなかった entry・グループが1つもなく、要約する entry の集まりも同じとき
+    (引き継いだ entry の数, グループの数, overview を引き継いだか) を返す。
+    """
+    def members(d: dict) -> dict[str, set]:
+        m: dict[str, set] = {}
+        for e in d.get("entries") or []:
+            if e.get("group"):
+                m.setdefault(e["group"], set()).add(e["key"])
+        return m
+
+    n_e = n_g = 0
+    for e in doc["entries"]:
+        ids = {s["id"] for s in e["sources"]}
+        for old in olds:
+            o = next((x for x in old.get("entries") or [] if x["key"] == e["key"]), None)
+            if o and {s["id"] for s in o["sources"]} == ids and (o.get("summary") or {}).get("generated"):
+                e["summary"] = dict(o["summary"])
+                n_e += 1
+                break
+    mine = members(doc)
+    for gid, g in (doc.get("groups") or {}).items():
+        for old in olds:
+            og = (old.get("groups") or {}).get(gid)
+            if (og and og.get("product_key") == g.get("product_key") and (og.get("summary") or {}).get("generated")
+                    and members(old).get(gid) == mine.get(gid)):
+                g["summary"] = dict(og["summary"])
+                n_g += 1
+                break
+    all_done = all(e.get("summary") is not None for e in doc["entries"]) and \
+        all(g.get("summary") is not None for g in (doc.get("groups") or {}).values())
+    keys = {e["key"] for e in doc["entries"]}
+    reused_overview = False
+    if all_done:
+        for old in olds:
+            if old.get("overview") and {e["key"] for e in old.get("entries") or []} == keys:
+                doc["overview"] = old["overview"]
+                reused_overview = True
+                break
+    return n_e, n_g, reused_overview
+
+
 def add_to_index(index: dict[str, dict], doc: dict) -> None:
     for e in (doc.get("entries") or []) + (doc.get("overflow_entries") or []):
         for c in e.get("cves") or []:
@@ -571,8 +637,12 @@ def apply_followup_updates(doc: dict, data_dir: Path) -> list[str]:
     return sorted(changed)
 
 
-def remove_updates_since(data_dir: Path, start: str) -> list[str]:
-    """start 以降の日付で追記した updates を、start より前の日のデータから消す（作り直す前に使う）。"""
+def remove_updates_since(data_dir: Path, start: str, end: str | None = None) -> list[str]:
+    """start 以降（end を指定したら end まで）の日付で追記した updates を、start より前の日のデータから消す
+    （作り直す前に使う）。書き換えた日付を返す。"""
+    def hit_u(u: dict) -> bool:
+        return u["date"] >= start and (end is None or u["date"] <= end)
+
     changed = []
     for path in sorted(data_dir.glob("*.json")):
         if path.stem >= start:
@@ -580,8 +650,8 @@ def remove_updates_since(data_dir: Path, start: str) -> list[str]:
         doc = json.loads(path.read_text(encoding="utf-8"))
         hit = False
         for e in (doc.get("entries") or []) + (doc.get("overflow_entries") or []):
-            if any(u["date"] >= start for u in e.get("updates") or []):
-                e["updates"] = [u for u in e["updates"] if u["date"] < start]
+            if any(hit_u(u) for u in e.get("updates") or []):
+                e["updates"] = [u for u in e["updates"] if not hit_u(u)]
                 if not e["updates"]:
                     del e["updates"]
                 hit = True
