@@ -96,11 +96,7 @@ def collect_kev(cfg: dict, seen: dict, first_run: bool) -> list[dict]:
     body, _ = http_get(cfg["url"])
     data = json.loads(body)
     for v in data.get("vulnerabilities", []):
-        KEV_CATALOG[v["cveID"]] = {
-            "date_added": v.get("dateAdded"),
-            "due_date": v.get("dueDate"),
-            "ransomware": v.get("knownRansomwareCampaignUse"),
-        }
+        KEV_CATALOG[v["cveID"]] = kev_catalog_entry(v)
     cutoff = (NOW - timedelta(days=CONFIG["initial_lookback_days"])).date().isoformat()
     items = []
     for v in data.get("vulnerabilities", []):
@@ -112,6 +108,22 @@ def collect_kev(cfg: dict, seen: dict, first_run: bool) -> list[dict]:
             continue
         items.append(kev_item(v))
     return items
+
+
+def kev_references(v: dict) -> list[str]:
+    """KEV の notes 欄から、ベンダーのアドバイザリなどの URL を取り出す（NVD は情報源のリンクと重なるので除く）。"""
+    urls = re.findall(r"https?://[^\s;,]+", v.get("notes") or "")
+    return [u for u in dict.fromkeys(u.rstrip(".)") for u in urls) if "nvd.nist.gov" not in u]
+
+
+def kev_catalog_entry(v: dict) -> dict:
+    """KEV の全件照合用（JVN / GHSA の項目に extra.kev として付ける）。"""
+    return {
+        "date_added": v.get("dateAdded"),
+        "due_date": v.get("dueDate"),
+        "ransomware": v.get("knownRansomwareCampaignUse"),
+        "references": kev_references(v),
+    }
 
 
 def kev_item(v: dict) -> dict:
@@ -132,6 +144,7 @@ def kev_item(v: dict) -> dict:
             "due_date": v.get("dueDate"),
             "ransomware": v.get("knownRansomwareCampaignUse"),
             "cwes": v.get("cwes", []),
+            "references": kev_references(v),
         },
     }
 
@@ -228,9 +241,17 @@ def ghsa_query(severity: str, published: str):
         url = m.group(1)
 
 
+def ghsa_cvss(a: dict) -> tuple[float | None, str | None]:
+    """(スコア, ベクタ)。CVSS v3 を優先し、なければ旧形式の cvss、ベクタだけ v4 にも頼る。"""
+    sev = a.get("cvss_severities") or {}
+    for c in (sev.get("cvss_v3") or {}, a.get("cvss") or {}):
+        if c.get("score"):
+            return c["score"], c.get("vector_string")
+    return None, (sev.get("cvss_v4") or {}).get("vector_string")
+
+
 def ghsa_item(a: dict) -> dict:
-    score = (a.get("cvss_severities") or {}).get("cvss_v3", {}).get("score") \
-        or (a.get("cvss") or {}).get("score") or None
+    score, vector = ghsa_cvss(a)
     pkgs = [
         {
             "ecosystem": v["package"]["ecosystem"],
@@ -251,7 +272,7 @@ def ghsa_item(a: dict) -> dict:
         "products": [f'{p["ecosystem"]}:{p["name"]}' for p in pkgs],
         "published": a.get("published_at"),
         "url": a.get("html_url"),
-        "extra": {"packages": pkgs, "cwes": [c["cwe_id"] for c in a.get("cwes", [])]},
+        "extra": {"packages": pkgs, "cwes": [c["cwe_id"] for c in a.get("cwes", [])], "cvss_vector": vector},
     }
 
 

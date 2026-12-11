@@ -22,7 +22,8 @@
 | 項目 | 説明 |
 |---|---|
 | `initial_lookback_days` | 初回実行時にさかのぼる日数 |
-| `max_entries_per_day` | 1日に要約する件数の上限（CVE ごとにまとめた後の件数）。KEV 掲載・critical・EPSS がしきい値以上のものは上限に関係なく要約する |
+| `max_entries_per_day` | 1日に要約する件数の上限（CVE ごとにまとめた後の件数。同じ製品の項目はまとめて1件と数える）。KEV 掲載・critical・EPSS がしきい値以上のものは上限に関係なく要約する |
+| `max_summaries_per_day` | 1日に要約する CVE の総数の上限（同じ製品のまとめで要約が増えすぎないようにする） |
 | `sources.jvn.min_cvss` | JVN の対象にする CVSS の下限 |
 | `sources.jvn.always_include_jpcert` | JPCERT/CC 調整分（`JVNDB-xxxx-000xxx`）を CVSS によらず含めるか |
 | `sources.ghsa.severities` | GitHub Advisory の対象にする深刻度 |

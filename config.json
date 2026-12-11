@@ -1,6 +1,7 @@
 {
   "initial_lookback_days": 2,
   "max_entries_per_day": 80,
+  "max_summaries_per_day": 100,
   "description_max_chars": 1500,
   "sources": {
     "kev": {
