@@ -1,8 +1,70 @@
 {
   "version": 2,
   "date": "2026-12-11",
-  "overview": "今日は KEV 掲載や国内向け注意喚起が付いた脆弱性はありませんが、日立の JP1 / HiRDB 製品で CVSS 9 以上の Critical が多数公開されました。JP1/Integrated Management、JP1/IT Desktop Management 2、JP1/File Transmission Server/FTP、JP1/SNMP System Observer、JP1/Automatic Job Management System 3 などに、認証なしでネットワーク経由から攻撃できる脆弱性が含まれます。OSS では PHP の Spiral Framework（セッション ID 経由の任意ファイル書き込み、CVSS 9.8、認証不要）と Kubeflow Model Registry（テナント間アクセス、CVSS 9.9）が Critical です。DevGuard のパストラバーサル（CVE-2026-63480）は PoC が公開されています。.NET / ASP.NET Core の月例相当の修正（10.0.16 / 11.0.1）も出ているので、利用中の環境は更新してください。EPSS が 0.1 以上のものはありませんが、公開直後のため低いことは危険度が低い理由になりません。",
+  "overview": "CISA KEV に Vite の出力エスケープ不備（CVE-2026-140097）が追加され、悪用が確認されています。認証不要でリモートからコード実行につながり、PoC も公開されているため、CISA の期限（12/14）までの対応が必要です。国内では JP1 / HiRDB など日立製品の脆弱性が多数公開されており、JP1/Integrated Management、JP1/IT Desktop Management 2、JP1/File Transmission Server/FTP、JP1/Automatic Job Management System 3 などに緊急のものが含まれます。そのほか Spiral Framework の任意ファイル書き込み（緊急）や、.NET / ASP.NET Core の権限昇格・サービス拒否、キーエンス KV STUDIO 系のメモリ破壊脆弱性にも注意してください。",
   "entries": [
+    {
+      "key": "CVE-2026-140097",
+      "cves": [
+        "CVE-2026-140097"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-140097",
+          "source": "kev",
+          "title": "Vite Improper Encoding or Escaping of Output Vulnerability",
+          "description": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "products": [
+            "Vite Vite"
+          ],
+          "published": "2026-12-11",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-12-14",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-116"
+            ],
+            "references": [
+              "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ],
+            "vendors": [
+              "Vite"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-140097",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-12-01"
+            },
+            "epss": {
+              "cve": "CVE-2026-140097",
+              "score": 0.0233,
+              "percentile": 0.8427,
+              "date": "2026-12-10"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Vite の出力エスケープ不備によるコード実行",
+        "summary_ja": "Vite に出力の不適切なエンコード・エスケープの脆弱性があり、認証なしのリモートの攻撃者が細工したモジュール識別子を通じてコードを注入し、任意のコードを実行できる可能性があります。CISA KEV に掲載され、実際に悪用が確認されています。SSVC では PoC が公開済みで、攻撃の自動化が可能と評価されています。ランサムウェアでの悪用は不明、EPSS は 0.02 です。",
+        "affected_ja": "Vite（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの手順（GitHub のセキュリティアドバイザリ GHSA-p4f5-76q4-ffq7）に従って対処してください。CISA の対応期限は 2026-12-14 で、緩和策がない場合は利用の中止を検討してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
     {
       "key": "CVE-2026-63480",
       "cves": [
@@ -133,6 +195,13 @@
             "vendors": [
               "日立"
             ],
+            "ssvc": {
+              "cve": "CVE-2026-107473",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-11"
+            },
             "epss": {
               "cve": "CVE-2026-107473",
               "score": 0.00503,
@@ -186,6 +255,13 @@
             "vendors": [
               "日立"
             ],
+            "ssvc": {
+              "cve": "CVE-2026-107438",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-12-11"
+            },
             "epss": {
               "cve": "CVE-2026-107438",
               "score": 0.01357,
@@ -271,6 +347,13 @@
             "vendors": [
               "日立"
             ],
+            "ssvc": {
+              "cve": "CVE-2026-129590",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-11"
+            },
             "epss": {
               "cve": "CVE-2026-129572",
               "score": 0.00716,
@@ -318,6 +401,13 @@
             "vendors": [
               "日立"
             ],
+            "ssvc": {
+              "cve": "CVE-2026-110388",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-12-11"
+            },
             "epss": {
               "cve": "CVE-2026-110388",
               "score": 0.00669,
@@ -365,6 +455,13 @@
             "vendors": [
               "日立"
             ],
+            "ssvc": {
+              "cve": "CVE-2026-110389",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-12-11"
+            },
             "epss": {
               "cve": "CVE-2026-110389",
               "score": 0.00518,
@@ -412,6 +509,13 @@
             "vendors": [
               "日立"
             ],
+            "ssvc": {
+              "cve": "CVE-2026-110387",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-12-11"
+            },
             "epss": {
               "cve": "CVE-2026-110387",
               "score": 0.0051,
@@ -611,6 +715,13 @@
             "vendors": [
               "日立"
             ],
+            "ssvc": {
+              "cve": "CVE-2026-109865",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "partial",
+              "date": "2026-12-11"
+            },
             "epss": {
               "cve": "CVE-2026-109865",
               "score": 0.00285,
@@ -659,6 +770,13 @@
             "vendors": [
               "日立"
             ],
+            "ssvc": {
+              "cve": "CVE-2026-106643",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-11"
+            },
             "epss": {
               "cve": "CVE-2026-106643",
               "score": 0.01198,
@@ -820,6 +938,13 @@
             "vendors": [
               "日立"
             ],
+            "ssvc": {
+              "cve": "CVE-2026-106637",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-11"
+            },
             "epss": {
               "cve": "CVE-2026-106637",
               "score": 0.00647,
@@ -979,6 +1104,13 @@
             "vendors": [
               "日立"
             ],
+            "ssvc": {
+              "cve": "CVE-2026-106639",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-11"
+            },
             "epss": {
               "cve": "CVE-2026-106640",
               "score": 0.00434,
@@ -1402,6 +1534,13 @@
             "vendors": [
               "日立"
             ],
+            "ssvc": {
+              "cve": "CVE-2026-106641",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-11"
+            },
             "epss": {
               "cve": "CVE-2026-106642",
               "score": 0.0019,
@@ -3056,8 +3195,61 @@
     "model_version": "v2026.06.15",
     "score_date": "2026-12-10"
   },
-  "rebuilt": true,
   "items": [
+    {
+      "id": "CVE-2026-140097",
+      "source": "kev",
+      "title": "Vite Improper Encoding or Escaping of Output Vulnerability",
+      "description": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-140097"
+      ],
+      "products": [
+        "Vite Vite"
+      ],
+      "published": "2026-12-11",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-12-14",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-116"
+        ],
+        "references": [
+          "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "Vite"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-140097",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-12-01"
+        },
+        "epss": {
+          "cve": "CVE-2026-140097",
+          "score": 0.0233,
+          "percentile": 0.8427,
+          "date": "2026-12-10"
+        }
+      },
+      "summary": {
+        "title_ja": "Vite の出力エスケープ不備によるコード実行",
+        "summary_ja": "Vite に出力の不適切なエンコード・エスケープの脆弱性があり、認証なしのリモートの攻撃者が細工したモジュール識別子を通じてコードを注入し、任意のコードを実行できる可能性があります。CISA KEV に掲載され、実際に悪用が確認されています。SSVC では PoC が公開済みで、攻撃の自動化が可能と評価されています。ランサムウェアでの悪用は不明、EPSS は 0.02 です。",
+        "affected_ja": "Vite（影響を受けるバージョンは不明）",
+        "action_ja": "ベンダーの手順（GitHub のセキュリティアドバイザリ GHSA-p4f5-76q4-ffq7）に従って対処してください。CISA の対応期限は 2026-12-14 で、緩和策がない場合は利用の中止を検討してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-140097"
+    },
     {
       "id": "GHSA-55x7-cxhh-m8j3",
       "source": "ghsa",
@@ -3166,6 +3358,13 @@
         "vendors": [
           "日立"
         ],
+        "ssvc": {
+          "cve": "CVE-2026-107473",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-11"
+        },
         "epss": {
           "cve": "CVE-2026-107473",
           "score": 0.00503,
@@ -3208,6 +3407,13 @@
         "vendors": [
           "日立"
         ],
+        "ssvc": {
+          "cve": "CVE-2026-107438",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-12-11"
+        },
         "epss": {
           "cve": "CVE-2026-107438",
           "score": 0.01357,
@@ -3267,6 +3473,13 @@
         "vendors": [
           "日立"
         ],
+        "ssvc": {
+          "cve": "CVE-2026-129590",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-11"
+        },
         "epss": {
           "cve": "CVE-2026-129572",
           "score": 0.00716,
@@ -3305,6 +3518,13 @@
         "vendors": [
           "日立"
         ],
+        "ssvc": {
+          "cve": "CVE-2026-110388",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-12-11"
+        },
         "epss": {
           "cve": "CVE-2026-110388",
           "score": 0.00669,
@@ -3343,6 +3563,13 @@
         "vendors": [
           "日立"
         ],
+        "ssvc": {
+          "cve": "CVE-2026-110389",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-12-11"
+        },
         "epss": {
           "cve": "CVE-2026-110389",
           "score": 0.00518,
@@ -3381,6 +3608,13 @@
         "vendors": [
           "日立"
         ],
+        "ssvc": {
+          "cve": "CVE-2026-110387",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-12-11"
+        },
         "epss": {
           "cve": "CVE-2026-110387",
           "score": 0.0051,
@@ -3544,6 +3778,13 @@
         "vendors": [
           "日立"
         ],
+        "ssvc": {
+          "cve": "CVE-2026-109865",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "partial",
+          "date": "2026-12-11"
+        },
         "epss": {
           "cve": "CVE-2026-109865",
           "score": 0.00285,
@@ -3583,6 +3824,13 @@
         "vendors": [
           "日立"
         ],
+        "ssvc": {
+          "cve": "CVE-2026-106643",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-11"
+        },
         "epss": {
           "cve": "CVE-2026-106643",
           "score": 0.01198,
@@ -3716,6 +3964,13 @@
         "vendors": [
           "日立"
         ],
+        "ssvc": {
+          "cve": "CVE-2026-106637",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-11"
+        },
         "epss": {
           "cve": "CVE-2026-106637",
           "score": 0.00647,
@@ -3846,6 +4101,13 @@
         "vendors": [
           "日立"
         ],
+        "ssvc": {
+          "cve": "CVE-2026-106639",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-11"
+        },
         "epss": {
           "cve": "CVE-2026-106640",
           "score": 0.00434,
@@ -4195,6 +4457,13 @@
         "vendors": [
           "日立"
         ],
+        "ssvc": {
+          "cve": "CVE-2026-106641",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-11"
+        },
         "epss": {
           "cve": "CVE-2026-106642",
           "score": 0.0019,
