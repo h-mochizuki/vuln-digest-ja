@@ -2,6 +2,10 @@
   "initial_lookback_days": 2,
   "max_entries_per_day": 80,
   "max_summaries_per_day": 100,
+  "grouping": {
+    "vendor_min_products": 5,
+    "max_entries_per_group": 15
+  },
   "description_max_chars": 1500,
   "sources": {
     "kev": {
@@ -24,6 +28,21 @@
       ],
       "seen_retention_days": 120
     }
+  },
+  "alerts": {
+    "enabled": true,
+    "jpcert": {
+      "url": "https://www.jpcert.or.jp/rss/jpcert.rdf"
+    },
+    "ipa": {
+      "url": "https://www.ipa.go.jp/security/alert-rss.rdf"
+    },
+    "seen_retention_days": 365
+  },
+  "vulnrichment": {
+    "enabled": true,
+    "url": "https://raw.githubusercontent.com/cisagov/vulnrichment/develop/{year}/{bucket}/{cve}.json",
+    "workers": 8
   },
   "epss": {
     "enabled": true,

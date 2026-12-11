@@ -4,6 +4,7 @@
 - 同じ日に既にある項目と CVE が重なれば、その項目に情報源を足す
 - 前の日に載せた CVE だけからなるものは「続報」にする（要約しない）
 - 以前に載せた項目の EPSS が上の段階に上がったものも「続報」にする（work/epss_scores.csv.gz を使う）
+- 国内の注意喚起（JPCERT/CC・IPA）は、関連する項目へのリンクを付けて doc["alerts"] に入れる
 - 要約する項目は max_entries_per_day 件まで。超えた分は要約なしで一覧に載せる
   （KEV 掲載・critical を含む項目は上限に関係なく要約する。同じ製品の項目はまとめて1件と数える）
 
@@ -37,7 +38,11 @@ def prepare(new: dict, data_dir: Path, work_dir: Path, max_entries: int,
         print(f"[warn] {prev_path.name} は古い形式のため、その日の既存分は引き継ぎません", file=sys.stderr)
         prev = None
     reported = E.reported_index(data_dir, date)
-    doc, to_summarize = E.build_day(date, new["items"], prev, reported, max_entries, max_total)
+    doc, to_summarize = E.build_day(date, new["items"], prev, reported, max_entries, max_total,
+                                    CONFIG.get("grouping"))
+    n_alerts = E.add_alerts(doc, new.get("alerts") or [], reported)
+    if n_alerts:
+        print(f"[info] 国内の注意喚起: {n_alerts}件")
     epss_path = work_dir / "epss_scores.csv.gz"
     if P.ENABLED and epss_path.exists():
         n = E.add_epss_followups(doc, data_dir, P.load(epss_path))

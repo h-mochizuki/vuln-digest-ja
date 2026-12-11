@@ -9,6 +9,7 @@
 - 古い日から順に作るので、別の日に載せた CVE は「続報」になる
 - EPSS は、毎朝の定期実行と同じく前日の日付のスコア（過去分の CSV）を使う。以前に載せた項目の EPSS が
   上の段階に上がった日は続報にし、元の日の項目にも書き足す（作り直す期間の分は、作り直す前に消す）
+- 国内の注意喚起は RSS に残っている直近の分だけを照合する（古い期間には付かない）。SSVC は今の評価を使う
 - 要約は手元の claude コマンド（Claude サブスクリプション）で1日ずつ行う
 - 最後に、取得した ID を state/seen.json に記録する（翌朝の定期実行で再び新着として出さないため）
 """
@@ -167,6 +168,20 @@ def main() -> int:
     seen = {"kev": set(), "jvn": set(), "ghsa": set()}
     items = fetch_kev(args.start, args.end, seen) + fetch_jvn(args.start, args.end, seen) + fetch_ghsa(args.start, args.end, seen)
     C.annotate_kev([i for i in items if i["source"] != "kev"])
+    alerts_by_day: dict[str, list[dict]] = {}
+    acfg = C.CONFIG.get("alerts") or {}
+    if acfg.get("enabled"):  # RSS にある分（直近のもの）だけ。期間内のものは、その日の注意喚起の欄にも載せる
+        alerts, errs = C.collect_alerts(acfg, {}, False)
+        for e in errs:
+            print(f"[warn] {e}", file=sys.stderr)
+        C.annotate_alerts(items)
+        for a in alerts:
+            if a["date"] and args.start <= a["date"] <= args.end:
+                alerts_by_day.setdefault(a["date"], []).append(a)
+    if (C.CONFIG.get("vulnrichment") or {}).get("enabled"):
+        err = C.annotate_ssvc(items)
+        if err:
+            print(f"[warn] {err}", file=sys.stderr)
     by_day: dict[str, list[dict]] = {}
     for it in items:
         by_day.setdefault(it.pop("_date"), []).append(it)
@@ -191,7 +206,8 @@ def main() -> int:
         epss = load_epss(day)
         P.annotate(by_day.get(day, []), epss)
         doc, todo = E.build_day(day, by_day.get(day, []), None, reported, R.MAX_ENTRIES,
-                                R.CONFIG.get("max_summaries_per_day"))
+                                R.CONFIG.get("max_summaries_per_day"), R.CONFIG.get("grouping"))
+        E.add_alerts(doc, alerts_by_day.get(day, []), reported)
         n_epss = E.add_epss_followups(doc, R.DATA, epss)
         doc["rebuilt"] = True
         doc["_new_errors"] = [] if epss or not P.ENABLED else [f"epss: {day} の前日分を取得できませんでした"]
