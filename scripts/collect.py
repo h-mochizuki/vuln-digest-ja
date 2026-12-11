@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""脆弱性情報源から新着を収集し work/new_items.json に書き出す。
+"""脆弱性情報源から、対象日（日本時間）の分を収集し work/new_items.json に書き出す。
 
-- 既読管理は state/seen.json。更新後の状態は work/seen.next.json に書き、
-  render.py がレポート生成に成功した時点で state/seen.json に反映する。
-- EPSS の全件（CSV.gz）を work/epss_scores.csv.gz に保存し、各項目に extra.epss を付ける
+  python3 scripts/collect.py                       # 確定（既定）: 前日分
+  python3 scripts/collect.py --date 2026-12-10     # 確定: 指定した日の分
+  python3 scripts/collect.py --mode today          # 速報: 今日の 0:00 から今までの分
+
+- KEV は追加日、JVN・GitHub Advisory は公開日、国内の注意喚起は公開日（いずれも日本時間）で対象日を決める。
+- 対象日より前（late_days 日以内）の日付で、どの日のデータ（data/*.json）にもまだ載っていないものは、
+  遅れて出てきたものとして対象日に入れる。既読の記録は持たないので、同じ日に何度実行しても同じものを集める。
+- EPSS は対象日の前日の日付のスコア（なければ最新）を work/epss_scores.csv.gz に保存し、各項目に extra.epss を付ける
   （prepare.py が、以前に載せた項目の EPSS の続報を判定するのにも使う）
 - JPCERT/CC の注意喚起・IPA の重要なセキュリティ情報は、項目にはせず alerts として書き出す。
   タイトルに CVE があれば、その CVE の項目に extra.alerts を付ける
@@ -12,6 +17,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -26,11 +32,12 @@ from html import unescape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import entries as E  # noqa: E402
 import epss as P  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
-STATE_PATH = ROOT / "state" / "seen.json"
+DATA = ROOT / "data"
 WORK = ROOT / "work"
 
 JST = timezone(timedelta(hours=9))
@@ -100,21 +107,35 @@ ALERT_CATALOG: dict[str, list[dict]] = {}
 CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}")
 
 
-def collect_kev(cfg: dict, seen: dict, first_run: bool) -> list[dict]:
+def jst_date(dt: datetime | None) -> str | None:
+    return dt.astimezone(JST).date().isoformat() if dt else None
+
+
+class Scope:
+    """対象日の分と、遅れて出てきた分（start〜対象日の前日で、まだどの日にも載っていないもの）を選ぶ。"""
+
+    def __init__(self, date: str, late_days: int, known: set[str]):
+        self.date = date
+        self.start = (datetime.fromisoformat(date) - timedelta(days=late_days)).date().isoformat()
+        self.known = known
+        self.late_ids: set[str] = set()  # 対象日より前の日付のもの（ログ用）
+
+    def __call__(self, ident: str, d: str | None) -> bool:
+        if not d or not (self.start <= d <= self.date) or ident in self.known:
+            return False
+        if d < self.date:
+            self.late_ids.add(ident)
+        return True
+
+
+def collect_kev(cfg: dict, scope) -> list[dict]:
     body, _ = http_get(cfg["url"])
     data = json.loads(body)
-    for v in data.get("vulnerabilities", []):
-        KEV_CATALOG[v["cveID"]] = kev_catalog_entry(v)
-    cutoff = (NOW - timedelta(days=CONFIG["initial_lookback_days"])).date().isoformat()
     items = []
     for v in data.get("vulnerabilities", []):
-        cve = v["cveID"]
-        if cve in seen:
-            continue
-        seen[cve] = TODAY
-        if first_run and v.get("dateAdded", "") < cutoff:
-            continue
-        items.append(kev_item(v))
+        KEV_CATALOG[v["cveID"]] = kev_catalog_entry(v)
+        if scope(v["cveID"], v.get("dateAdded")):  # KEV の追加日は米国の日付
+            items.append(kev_item(v))
     return items
 
 
@@ -158,20 +179,15 @@ def kev_item(v: dict) -> dict:
     }
 
 
-def collect_jvn(cfg: dict, seen: dict, first_run: bool) -> list[dict]:
+def collect_jvn(cfg: dict, scope) -> list[dict]:
     body, _ = http_get(cfg["url"])
     root = ET.fromstring(body)
-    cutoff = NOW - timedelta(days=CONFIG["initial_lookback_days"])
     items = []
     for it in root.findall("rss:item", NS):
         ident = it.findtext("sec:identifier", default="", namespaces=NS).strip()
-        if not ident or ident in seen:
-            continue
-        seen[ident] = TODAY
         issued = parse_dt(it.findtext("dcterms:issued", namespaces=NS))
-        if first_run and issued and issued < cutoff:
+        if not ident or not scope(ident, jst_date(issued)):
             continue
-
         item = jvn_item(it, cfg, ident, issued)
         if item:
             items.append(item)
@@ -217,19 +233,15 @@ def jvn_item(it, cfg: dict, ident: str, issued: datetime | None) -> dict | None:
     }
 
 
-def collect_ghsa(cfg: dict, seen: dict, first_run: bool, last_run: datetime | None) -> list[dict]:
-    if first_run or last_run is None:
-        since = NOW - timedelta(days=CONFIG["initial_lookback_days"])
-    else:
-        since = last_run - timedelta(days=1)  # 取りこぼし防止に1日重複させる（既読で除外）
+def collect_ghsa(cfg: dict, scope) -> list[dict]:
+    since = datetime.fromisoformat(scope.start).replace(tzinfo=JST).astimezone(timezone.utc)
     items = []
     for sev in cfg["severities"]:
         for a in ghsa_query(sev, f">={since.strftime('%Y-%m-%dT%H:%M:%SZ')}"):
-            gid = a["ghsa_id"]
-            if gid in seen or a.get("withdrawn_at"):
+            if a.get("withdrawn_at"):
                 continue
-            seen[gid] = TODAY
-            items.append(ghsa_item(a))
+            if scope(a["ghsa_id"], jst_date(parse_dt(a.get("published_at")))):
+                items.append(ghsa_item(a))
     return items
 
 
@@ -321,9 +333,8 @@ def fetch_alerts(source: str, url: str) -> list[dict]:
     return out
 
 
-def collect_alerts(cfg: dict, seen: dict, first_run: bool) -> tuple[list[dict], list[str]]:
-    """注意喚起を取得し、ALERT_CATALOG を作る。(新しい注意喚起, エラー) を返す。"""
-    cutoff = (NOW - timedelta(days=CONFIG["initial_lookback_days"])).astimezone(JST).date().isoformat()
+def collect_alerts(cfg: dict, scope) -> tuple[list[dict], list[str]]:
+    """注意喚起を取得し、ALERT_CATALOG を作る。(scope で選んだ注意喚起, エラー) を返す。"""
     new, errors = [], []
     for source in ("jpcert", "ipa"):
         url = (cfg.get(source) or {}).get("url")
@@ -342,14 +353,10 @@ def collect_alerts(cfg: dict, seen: dict, first_run: bool) -> tuple[list[dict], 
                     ALERT_CATALOG.setdefault(c, []).append(
                         {k: a[k] for k in ("source", "title", "url", "date")})
         before = len(new)
-        for a in reversed(alerts):  # 古い順に既読にする
-            if a["id"] in seen:
-                continue
-            seen[a["id"]] = TODAY
-            if first_run and (a["date"] or "") < cutoff:
-                continue
-            new.append(a)
-        print(f"[info] {source}: 新しい注意喚起 {len(new) - before}件")
+        for a in reversed(alerts):  # 古い順
+            if scope(a["id"], a["date"]):
+                new.append(a)
+        print(f"[info] {source}: 注意喚起 {len(new) - before}件")
     return new, errors
 
 
@@ -431,31 +438,52 @@ def annotate_kev(items: list[dict]) -> None:
             it["extra"]["kev"] = {"cve": hits[0], **KEV_CATALOG[hits[0]]}
 
 
-def prune(seen: dict, days: int | None) -> dict:
-    if not days:
-        return seen
-    cutoff = (NOW - timedelta(days=days)).date().isoformat()
-    return {k: v for k, v in seen.items() if v >= cutoff}
+def load_epss(date: str, mode: str) -> tuple[dict | None, str | None]:
+    """対象日の前日の日付のスコア（毎朝の実行・rebuild.py と同じ）を取得する。速報で未公開なら最新を使う。"""
+    path = WORK / "epss_scores.csv.gz"
+    path.unlink(missing_ok=True)
+    prev = (datetime.fromisoformat(date) - timedelta(days=1)).date().isoformat()
+    urls = [P.CFG["archive_url"].format(date=prev)] + ([P.CFG["url"]] if mode == "today" else [])
+    err = None
+    for url in urls:
+        try:
+            P.download(url, path)
+            return P.load(path), None
+        except Exception as e:
+            path.unlink(missing_ok=True)
+            err = f"epss: {type(e).__name__}: {e}"
+            print(f"[warn] epss failed ({url}): {e}", file=sys.stderr)
+    return None, err
 
 
 def main() -> int:
-    state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {}
-    seen_all = state.get("seen", {})
-    last_run = parse_dt(state.get("last_run"))
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--mode", choices=("daily", "today"), default="daily",
+                    help="daily: 確定（既定は前日分） ／ today: 今日の速報")
+    ap.add_argument("--date", help="確定で作る日（YYYY-MM-DD、日本時間）。既定は前日")
+    args = ap.parse_args()
+    if args.mode == "today":
+        if args.date:
+            ap.error("--date は --mode daily でだけ指定できます")
+        date = TODAY
+    else:
+        date = args.date or (datetime.fromisoformat(TODAY) - timedelta(days=1)).date().isoformat()
+        if date >= TODAY:
+            ap.error(f"確定で作れるのは前日以前です（{date}）。今日の分は --mode today を使ってください")
+    scope = Scope(date, int(CONFIG.get("late_days", 7)), E.known_ids(DATA, date))
+    print(f"[info] 対象日: {date}（{'速報' if args.mode == 'today' else '確定'}。遅れて出てきたものは {scope.start} 以降を拾う）")
 
     all_items, errors = [], []
     for name, cfg in CONFIG["sources"].items():
         if not cfg.get("enabled", True):
             continue
-        seen = dict(seen_all.get(name, {}))
-        first_run = not seen
         try:
             if name == "kev":
-                items = collect_kev(cfg, seen, first_run)
+                items = collect_kev(cfg, scope)
             elif name == "jvn":
-                items = collect_jvn(cfg, seen, first_run)
+                items = collect_jvn(cfg, scope)
             elif name == "ghsa":
-                items = collect_ghsa(cfg, seen, first_run, last_run)
+                items = collect_ghsa(cfg, scope)
             else:
                 continue
         except Exception as e:  # 1つの情報源の失敗で全体を止めない
@@ -465,16 +493,14 @@ def main() -> int:
         if name != "kev":
             annotate_kev(items)
         all_items.extend(items)
-        seen_all[name] = prune(seen, cfg.get("seen_retention_days"))
-        print(f"[info] {name}: {len(items)} new item(s)")
+        late = sum(1 for it in items if it["id"] in scope.late_ids)
+        print(f"[info] {name}: {len(items)} item(s)（うち遅れて出てきたもの {late}件）")
 
     alerts: list[dict] = []
     acfg = CONFIG.get("alerts") or {}
     if acfg.get("enabled"):
-        seen = dict(seen_all.get("alerts", {}))
-        alerts, errs = collect_alerts(acfg, seen, not seen)
+        alerts, errs = collect_alerts(acfg, scope)
         errors += [f"alerts: {e}" for e in errs]
-        seen_all["alerts"] = prune(seen, acfg.get("seen_retention_days"))
         annotate_alerts(all_items)
     if (CONFIG.get("vulnrichment") or {}).get("enabled"):
         try:  # 取得に失敗しても、SSVC なしで続ける
@@ -486,36 +512,23 @@ def main() -> int:
             print(f"[warn] vulnrichment failed: {e}", file=sys.stderr)
 
     WORK.mkdir(exist_ok=True)
-    epss_path = WORK / "epss_scores.csv.gz"
-    epss_path.unlink(missing_ok=True)
-    if P.ENABLED:
-        try:  # 取得に失敗しても、EPSS なしで続ける
-            P.download(P.CFG["url"], epss_path)
-            data = P.load(epss_path)
+    if P.ENABLED:  # 取得に失敗しても、EPSS なしで続ける
+        data, err = load_epss(date, args.mode)
+        if data:
             P.annotate(all_items, data)
             print(f"[info] epss: {data['score_date']}（{data['model_version']}）{len(data['scores'])}件")
-        except Exception as e:
-            epss_path.unlink(missing_ok=True)
-            errors.append(f"epss: {type(e).__name__}: {e}")
-            print(f"[warn] epss failed: {e}", file=sys.stderr)
+        if err and not data:
+            errors.append(err)
 
     (WORK / "new_items.json").write_text(json.dumps({
-        "date": TODAY,
+        "date": date,
+        "mode": args.mode,
         "generated_at": NOW.isoformat(),
         "items": all_items,
         "alerts": alerts,
         "errors": errors,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
-    (WORK / "seen.next.json").write_text(json.dumps({
-        "last_run": NOW.isoformat(),
-        "seen": seen_all,
-    }, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
-
-    has_new = "true" if all_items else "false"
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-            f.write(f"has_new={has_new}\ncount={len(all_items)}\n")
-    print(f"[info] total: {len(all_items)} new item(s), has_new={has_new}")
+    print(f"[info] total: {len(all_items)} item(s)")
     return 0
 
 

@@ -2,8 +2,20 @@ name: Daily vulnerability digest
 
 on:
   schedule:
-    - cron: "0 22 * * *" # 毎日 07:00 JST（GitHub の混雑で数分〜数十分遅れることがあります）
+    # 毎日 07:00 JST に前日（日本時間）分を確定する（GitHub の混雑で数分〜数十分遅れることがあります）。
+    # 0:00 JST にしないのは、KEV の追加が日本時間の夜〜翌朝に多く、前日分が欠けるため
+    - cron: "0 22 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "daily: 前日分（または date の日）を確定する ／ today: 今日の 0:00 から今までの速報（暫定）"
+        type: choice
+        options: [daily, today]
+        default: daily
+      date:
+        description: "daily で作り直す日（YYYY-MM-DD、日本時間）。空なら前日"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -26,11 +38,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Collect new vulnerabilities
+      - name: Collect vulnerabilities for the target day
         id: collect
-        run: python scripts/collect.py
+        run: python scripts/collect.py --mode "$MODE" ${DATE:+--date "$DATE"}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODE: ${{ inputs.mode || 'daily' }}
+          DATE: ${{ inputs.date }}
 
       - name: Group by CVE and detect follow-ups
         id: prepare
@@ -71,6 +85,10 @@ jobs:
           fi
 
       - name: Commit and push
+        env:
+          MODE: ${{ steps.prepare.outputs.mode }}
+          DAY: ${{ steps.prepare.outputs.date }}
+          COUNT: ${{ steps.prepare.outputs.count }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898900+github-actions[bot]@users.noreply.github.com"
@@ -78,7 +96,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "変更なし"
           else
-            git commit -m "digest: $(TZ=Asia/Tokyo date +%F) (${{ steps.prepare.outputs.count }} items)"
+            if [ "$MODE" = "today" ]; then prefix="flash"; else prefix="digest"; fi
+            git commit -m "$prefix: $DAY ($COUNT items)"
             git push
           fi
 

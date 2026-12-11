@@ -11,7 +11,7 @@
   上の段階に上がった日は続報にし、元の日の項目にも書き足す（作り直す期間の分は、作り直す前に消す）
 - 国内の注意喚起は RSS に残っている直近の分だけを照合する（古い期間には付かない）。SSVC は今の評価を使う
 - 要約は手元の claude コマンド（Claude サブスクリプション）で1日ずつ行う
-- 最後に、取得した ID を state/seen.json に記録する（翌朝の定期実行で再び新着として出さないため）
+- 終了日の既定は前日（今日の分は、翌朝の定期実行が確定する）。作り直した日までの速報（state/today.json）は消す
 """
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def jst_date(dt: datetime | None) -> str | None:
     return dt.astimezone(JST).date().isoformat() if dt else None
 
 
-def fetch_kev(start: str, end: str, seen: dict) -> list[dict]:
+def fetch_kev(start: str, end: str) -> list[dict]:
     body, _ = C.http_get(C.CONFIG["sources"]["kev"]["url"])
     items = []
     for v in json.loads(body).get("vulnerabilities", []):
@@ -53,12 +53,11 @@ def fetch_kev(start: str, end: str, seen: dict) -> list[dict]:
             it = C.kev_item(v)
             it["_date"] = v["dateAdded"]
             items.append(it)
-            seen["kev"].add(v["cveID"])
     print(f"[info] KEV: {len(items)}件")
     return items
 
 
-def fetch_jvn(start: str, end: str, seen: dict) -> list[dict]:
+def fetch_jvn(start: str, end: str) -> list[dict]:
     """年ごとの RSS と、今の新着 RSS（直近約500件）を合わせて読む。
 
     年ごとの RSS は毎日は更新されず、直近数日分が入っていないことがあるため、新着 RSS で補う。
@@ -91,7 +90,6 @@ def fetch_jvn(start: str, end: str, seen: dict) -> list[dict]:
                 latest[path.name] = max(latest.get(path.name, d), d)
             if ident and d and start <= d <= end and ident not in found:
                 found.add(ident)
-                seen["jvn"].add(ident)  # 対象外のものも既読にする（定期実行で再び判定しないため）
                 it = C.jvn_item(el, cfg, ident, issued)
                 if it:
                     it["_date"] = d
@@ -102,7 +100,7 @@ def fetch_jvn(start: str, end: str, seen: dict) -> list[dict]:
     return list(items.values())
 
 
-def fetch_ghsa(start: str, end: str, seen: dict) -> list[dict]:
+def fetch_ghsa(start: str, end: str) -> list[dict]:
     since = datetime.fromisoformat(start).replace(tzinfo=JST).astimezone(timezone.utc)
     items = []
     for sev in C.CONFIG["sources"]["ghsa"]["severities"]:
@@ -113,7 +111,6 @@ def fetch_ghsa(start: str, end: str, seen: dict) -> list[dict]:
             it = C.ghsa_item(a)
             it["_date"] = d
             items.append(it)
-            seen["ghsa"].add(a["ghsa_id"])
     print(f"[info] GitHub Advisory: {len(items)}件")
     return items
 
@@ -150,7 +147,8 @@ def summarize(model: str) -> dict | None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--from", dest="start", required=True, help="開始日（YYYY-MM-DD、日本時間）")
-    ap.add_argument("--to", dest="end", default=datetime.now(JST).date().isoformat(), help="終了日（既定: 今日）")
+    ap.add_argument("--to", dest="end", default=(datetime.now(JST).date() - timedelta(days=1)).isoformat(),
+                    help="終了日（既定: 前日）")
     ap.add_argument("--resume", action="store_true", help="作り直し済みの日を飛ばして続きから")
     ap.add_argument("--no-claude", action="store_true", help="要約せずに構成だけ作る（確認用）")
     ap.add_argument("--model", default="claude-sonnet-5-5")
@@ -165,13 +163,12 @@ def main() -> int:
         days.append(d.isoformat())
         d += timedelta(days=1)
 
-    seen = {"kev": set(), "jvn": set(), "ghsa": set()}
-    items = fetch_kev(args.start, args.end, seen) + fetch_jvn(args.start, args.end, seen) + fetch_ghsa(args.start, args.end, seen)
+    items = fetch_kev(args.start, args.end) + fetch_jvn(args.start, args.end) + fetch_ghsa(args.start, args.end)
     C.annotate_kev([i for i in items if i["source"] != "kev"])
     alerts_by_day: dict[str, list[dict]] = {}
     acfg = C.CONFIG.get("alerts") or {}
     if acfg.get("enabled"):  # RSS にある分（直近のもの）だけ。期間内のものは、その日の注意喚起の欄にも載せる
-        alerts, errs = C.collect_alerts(acfg, {}, False)
+        alerts, errs = C.collect_alerts(acfg, lambda ident, d: True)
         for e in errs:
             print(f"[warn] {e}", file=sys.stderr)
         C.annotate_alerts(items)
@@ -235,22 +232,10 @@ def main() -> int:
             break
         E.add_to_index(reported, doc)
 
+    if not stopped:
+        R.clear_flash(args.end)
     R.render_site()
-    if stopped:
-        return 2  # 既読は更新しない（続きを作り直したあとに更新する）
-
-    # 取得した ID を既読にする（翌朝の定期実行で再び新着として出さないため）
-    state_path = ROOT / "state" / "seen.json"
-    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"seen": {}}
-    today = datetime.now(JST).date().isoformat()
-    for src, ids in seen.items():
-        bucket = state.setdefault("seen", {}).setdefault(src, {})
-        for i in ids:
-            bucket.setdefault(i, today)
-    state["last_run"] = datetime.now(timezone.utc).isoformat()
-    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
-    print(f"[info] 既読を更新しました（KEV {len(seen['kev'])}・JVN {len(seen['jvn'])}・GHSA {len(seen['ghsa'])}）")
-    return 0
+    return 2 if stopped else 0  # 2: 要約に失敗して中断した（--resume で続きから）
 
 
 if __name__ == "__main__":

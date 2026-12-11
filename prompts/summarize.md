@@ -1,6 +1,6 @@
 # 脆弱性情報の日本語要約タスク
 
-あなたはセキュリティアナリストです。`work/new_entries.json` に、今日新たに検知した脆弱性情報が入っています。
+あなたはセキュリティアナリストです。`work/new_entries.json` に、対象日（`date`）に公開・追加された脆弱性情報のうち、まだ要約していないものが入っています。
 情報は **CVE ごとの項目（entry）** にまとめてあり、1つの entry に複数の情報源（`sources`）が入っていることがあります。
 これを読み、entry ごとに日本語の要約を `work/summaries.json` に書き出してください。
 
@@ -25,6 +25,12 @@
 - `extra.ssvc` は CISA による悪用の状況の評価です。`exploitation` が `active` なら悪用が確認済み、`poc` なら PoC（実証コード）が公開されています。`automatable` が `yes` なら攻撃を自動化でき、大量に狙われやすいものです。`active` と `poc` は、要約と overview で触れてください。
 - 情報源に `extra.epss` がある場合、`score` は EPSS（今後30日以内に悪用される確率の推定値、0〜1）、`percentile` は全 CVE の中での位置です。`score` が 0.1 以上なら悪用される可能性が高いと見なし、要約や overview で触れてください。公開されたばかりの CVE は EPSS がない、または低いことが多いので、**EPSS がない・低いことを理由に危険度を低く書かないでください**。
 
+## 要約済みの項目（known）
+
+`new_entries.json` の `known` は、同じ日の項目のうち、すでに要約済みのもの（key・CVE・日本語タイトル・優先度・グループ）です。
+これらの要約は**書かないでください**。ただし `overview` は、`entries` と `known` を合わせたその日全体について書いてください。
+`entries` と `groups` が空で `known` だけがある場合は、`overview` だけを書き、`entries` と `groups` は `{}` にしてください。
+
 ## 同じ製品のグループ
 
 `new_entries.json` の `groups` には、同じ製品の entry をまとめたグループがあります（`entries` は含まれる entry の key）。
@@ -34,11 +40,11 @@ entry ごとの要約は、グループに含まれるものも含めて、こ�
 
 ## 出力形式
 
-`work/summaries.json` に次の形式の JSON を書いてください。**すべての entry の key について**エントリを作成してください。`groups` が空なら、`groups` は `{}` にしてください。
+`work/summaries.json` に次の形式の JSON を書いてください。**`entries` にあるすべての entry の key について**エントリを作成してください（`known` の key は不要です）。`groups` が空なら、`groups` は `{}` にしてください。
 
 ```json
 {
-  "overview": "今日の全体まとめ。特に注意すべきもの（悪用済み、EPSS が高い、広く使われる製品、Critical）を中心に3〜5文で。",
+  "overview": "その日の全体まとめ（known を含む）。特に注意すべきもの（悪用済み、EPSS が高い、広く使われる製品、Critical）を中心に3〜5文で。",
   "entries": {
     "<entry の key>": {
       "title_ja": "日本語のタイトル（40字程度まで。製品名と脆弱性の種類が分かるように）",

@@ -8,7 +8,10 @@
   docs/archive/YYYY-MM.md    … 月別アーカイブ
   docs/assets/search-index.json … 検索ページ（docs/search.md）用の全項目のデータ
 （docs/how-to-read.md・docs/search.md は手書きのページで、ここでは作らない）
-最後に work/seen.next.json を state/seen.json に反映する。
+
+速報（collect.py --mode today）のときは data/ には書かず、次の2つだけを作る（翌朝の確定で消える）:
+  state/today.json           … 速報の data（翌朝の確定で要約を引き継ぐため）
+  docs/reports/today.md      … 速報のレポート（「暫定」と表示する）
 """
 from __future__ import annotations
 
@@ -16,9 +19,8 @@ import html
 import json
 import os
 import re
-import shutil
 import sys
-from datetime import date as Date, timedelta
+from datetime import date as Date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -31,10 +33,13 @@ DATA = ROOT / "data"
 DOCS = ROOT / "docs"
 REPORTS = DOCS / "reports"
 ARCHIVE = DOCS / "archive"
+TODAY_DATA = ROOT / "state" / "today.json"
+TODAY_REPORT = REPORTS / "today.md"
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 MAX_ENTRIES = CONFIG["max_entries_per_day"]
 MAX_SUMMARIES = CONFIG.get("max_summaries_per_day")
 LIMIT_NOTE = f"1日 {MAX_ENTRIES} 件。同じ製品はまとめて1件" + (f"、CVE の総数は {MAX_SUMMARIES} 件まで" if MAX_SUMMARIES else "")
+JST = timezone(timedelta(hours=9))
 INDEX_RECENT_DAYS = 30  # ホームに表示する日数（それより前は月別アーカイブから辿る）
 
 SOURCE_LABEL = {"kev": "CISA KEV", "jvn": "JVN iPedia", "ghsa": "GitHub Advisory"}
@@ -189,14 +194,20 @@ def source_link(s: dict) -> str:
 
 # ---------------------------------------------------------------- 日次レポート
 
-def render_report(doc: dict) -> str:
+def render_report(doc: dict, flash: bool = False) -> str:
     d, followups, overflow = doc["date"], doc["followups"], doc["overflow_entries"]
     entries = sort_entries(doc["entries"])
     kev_followups = [f for f in followups if f["item"]["source"] == "kev"]
+    title = f"脆弱性情報 速報 {d}（暫定）" if flash else f"脆弱性情報まとめ {d}"
     lines = [
-        "---", "layout: default", f'title: "脆弱性情報まとめ {d}"', "---", "",
-        f"# 脆弱性情報まとめ {d}", "",
+        "---", "layout: default", f'title: "{title}"', "---", "",
+        f"# {title}", "",
         f"[← ホームに戻る](../) ／ [{month_label(d[:7])}の一覧](../archive/{d[:7]}.html) ／ [読み方と用語集](../how-to-read.html) ／ [🔍 検索](../search.html)", "",
+    ]
+    if flash:
+        lines += [f"> ⏳ **暫定版です。** {d} の 0:00 から {doc.get('generated_at_jst') or '作成時点'} までの分です。"
+                  "翌朝 7:00 ごろの実行で確定版に置き換わります。構成や要約は確定版で変わることがあります。", ""]
+    lines += [
         "| 区分 | 件数 |", "|---|---|",
         f"| {section_link('新規', len(entries), 'list')}（CVE ごとにまとめた件数） | {len(entries)} |",
         f"| {section_link('続報', len(followups), 'followups')}（以前に載せた CVE の新しい情報） | {len(followups)} |",
@@ -474,6 +485,7 @@ def render_index(days: list[dict], months: dict[str, list[dict]]) -> str:
         "CISA KEV・JVN iPedia・GitHub Advisory の新着情報を毎日自動で収集し、CVE ごとにまとめて日本語で要約しています。", "",
         "用語や優先度の意味、読む手順は [まとめの読み方と用語集](how-to-read.html) にまとめています。", "",
         "過去の項目は [🔍 検索ページ](search.html) で CVE 番号・製品名・期間などから探せます。", "",
+        *flash_link(days),
         f"## 直近{INDEX_RECENT_DAYS}日", "",
         *day_table(recent, ""), "",
         "## 月別アーカイブ", "",
@@ -484,6 +496,25 @@ def render_index(days: list[dict], months: dict[str, list[dict]]) -> str:
                      f"{sum(d['urgent'] for d in ds)} | {sum(d['high'] for d in ds)} |")
     lines += ["", SORT_SCRIPT.format(prefix="")]
     return "\n".join(lines) + "\n"
+
+
+def flash_link(days: list[dict]) -> list[str]:
+    """速報があれば、ホームの先頭近くにリンクを出す（確定済みの日より新しいものだけ）。"""
+    doc = load_json(TODAY_DATA) if TODAY_DATA.exists() else None
+    if not doc or (days and doc["date"] <= days[0]["date"]) or not TODAY_REPORT.exists():
+        return []
+    n = len(doc.get("entries") or [])
+    return [f"> ⏳ **速報（暫定）**: [{doc['date']} の 0:00 から {doc.get('generated_at_jst') or ''} までの分]"
+            f"(reports/today.html)（{n}件）。翌朝の実行で確定します。", ""]
+
+
+def clear_flash(upto: str) -> None:
+    """upto 以前の日の速報を消す（確定した日の速報は残さない）。"""
+    doc = load_json(TODAY_DATA) if TODAY_DATA.exists() else None
+    if doc is not None and doc.get("date", "") <= upto:
+        TODAY_DATA.unlink(missing_ok=True)
+        TODAY_REPORT.unlink(missing_ok=True)
+        print(f"[info] {doc.get('date')} の速報を消しました（確定済み）")
 
 
 def render_month(ym: str, days: list[dict]) -> str:
@@ -560,34 +591,49 @@ def write_search_index() -> None:
 
 # ---------------------------------------------------------------- 保存
 
-def finalize_day(draft: dict, summaries: dict | None) -> tuple[dict, list[str]]:
-    """要約を入れて data と日次レポートを書く。(doc, 問題の一覧) を返す。"""
+def finalize_day(draft: dict, summaries: dict | None, flash: bool = False) -> tuple[dict, list[str]]:
+    """要約を入れて data と日次レポートを書く。(doc, 問題の一覧) を返す。
+
+    flash（速報）のときは data/ と過去の日には書かず、state/today.json と docs/reports/today.md だけを書く。
+    確定のときは、その日の日付で過去の日に書き足した EPSS の続報を消してから書き足し直す（作り直しで重ならないように）。
+    """
     problems: list[str] = []
+    draft.pop("mode", None)
+    needs_overview = draft.pop("_needs_overview", False)
     pending = [e for e in draft["entries"] if e.get("summary") is None]
-    if pending:
+    pending_groups = E.pending_groups(draft)
+    if pending or pending_groups or needs_overview:
         missing = E.apply_summaries(pending, summaries) + E.apply_group_summaries(draft, summaries)
         if summaries is None:
-            problems.append(f"日本語要約が生成されませんでした（{len(pending)}件すべて原文で掲載）。"
-                            "Claude のステップが失敗しています。`CLAUDE_CODE_OAUTH_TOKEN` の期限切れや、利用上限に達した可能性があります。")
+            if pending or pending_groups:
+                problems.append(f"日本語要約が生成されませんでした（{len(pending)}件を原文で掲載）。"
+                                "Claude のステップが失敗しています。`CLAUDE_CODE_OAUTH_TOKEN` の期限切れや、利用上限に達した可能性があります。")
         elif missing:
             problems.append(f"{len(pending)}件（とグループ）のうち{len(missing)}件の日本語要約が生成されませんでした（原文で掲載）: "
                             + ", ".join(missing[:10]) + (" ほか" if len(missing) > 10 else ""))
-        new_overview = (summaries or {}).get("overview")
-        if draft.get("overview") and new_overview:
-            draft["overview"] = draft["overview"] + "\n\n（追加分）" + new_overview
-        else:
-            draft["overview"] = draft.get("overview") or new_overview
+        draft["overview"] = (summaries or {}).get("overview") or draft.get("overview")
     for e in draft["entries"]:
         E.enforce_priority(e)
     for err in draft.pop("_new_errors", []):
         problems.append(f"情報源の取得に失敗しました: `{err}`")
 
     doc = E.finalize_doc(draft)
-    DATA.mkdir(exist_ok=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
+    if flash:
+        doc["generated_at_jst"] = datetime.now(JST).strftime("%H:%M")
+        TODAY_DATA.parent.mkdir(exist_ok=True)
+        TODAY_DATA.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        TODAY_REPORT.write_text(render_report(doc, flash=True), encoding="utf-8")
+        print(f'[info] 速報: {TODAY_REPORT.relative_to(ROOT)}（新規 {len(doc["entries"])}・続報 {len(doc["followups"])}・'
+              f'要約なし {len(doc["overflow_entries"])}）')
+        return doc, problems
+    DATA.mkdir(exist_ok=True)
+    touched = set(E.remove_updates_since(DATA, doc["date"], doc["date"]))
     (DATA / f'{doc["date"]}.json').write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
-    for d in E.apply_followup_updates(doc, DATA):  # EPSS の続報を元の日にも書き足す
+    applied = E.apply_followup_updates(doc, DATA)  # EPSS の続報を元の日にも書き足す
+    for d in sorted(touched | set(applied)):
         rerender_day(d)
+    for d in applied:
         print(f"[info] EPSS の続報を {d} の項目に書き足しました")
     report = REPORTS / f'{doc["date"]}.md'
     if doc_has_content(doc):
@@ -649,12 +695,15 @@ def main() -> int:
     if draft is None:
         print("[error] work/day_draft.json がありません。collect.py と prepare.py を先に実行してください。", file=sys.stderr)
         return 1
-    needs_summary = any(e.get("summary") is None for e in draft["entries"])
+    flash = draft.get("mode") == "today"
+    needs_summary = (any(e.get("summary") is None for e in draft["entries"]) or E.pending_groups(draft)
+                     or draft.get("_needs_overview"))
     summaries = load_json(WORK / "summaries.json") if needs_summary else None
-    doc, problems = finalize_day(draft, summaries)
-    write_problems(doc["date"], problems)
+    doc, problems = finalize_day(draft, summaries, flash=flash)
+    write_problems(doc["date"] + ("（速報）" if flash else ""), problems)
+    if not flash:
+        clear_flash(doc["date"])
     render_site()
-    shutil.copyfile(WORK / "seen.next.json", ROOT / "state" / "seen.json")
     return 0
 
 

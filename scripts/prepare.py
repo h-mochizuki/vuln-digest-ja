@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""work/new_items.json を CVE ごとの項目にまとめ、Claude に渡す work/new_entries.json を作る。
+"""work/new_items.json（collect.py）を CVE ごとの項目にまとめ、Claude に渡す work/new_entries.json を作る。
 
-- 同じ日に既にある項目と CVE が重なれば、その項目に情報源を足す
+- その日の分は毎回はじめから作る（構成・続報は作り直す）。同じ入力なら、何度実行しても同じ結果になる
+- 要約は、以前に作った同じ日のまとめ（data/その日.json、速報の state/today.json）から引き継ぐ。
+  key と情報源の ID の集まりが同じ entry だけを引き継ぎ、それ以外を Claude に要約させる
 - 前の日に載せた CVE だけからなるものは「続報」にする（要約しない）
 - 以前に載せた項目の EPSS が上の段階に上がったものも「続報」にする（work/epss_scores.csv.gz を使う）
 - 国内の注意喚起（JPCERT/CC・IPA）は、関連する項目へのリンクを付けて doc["alerts"] に入れる
@@ -10,7 +12,7 @@
 
 出力:
   work/day_draft.json   … その日の data（要約前）。render.py が要約を入れて保存する
-  work/new_entries.json … Claude に要約させる項目
+  work/new_entries.json … Claude に要約させる項目（entries・groups）と、要約済みの項目（known。overview 用）
 """
 from __future__ import annotations
 
@@ -26,20 +28,24 @@ import epss as P  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "work"
 DATA = ROOT / "data"
+TODAY_PATH = ROOT / "state" / "today.json"
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 
 
+def load_doc(path: Path, date: str) -> dict | None:
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return doc if doc.get("version") == E.VERSION and doc.get("date") == date else None
+
+
 def prepare(new: dict, data_dir: Path, work_dir: Path, max_entries: int,
-            max_total: int | None = None) -> tuple[dict, list[dict]]:
-    date = new["date"]
-    prev_path = data_dir / f"{date}.json"
-    prev = json.loads(prev_path.read_text(encoding="utf-8")) if prev_path.exists() else None
-    if prev and prev.get("version") != E.VERSION:
-        print(f"[warn] {prev_path.name} は古い形式のため、その日の既存分は引き継ぎません", file=sys.stderr)
-        prev = None
+            max_total: int | None = None, today_path: Path = TODAY_PATH) -> tuple[dict, list[dict]]:
+    date, mode = new["date"], new.get("mode", "daily")
+    olds = [d for d in (load_doc(data_dir / f"{date}.json", date), load_doc(today_path, date)) if d]
     reported = E.reported_index(data_dir, date)
-    doc, to_summarize = E.build_day(date, new["items"], prev, reported, max_entries, max_total,
-                                    CONFIG.get("grouping"))
+    doc, _ = E.build_day(date, new["items"], None, reported, max_entries, max_total, CONFIG.get("grouping"))
     n_alerts = E.add_alerts(doc, new.get("alerts") or [], reported)
     if n_alerts:
         print(f"[info] 国内の注意喚起: {n_alerts}件")
@@ -47,12 +53,23 @@ def prepare(new: dict, data_dir: Path, work_dir: Path, max_entries: int,
     if P.ENABLED and epss_path.exists():
         n = E.add_epss_followups(doc, data_dir, P.load(epss_path))
         print(f"[info] EPSS の続報: {n}件")
-    doc["errors"] = list(doc.get("errors") or []) + list(new.get("errors") or [])
-    doc["_new_errors"] = list(new.get("errors") or [])  # 今回の実行で起きたもの（通知用。保存時に消す）
+    n_e, n_g, kept_overview = E.reuse_summaries(doc, olds)
+    if olds:
+        print(f"[info] 以前の要約を引き継ぎました: 項目 {n_e}件・グループ {n_g}件"
+              + ("・全体のまとめ" if kept_overview else ""))
+    to_summarize = [e for e in doc["entries"] if e.get("summary") is None]
+    groups = E.pending_groups(doc)
+    doc["mode"] = mode
+    doc["_needs_overview"] = bool(doc["entries"]) and not kept_overview
+    doc["errors"] = list(new.get("errors") or [])
+    doc["_new_errors"] = list(new.get("errors") or [])  # 通知用。保存時に消す
     work_dir.mkdir(exist_ok=True)
     (work_dir / "day_draft.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    known = [{"key": e["key"], "cves": e["cves"], "title_ja": e["summary"].get("title_ja"),
+              "priority": e["summary"].get("priority"), "group": e.get("group")}
+             for e in doc["entries"] if e.get("summary") is not None]
     (work_dir / "new_entries.json").write_text(
-        json.dumps({"date": date, "entries": E.claude_input(to_summarize), "groups": E.pending_groups(doc)},
+        json.dumps({"date": date, "entries": E.claude_input(to_summarize), "groups": groups, "known": known},
                    ensure_ascii=False, indent=2),
         encoding="utf-8")
     return doc, to_summarize
@@ -63,10 +80,11 @@ def main() -> int:
     doc, to_summarize = prepare(new, DATA, WORK, CONFIG["max_entries_per_day"], CONFIG.get("max_summaries_per_day"))
     added_over = len(doc["overflow_entries"])
     print(f"[info] 要約する項目: {len(to_summarize)}件 ／ 続報: {len(doc['followups'])}件 ／ 要約なし（上限超過）: {added_over}件")
-    has_new = "true" if to_summarize else "false"
+    # 要約する項目・グループがなくても、全体のまとめを書き直す必要があれば Claude を呼ぶ
+    has_new = "true" if to_summarize or E.pending_groups(doc) or doc["_needs_overview"] else "false"
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-            f.write(f"has_new={has_new}\ncount={len(to_summarize)}\n")
+            f.write(f"has_new={has_new}\ncount={len(doc['entries'])}\ndate={doc['date']}\nmode={doc['mode']}\n")
     return 0
 
 

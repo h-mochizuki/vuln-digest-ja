@@ -1,5 +1,5 @@
 {
-  "initial_lookback_days": 2,
+  "late_days": 7,
   "max_entries_per_day": 80,
   "max_summaries_per_day": 100,
   "grouping": {
@@ -17,16 +17,14 @@
       "url": "https://jvndb.jvn.jp/ja/rss/jvndb_new.rdf",
       "min_cvss": 7.0,
       "include_unscored": false,
-      "always_include_jpcert": true,
-      "seen_retention_days": 120
+      "always_include_jpcert": true
     },
     "ghsa": {
       "enabled": true,
       "severities": [
         "critical",
         "high"
-      ],
-      "seen_retention_days": 120
+      ]
     }
   },
   "alerts": {
@@ -36,8 +34,7 @@
     },
     "ipa": {
       "url": "https://www.ipa.go.jp/security/alert-rss.rdf"
-    },
-    "seen_retention_days": 365
+    }
   },
   "vulnrichment": {
     "enabled": true,
