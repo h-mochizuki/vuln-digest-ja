@@ -2,7 +2,7 @@
 
 脆弱性情報の新着を毎日集め、Claude で日本語に要約して GitHub Pages に公開します。
 
-- **情報源**: CISA KEV（悪用確認済み）／JVN iPedia／GitHub Advisory Database
+- **情報源**: CISA KEV（悪用確認済み）／JVN iPedia／GitHub Advisory Database。補助に EPSS、CISA Vulnrichment（SSVC）、JPCERT/CC・IPA の注意喚起
 - **実行**: GitHub Actions で毎日 07:00 JST（手動実行も可）
 - **要約**: Claude Code GitHub Action（Claude サブスクリプションで動作。API の従量課金なし）
 - **出力**: GitHub Pages（`docs/`）と日ごとのデータ（`data/YYYY-MM-DD.json`）
@@ -24,6 +24,10 @@
 | `initial_lookback_days` | 初回実行時にさかのぼる日数 |
 | `max_entries_per_day` | 1日に要約する件数の上限（CVE ごとにまとめた後の件数。同じ製品の項目はまとめて1件と数える）。KEV 掲載・critical・EPSS がしきい値以上のものは上限に関係なく要約する |
 | `max_summaries_per_day` | 1日に要約する CVE の総数の上限（同じ製品のまとめで要約が増えすぎないようにする） |
+| `grouping.vendor_min_products` | 同じベンダーの製品がこの種類数以上出た日（月例パッチなど）は、ベンダー単位で1つにまとめる |
+| `grouping.max_entries_per_group` | 1つのまとめから要約する件数の上限（KEV 掲載などの必ず要約するものは除く） |
+| `alerts` | JPCERT/CC の注意喚起・IPA の重要なセキュリティ情報の RSS。タイトルに CVE があれば、その項目に 🇯🇵注意喚起 を付け、優先度を「高」以上にする |
+| `vulnrichment` | CISA Vulnrichment の SSVC（悪用確認・PoC 公開など）を CVE ごとに取得する |
 | `sources.jvn.min_cvss` | JVN の対象にする CVSS の下限 |
 | `sources.jvn.always_include_jpcert` | JPCERT/CC 調整分（`JVNDB-xxxx-000xxx`）を CVSS によらず含めるか |
 | `sources.ghsa.severities` | GitHub Advisory の対象にする深刻度 |

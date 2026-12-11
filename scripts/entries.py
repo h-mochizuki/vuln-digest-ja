@@ -7,6 +7,8 @@
   （KEV 掲載・critical・EPSS がしきい値以上の entry は上限に関係なく要約する）
 - 同じ製品（主な情報源の製品の組み合わせが同じ）の entry が同じ回に2件以上あれば「グループ」にまとめ、
   上限では1件として数える。entry に group（グループの id）を付け、doc["groups"] に製品名と要約を持つ
+- 同じベンダーの製品が同じ回に多く出た日（月例パッチなど）は、ベンダー単位で1つのグループにする
+- 国内の注意喚起（JPCERT/CC・IPA）は doc["alerts"] に持ち、関連する CVE の項目へのリンクを付ける
 - 以前に載せた entry の EPSS が上の段階に上がったら「続報（source: epss）」にし、元の entry に updates を追記する
 
 data/YYYY-MM-DD.json（version 2）の形:
@@ -32,6 +34,19 @@ def is_kev(item: dict) -> bool:
     return item["source"] == "kev" or bool((item.get("extra") or {}).get("kev"))
 
 
+def has_alert(item: dict) -> bool:
+    """国内の注意喚起（JPCERT/CC・IPA）が出ているか。"""
+    return bool((item.get("extra") or {}).get("alerts"))
+
+
+def ssvc_exploitation(item: dict) -> str | None:
+    """CISA の SSVC による悪用の状況（active / poc / none）。"""
+    return ((item.get("extra") or {}).get("ssvc") or {}).get("exploitation")
+
+
+SSVC_RANK = {"active": 0, "poc": 1}
+
+
 def item_epss(item: dict) -> dict | None:
     return (item.get("extra") or {}).get("epss")
 
@@ -53,22 +68,27 @@ def higher(a: str, b: str | None) -> str:
 
 
 def item_rank(item: dict) -> tuple:
-    """上限で切るときの優先順。KEV 掲載 → EPSS の段階 → JPCERT/CC 調整分 → 深刻度 → CVSS → EPSS。"""
+    """上限で切るときの優先順。KEV 掲載 → 国内の注意喚起 → SSVC の悪用確認 → EPSS の段階 → PoC 公開
+    → JPCERT/CC 調整分 → 深刻度 → CVSS → EPSS。"""
     e = item_epss(item)
-    return (not is_kev(item), -epss_level(item), not (item.get("extra") or {}).get("jpcert"),
+    ex = ssvc_exploitation(item)
+    return (not is_kev(item), not has_alert(item), ex != "active", -epss_level(item), ex != "poc",
+            not (item.get("extra") or {}).get("jpcert"),
             SEVERITY_ORDER.get(item.get("severity"), 4), -(item.get("cvss") or 0), -(e["score"] if e else 0))
 
 
 def must_summarize(entry: dict) -> bool:
-    """上限に関係なく要約する entry（KEV 掲載、critical、または EPSS がしきい値以上の情報源を含む）。"""
-    return any(is_kev(s) or s.get("severity") == "critical" or epss_level(s) > 0 for s in entry["sources"])
+    """上限に関係なく要約する entry（KEV 掲載、国内の注意喚起、SSVC で悪用確認・PoC 公開、critical、
+    または EPSS がしきい値以上の情報源を含む）。"""
+    return any(is_kev(s) or has_alert(s) or ssvc_exploitation(s) in SSVC_RANK
+               or s.get("severity") == "critical" or epss_level(s) > 0 for s in entry["sources"])
 
 
 def priority_floor(item: dict) -> str | None:
-    """KEV・EPSS から決まる優先度の下限。"""
+    """KEV・国内の注意喚起・SSVC・EPSS から決まる優先度の下限。"""
     floor = P.level_priority(epss_level(item))
-    if is_kev(item):
-        floor = higher("高", floor)  # 悪用確認済みは高以上
+    if is_kev(item) or has_alert(item) or ssvc_exploitation(item) == "active":
+        floor = higher("高", floor)  # 悪用確認済み・国内で注意喚起が出たものは高以上
     return floor
 
 
@@ -134,51 +154,97 @@ def product_key(entry: dict) -> str | None:
     return "\n".join(prods) or None
 
 
+def vendor_of(entry: dict) -> tuple[str, str] | None:
+    """(比較用のキー, 表示名)。主な情報源のベンダーが1つのときだけ。"""
+    vs = (entry["sources"][0].get("extra") or {}).get("vendors") or []
+    return (vs[0].strip().lower(), vs[0].strip()) if len(vs) == 1 and vs[0].strip() else None
+
+
 def product_label(entry: dict) -> str:
     prods = list(dict.fromkeys(entry["sources"][0].get("products") or []))
     return (prods[0] + (" ほか" if len(prods) > 1 else "")) if prods else "不明な製品"
 
 
-def assign_groups(doc: dict, fresh: list[dict], max_entries: int,
-                  max_total: int | None = None) -> tuple[list[dict], list[dict]]:
+VENDOR_PREFIX = "vendor:"
+
+
+def assign_groups(doc: dict, fresh: list[dict], max_entries: int, max_total: int | None = None,
+                  grouping: dict | None = None) -> tuple[list[dict], list[dict]]:
     """fresh（entry_rank 順）を製品ごとの単位に分け、上限の範囲で要約する entry を選ぶ。
-    (要約する entry, 要約しない entry) を返す。同じ製品の entry は max_entries では1件として数える。
-    max_total は要約する entry（CVE）の総数の上限（Claude が一度に書く量を抑える）。必ず要約するものは例外。"""
+    (要約する entry, 要約しない entry) を返す。
+
+    - 同じ製品の entry は1つの単位にし、max_entries では1件として数える
+    - 同じベンダーの製品が grouping.vendor_min_products 種類以上ある日（月例パッチなど）は、ベンダー単位にする
+    - 1つの単位から要約するのは grouping.max_entries_per_group 件まで（残りは要約なし）
+    - max_total は要約する entry（CVE）の総数の上限（Claude が一度に書く量を抑える）
+    - 必ず要約する entry（must_summarize）は、どの上限にも関係なく要約する
+    """
+    grouping = grouping or {}
+    vendor_min = grouping.get("vendor_min_products")
+    per_group = grouping.get("max_entries_per_group")
     groups = doc.setdefault("groups", {})
     existing = {g["product_key"]: gid for gid, g in groups.items()}  # 今日すでにあるグループには加えるだけ
-    units: dict[tuple, list[dict]] = {}
+
+    vendor_products: dict[str, set] = {}
     for e in fresh:
-        pk = product_key(e)
-        units.setdefault(("p", pk) if pk else ("e", e["key"]), []).append(e)
+        v, pk = vendor_of(e), product_key(e)
+        if v and pk:
+            vendor_products.setdefault(v[0], set()).add(pk)
+    bulk = {v for v, pks in vendor_products.items() if vendor_min and len(pks) >= vendor_min}
+
+    units: dict[str, list[dict]] = {}
+    labels: dict[str, tuple[str, str]] = {}  # 単位のキー → (種類, 表示名)
+    for e in fresh:
+        v = vendor_of(e)
+        if v and v[0] in bulk:
+            k = VENDOR_PREFIX + v[0]
+            labels.setdefault(k, ("vendor", f"{v[1]} の製品"))
+        elif pk := product_key(e):
+            k = pk
+            labels.setdefault(k, ("product", product_label(e)))
+        else:
+            k = "\0" + e["key"]  # 製品が分からないものは単独
+        units.setdefault(k, []).append(e)
 
     used = len({e.get("group") or e["key"] for e in doc["entries"]})
-    must_new = sum(1 for (kind, k), u in units.items()
-                   if any(must_summarize(e) for e in u) and not (kind == "p" and k in existing))
+    must_new = sum(1 for k, u in units.items() if any(must_summarize(e) for e in u) and k not in existing)
     room = max(0, max_entries - used - must_new)
     total_room = (max_total - len(doc["entries"])) if max_total else None
     take, rest = [], []
-    for (kind, k), u in units.items():
-        joins = kind == "p" and k in existing
-        fits = total_room is None or len(u) <= total_room
-        if any(must_summarize(e) for e in u):
-            pass
-        elif joins and fits:
-            pass
-        elif room > 0 and fits:
-            room -= 1
-        else:
+    for k, u in units.items():
+        joins = k in existing
+        has_must = any(must_summarize(e) for e in u)
+        if not (has_must or joins or room > 0):
             rest += u
             continue
+        # 必ず要約するもの＋上限の範囲で残り（u は優先順）
+        avail = per_group or len(u)
         if total_room is not None:
-            total_room -= len(u)
-        take += u
+            avail = min(avail, total_room)
+        chosen = []
+        for e in u:
+            if must_summarize(e):
+                chosen.append(e)
+            elif avail > 0:
+                chosen.append(e)
+                avail -= 1
+        chosen_ids = {id(e) for e in chosen}
+        rest += [e for e in u if id(e) not in chosen_ids]
+        if not chosen:
+            continue
+        if not has_must and not joins:
+            room -= 1
+        if total_room is not None:
+            total_room -= len(chosen)  # 必ず要約するものも総数には数える（それ自体は上限で落とさない）
+        take += chosen
         if joins:
-            for e in u:
+            for e in chosen:
                 e["group"] = existing[k]
-        elif len(u) >= 2:
-            gid = "group-" + u[0]["key"].lower()
-            groups[gid] = {"product_key": k, "product": product_label(u[0]), "summary": None}
-            for e in u:
+        elif len(chosen) >= 2:
+            kind, label = labels[k]
+            gid = "group-" + chosen[0]["key"].lower()
+            groups[gid] = {"product_key": k, "kind": kind, "product": label, "summary": None}
+            for e in chosen:
                 e["group"] = gid
     return take, rest
 
@@ -189,8 +255,14 @@ def pending_groups(doc: dict) -> list[dict]:
     for e in doc["entries"]:
         if e.get("group"):
             members.setdefault(e["group"], []).append(e["key"])
-    return [{"key": gid, "product": g["product"], "entries": members.get(gid, [])}
+    return [{"key": gid, "kind": g.get("kind", "product"), "product": g["product"], "entries": members.get(gid, [])}
             for gid, g in (doc.get("groups") or {}).items() if g.get("summary") is None]
+
+
+def fallback_group_title(g: dict) -> str:
+    if g.get("kind") == "vendor":
+        return f'{g.get("product") or "同じベンダーの製品"}の脆弱性'
+    return f'{g.get("product") or "同じ製品"} の複数の脆弱性'
 
 
 def apply_group_summaries(doc: dict, summaries: dict | None) -> list[str]:
@@ -201,7 +273,7 @@ def apply_group_summaries(doc: dict, summaries: dict | None) -> list[str]:
         if g.get("summary") is not None:
             continue
         s = smap.get(gid) or {}
-        fb = {"title_ja": f'{g["product"]} の複数の脆弱性', "summary_ja": "", "action_ja": ""}
+        fb = {"title_ja": fallback_group_title(g), "summary_ja": "", "action_ja": ""}
         g["summary"] = {k: s.get(k) or fb[k] for k in fb}
         g["summary"]["generated"] = bool(s)
         if not s:
@@ -275,11 +347,12 @@ def add_to_index(index: dict[str, dict], doc: dict) -> None:
 
 def empty_doc(date: str) -> dict:
     return {"version": VERSION, "date": date, "overview": None, "entries": [], "followups": [],
-            "overflow_entries": [], "groups": {}, "errors": []}
+            "overflow_entries": [], "groups": {}, "alerts": [], "errors": []}
 
 
 def build_day(date: str, new_items: list[dict], prev_doc: dict | None, reported: dict[str, dict],
-              max_entries: int, max_total: int | None = None) -> tuple[dict, list[dict]]:
+              max_entries: int, max_total: int | None = None,
+              grouping: dict | None = None) -> tuple[dict, list[dict]]:
     """その日の doc に新しい項目を組み込み、(doc, 今回要約する entry の一覧) を返す。"""
     doc = prev_doc if prev_doc and prev_doc.get("version") == VERSION else empty_doc(date)
     present = {s["id"] for e in doc["entries"] + doc["overflow_entries"] for s in e["sources"]}
@@ -312,10 +385,30 @@ def build_day(date: str, new_items: list[dict], prev_doc: dict | None, reported:
         fresh.append(make_entry(group, previous))
 
     fresh.sort(key=entry_rank)
-    to_summarize, overflow = assign_groups(doc, fresh, max_entries, max_total)
+    to_summarize, overflow = assign_groups(doc, fresh, max_entries, max_total, grouping)
     doc["entries"] += to_summarize
     doc["overflow_entries"] += overflow
     return doc, to_summarize
+
+
+def add_alerts(doc: dict, alerts: list[dict], reported: dict[str, dict]) -> int:
+    """国内の注意喚起を doc["alerts"] に足す。タイトルの CVE が今日か以前の項目にあれば、related にリンク先を入れる。"""
+    have = {a["id"] for a in doc.setdefault("alerts", [])}
+    today = {c: e["key"] for e in doc["entries"] + doc["overflow_entries"] for c in e["cves"]}
+    n = 0
+    for a in alerts:
+        if a["id"] in have:
+            continue
+        related = []
+        for c in a.get("cves") or []:
+            if c in today:
+                related.append({"cve": c, "date": doc["date"], "key": today[c]})
+            elif c in reported:
+                related.append({"cve": c, **reported[c]})
+        doc["alerts"].append({**a, "related": related})
+        have.add(a["id"])
+        n += 1
+    return n
 
 
 def fallback_summary(entry: dict) -> dict:

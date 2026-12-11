@@ -5,6 +5,9 @@
   render.py がレポート生成に成功した時点で state/seen.json に反映する。
 - EPSS の全件（CSV.gz）を work/epss_scores.csv.gz に保存し、各項目に extra.epss を付ける
   （prepare.py が、以前に載せた項目の EPSS の続報を判定するのにも使う）
+- JPCERT/CC の注意喚起・IPA の重要なセキュリティ情報は、項目にはせず alerts として書き出す。
+  タイトルに CVE があれば、その CVE の項目に extra.alerts を付ける
+- CISA Vulnrichment の SSVC（悪用の状況: none / poc / active など）を、各項目に extra.ssvc として付ける
 - 標準ライブラリのみで動作する。
 """
 from __future__ import annotations
@@ -13,9 +16,11 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
@@ -90,6 +95,9 @@ def parse_dt(value: str | None) -> datetime | None:
 
 # CVE → KEV の情報（全件）。JVN / GHSA の項目が KEV に載っているかの照合に使う
 KEV_CATALOG: dict[str, dict] = {}
+# CVE → 国内の注意喚起（RSS に載っている分すべて）
+ALERT_CATALOG: dict[str, list[dict]] = {}
+CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}")
 
 
 def collect_kev(cfg: dict, seen: dict, first_run: bool) -> list[dict]:
@@ -145,6 +153,7 @@ def kev_item(v: dict) -> dict:
             "ransomware": v.get("knownRansomwareCampaignUse"),
             "cwes": v.get("cwes", []),
             "references": kev_references(v),
+            "vendors": [v["vendorProject"]] if v.get("vendorProject") else [],
         },
     }
 
@@ -190,10 +199,9 @@ def jvn_item(it, cfg: dict, ident: str, issued: datetime | None) -> dict | None:
 
     refs = it.findall("sec:references", NS)
     cves = [r.get("id") for r in refs if r.get("source") == "CVE" and r.get("id")]
-    products = sorted({
-        f'{c.get("vendor", "")} {c.get("product", "")}'.strip()
-        for c in it.findall("sec:cpe", NS)
-    } - {""})
+    cpes = it.findall("sec:cpe", NS)
+    products = sorted({f'{c.get("vendor", "")} {c.get("product", "")}'.strip() for c in cpes} - {""})
+    vendors = sorted({(c.get("vendor") or "").strip() for c in cpes} - {""})
     return {
         "id": ident,
         "source": "jvn",
@@ -205,7 +213,7 @@ def jvn_item(it, cfg: dict, ident: str, issued: datetime | None) -> dict | None:
         "products": products,
         "published": issued.isoformat() if issued else None,
         "url": it.findtext("rss:link", default="", namespaces=NS).strip(),
-        "extra": {"cvss_vector": best[3] if best else None, "jpcert": jpcert},
+        "extra": {"cvss_vector": best[3] if best else None, "jpcert": jpcert, "vendors": vendors},
     }
 
 
@@ -276,6 +284,143 @@ def ghsa_item(a: dict) -> dict:
     }
 
 
+# ---------------------------------------------------------------- 国内の注意喚起（JPCERT/CC・IPA）
+
+def alert_title(source: str, title: str) -> tuple[str, bool]:
+    """(表示用のタイトル, 更新か)。JPCERT/CC は「注意喚起: 」と末尾の（公開）（更新）、IPA は「更新：」を外す。"""
+    title = re.sub(r"\s+", " ", title).strip()
+    updated = False
+    if source == "jpcert":
+        title = re.sub(r"^注意喚起\s*[:：]\s*", "", title)
+        m = re.search(r"\s*[(（](公開|更新)[)）]$", title)
+        if m:
+            updated = m.group(1) == "更新"
+            title = title[:m.start()]
+    else:
+        m = re.match(r"^更新\s*[:：]\s*", title)
+        if m:
+            updated, title = True, title[m.end():]
+    return title.strip(), updated
+
+
+def fetch_alerts(source: str, url: str) -> list[dict]:
+    """RSS（RSS 1.0）の注意喚起を読む。JPCERT/CC の RSS は注意喚起以外も含むので、注意喚起だけにする。"""
+    body, _ = http_get(url)
+    root = ET.fromstring(body)
+    out = []
+    for it in root.findall("rss:item", NS):
+        raw = it.findtext("rss:title", default="", namespaces=NS)
+        link = it.findtext("rss:link", default="", namespaces=NS).strip()
+        if not link or (source == "jpcert" and not re.match(r"^\s*注意喚起", raw)):
+            continue
+        title, updated = alert_title(source, raw)
+        dt = parse_dt(it.findtext("dc:date", namespaces=NS))
+        out.append({"id": link, "source": source, "title": title, "url": link, "updated": updated,
+                    "date": dt.astimezone(JST).date().isoformat() if dt else None,
+                    "cves": sorted(set(CVE_RE.findall(raw)))})
+    return out
+
+
+def collect_alerts(cfg: dict, seen: dict, first_run: bool) -> tuple[list[dict], list[str]]:
+    """注意喚起を取得し、ALERT_CATALOG を作る。(新しい注意喚起, エラー) を返す。"""
+    cutoff = (NOW - timedelta(days=CONFIG["initial_lookback_days"])).astimezone(JST).date().isoformat()
+    new, errors = [], []
+    for source in ("jpcert", "ipa"):
+        url = (cfg.get(source) or {}).get("url")
+        if not url:
+            continue
+        try:
+            alerts = fetch_alerts(source, url)
+        except Exception as e:  # 1つの発行元の失敗で全体を止めない
+            errors.append(f"{source}: {type(e).__name__}: {e}")
+            print(f"[warn] {source} failed: {e}", file=sys.stderr)
+            continue
+        # RSS は新しい順。同じ注意喚起の更新は同じ URL なので、最初に見たもの（最新）を使う
+        for a in alerts:
+            for c in a["cves"]:
+                if all(x["url"] != a["url"] for x in ALERT_CATALOG.get(c, [])):
+                    ALERT_CATALOG.setdefault(c, []).append(
+                        {k: a[k] for k in ("source", "title", "url", "date")})
+        before = len(new)
+        for a in reversed(alerts):  # 古い順に既読にする
+            if a["id"] in seen:
+                continue
+            seen[a["id"]] = TODAY
+            if first_run and (a["date"] or "") < cutoff:
+                continue
+            new.append(a)
+        print(f"[info] {source}: 新しい注意喚起 {len(new) - before}件")
+    return new, errors
+
+
+def annotate_alerts(items: list[dict]) -> None:
+    """タイトルに CVE がある注意喚起と照合し、該当すれば extra.alerts に記録する。"""
+    for it in items:
+        hits = [a for c in it.get("cves") or [] for a in ALERT_CATALOG.get(c, [])]
+        if hits:
+            it.setdefault("extra", {})["alerts"] = list({a["url"]: a for a in hits}.values())
+
+
+# ---------------------------------------------------------------- CISA Vulnrichment（SSVC）
+
+SSVC_ORDER = {"active": 0, "poc": 1, "none": 2}
+
+
+def vulnrichment_url(cve: str) -> str:
+    _, year, num = cve.split("-", 2)
+    bucket = (num[:-3] or "0") + "xxx"
+    return CONFIG["vulnrichment"]["url"].format(year=year, bucket=bucket, cve=cve)
+
+
+def fetch_ssvc(cve: str) -> dict | None:
+    """CISA ADP の SSVC。まだ評価されていない CVE（ファイルがない）は None。"""
+    try:
+        body, _ = http_get(vulnrichment_url(cve))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+    doc = json.loads(body)
+    for adp in (doc.get("containers") or {}).get("adp") or []:
+        for m in adp.get("metrics") or []:
+            other = m.get("other") or {}
+            if other.get("type") != "ssvc":
+                continue
+            opts = {k: v for o in (other.get("content") or {}).get("options") or [] for k, v in o.items()}
+            return {"cve": cve, "exploitation": (opts.get("Exploitation") or "").lower() or None,
+                    "automatable": (opts.get("Automatable") or "").lower() or None,
+                    "technical_impact": (opts.get("Technical Impact") or "").lower() or None,
+                    "date": ((other.get("content") or {}).get("timestamp") or "")[:10] or None}
+    return None
+
+
+def annotate_ssvc(items: list[dict]) -> str | None:
+    """各項目に extra.ssvc（CVE の中で悪用の状況が最も進んだもの）を付ける。取得の失敗が多ければ、エラー文を返す。"""
+    cves = sorted({c for it in items for c in it.get("cves") or []})
+    if not cves:
+        return None
+    failed = 0
+
+    def get(c):
+        nonlocal failed
+        try:
+            return c, fetch_ssvc(c)
+        except Exception:
+            failed += 1
+            return c, None
+
+    with ThreadPoolExecutor(max_workers=CONFIG["vulnrichment"].get("workers", 8)) as ex:
+        found = {c: v for c, v in ex.map(get, cves) if v}
+    for it in items:
+        hits = [found[c] for c in it.get("cves") or [] if c in found]
+        if hits:
+            it.setdefault("extra", {})["ssvc"] = min(hits, key=lambda v: SSVC_ORDER.get(v["exploitation"], 3))
+    print(f"[info] vulnrichment: {len(cves)}件中 {len(found)}件に SSVC あり（取得失敗 {failed}件）")
+    if failed >= max(5, len(cves) // 5):
+        return f"vulnrichment: {len(cves)}件中 {failed}件の取得に失敗"
+    return None
+
+
 # ---------------------------------------------------------------- main
 
 def annotate_kev(items: list[dict]) -> None:
@@ -323,6 +468,23 @@ def main() -> int:
         seen_all[name] = prune(seen, cfg.get("seen_retention_days"))
         print(f"[info] {name}: {len(items)} new item(s)")
 
+    alerts: list[dict] = []
+    acfg = CONFIG.get("alerts") or {}
+    if acfg.get("enabled"):
+        seen = dict(seen_all.get("alerts", {}))
+        alerts, errs = collect_alerts(acfg, seen, not seen)
+        errors += [f"alerts: {e}" for e in errs]
+        seen_all["alerts"] = prune(seen, acfg.get("seen_retention_days"))
+        annotate_alerts(all_items)
+    if (CONFIG.get("vulnrichment") or {}).get("enabled"):
+        try:  # 取得に失敗しても、SSVC なしで続ける
+            err = annotate_ssvc(all_items)
+            if err:
+                errors.append(err)
+        except Exception as e:
+            errors.append(f"vulnrichment: {type(e).__name__}: {e}")
+            print(f"[warn] vulnrichment failed: {e}", file=sys.stderr)
+
     WORK.mkdir(exist_ok=True)
     epss_path = WORK / "epss_scores.csv.gz"
     epss_path.unlink(missing_ok=True)
@@ -341,6 +503,7 @@ def main() -> int:
         "date": TODAY,
         "generated_at": NOW.isoformat(),
         "items": all_items,
+        "alerts": alerts,
         "errors": errors,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     (WORK / "seen.next.json").write_text(json.dumps({

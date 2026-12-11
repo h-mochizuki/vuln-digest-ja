@@ -38,6 +38,10 @@ LIMIT_NOTE = f"1日 {MAX_ENTRIES} 件。同じ製品はまとめて1件" + (f"�
 INDEX_RECENT_DAYS = 30  # ホームに表示する日数（それより前は月別アーカイブから辿る）
 
 SOURCE_LABEL = {"kev": "CISA KEV", "jvn": "JVN iPedia", "ghsa": "GitHub Advisory"}
+ALERT_LABEL = {"jpcert": "JPCERT/CC", "ipa": "IPA"}
+SSVC_EXPLOITATION = {"active": "🚨 悪用を確認", "poc": "💥 PoC（実証コード）が公開", "none": "悪用・PoC は確認されていない"}
+SSVC_AUTOMATABLE = {"yes": "攻撃を自動化できる", "no": "攻撃の自動化は難しい"}
+SSVC_IMPACT = {"total": "システム全体を制御される", "partial": "影響は一部にとどまる"}
 SOURCE_SHORT = {"kev": "KEV", "jvn": "JVN", "ghsa": "GHSA"}
 PRIORITY_BADGE = {"緊急": "🔴 緊急", "高": "🟠 高", "中": "🟡 中", "低": "⚪ 低"}
 SORT_SCRIPT = '<script src="{prefix}assets/js/table-sort.js"></script>'  # 表の見出しで並べ替える
@@ -113,7 +117,26 @@ def sources_cell(entry: dict) -> str:
             names.append("🚨KEV" if src == "kev" else SOURCE_SHORT[src])
     if "kev" not in [s["source"] for s in entry["sources"]] and any(E.is_kev(s) for s in entry["sources"]):
         names.insert(0, "🚨KEV掲載済み")
+    if any(E.has_alert(s) for s in entry["sources"]):
+        names.insert(0, "🇯🇵注意喚起")
+    exploitation = {E.ssvc_exploitation(s) for s in entry["sources"]}
+    if "poc" in exploitation and "active" not in exploitation:
+        names.append("💥PoC")
     return " ・ ".join(names)
+
+
+def entry_alerts(entry: dict) -> list[dict]:
+    return list({a["url"]: a for s in entry["sources"] for a in (s.get("extra") or {}).get("alerts") or []}.values())
+
+
+def entry_ssvc(entry: dict) -> dict | None:
+    found = [x for x in ((s.get("extra") or {}).get("ssvc") for s in entry["sources"]) if x]
+    return min(found, key=lambda v: E.SSVC_RANK.get(v.get("exploitation"), 9)) if found else None
+
+
+def doc_has_content(doc: dict) -> bool:
+    """日次レポートを作るか（新規・続報・要約なし・国内の注意喚起のどれかがある）。"""
+    return bool(doc["entries"] or doc["followups"] or doc["overflow_entries"] or doc.get("alerts"))
 
 
 def kev_info(entry: dict) -> dict | None:
@@ -178,6 +201,9 @@ def render_report(doc: dict) -> str:
         f"| {section_link('新規', len(entries), 'list')}（CVE ごとにまとめた件数） | {len(entries)} |",
         f"| {section_link('続報', len(followups), 'followups')}（以前に載せた CVE の新しい情報） | {len(followups)} |",
     ]
+    alerts = doc.get("alerts") or []
+    if alerts:
+        lines.append(f"| {section_link('国内の注意喚起', len(alerts), 'alerts')}（JPCERT/CC・IPA） | {len(alerts)} |")
     if overflow:
         lines.append(f"| {section_link('要約なし', len(overflow), 'overflow')}（上限: {LIMIT_NOTE}） | {len(overflow)} |")
     lines.append("")
@@ -186,6 +212,20 @@ def render_report(doc: dict) -> str:
         lines += ["> ⚠️ 取得に失敗した情報源があります: " + esc("; ".join(doc["errors"])), ""]
     if entries and not all(e["summary"].get("generated") for e in entries):
         lines += ["> ℹ️ 一部の項目は日本語要約を生成できなかったため、原文を表示しています。", ""]
+
+    if alerts:
+        lines += ['<h2 id="alerts">🇯🇵 国内の注意喚起（JPCERT/CC・IPA）</h2>', "",
+                  "国内で特に対応が呼びかけられているものです。関連する項目は優先度を「高」以上にしています。", "",
+                  "| 発行元 | 注意喚起 | 日付 | 関連する項目 |", "|---|---|---|---|"]
+        for a in alerts:
+            related = " ".join(
+                f'[{esc(r["cve"])}](#{anchor(r["key"])})' if r["date"] == d
+                else f'[{esc(r["cve"])}]({r["date"]}.html#{anchor(r["key"])})（{short_date(r["date"])}）'
+                for r in a.get("related") or []) or "-"
+            title = esc(a["title"]) + ("（更新）" if a.get("updated") else "")
+            lines.append(f'| {ALERT_LABEL.get(a["source"], esc(a["source"]))} | [{title}]({a["url"]}) | '
+                         f'{esc(a.get("date") or "-")} | {related} |')
+        lines.append("")
 
     if kev_followups:
         lines += ["## 🚨 以前に載せた脆弱性で、悪用が確認されました", "",
@@ -291,7 +331,7 @@ def best_priority(entries: list[dict]) -> str:
 
 
 def group_title(g: dict, entries: list[dict]) -> str:
-    title = (g.get("summary") or {}).get("title_ja") or f'{g.get("product") or "同じ製品"} の複数の脆弱性'
+    title = (g.get("summary") or {}).get("title_ja") or E.fallback_group_title(g)
     return f"{title}（{len(entries)}件）"
 
 
@@ -341,6 +381,15 @@ def render_entry(e: dict, level: int = 3) -> list[str]:
         lines.append("- **弱点の種類**: " + "、".join(
             f'[{esc(c)}](https://cwe.mitre.org/data/definitions/{c.split("-")[-1]}.html)' if re.fullmatch(r"CWE-\d+", c)
             else esc(c) for c in cwes))
+    for a in entry_alerts(e):
+        lines.append(f'- **🇯🇵 国内の注意喚起**: [{ALERT_LABEL.get(a["source"], esc(a["source"]))}: {esc(a["title"])}]({a["url"]})'
+                     f'（{esc(a.get("date") or "-")}）')
+    sv = entry_ssvc(e)
+    if sv:
+        parts = [SSVC_EXPLOITATION.get(sv.get("exploitation"), esc(sv.get("exploitation"))),
+                 SSVC_AUTOMATABLE.get(sv.get("automatable")), SSVC_IMPACT.get(sv.get("technical_impact"))]
+        lines.append(f'- **悪用の状況（CISA の評価）**: {" ／ ".join(x for x in parts if x)}'
+                     f'（{esc(sv["cve"])}、{esc(sv.get("date") or "-")} 時点）')
     k = kev_info(e)
     if k:
         lines.append(f'- **🚨 CISA KEV 掲載（悪用確認済み）**: {esc(k.get("cve"))} は {esc(k.get("date_added"))} に追加 ／ '
@@ -380,6 +429,7 @@ def load_days() -> list[dict]:
             "followups": len(doc.get("followups") or []),
             "overflow": len(doc.get("overflow_entries") or []),
             "errors": len(doc.get("errors") or []),
+            "alerts": len(doc.get("alerts") or []),
             "urgent": sum(1 for e in entries if (e.get("summary") or {}).get("priority") == "緊急"),
             "high": sum(1 for e in entries if (e.get("summary") or {}).get("priority") == "高"),
         })
@@ -387,7 +437,7 @@ def load_days() -> list[dict]:
 
 
 def has_report(d: dict) -> bool:
-    return bool(d["total"] or d["followups"] or d["overflow"])
+    return bool(d["total"] or d["followups"] or d["overflow"] or d.get("alerts"))
 
 
 def day_table(days: list[dict], prefix: str) -> list[str]:
@@ -396,6 +446,8 @@ def day_table(days: list[dict], prefix: str) -> list[str]:
         notes = [f'続報 {d["followups"]}'] if d["followups"] else []
         if d["overflow"]:
             notes.append(f'要約なし {d["overflow"]}')
+        if d.get("alerts"):
+            notes.append(f'🇯🇵注意喚起 {d["alerts"]}')
         if has_report(d):
             date_cell = f'[{d["date"]}]({prefix}reports/{d["date"]}.html)'
         else:  # 0件の日はレポートを作らないので、リンクなしで行だけ出す
@@ -538,7 +590,7 @@ def finalize_day(draft: dict, summaries: dict | None) -> tuple[dict, list[str]]:
         rerender_day(d)
         print(f"[info] EPSS の続報を {d} の項目に書き足しました")
     report = REPORTS / f'{doc["date"]}.md'
-    if doc["entries"] or doc["followups"] or doc["overflow_entries"]:
+    if doc_has_content(doc):
         report.write_text(render_report(doc), encoding="utf-8")
         print(f'[info] report: {report.relative_to(ROOT)}（新規 {len(doc["entries"])}・続報 {len(doc["followups"])}・'
               f'要約なし {len(doc["overflow_entries"])}）')
@@ -571,7 +623,7 @@ def write_problems(day: str, problems: list[str]) -> None:
 
 def rerender_day(day: str) -> None:
     doc = load_json(DATA / f"{day}.json")
-    if doc and doc.get("version") == E.VERSION and (doc["entries"] or doc["followups"] or doc["overflow_entries"]):
+    if doc and doc.get("version") == E.VERSION and doc_has_content(doc):
         (REPORTS / f"{day}.md").write_text(render_report(doc), encoding="utf-8")
 
 
@@ -582,7 +634,7 @@ def rerender_all() -> int:
         doc = load_json(path)
         if not doc or doc.get("version") != E.VERSION:
             continue
-        if doc["entries"] or doc["followups"] or doc["overflow_entries"]:
+        if doc_has_content(doc):
             (REPORTS / f'{doc["date"]}.md').write_text(render_report(doc), encoding="utf-8")
             n += 1
     render_site()

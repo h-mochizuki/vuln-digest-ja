@@ -25,6 +25,8 @@ collect.py ──▶ prepare.py ──▶ Claude（日本語要約）──▶ r
 - **JVN** は CVSS 7.0 以上に絞ります。ただし JPCERT/CC が開発者と調整して公開したもの（`JVNDB-xxxx-000xxx`）は、国内製品の情報が中心なので CVSS によらず載せます。
 - **GitHub Advisory** は critical と high のものを載せます。
 - JVN と GitHub Advisory の項目は KEV の全件と照合します。KEV に載っている CVE を含むものには 🚨KEV を付け、優先度を「高」以上にします。
+- **国内の注意喚起**（JPCERT/CC・IPA の RSS）は、CVE ごとの項目にはせず、日次レポートの「国内の注意喚起」の欄に載せます。月例パッチの注意喚起のように多数の CVE を扱うものを1つの項目にまとめないためです。タイトルに CVE があれば、その CVE の項目に 🇯🇵注意喚起 を付け、優先度を「高」以上にし、上限に関係なく要約します。
+- **CISA Vulnrichment** の SSVC を CVE ごとに取得します（`raw.githubusercontent.com` から1件ずつ）。悪用確認（`active`）は優先度を「高」以上にし、PoC 公開（`poc`）には 💥PoC を付けます。どちらも上限に関係なく要約します。CISA の評価は公開から数日後に付くことが多いので、新しい CVE にはまだないことがあります。
 
 ## EPSS
 
@@ -39,7 +41,8 @@ collect.py ──▶ prepare.py ──▶ Claude（日本語要約）──▶ r
 ## 要約の上限
 
 - 1日に要約するのは `max_entries_per_day` 件までです。**同じ製品の項目（主な情報源の製品の組み合わせが同じもの）は、まとめて1件と数えます。**
-- まとめた結果、要約する CVE が増えすぎないよう、CVE の総数も `max_summaries_per_day` 件までにします（Claude が一度に書く量を抑えるため）。
+- まとめた結果、要約する CVE が増えすぎないよう、CVE の総数も `max_summaries_per_day` 件までにします（Claude が一度に書く量を抑えるため）。1つのまとめから要約するのは `grouping.max_entries_per_group` 件までです。
+- 同じベンダーの製品が `grouping.vendor_min_products` 種類以上出た日（Microsoft・Oracle などの月例パッチ）は、製品ごとではなくベンダー単位で1つにまとめます（ベンダー名は JVN の CPE と KEV から取ります）。
 - **KEV 掲載か critical を含む項目は、上限に関係なく必ず要約します。** 残りの枠を JPCERT/CC 調整分 → 深刻度 → CVSS の順で埋めます。
 - 枠に入らなかった項目は要約せず、レポート末尾の「上限を超えた項目」に一覧で載せます。
 - 要約に失敗した場合は、原文のままレポートを出します。
