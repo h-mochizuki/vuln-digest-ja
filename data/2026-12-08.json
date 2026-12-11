@@ -1,8 +1,105 @@
 {
   "version": 2,
   "date": "2026-12-08",
-  "overview": "本日の新規 4 件はいずれも OSS パッケージの脆弱性で、CISA KEV への掲載（悪用確認）はありません。EPSS が 0.1 以上のものもありません（公開直後のため低い値でも危険度が低いとは限りません）。最も注意すべきは、深刻度 Critical とされる OpenBao のトークン不正発行（v2.6.2 で修正）です。EverOS のパストラバーサル（CVSS 8.2）は、外部由来のドキュメントを取り込む環境で影響します。npm の tar には、細工したアーカイブで Node.js プロセスを異常終了させる DoS が 2 件あり、どちらも 8.0.0 で修正されています。",
+  "overview": "今日は KEV 掲載（悪用確認済み）の脆弱性や EPSS 0.1 以上のものはありませんが、特に注意すべきは Versity Gateway の LDAP フィルタインジェクション（CVE-2026-64854、CVSS 9.8）です。認証なしにリモートから任意ユーザー（管理者を含む）の S3 シークレットキーを抜き出せるため、LDAP バックエンド利用者は 1.7.0 への更新が必要です。OpenBao（CVE-2026-104088）は Critical 評価で、内部操作の処理不備によりトークンが発行される問題で、2.6.2 で修正されています。Nextcloud MCP Server の認証バイパス（CVE-2026-62970）、EverOS・unzipper のパストラバーサル、node-tar の DoS（2件）など、OSS パッケージの High 評価が多く、依存しているプロジェクトはバージョンの確認をお勧めします。なお、公開直後のため EPSS が低い・未算出でも危険度が低いとは限りません。",
   "entries": [
+    {
+      "key": "CVE-2026-64854",
+      "cves": [
+        "CVE-2026-64854"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-h9jm-vfr6-ppcp",
+          "source": "ghsa",
+          "title": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys",
+          "description": "### Summary A pre-authentication LDAP filter injection in the LDAP IAM backend allows any unauthenticated network attacker to extract the S3 secret key of any LDAP-backed user (including admin-role users) via a blind boolean oracle, and subsequently authenticate to the gateway as that user with full privileges. ### Details When versitygw is configured with the LDAP IAM backend (`--iam-ldap-*` flags), `LdapIAMService.buildSearchFilter()` interpolates the request's access-key-id directly into an LDAP search filter with no escaping: ```go // auth/iam_ldap.go (buildSearchFilter) searchFilter.WriteString(fmt.Sprintf(\"(%v=%v)\", ld.accessAtr, access)) ... return fmt.Sprintf(\"(&%v)\", searchFilter.String()) ``` https://github.com/versity/versitygw/blob/aa52aa08d712/auth/iam_ldap.go#L159-L168 `ldap.EscapeFilter()` is never called anywhere in the codebase. The `access` value is taken from the incoming request **before** any signature is verified, on three independent code paths: | Path | Source of `access` | Lookup before signature check | |---|---|---| | Presigned URL | `ctx.Query(\"X-Amz-Credential\")` → [`ParsePresignedURIParts` → `ParseCredentials`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/utils/presign-auth-reader.go#L118) | [`presign-auth.go` `acct.getAccount()`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/middlewares/presign-auth.go#L59), 19 lines before `CheckPresignedSignature` | | Browser POST | form field `x-amz-credential` → `ParseCredentia…",
+          "severity": "critical",
+          "cvss": 9.8,
+          "cves": [
+            "CVE-2026-64854"
+          ],
+          "products": [
+            "go:github.com/versity/versitygw"
+          ],
+          "published": "2026-12-07T22:48:48Z",
+          "url": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "github.com/versity/versitygw",
+                "vulnerable": "< 1.7.0",
+                "patched": "1.7.0"
+              }
+            ],
+            "cwes": [
+              "CWE-90"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Versity Gateway: LDAP フィルタインジェクション",
+        "summary_ja": "LDAP IAM バックエンド利用時、リクエストの access-key-id が LDAP 検索フィルタにエスケープなしで埋め込まれます。認証前のネットワーク攻撃者がブラインドの真偽判定を利用して、LDAP 上の任意ユーザー（管理者権限のユーザーを含む）の S3 シークレットキーを抽出できます。その後そのユーザーとして完全な権限でゲートウェイに認証できます。CVSS ベクタは AV:N/PR:N/UI:N で、認証なしにリモートから攻撃可能です。",
+        "affected_ja": "Go パッケージ github.com/versity/versitygw 1.7.0 未満（LDAP IAM バックエンド使用時）",
+        "action_ja": "1.7.0 以降へアップデートしてください。更新までは LDAP IAM バックエンドの外部公開を避けることを検討してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-64854"
+    },
+    {
+      "key": "CVE-2026-64853",
+      "cves": [
+        "CVE-2026-64853"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-4j3m-92w4-89g3",
+          "source": "ghsa",
+          "title": "Versity Gateway: CopyObject/UploadPartCopy object-key path traversal",
+          "description": "## Summary versitygw validates the `X-Amz-Copy-Source` header with one parser (`utils.ValidateCopySource`) but the POSIX/ScoutFS storage backend re-parses the very same header with a *different* parser (`backend.ParseCopySource`) before joining it onto the on-disk path. The two parsers disagree about where the object key ends versus where the `?versionId=` query suffix begins: the validator URL-decodes the header *first* and then splits on a decoded `?versionId=`, whereas the backend splits on a *raw* (pre-decode) `?versionId=` and then decodes. By percent-encoding the `?versionId=` separator (`%3FversionId%3D`), an attacker makes the validator believe the object key is a short benign string (e.g. `safe`) — so the `IsObjectNameValid` traversal check passes — while the backend folds the entire decoded remainder, including `../` sequences, back into the object key. `backend.posix.CopyObject` then calls `os.Open(filepath.Join(srcBucket, srcObject))` on that key (the process runs with its working directory `chdir`'d to the gateway root), so the resolved path escapes the gateway root and the gateway copies an arbitrary file from the host filesystem into a destination object the attacker controls and can subsequently `GET`. Any authenticated principal who owns (or has read access to) a single bucket can read any file readable by the gateway process — config files, other tenants' bucket data, TLS private keys, `/etc/passwd`, etc. On common deployments the gateway runs as root (it pe…",
+          "severity": "high",
+          "cvss": 7.7,
+          "cves": [
+            "CVE-2026-64853"
+          ],
+          "products": [
+            "go:github.com/versity/versitygw"
+          ],
+          "published": "2026-12-07T22:42:44Z",
+          "url": "https://github.com/advisories/GHSA-4j3m-92w4-89g3",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "github.com/versity/versitygw",
+                "vulnerable": "< 1.7.0",
+                "patched": "1.7.0"
+              }
+            ],
+            "cwes": [
+              "CWE-22",
+              "CWE-180"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Versity Gateway: CopyObject のパストラバーサル",
+        "summary_ja": "X-Amz-Copy-Source ヘッダを検証側とバックエンド側が異なる方法で解析するため、?versionId= 区切りをパーセントエンコードすると、パストラバーサルの検査をすり抜けます。POSIX/ScoutFS バックエンドでは、バケットの読み取り権限を持つ認証済みユーザーが、ゲートウェイのプロセスから読める任意のファイル（設定ファイル、他テナントのデータ、TLS 秘密鍵など）を取得できます。",
+        "affected_ja": "Go パッケージ github.com/versity/versitygw 1.7.0 未満（POSIX/ScoutFS バックエンド）",
+        "action_ja": "1.7.0 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-64854"
+    },
     {
       "key": "CVE-2026-104088",
       "cves": [
@@ -42,15 +139,65 @@
             ],
             "cwes": [
               "CWE-863"
-            ]
+            ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
           }
         }
       ],
       "summary": {
-        "title_ja": "OpenBao: 内部操作の処理不備によるトークン不正発行",
-        "summary_ja": "OpenBao のリクエスト処理が、HTTP 以外の API リクエスト（インライン認証やワークフローなど）を作成する際に操作種別を検証していません。一部の内部操作がログインリクエストとして処理されるとトークンが発行され、ID エンティティの解決によりポリシーが付与される可能性があります。既存のコミュニティ製プラグインは内部操作でポリシー解決を行わないため、現時点ではトークンの権限範囲は限定的とされています。",
-        "affected_ja": "OpenBao（Go モジュール github.com/openbao/openbao/v2）2.6.2 未満、および github.com/openbao/openbao 1.1.5 以下。",
-        "action_ja": "OpenBao v2.6.2 以降にアップデートしてください。v1 系（github.com/openbao/openbao）には修正バージョンの記載がありません。",
+        "title_ja": "OpenBao: 内部操作の処理によるトークン不正発行",
+        "summary_ja": "OpenBao が HTTP 以外の API リクエスト（インライン認証やワークフローなど）を作る際に操作タイプを検証せず、一部の内部操作がログインリクエストとして処理されてトークンが発行されることがあります。既定ではポリシーは指定されませんが、ID エンティティの解決により、トークンにポリシーが付与される可能性があります。既存のコミュニティ製プラグインは内部操作でポリシーを解決しないため、影響範囲は限定的とされています。重大度は Critical（GitHub 評価）です。",
+        "affected_ja": "Go パッケージ github.com/openbao/openbao/v2 2.6.2 未満。github.com/openbao/openbao（v1 系）は 1.1.5 以下が対象で、修正版は示されていません。",
+        "action_ja": "v2 系は 2.6.2 へアップデートしてください。v1 系の修正版は記載がなく不明のため、v2 系への移行を検討してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-62970",
+      "cves": [
+        "CVE-2026-62970"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-x88r-fhx7-52h6",
+          "source": "ghsa",
+          "title": "Nextcloud MCP Server: Unauthenticated cross-user scope tampering & disclosure on the user-management API (`/users/{id}/scopes` & `/access`)",
+          "description": "### Summary The management endpoints `PATCH /api/v1/users/{user_id}/scopes` and `GET /api/v1/users/{user_id}/access` authenticate via `_extract_basic_auth`, which validates **only that the Basic-auth username equals the `{user_id}` path segment — the password is never checked**. An attacker who knows a victim's username (not a secret) sends `Authorization: Basic base64(\"victim:ANYTHING\")` and can: **rewrite the victim's stored MCP app-password scopes** (grant `files.write`/`contacts.write`/… to escalate, or strip them to deny the victim access), and **read the victim's provisioned scopes, loginName and metadata**. The real credential validator `_validate_nextcloud_credentials` (an OCS auth round-trip) exists and is used by `provision_app_password` / `delete_app_password` — but is **not** called by these handlers. The asymmetry proves the omission is a bug, not by-design. ### Affected `nextcloud_mcp_server/api/access.py` + `api/passwords.py`, HEAD `04b76cc` (v0.126.3). ### Vulnerable code `api/passwords.py` `_extract_basic_auth` (lines 150–164) — the only authorization check: ```python if username != path_user_id: return (..., 403) # the ONLY gate return username, password, None # password returned but NEVER validated ``` `api/access.py` `update_user_scopes` (line 96) discards the password and proceeds: ```python username, _, error_response = _extract_basic_auth(request, path_user_id) # password -> _ ... await storage.update_app_password_scopes(user_id=username, scopes=scopes)…",
+          "severity": "high",
+          "cvss": 8.6,
+          "cves": [
+            "CVE-2026-62970"
+          ],
+          "products": [
+            "pip:nextcloud-mcp-server"
+          ],
+          "published": "2026-12-07T22:54:18Z",
+          "url": "https://github.com/advisories/GHSA-x88r-fhx7-52h6",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "pip",
+                "name": "nextcloud-mcp-server",
+                "vulnerable": "<= 0.126.3",
+                "patched": "0.126.4"
+              }
+            ],
+            "cwes": [
+              "CWE-306",
+              "CWE-639",
+              "CWE-862"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Nextcloud MCP Server: 認証なしのスコープ改ざん",
+        "summary_ja": "ユーザー管理 API（PATCH /api/v1/users/{user_id}/scopes と GET .../access）の Basic 認証で、ユーザー名とパスのユーザー ID が一致するかしか確認せず、パスワードを検証していません。被害者のユーザー名さえ分かれば、任意のパスワードで、保存済みのアプリパスワードのスコープを書き換えて権限昇格や利用妨害ができ、スコープやログイン名などの情報も読み取れます。認証なしにリモートから攻撃可能です。",
+        "affected_ja": "pip パッケージ nextcloud-mcp-server 0.126.3 以下",
+        "action_ja": "0.126.4 へアップデートしてください。",
         "priority": "高",
         "generated": true
       },
@@ -95,15 +242,261 @@
             ],
             "cwes": [
               "CWE-22"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L"
           }
         }
       ],
       "summary": {
-        "title_ja": "EverOS: ドキュメントアップロードのパストラバーサル",
-        "summary_ja": "ナレッジドキュメントのアップロード処理が、クライアントから渡されたファイル名を検証せずに保存先パスの生成に使っています。`..` や絶対パスを含むファイル名により、サーバープロセスが書き込める任意の場所にファイルを置かれる可能性があります。管理外の送信元からドキュメントを取り込む環境が影響を受けます。",
-        "affected_ja": "PyPI の everos 1.1.4 未満、および 1.2.0rc1 以上 1.2.1 未満（1.2.0 は修正が抜けており影響を受けます。1.1.4 は影響を受けません）。",
-        "action_ja": "everos を 1.2.1 にアップデートしてください（`pip install --upgrade everos`）。",
+        "title_ja": "EverOS: 文書アップロードのパストラバーサル",
+        "summary_ja": "ナレッジ文書のアップロード（POST /knowledge/documents、PUT /knowledge/documents/{doc_id}）で、クライアントが指定したファイル名を検証せずに保存先パスの生成に使っています。.. や絶対パスを含むファイル名で、サーバープロセスが書き込める任意の場所にファイルを置けます。認証なしでリモートから攻撃可能で、管理外の情報源から文書を取り込む環境が対象です。",
+        "affected_ja": "pip パッケージ everos 1.1.4 未満、および 1.2.0rc1 以上 1.2.1 未満（1.1.4 は修正済み、1.2.0 は再発）",
+        "action_ja": "1.2.1 へアップデートしてください（pip install --upgrade everos）。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-59972",
+      "cves": [
+        "CVE-2026-59972"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-2756-j7rr-9464",
+          "source": "ghsa",
+          "title": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
+          "description": "A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory. Although CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that does not enforce directory boundaries. An attacker can craft archive entries that escape into sibling directories whose names share the extraction directory's prefix. For example: * Extraction directory: `/tmp/dest` * Malicious archive entry: `../dest-evil/escaped.txt` This results in a file being written to: ```text /tmp/dest-evil/escaped.txt ``` which is outside the intended extraction root. ## Affected Versions * All versions up to and including `0.12.3` * No patched version currently available ## Vulnerability Type * CWE-22: Improper Limitation of a Pathname to a Restricted Directory (\"Path Traversal\") * Zip Slip / Arbitrary File Write ## Root Cause In `lib/extract.js`: ```js opts.path = path.resolve(path.normalize(opts.path)); const extractPath = path.join( opts.path, entry.path.replace(/\\\\/g, '/') ); if (extractPath.indexOf(opts.path) != 0) { return cb(); } ``` The validation only checks whether the resulting path begins with the destination string. Example: ```text Destination: /srv/out Target Path: /srv/out-evil/file.txt ``` Since `/srv/out-evil/file.txt` begins with `/srv/out`, the check succeeds even though the file is outside the extraction root. A similar validation issue …",
+          "severity": "high",
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-59972"
+          ],
+          "products": [
+            "npm:unzipper"
+          ],
+          "published": "2026-12-07T22:12:24Z",
+          "url": "https://github.com/advisories/GHSA-2756-j7rr-9464",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "unzipper",
+                "vulnerable": "<= 0.12.3",
+                "patched": "0.12.4"
+              }
+            ],
+            "cwes": [
+              "CWE-22"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "unzipper: Zip Slip による任意ファイル書き込み",
+        "summary_ja": "展開先の検証が文字列の前方一致だけで、ディレクトリ境界を確認していません。そのため、展開先と同じ接頭辞を持つ兄弟ディレクトリ（例: /tmp/dest に対する /tmp/dest-evil）へ、細工した ZIP エントリでファイルを書き込めます。攻撃には被害者が悪意ある ZIP を展開する操作が必要です。",
+        "affected_ja": "npm パッケージ unzipper 0.12.3 以下",
+        "action_ja": "0.12.4 へアップデートしてください。信頼できない ZIP の展開は避けてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-84991",
+      "cves": [
+        "CVE-2026-84991"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-647v-fx48-f595",
+          "source": "ghsa",
+          "title": "whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS",
+          "description": "### Summary The `whatsapp-api-js` library's built-in `node:http` and `vercel` webhook middlewares buffer the entire HTTP POST body into server memory before verifying the WhatsApp `x-hub-signature-256` signature. An unauthenticated remote attacker can POST an arbitrarily large body to the webhook endpoint, exhausting the server process's memory and causing a denial of service. No valid WhatsApp signature or credentials are required. ### Details The vulnerable function `parseBody()` is defined in `src/middleware/node-http.ts:49–58`: ```ts async function parseBody(readable: Readable) { const chunks = []; for await (const chunk of readable) { chunks.push(typeof chunk === \"string\" ? Buffer.from(chunk) : chunk); } return Buffer.concat(chunks).toString(\"utf-8\"); } ``` The function accumulates every incoming chunk into a `chunks[]` array with no byte counter or upper bound, then calls `Buffer.concat(chunks)` to allocate the entire body as a single buffer. Signature verification (`verifyRequestSignature`) is only invoked inside `this.post()` at `src/index.ts:852–858`, which is called after `parseBody()` returns. A repository-wide search confirmed that no `bodyLimit`, `maxBody`, `Content-Length` guard, `413` response, or equivalent size restriction exists anywhere in the middleware path. **Data flow (Source → Sink):** 1. `src/middleware/node-http.ts:27–29` — documented `createServer` route passes the external `IncomingMessage` to `Whatsapp.handle_post(request)`. 2. `src/middleware/nod…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-84991"
+          ],
+          "products": [
+            "npm:whatsapp-api-js"
+          ],
+          "published": "2026-12-07T22:59:37Z",
+          "url": "https://github.com/advisories/GHSA-647v-fx48-f595",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "whatsapp-api-js",
+                "vulnerable": "<= 6.2.1",
+                "patched": "6.2.2"
+              }
+            ],
+            "cwes": [
+              "CWE-400"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "whatsapp-api-js: Webhook 本文バッファによる DoS",
+        "summary_ja": "node:http と vercel 向けの Webhook ミドルウェアが、署名（x-hub-signature-256）を検証する前に、HTTP POST 本文全体をサイズ制限なしでメモリに読み込みます。認証なしの攻撃者が巨大な本文を送り、メモリを枯渇させてサービス拒否にできます。",
+        "affected_ja": "npm パッケージ whatsapp-api-js 6.2.1 以下",
+        "action_ja": "6.2.2 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-85281",
+      "cves": [
+        "CVE-2026-85281"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-5r4m-2pw8-7gvw",
+          "source": "ghsa",
+          "title": "express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter",
+          "description": "## Summary express-restify-mongoose accepts arbitrary MongoDB query operators from HTTP query parameters without sanitization. An unauthenticated remote attacker can inject `$where` (or `$function`/`$accumulator` in aggregate contexts) to execute server-side JavaScript on the MongoDB instance, enabling denial of service via `sleep()`, boolean-based data exfiltration of any field value, and authentication bypass. ## Affected component / versions - Package: `express-restify-mongoose` (npm) - Affected versions: all versions through latest (tested against 8.x) - Vulnerable files: - `src/getQuerySchema.ts` (accepts arbitrary query objects) - `src/buildQuery.ts` (passes query to Mongoose `.where()` without filtering) ## Details ### Root cause (CWE-943, CWE-94) `src/getQuerySchema.ts` line ~79: ```typescript const QuerySchema = z .preprocess((value) => { if (!allowRegex && `${value}`.toLowerCase().includes(\"$regex\")) { throw new Error(\"regex_not_allowed\"); } if (typeof value !== \"string\") { return value; } return JSON.parse(value); }, z.record(z.unknown())) // `) are public by default -- express-restify-mongoose does not add authentication middleware. Any remote client can send a crafted `query` parameter. The library explicitly intends to expose MongoDB query capabilities via REST while providing safety through schema validation (evidenced by the `$regex` check and the `allowRegex` option). The omission of `$where`/`$function`/`$accumulator` from the blocklist is an oversight, not …",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-85281"
+          ],
+          "products": [
+            "npm:express-restify-mongoose"
+          ],
+          "published": "2026-12-07T22:58:45Z",
+          "url": "https://github.com/advisories/GHSA-5r4m-2pw8-7gvw",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "express-restify-mongoose",
+                "vulnerable": "< 9.0.13",
+                "patched": "9.0.13"
+              }
+            ],
+            "cwes": [
+              "CWE-943"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "express-restify-mongoose: NoSQL インジェクション",
+        "summary_ja": "query パラメータで受け取った MongoDB の演算子を十分に検査せず、$where や $function、$accumulator が通ります。認証なしの攻撃者が MongoDB 上で JavaScript を実行させ、sleep() による DoS、真偽判定による任意フィールド値の抽出、認証バイパスなどを行えます。",
+        "affected_ja": "npm パッケージ express-restify-mongoose 9.0.13 未満",
+        "action_ja": "9.0.13 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-81193",
+      "cves": [
+        "CVE-2026-81193"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-374v-j3m9-frpm",
+          "source": "ghsa",
+          "title": "phonenumbers: Remote panic in Parse() via crafted RFC3966 input with `tel:` after `;phone-context=`",
+          "description": "### Summary `phonenumbers.Parse()` panics with `slice bounds out of range` when given an RFC3966-style string in which the literal `tel:` appears *after* the `;phone-context=` parameter. `buildNationalNumberForParsing` locates the two markers with independent `strings.Index` calls and then slices `input[idx(\"tel:\")+4 : idx(\";phone-context=\")]` without checking their relative order, so a start index greater than the end index crashes the goroutine. Because `Parse()` is the library's primary entry point for raw user-supplied strings, any handler that calls it on untrusted input without a `recover()` can be terminated by a single ~25-byte request. ### Details **Affected versions:** ` = 2.0.0, = 0 && !isPhoneContextValid(phoneContext) { return ErrNotANumber } if indexOfPhoneContext > 0 { ... indexOfRfc3966Prefix := strings.Index(numberToParse, RFC3966_PREFIX) // \"tel:\" indexOfNationalNumber := 0 if indexOfRfc3966Prefix >= 0 { indexOfNationalNumber = indexOfRfc3966Prefix + len(RFC3966_PREFIX) } nationalNumber.WriteString(numberToParse[indexOfNationalNumber:indexOfPhoneContext]) } ``` Data flow for the input `\"5;phone-context=+1;tel:x\"`: 1. `indexOfPhoneContext = 1` (position of `;phone-context=`). 2. `extractPhoneContext` returns `\"+1\"` (the substring between `=` and the next `;`). 3. `isPhoneContextValid(\"+1\")` returns `true` — `\"+1\"` matches `RFC3966_GLOBAL_NUMBER_DIGITS_PATTERN` — so the guard added for CVE-2025-10954 does **not** reject the input. 4. `indexOfPhoneContext > 0` …",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-81193"
+          ],
+          "products": [
+            "go:github.com/nyaruka/phonenumbers",
+            "go:github.com/nyaruka/phonenumbers/v2"
+          ],
+          "published": "2026-12-07T22:56:46Z",
+          "url": "https://github.com/advisories/GHSA-374v-j3m9-frpm",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "github.com/nyaruka/phonenumbers",
+                "vulnerable": "<= 1.8.0",
+                "patched": "1.8.1"
+              },
+              {
+                "ecosystem": "go",
+                "name": "github.com/nyaruka/phonenumbers/v2",
+                "vulnerable": ">= 2.0.0, < 2.0.4",
+                "patched": "2.0.4"
+              }
+            ],
+            "cwes": [
+              "CWE-248",
+              "CWE-1286"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "phonenumbers (Go): Parse() のパニックによる DoS",
+        "summary_ja": "RFC3966 形式の入力で、tel: が ;phone-context= より後ろにあると、Parse() がスライス範囲外でパニックします。ユーザー入力をそのまま Parse() に渡し、recover() していないハンドラは、25 バイト程度のリクエスト 1 つで停止させられます。認証なしにリモートから攻撃可能です。",
+        "affected_ja": "Go パッケージ github.com/nyaruka/phonenumbers 1.8.0 以下、および v2 の 2.0.0 以上 2.0.4 未満",
+        "action_ja": "1.8.1（v2 系は 2.0.4）へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-62375",
+      "cves": [
+        "CVE-2026-62375"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-q4wx-wj4j-4657",
+          "source": "ghsa",
+          "title": "OpenDJ Unbounded VLV offset array allocation → memory-exhaustion DoS",
+          "description": "## Summary A VLV by-offset request carries attacker-controlled `beforeCount`, `afterCount` and `offset` integers. `VLVRequestControl.decode` reads them with no range validation, and the by-offset evaluation computes `count = 1 + beforeCount + afterCount` and allocates `new long[count]` without clamping it to the actual list size. A single crafted search request drives either a multi-gigabyte allocation (`OutOfMemoryError`) or, by overflowing the `int` sum to a negative value, a `NegativeArraySizeException` — faulting the backend search handler. ## Impact A single VLV search request causes server-side memory exhaustion / request-handler disruption — a denial of service of the directory server. No confidentiality or integrity impact. ## Reachability The unclamped allocation exists in both the VLV-index path (`VLVIndex.readRange`) and the **default in-memory sort path** (`EntryContainer.sortByOffset`), the latter used when **no VLV index is configured**. The DoS is therefore reachable in a **default configuration** by any client permitted to run a sorted VLV search (commonly low-privilege or anonymous) — no admin-configured VLV index required.",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-62375"
+          ],
+          "products": [
+            "maven:org.openidentityplatform.opendj:opendj-server-legacy"
+          ],
+          "published": "2026-12-07T22:41:50Z",
+          "url": "https://github.com/advisories/GHSA-q4wx-wj4j-4657",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "org.openidentityplatform.opendj:opendj-server-legacy",
+                "vulnerable": "<= 5.1.1",
+                "patched": "5.1.2"
+              }
+            ],
+            "cwes": [
+              "CWE-190",
+              "CWE-770",
+              "CWE-789"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "OpenDJ: VLV オフセットによるメモリ枯渇 DoS",
+        "summary_ja": "VLV（Virtual List View）のオフセット指定リクエストで、beforeCount、afterCount、offset を範囲検証せず、実際のリストサイズで制限せずに配列を確保します。1 回の検索リクエストで OutOfMemoryError や NegativeArraySizeException を起こし、ディレクトリサーバーをサービス拒否にできます。VLV インデックスがない既定の構成でも、ソート付き VLV 検索を実行できるクライアント（匿名や低権限を含む）から到達可能です。",
+        "affected_ja": "Maven パッケージ org.openidentityplatform.opendj:opendj-server-legacy 5.1.1 以下",
+        "action_ja": "5.1.2 へアップデートしてください。",
         "priority": "高",
         "generated": true
       },
@@ -143,6 +536,7 @@
               "CWE-400",
               "CWE-407"
             ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
             "epss": {
               "cve": "CVE-2026-140119",
               "score": 0.00774,
@@ -153,14 +547,15 @@
         }
       ],
       "summary": {
-        "title_ja": "node-tar: 深いシンボリックリンクによる OOM の DoS",
-        "summary_ja": "node-tar の非同期展開では、シンボリックリンクの linkpath に深さの上限が適用されていません。深い linkpath を持つ細工したアーカイブ（26KB 程度）を展開すると、二次的な計算量とメモリ消費でヒープが枯渇します。この結果、Node.js プロセスがキャッチできない致命的エラーで終了します。認証なしの攻撃者がアーカイブを渡せる場合に悪用されます。",
-        "affected_ja": "npm パッケージ tar 8.0.0 未満。",
-        "action_ja": "tar を 8.0.0 以降にアップデートしてください。信頼できないアーカイブの展開は避けてください。",
+        "title_ja": "node-tar: 深いシンボリックリンクによる OOM DoS",
+        "summary_ja": "非同期展開で、シンボリックリンクやハードリンクのリンク先（linkpath）の深さが制限されず、パス予約処理の getDirs が O(N^2) の時間とメモリを消費します。深い linkpath を持つ 26KB ほどの細工したアーカイブで、Node.js プロセスがキャッチ不能なヒープ枯渇で異常終了します。EPSS は 0.008 と低めです。",
+        "affected_ja": "npm パッケージ tar 8.0.0 未満",
+        "action_ja": "8.0.0 へアップデートしてください。信頼できないアーカイブの展開には注意してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-140119"
     },
     {
       "key": "CVE-2026-140118",
@@ -196,6 +591,7 @@
               "CWE-400",
               "CWE-407"
             ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
             "epss": {
               "cve": "CVE-2026-140118",
               "score": 0.00517,
@@ -206,10 +602,58 @@
         }
       ],
       "summary": {
-        "title_ja": "node-tar: linkpath 無制限による OOM の DoS",
-        "summary_ja": "node-tar の非同期展開では、リンク先（linkpath）の深さが制限されず、パス予約処理が二次的な計算量で動作します。深くネストしたリンク先を持つ細工したアーカイブ（42KB 程度）でイベントループが停止し、メモリ不足により Node.js プロセスが異常終了します。この終了は try/catch などでは捕捉できません。",
-        "affected_ja": "npm パッケージ tar 8.0.0 未満。",
-        "action_ja": "tar を 8.0.0 以降にアップデートしてください。信頼できないアーカイブの展開は避けてください。",
+        "title_ja": "node-tar: 長い linkpath による OOM DoS",
+        "summary_ja": "非同期展開で、GNU 'K' 形式の長いリンク先を持つエントリの linkpath に深さの上限がなく、getDirs が O(N^2) の処理を行います。42KB ほどの細工したアーカイブでイベントループが固まり、キャッチ不能なヒープ枯渇で Node プロセスが終了します。EPSS は 0.005 と低めです。",
+        "affected_ja": "npm パッケージ tar 8.0.0 未満",
+        "action_ja": "8.0.0 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-140119"
+    },
+    {
+      "key": "CVE-2026-77284",
+      "cves": [
+        "CVE-2026-77284"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-c57w-9q2x-54pc",
+          "source": "ghsa",
+          "title": "Morgan: Path traversal via attacker-controlled filenames and URLs from a package index",
+          "description": "### Impact Morgan's `mirror` command trusts the `filename` and `url` fields returned by a package index without validation. A malicious or compromised index — or a network attacker able to tamper with index responses — can supply a filename containing path separators or `..`, or a non-HTTP download URL, causing Morgan to write attacker-controlled content to arbitrary locations outside the index directory. When mirroring, Morgan reads the PEP 691 Simple API JSON from the configured index and, for each file, builds a destination path by joining the index path, the package name, and the index-supplied filename: ```python filepath = os.path.join(self.index_path, requirement.name, fileinfo[\"filename\"]) ``` The filename is used as-is. A crafted filename such as `../../evil-1.0.tar.gz` survives `packaging`'s sdist/wheel filename parsing and directs the subsequent download to write outside the intended directory. Because the write can target files such as a user's shell profile, a cron directory, or a Python `site-packages` directory, this can escalate to arbitrary code execution with the privileges of the user running the mirror. Separately, the download step honors whatever scheme the index provides in the `url` field: a `file://` URL causes Morgan to copy a local file into the index, disclosing its contents. Exploitation requires control of, or the ability to tamper with, the package index that the victim mirrors from. Deployments that mirror from the default index (pypi.org) over…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-77284"
+          ],
+          "products": [
+            "pip:morgan"
+          ],
+          "published": "2026-12-07T22:55:38Z",
+          "url": "https://github.com/advisories/GHSA-c57w-9q2x-54pc",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "pip",
+                "name": "morgan",
+                "vulnerable": "<= 0.14.4",
+                "patched": "0.15.0"
+              }
+            ],
+            "cwes": [
+              "CWE-22"
+            ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Morgan: パッケージインデックス由来のパストラバーサル",
+        "summary_ja": "mirror コマンドが、パッケージインデックスから返される filename と url を検証しません。悪意あるインデックスや通信を改ざんできる攻撃者が、../ を含むファイル名で任意の場所へファイルを書き込めます。シェルのプロファイルや cron、site-packages を対象にすると、実行ユーザーの権限でコード実行に至る可能性があります。file:// URL でローカルファイルの内容も漏えいします。攻撃にはミラー元のインデックスを制御または改ざんできることが必要です。",
+        "affected_ja": "pip パッケージ morgan 0.14.4 以下",
+        "action_ja": "0.15.0 へアップデートしてください。信頼できないインデックスからのミラーは避けてください。",
         "priority": "高",
         "generated": true
       },
@@ -218,12 +662,114 @@
   ],
   "followups": [],
   "overflow_entries": [],
+  "groups": {
+    "group-cve-2026-64854": {
+      "product_key": "go:github.com/versity/versitygw",
+      "product": "go:github.com/versity/versitygw",
+      "summary": {
+        "title_ja": "Versity Gateway: 認証前の LDAP 攻撃とパス走査",
+        "summary_ja": "LDAP フィルタインジェクション（CVE-2026-64854）と CopyObject のパストラバーサル（CVE-2026-64853）が含まれます。特に前者は CVSS 9.8 で、認証なしに管理者を含むユーザーの S3 シークレットキーを抽出できて危険です。",
+        "action_ja": "どちらも 1.7.0 で修正されているため、versitygw を 1.7.0 以降へアップデートしてください。",
+        "generated": true
+      }
+    },
+    "group-cve-2026-140119": {
+      "product_key": "npm:tar",
+      "product": "npm:tar",
+      "summary": {
+        "title_ja": "node-tar: linkpath 起因の OOM DoS",
+        "summary_ja": "非同期展開で linkpath の深さが制限されず、パス予約処理が二乗で増える CVE-2026-140119 と CVE-2026-140118 は、同じ原因による DoS です。細工したアーカイブ 1 つで Node.js プロセスが異常終了します。EPSS はどちらも低めです。",
+        "action_ja": "tar を 8.0.0 以降へアップデートしてください。",
+        "generated": true
+      }
+    }
+  },
   "errors": [],
   "epss": {
     "model_version": "v2026.06.15",
     "score_date": "2026-12-07"
   },
+  "rebuilt": true,
   "items": [
+    {
+      "id": "GHSA-h9jm-vfr6-ppcp",
+      "source": "ghsa",
+      "title": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys",
+      "description": "### Summary A pre-authentication LDAP filter injection in the LDAP IAM backend allows any unauthenticated network attacker to extract the S3 secret key of any LDAP-backed user (including admin-role users) via a blind boolean oracle, and subsequently authenticate to the gateway as that user with full privileges. ### Details When versitygw is configured with the LDAP IAM backend (`--iam-ldap-*` flags), `LdapIAMService.buildSearchFilter()` interpolates the request's access-key-id directly into an LDAP search filter with no escaping: ```go // auth/iam_ldap.go (buildSearchFilter) searchFilter.WriteString(fmt.Sprintf(\"(%v=%v)\", ld.accessAtr, access)) ... return fmt.Sprintf(\"(&%v)\", searchFilter.String()) ``` https://github.com/versity/versitygw/blob/aa52aa08d712/auth/iam_ldap.go#L159-L168 `ldap.EscapeFilter()` is never called anywhere in the codebase. The `access` value is taken from the incoming request **before** any signature is verified, on three independent code paths: | Path | Source of `access` | Lookup before signature check | |---|---|---| | Presigned URL | `ctx.Query(\"X-Amz-Credential\")` → [`ParsePresignedURIParts` → `ParseCredentials`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/utils/presign-auth-reader.go#L118) | [`presign-auth.go` `acct.getAccount()`](https://github.com/versity/versitygw/blob/aa52aa08d712/s3api/middlewares/presign-auth.go#L59), 19 lines before `CheckPresignedSignature` | | Browser POST | form field `x-amz-credential` → `ParseCredentia…",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-64854"
+      ],
+      "products": [
+        "go:github.com/versity/versitygw"
+      ],
+      "published": "2026-12-07T22:48:48Z",
+      "url": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "github.com/versity/versitygw",
+            "vulnerable": "< 1.7.0",
+            "patched": "1.7.0"
+          }
+        ],
+        "cwes": [
+          "CWE-90"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+      },
+      "summary": {
+        "title_ja": "Versity Gateway: LDAP フィルタインジェクション",
+        "summary_ja": "LDAP IAM バックエンド利用時、リクエストの access-key-id が LDAP 検索フィルタにエスケープなしで埋め込まれます。認証前のネットワーク攻撃者がブラインドの真偽判定を利用して、LDAP 上の任意ユーザー（管理者権限のユーザーを含む）の S3 シークレットキーを抽出できます。その後そのユーザーとして完全な権限でゲートウェイに認証できます。CVSS ベクタは AV:N/PR:N/UI:N で、認証なしにリモートから攻撃可能です。",
+        "affected_ja": "Go パッケージ github.com/versity/versitygw 1.7.0 未満（LDAP IAM バックエンド使用時）",
+        "action_ja": "1.7.0 以降へアップデートしてください。更新までは LDAP IAM バックエンドの外部公開を避けることを検討してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "_entry": "CVE-2026-64854"
+    },
+    {
+      "id": "GHSA-4j3m-92w4-89g3",
+      "source": "ghsa",
+      "title": "Versity Gateway: CopyObject/UploadPartCopy object-key path traversal",
+      "description": "## Summary versitygw validates the `X-Amz-Copy-Source` header with one parser (`utils.ValidateCopySource`) but the POSIX/ScoutFS storage backend re-parses the very same header with a *different* parser (`backend.ParseCopySource`) before joining it onto the on-disk path. The two parsers disagree about where the object key ends versus where the `?versionId=` query suffix begins: the validator URL-decodes the header *first* and then splits on a decoded `?versionId=`, whereas the backend splits on a *raw* (pre-decode) `?versionId=` and then decodes. By percent-encoding the `?versionId=` separator (`%3FversionId%3D`), an attacker makes the validator believe the object key is a short benign string (e.g. `safe`) — so the `IsObjectNameValid` traversal check passes — while the backend folds the entire decoded remainder, including `../` sequences, back into the object key. `backend.posix.CopyObject` then calls `os.Open(filepath.Join(srcBucket, srcObject))` on that key (the process runs with its working directory `chdir`'d to the gateway root), so the resolved path escapes the gateway root and the gateway copies an arbitrary file from the host filesystem into a destination object the attacker controls and can subsequently `GET`. Any authenticated principal who owns (or has read access to) a single bucket can read any file readable by the gateway process — config files, other tenants' bucket data, TLS private keys, `/etc/passwd`, etc. On common deployments the gateway runs as root (it pe…",
+      "severity": "high",
+      "cvss": 7.7,
+      "cves": [
+        "CVE-2026-64853"
+      ],
+      "products": [
+        "go:github.com/versity/versitygw"
+      ],
+      "published": "2026-12-07T22:42:44Z",
+      "url": "https://github.com/advisories/GHSA-4j3m-92w4-89g3",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "github.com/versity/versitygw",
+            "vulnerable": "< 1.7.0",
+            "patched": "1.7.0"
+          }
+        ],
+        "cwes": [
+          "CWE-22",
+          "CWE-180"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+      },
+      "summary": {
+        "title_ja": "Versity Gateway: CopyObject のパストラバーサル",
+        "summary_ja": "X-Amz-Copy-Source ヘッダを検証側とバックエンド側が異なる方法で解析するため、?versionId= 区切りをパーセントエンコードすると、パストラバーサルの検査をすり抜けます。POSIX/ScoutFS バックエンドでは、バケットの読み取り権限を持つ認証済みユーザーが、ゲートウェイのプロセスから読める任意のファイル（設定ファイル、他テナントのデータ、TLS 秘密鍵など）を取得できます。",
+        "affected_ja": "Go パッケージ github.com/versity/versitygw 1.7.0 未満（POSIX/ScoutFS バックエンド）",
+        "action_ja": "1.7.0 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-64853"
+    },
     {
       "id": "GHSA-rh46-vc3j-w2w3",
       "source": "ghsa",
@@ -257,17 +803,59 @@
         ],
         "cwes": [
           "CWE-863"
-        ]
+        ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
       },
       "summary": {
-        "title_ja": "OpenBao: 内部操作の処理不備によるトークン不正発行",
-        "summary_ja": "OpenBao のリクエスト処理が、HTTP 以外の API リクエスト（インライン認証やワークフローなど）を作成する際に操作種別を検証していません。一部の内部操作がログインリクエストとして処理されるとトークンが発行され、ID エンティティの解決によりポリシーが付与される可能性があります。既存のコミュニティ製プラグインは内部操作でポリシー解決を行わないため、現時点ではトークンの権限範囲は限定的とされています。",
-        "affected_ja": "OpenBao（Go モジュール github.com/openbao/openbao/v2）2.6.2 未満、および github.com/openbao/openbao 1.1.5 以下。",
-        "action_ja": "OpenBao v2.6.2 以降にアップデートしてください。v1 系（github.com/openbao/openbao）には修正バージョンの記載がありません。",
+        "title_ja": "OpenBao: 内部操作の処理によるトークン不正発行",
+        "summary_ja": "OpenBao が HTTP 以外の API リクエスト（インライン認証やワークフローなど）を作る際に操作タイプを検証せず、一部の内部操作がログインリクエストとして処理されてトークンが発行されることがあります。既定ではポリシーは指定されませんが、ID エンティティの解決により、トークンにポリシーが付与される可能性があります。既存のコミュニティ製プラグインは内部操作でポリシーを解決しないため、影響範囲は限定的とされています。重大度は Critical（GitHub 評価）です。",
+        "affected_ja": "Go パッケージ github.com/openbao/openbao/v2 2.6.2 未満。github.com/openbao/openbao（v1 系）は 1.1.5 以下が対象で、修正版は示されていません。",
+        "action_ja": "v2 系は 2.6.2 へアップデートしてください。v1 系の修正版は記載がなく不明のため、v2 系への移行を検討してください。",
         "priority": "高",
         "generated": true
       },
       "_entry": "CVE-2026-104088"
+    },
+    {
+      "id": "GHSA-x88r-fhx7-52h6",
+      "source": "ghsa",
+      "title": "Nextcloud MCP Server: Unauthenticated cross-user scope tampering & disclosure on the user-management API (`/users/{id}/scopes` & `/access`)",
+      "description": "### Summary The management endpoints `PATCH /api/v1/users/{user_id}/scopes` and `GET /api/v1/users/{user_id}/access` authenticate via `_extract_basic_auth`, which validates **only that the Basic-auth username equals the `{user_id}` path segment — the password is never checked**. An attacker who knows a victim's username (not a secret) sends `Authorization: Basic base64(\"victim:ANYTHING\")` and can: **rewrite the victim's stored MCP app-password scopes** (grant `files.write`/`contacts.write`/… to escalate, or strip them to deny the victim access), and **read the victim's provisioned scopes, loginName and metadata**. The real credential validator `_validate_nextcloud_credentials` (an OCS auth round-trip) exists and is used by `provision_app_password` / `delete_app_password` — but is **not** called by these handlers. The asymmetry proves the omission is a bug, not by-design. ### Affected `nextcloud_mcp_server/api/access.py` + `api/passwords.py`, HEAD `04b76cc` (v0.126.3). ### Vulnerable code `api/passwords.py` `_extract_basic_auth` (lines 150–164) — the only authorization check: ```python if username != path_user_id: return (..., 403) # the ONLY gate return username, password, None # password returned but NEVER validated ``` `api/access.py` `update_user_scopes` (line 96) discards the password and proceeds: ```python username, _, error_response = _extract_basic_auth(request, path_user_id) # password -> _ ... await storage.update_app_password_scopes(user_id=username, scopes=scopes)…",
+      "severity": "high",
+      "cvss": 8.6,
+      "cves": [
+        "CVE-2026-62970"
+      ],
+      "products": [
+        "pip:nextcloud-mcp-server"
+      ],
+      "published": "2026-12-07T22:54:18Z",
+      "url": "https://github.com/advisories/GHSA-x88r-fhx7-52h6",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "nextcloud-mcp-server",
+            "vulnerable": "<= 0.126.3",
+            "patched": "0.126.4"
+          }
+        ],
+        "cwes": [
+          "CWE-306",
+          "CWE-639",
+          "CWE-862"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L"
+      },
+      "summary": {
+        "title_ja": "Nextcloud MCP Server: 認証なしのスコープ改ざん",
+        "summary_ja": "ユーザー管理 API（PATCH /api/v1/users/{user_id}/scopes と GET .../access）の Basic 認証で、ユーザー名とパスのユーザー ID が一致するかしか確認せず、パスワードを検証していません。被害者のユーザー名さえ分かれば、任意のパスワードで、保存済みのアプリパスワードのスコープを書き換えて権限昇格や利用妨害ができ、スコープやログイン名などの情報も読み取れます。認証なしにリモートから攻撃可能です。",
+        "affected_ja": "pip パッケージ nextcloud-mcp-server 0.126.3 以下",
+        "action_ja": "0.126.4 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-62970"
     },
     {
       "id": "GHSA-grm3-hcqf-hm28",
@@ -302,17 +890,223 @@
         ],
         "cwes": [
           "CWE-22"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L"
       },
       "summary": {
-        "title_ja": "EverOS: ドキュメントアップロードのパストラバーサル",
-        "summary_ja": "ナレッジドキュメントのアップロード処理が、クライアントから渡されたファイル名を検証せずに保存先パスの生成に使っています。`..` や絶対パスを含むファイル名により、サーバープロセスが書き込める任意の場所にファイルを置かれる可能性があります。管理外の送信元からドキュメントを取り込む環境が影響を受けます。",
-        "affected_ja": "PyPI の everos 1.1.4 未満、および 1.2.0rc1 以上 1.2.1 未満（1.2.0 は修正が抜けており影響を受けます。1.1.4 は影響を受けません）。",
-        "action_ja": "everos を 1.2.1 にアップデートしてください（`pip install --upgrade everos`）。",
+        "title_ja": "EverOS: 文書アップロードのパストラバーサル",
+        "summary_ja": "ナレッジ文書のアップロード（POST /knowledge/documents、PUT /knowledge/documents/{doc_id}）で、クライアントが指定したファイル名を検証せずに保存先パスの生成に使っています。.. や絶対パスを含むファイル名で、サーバープロセスが書き込める任意の場所にファイルを置けます。認証なしでリモートから攻撃可能で、管理外の情報源から文書を取り込む環境が対象です。",
+        "affected_ja": "pip パッケージ everos 1.1.4 未満、および 1.2.0rc1 以上 1.2.1 未満（1.1.4 は修正済み、1.2.0 は再発）",
+        "action_ja": "1.2.1 へアップデートしてください（pip install --upgrade everos）。",
         "priority": "高",
         "generated": true
       },
       "_entry": "CVE-2026-115875"
+    },
+    {
+      "id": "GHSA-2756-j7rr-9464",
+      "source": "ghsa",
+      "title": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
+      "description": "A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory. Although CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that does not enforce directory boundaries. An attacker can craft archive entries that escape into sibling directories whose names share the extraction directory's prefix. For example: * Extraction directory: `/tmp/dest` * Malicious archive entry: `../dest-evil/escaped.txt` This results in a file being written to: ```text /tmp/dest-evil/escaped.txt ``` which is outside the intended extraction root. ## Affected Versions * All versions up to and including `0.12.3` * No patched version currently available ## Vulnerability Type * CWE-22: Improper Limitation of a Pathname to a Restricted Directory (\"Path Traversal\") * Zip Slip / Arbitrary File Write ## Root Cause In `lib/extract.js`: ```js opts.path = path.resolve(path.normalize(opts.path)); const extractPath = path.join( opts.path, entry.path.replace(/\\\\/g, '/') ); if (extractPath.indexOf(opts.path) != 0) { return cb(); } ``` The validation only checks whether the resulting path begins with the destination string. Example: ```text Destination: /srv/out Target Path: /srv/out-evil/file.txt ``` Since `/srv/out-evil/file.txt` begins with `/srv/out`, the check succeeds even though the file is outside the extraction root. A similar validation issue …",
+      "severity": "high",
+      "cvss": 8.1,
+      "cves": [
+        "CVE-2026-59972"
+      ],
+      "products": [
+        "npm:unzipper"
+      ],
+      "published": "2026-12-07T22:12:24Z",
+      "url": "https://github.com/advisories/GHSA-2756-j7rr-9464",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "unzipper",
+            "vulnerable": "<= 0.12.3",
+            "patched": "0.12.4"
+          }
+        ],
+        "cwes": [
+          "CWE-22"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H"
+      },
+      "summary": {
+        "title_ja": "unzipper: Zip Slip による任意ファイル書き込み",
+        "summary_ja": "展開先の検証が文字列の前方一致だけで、ディレクトリ境界を確認していません。そのため、展開先と同じ接頭辞を持つ兄弟ディレクトリ（例: /tmp/dest に対する /tmp/dest-evil）へ、細工した ZIP エントリでファイルを書き込めます。攻撃には被害者が悪意ある ZIP を展開する操作が必要です。",
+        "affected_ja": "npm パッケージ unzipper 0.12.3 以下",
+        "action_ja": "0.12.4 へアップデートしてください。信頼できない ZIP の展開は避けてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-59972"
+    },
+    {
+      "id": "GHSA-647v-fx48-f595",
+      "source": "ghsa",
+      "title": "whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS",
+      "description": "### Summary The `whatsapp-api-js` library's built-in `node:http` and `vercel` webhook middlewares buffer the entire HTTP POST body into server memory before verifying the WhatsApp `x-hub-signature-256` signature. An unauthenticated remote attacker can POST an arbitrarily large body to the webhook endpoint, exhausting the server process's memory and causing a denial of service. No valid WhatsApp signature or credentials are required. ### Details The vulnerable function `parseBody()` is defined in `src/middleware/node-http.ts:49–58`: ```ts async function parseBody(readable: Readable) { const chunks = []; for await (const chunk of readable) { chunks.push(typeof chunk === \"string\" ? Buffer.from(chunk) : chunk); } return Buffer.concat(chunks).toString(\"utf-8\"); } ``` The function accumulates every incoming chunk into a `chunks[]` array with no byte counter or upper bound, then calls `Buffer.concat(chunks)` to allocate the entire body as a single buffer. Signature verification (`verifyRequestSignature`) is only invoked inside `this.post()` at `src/index.ts:852–858`, which is called after `parseBody()` returns. A repository-wide search confirmed that no `bodyLimit`, `maxBody`, `Content-Length` guard, `413` response, or equivalent size restriction exists anywhere in the middleware path. **Data flow (Source → Sink):** 1. `src/middleware/node-http.ts:27–29` — documented `createServer` route passes the external `IncomingMessage` to `Whatsapp.handle_post(request)`. 2. `src/middleware/nod…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-84991"
+      ],
+      "products": [
+        "npm:whatsapp-api-js"
+      ],
+      "published": "2026-12-07T22:59:37Z",
+      "url": "https://github.com/advisories/GHSA-647v-fx48-f595",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "whatsapp-api-js",
+            "vulnerable": "<= 6.2.1",
+            "patched": "6.2.2"
+          }
+        ],
+        "cwes": [
+          "CWE-400"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      },
+      "summary": {
+        "title_ja": "whatsapp-api-js: Webhook 本文バッファによる DoS",
+        "summary_ja": "node:http と vercel 向けの Webhook ミドルウェアが、署名（x-hub-signature-256）を検証する前に、HTTP POST 本文全体をサイズ制限なしでメモリに読み込みます。認証なしの攻撃者が巨大な本文を送り、メモリを枯渇させてサービス拒否にできます。",
+        "affected_ja": "npm パッケージ whatsapp-api-js 6.2.1 以下",
+        "action_ja": "6.2.2 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-84991"
+    },
+    {
+      "id": "GHSA-5r4m-2pw8-7gvw",
+      "source": "ghsa",
+      "title": "express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter",
+      "description": "## Summary express-restify-mongoose accepts arbitrary MongoDB query operators from HTTP query parameters without sanitization. An unauthenticated remote attacker can inject `$where` (or `$function`/`$accumulator` in aggregate contexts) to execute server-side JavaScript on the MongoDB instance, enabling denial of service via `sleep()`, boolean-based data exfiltration of any field value, and authentication bypass. ## Affected component / versions - Package: `express-restify-mongoose` (npm) - Affected versions: all versions through latest (tested against 8.x) - Vulnerable files: - `src/getQuerySchema.ts` (accepts arbitrary query objects) - `src/buildQuery.ts` (passes query to Mongoose `.where()` without filtering) ## Details ### Root cause (CWE-943, CWE-94) `src/getQuerySchema.ts` line ~79: ```typescript const QuerySchema = z .preprocess((value) => { if (!allowRegex && `${value}`.toLowerCase().includes(\"$regex\")) { throw new Error(\"regex_not_allowed\"); } if (typeof value !== \"string\") { return value; } return JSON.parse(value); }, z.record(z.unknown())) // `) are public by default -- express-restify-mongoose does not add authentication middleware. Any remote client can send a crafted `query` parameter. The library explicitly intends to expose MongoDB query capabilities via REST while providing safety through schema validation (evidenced by the `$regex` check and the `allowRegex` option). The omission of `$where`/`$function`/`$accumulator` from the blocklist is an oversight, not …",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-85281"
+      ],
+      "products": [
+        "npm:express-restify-mongoose"
+      ],
+      "published": "2026-12-07T22:58:45Z",
+      "url": "https://github.com/advisories/GHSA-5r4m-2pw8-7gvw",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "express-restify-mongoose",
+            "vulnerable": "< 9.0.13",
+            "patched": "9.0.13"
+          }
+        ],
+        "cwes": [
+          "CWE-943"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+      },
+      "summary": {
+        "title_ja": "express-restify-mongoose: NoSQL インジェクション",
+        "summary_ja": "query パラメータで受け取った MongoDB の演算子を十分に検査せず、$where や $function、$accumulator が通ります。認証なしの攻撃者が MongoDB 上で JavaScript を実行させ、sleep() による DoS、真偽判定による任意フィールド値の抽出、認証バイパスなどを行えます。",
+        "affected_ja": "npm パッケージ express-restify-mongoose 9.0.13 未満",
+        "action_ja": "9.0.13 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-85281"
+    },
+    {
+      "id": "GHSA-374v-j3m9-frpm",
+      "source": "ghsa",
+      "title": "phonenumbers: Remote panic in Parse() via crafted RFC3966 input with `tel:` after `;phone-context=`",
+      "description": "### Summary `phonenumbers.Parse()` panics with `slice bounds out of range` when given an RFC3966-style string in which the literal `tel:` appears *after* the `;phone-context=` parameter. `buildNationalNumberForParsing` locates the two markers with independent `strings.Index` calls and then slices `input[idx(\"tel:\")+4 : idx(\";phone-context=\")]` without checking their relative order, so a start index greater than the end index crashes the goroutine. Because `Parse()` is the library's primary entry point for raw user-supplied strings, any handler that calls it on untrusted input without a `recover()` can be terminated by a single ~25-byte request. ### Details **Affected versions:** ` = 2.0.0, = 0 && !isPhoneContextValid(phoneContext) { return ErrNotANumber } if indexOfPhoneContext > 0 { ... indexOfRfc3966Prefix := strings.Index(numberToParse, RFC3966_PREFIX) // \"tel:\" indexOfNationalNumber := 0 if indexOfRfc3966Prefix >= 0 { indexOfNationalNumber = indexOfRfc3966Prefix + len(RFC3966_PREFIX) } nationalNumber.WriteString(numberToParse[indexOfNationalNumber:indexOfPhoneContext]) } ``` Data flow for the input `\"5;phone-context=+1;tel:x\"`: 1. `indexOfPhoneContext = 1` (position of `;phone-context=`). 2. `extractPhoneContext` returns `\"+1\"` (the substring between `=` and the next `;`). 3. `isPhoneContextValid(\"+1\")` returns `true` — `\"+1\"` matches `RFC3966_GLOBAL_NUMBER_DIGITS_PATTERN` — so the guard added for CVE-2025-10954 does **not** reject the input. 4. `indexOfPhoneContext > 0` …",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-81193"
+      ],
+      "products": [
+        "go:github.com/nyaruka/phonenumbers",
+        "go:github.com/nyaruka/phonenumbers/v2"
+      ],
+      "published": "2026-12-07T22:56:46Z",
+      "url": "https://github.com/advisories/GHSA-374v-j3m9-frpm",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "go",
+            "name": "github.com/nyaruka/phonenumbers",
+            "vulnerable": "<= 1.8.0",
+            "patched": "1.8.1"
+          },
+          {
+            "ecosystem": "go",
+            "name": "github.com/nyaruka/phonenumbers/v2",
+            "vulnerable": ">= 2.0.0, < 2.0.4",
+            "patched": "2.0.4"
+          }
+        ],
+        "cwes": [
+          "CWE-248",
+          "CWE-1286"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      },
+      "summary": {
+        "title_ja": "phonenumbers (Go): Parse() のパニックによる DoS",
+        "summary_ja": "RFC3966 形式の入力で、tel: が ;phone-context= より後ろにあると、Parse() がスライス範囲外でパニックします。ユーザー入力をそのまま Parse() に渡し、recover() していないハンドラは、25 バイト程度のリクエスト 1 つで停止させられます。認証なしにリモートから攻撃可能です。",
+        "affected_ja": "Go パッケージ github.com/nyaruka/phonenumbers 1.8.0 以下、および v2 の 2.0.0 以上 2.0.4 未満",
+        "action_ja": "1.8.1（v2 系は 2.0.4）へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-81193"
+    },
+    {
+      "id": "GHSA-q4wx-wj4j-4657",
+      "source": "ghsa",
+      "title": "OpenDJ Unbounded VLV offset array allocation → memory-exhaustion DoS",
+      "description": "## Summary A VLV by-offset request carries attacker-controlled `beforeCount`, `afterCount` and `offset` integers. `VLVRequestControl.decode` reads them with no range validation, and the by-offset evaluation computes `count = 1 + beforeCount + afterCount` and allocates `new long[count]` without clamping it to the actual list size. A single crafted search request drives either a multi-gigabyte allocation (`OutOfMemoryError`) or, by overflowing the `int` sum to a negative value, a `NegativeArraySizeException` — faulting the backend search handler. ## Impact A single VLV search request causes server-side memory exhaustion / request-handler disruption — a denial of service of the directory server. No confidentiality or integrity impact. ## Reachability The unclamped allocation exists in both the VLV-index path (`VLVIndex.readRange`) and the **default in-memory sort path** (`EntryContainer.sortByOffset`), the latter used when **no VLV index is configured**. The DoS is therefore reachable in a **default configuration** by any client permitted to run a sorted VLV search (commonly low-privilege or anonymous) — no admin-configured VLV index required.",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-62375"
+      ],
+      "products": [
+        "maven:org.openidentityplatform.opendj:opendj-server-legacy"
+      ],
+      "published": "2026-12-07T22:41:50Z",
+      "url": "https://github.com/advisories/GHSA-q4wx-wj4j-4657",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.openidentityplatform.opendj:opendj-server-legacy",
+            "vulnerable": "<= 5.1.1",
+            "patched": "5.1.2"
+          }
+        ],
+        "cwes": [
+          "CWE-190",
+          "CWE-770",
+          "CWE-789"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      },
+      "summary": {
+        "title_ja": "OpenDJ: VLV オフセットによるメモリ枯渇 DoS",
+        "summary_ja": "VLV（Virtual List View）のオフセット指定リクエストで、beforeCount、afterCount、offset を範囲検証せず、実際のリストサイズで制限せずに配列を確保します。1 回の検索リクエストで OutOfMemoryError や NegativeArraySizeException を起こし、ディレクトリサーバーをサービス拒否にできます。VLV インデックスがない既定の構成でも、ソート付き VLV 検索を実行できるクライアント（匿名や低権限を含む）から到達可能です。",
+        "affected_ja": "Maven パッケージ org.openidentityplatform.opendj:opendj-server-legacy 5.1.1 以下",
+        "action_ja": "5.1.2 へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-62375"
     },
     {
       "id": "GHSA-5qxq-cgm8-6j7r",
@@ -342,6 +1136,7 @@
           "CWE-400",
           "CWE-407"
         ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
         "epss": {
           "cve": "CVE-2026-140119",
           "score": 0.00774,
@@ -350,10 +1145,10 @@
         }
       },
       "summary": {
-        "title_ja": "node-tar: 深いシンボリックリンクによる OOM の DoS",
-        "summary_ja": "node-tar の非同期展開では、シンボリックリンクの linkpath に深さの上限が適用されていません。深い linkpath を持つ細工したアーカイブ（26KB 程度）を展開すると、二次的な計算量とメモリ消費でヒープが枯渇します。この結果、Node.js プロセスがキャッチできない致命的エラーで終了します。認証なしの攻撃者がアーカイブを渡せる場合に悪用されます。",
-        "affected_ja": "npm パッケージ tar 8.0.0 未満。",
-        "action_ja": "tar を 8.0.0 以降にアップデートしてください。信頼できないアーカイブの展開は避けてください。",
+        "title_ja": "node-tar: 深いシンボリックリンクによる OOM DoS",
+        "summary_ja": "非同期展開で、シンボリックリンクやハードリンクのリンク先（linkpath）の深さが制限されず、パス予約処理の getDirs が O(N^2) の時間とメモリを消費します。深い linkpath を持つ 26KB ほどの細工したアーカイブで、Node.js プロセスがキャッチ不能なヒープ枯渇で異常終了します。EPSS は 0.008 と低めです。",
+        "affected_ja": "npm パッケージ tar 8.0.0 未満",
+        "action_ja": "8.0.0 へアップデートしてください。信頼できないアーカイブの展開には注意してください。",
         "priority": "高",
         "generated": true
       },
@@ -387,6 +1182,7 @@
           "CWE-400",
           "CWE-407"
         ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
         "epss": {
           "cve": "CVE-2026-140118",
           "score": 0.00517,
@@ -395,14 +1191,53 @@
         }
       },
       "summary": {
-        "title_ja": "node-tar: linkpath 無制限による OOM の DoS",
-        "summary_ja": "node-tar の非同期展開では、リンク先（linkpath）の深さが制限されず、パス予約処理が二次的な計算量で動作します。深くネストしたリンク先を持つ細工したアーカイブ（42KB 程度）でイベントループが停止し、メモリ不足により Node.js プロセスが異常終了します。この終了は try/catch などでは捕捉できません。",
-        "affected_ja": "npm パッケージ tar 8.0.0 未満。",
-        "action_ja": "tar を 8.0.0 以降にアップデートしてください。信頼できないアーカイブの展開は避けてください。",
+        "title_ja": "node-tar: 長い linkpath による OOM DoS",
+        "summary_ja": "非同期展開で、GNU 'K' 形式の長いリンク先を持つエントリの linkpath に深さの上限がなく、getDirs が O(N^2) の処理を行います。42KB ほどの細工したアーカイブでイベントループが固まり、キャッチ不能なヒープ枯渇で Node プロセスが終了します。EPSS は 0.005 と低めです。",
+        "affected_ja": "npm パッケージ tar 8.0.0 未満",
+        "action_ja": "8.0.0 へアップデートしてください。",
         "priority": "高",
         "generated": true
       },
       "_entry": "CVE-2026-140118"
+    },
+    {
+      "id": "GHSA-c57w-9q2x-54pc",
+      "source": "ghsa",
+      "title": "Morgan: Path traversal via attacker-controlled filenames and URLs from a package index",
+      "description": "### Impact Morgan's `mirror` command trusts the `filename` and `url` fields returned by a package index without validation. A malicious or compromised index — or a network attacker able to tamper with index responses — can supply a filename containing path separators or `..`, or a non-HTTP download URL, causing Morgan to write attacker-controlled content to arbitrary locations outside the index directory. When mirroring, Morgan reads the PEP 691 Simple API JSON from the configured index and, for each file, builds a destination path by joining the index path, the package name, and the index-supplied filename: ```python filepath = os.path.join(self.index_path, requirement.name, fileinfo[\"filename\"]) ``` The filename is used as-is. A crafted filename such as `../../evil-1.0.tar.gz` survives `packaging`'s sdist/wheel filename parsing and directs the subsequent download to write outside the intended directory. Because the write can target files such as a user's shell profile, a cron directory, or a Python `site-packages` directory, this can escalate to arbitrary code execution with the privileges of the user running the mirror. Separately, the download step honors whatever scheme the index provides in the `url` field: a `file://` URL causes Morgan to copy a local file into the index, disclosing its contents. Exploitation requires control of, or the ability to tamper with, the package index that the victim mirrors from. Deployments that mirror from the default index (pypi.org) over…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-77284"
+      ],
+      "products": [
+        "pip:morgan"
+      ],
+      "published": "2026-12-07T22:55:38Z",
+      "url": "https://github.com/advisories/GHSA-c57w-9q2x-54pc",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "morgan",
+            "vulnerable": "<= 0.14.4",
+            "patched": "0.15.0"
+          }
+        ],
+        "cwes": [
+          "CWE-22"
+        ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+      },
+      "summary": {
+        "title_ja": "Morgan: パッケージインデックス由来のパストラバーサル",
+        "summary_ja": "mirror コマンドが、パッケージインデックスから返される filename と url を検証しません。悪意あるインデックスや通信を改ざんできる攻撃者が、../ を含むファイル名で任意の場所へファイルを書き込めます。シェルのプロファイルや cron、site-packages を対象にすると、実行ユーザーの権限でコード実行に至る可能性があります。file:// URL でローカルファイルの内容も漏えいします。攻撃にはミラー元のインデックスを制御または改ざんできることが必要です。",
+        "affected_ja": "pip パッケージ morgan 0.14.4 以下",
+        "action_ja": "0.15.0 へアップデートしてください。信頼できないインデックスからのミラーは避けてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "_entry": "CVE-2026-77284"
     }
   ],
   "overflow_items": []
