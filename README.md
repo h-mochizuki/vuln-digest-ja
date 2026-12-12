@@ -49,9 +49,10 @@
 環境の情報はリポジトリに置かず、各環境のローカルで [vuln-check-local](https://github.com/h-mochizuki/vuln-check-local) を使って照合します。
 
 ```bash
-# 最新のリリースをダウンロードし、チェックサムを確かめてから実行する
-base=https://github.com/h-mochizuki/vuln-check-local/releases/latest/download
-curl -sSfL -O "$base/vuln_check.py" -O "$base/vuln_check.py.sha256"
+# 最新のリリースの版を調べ、その版のファイルをダウンロードし、チェックサムを確かめてから実行する
+repo=https://github.com/h-mochizuki/vuln-check-local
+tag=$(curl -sSfLI -o /dev/null -w '%{url_effective}' "$repo/releases/latest" | sed 's#.*/##')
+curl -sSfL -O "$repo/releases/download/$tag/vuln_check.py" -O "$repo/releases/download/$tag/vuln_check.py.sha256"
 sha256sum -c vuln_check.py.sha256 && python3 vuln_check.py ~/projects
 ```
 
