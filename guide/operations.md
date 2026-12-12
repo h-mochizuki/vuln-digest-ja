@@ -31,6 +31,17 @@ python3 scripts/render.py
 
 表示だけを変えたときは、要約し直さずに `python3 scripts/render.py --rerender` で既存のレポートを作り直せます。
 
+## テスト
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+通信も Claude も使わず、数秒で終わります。PR では `Check` が同じテストを実行します。対象は、優先度の判定、CVE ごとのまとめ方・続報・上限・グループ、要約の受け取り、EPSS の続報、情報源のデータの変換、表示のエスケープです。
+
+- EPSS のしきい値などは `config.json` から読むので、設定を変えてもテストは書き換えずに済みます。
+- 優先度の判定を変えたときは、vuln-check-local の判定（`vuln_check.py` の `default_priority` など）も合わせてください。
+
 ## 条件を変えたあとに拾い直す
 
 既読の記録は持たないので、`min_cvss` を下げるなどして条件を広げると、次の実行から対象日の分に反映されます。

@@ -1,6 +1,6 @@
 name: Check
 
-# PR（Dependabot の Actions の更新を含む）で、毎日のワークフローと同じ Actions を使って一通り動かす。
+# PR（Dependabot の Actions の更新を含む）で、テスト（tests/）を実行し、毎日のワークフローと同じ Actions を使って一通り動かす。
 # Claude は使わない（要約なしで原文のまま作る）。push も公開もしない。
 # 確かめられないのは claude-code-action と deploy-pages だけ（毎朝の定時実行で確かめる）。
 on:
@@ -37,6 +37,23 @@ jobs:
           echo "${ACTIONLINT_SHA256}  ${tarball}" | sha256sum -c -
           tar xzf "$tarball" actionlint
           ./actionlint -color
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
 
   prepare:
     runs-on: ubuntu-latest
