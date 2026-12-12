@@ -19,6 +19,19 @@ collect.py ──▶ prepare.py ──▶ Claude（日本語要約）──▶ r
 | `scripts/rebuild.py` | 過去のまとめを作り直す（手元で実行） |
 | `.github/workflows/daily-digest.yml` | 毎日の確定・手動の速報と Pages への公開 |
 
+### 要約を別のジョブで行う理由
+
+Claude が読む説明文は外部から取得したものなので、文中に指示が仕込まれていると、Claude がそれに従ってファイルを書き換えるおそれがあります。被害を広げないよう、ワークフローは次のように分けています。
+
+| ジョブ | 権限 | 内容 |
+|---|---|---|
+| `prepare` | 読み取りのみ | collect.py・prepare.py。`work/` を成果物として渡す |
+| `summarize` | 読み取りのみ（認証情報を残さない） | Claude で要約する。次のジョブに渡すのは `work/summaries.json` だけ |
+| `publish` | 書き込み・Issue | checkout し直したリポジトリで render.py を実行し、commit・push する |
+| `build` / `deploy` | Pages | GitHub Pages に公開する |
+
+`summarize` の作業ディレクトリで何が書き換えられても、`publish` には届きません。`summaries.json` も、render.py が決まった形（文字列の項目だけ）に絞ってから使います（`entries.sanitize_summaries`）。手元の rebuild.py では、Claude の実行の前後で `work/` 以外のファイルが変わっていたら止めます。
+
 ## 何を載せるか
 
 - 既読の記録は持ちません。対象日の分を毎回集め直し、どの日のデータ（`data/*.json`）に載っているかで重複を除きます（→ 下の「日付の扱い」）。
