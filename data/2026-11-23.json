@@ -138,6 +138,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-133968"
     },
     {
@@ -171,6 +172,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-134624"
     }
   ],

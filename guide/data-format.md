@@ -11,7 +11,7 @@
 | `alerts` | 国内の注意喚起。`source`（`jpcert` / `ipa`）・`title`・`url`・`date`・`updated`・`cves`（タイトルにある CVE）・`related`（関連する項目へのリンク先 `{cve, date, key}`） |
 
 情報源の `extra` には、`cvss_vector`（JVN・GHSA の CVSS ベクタ）、KEV の `references`（`notes` 欄のベンダー情報の URL。`extra.kev.references` も同じ）、`vendors`（JVN・KEV のベンダー名）、`alerts`（関連する国内の注意喚起）、`ssvc`（CISA の評価。`exploitation`・`automatable`・`technical_impact`・`date`）が入ります。
-| `items` / `overflow_items` | 上の3つを、情報源ごとの1件ずつに展開したもの（各件に要約と優先度付き）。照合にはこちらが簡単 |
+| `items` / `overflow_items` | 上の3つを、情報源ごとの1件ずつに展開したもの（各件に要約と優先度付き）。照合にはこちらが簡単。各件の `priority` は、まとめが決めた最終的な優先度（要約の優先度、要約なしは深刻度に KEV・国内の注意喚起・SSVC・EPSS の下限を加えたもの。後日の EPSS の続報で上がった分も反映し、そのときは `epss_raised: true`）。vuln-check-local はこれをそのまま使う |
 | `overview` | 今日のポイント |
 | `errors` | 取得に失敗した情報源 |
 | `epss` | その日に使った EPSS のモデル（`model_version`）とスコアの日付（`score_date`）。モデルが変わった日は `rebaseline`（続報を出さずに基準にした段階） |

@@ -29,7 +29,7 @@ claude -p "prompts/summarize.md を読み、その指示に従って work/new_en
 python3 scripts/render.py
 ```
 
-表示だけを変えたときは、要約し直さずに `python3 scripts/render.py --rerender` で既存のレポートを作り直せます。
+表示だけを変えたときは、要約し直さずに `python3 scripts/render.py --rerender` で既存のレポートを作り直せます（照合用の `items` / `overflow_items` も今の決め方で作り直し、変わった日のデータは書き直します）。
 
 ## テスト
 
@@ -40,7 +40,7 @@ python3 -m unittest discover -s tests
 通信も Claude も使わず、数秒で終わります。PR では `Check` が同じテストを実行します。対象は、優先度の判定、CVE ごとのまとめ方・続報・上限・グループ、要約の受け取り、EPSS の続報、情報源のデータの変換、表示のエスケープです。
 
 - EPSS のしきい値などは `config.json` から読むので、設定を変えてもテストは書き換えずに済みます。
-- 優先度の判定を変えたときは、vuln-check-local の判定（`vuln_check.py` の `default_priority` など）も合わせてください。
+- 優先度の判定を変えたら、`python3 scripts/render.py --rerender` で過去のデータの `items` / `overflow_items` の `priority` も作り直してください。vuln-check-local はこの値をそのまま使うので、判定を合わせる必要はありません。
 
 ## 条件を変えたあとに拾い直す
 
