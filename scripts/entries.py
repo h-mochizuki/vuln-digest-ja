@@ -491,6 +491,36 @@ def fallback_summary(entry: dict) -> dict:
     }
 
 
+SUMMARY_FIELDS = ("title_ja", "summary_ja", "affected_ja", "action_ja", "priority")
+GROUP_SUMMARY_FIELDS = ("title_ja", "summary_ja", "action_ja")
+
+
+def sanitize_summaries(raw) -> dict | None:
+    """Claude が書いた summaries.json を、決まった形（文字列の項目だけ）に絞る。
+
+    要約の材料は外部から取得した文章なので、出力も信用しない。形が違うものは捨て、原文での掲載に回す。
+    """
+    if not isinstance(raw, dict):
+        return None
+
+    def pick(obj, fields):
+        if not isinstance(obj, dict):
+            return None
+        out = {k: obj[k].strip() for k in fields if isinstance(obj.get(k), str) and obj[k].strip()}
+        return out or None
+
+    def table(key, fields):
+        src = raw.get(key)
+        if not isinstance(src, dict):
+            return {}
+        return {k: v for k, v in ((str(k), pick(s, fields)) for k, s in src.items()) if v}
+
+    out = {"entries": table("entries", SUMMARY_FIELDS), "groups": table("groups", GROUP_SUMMARY_FIELDS)}
+    if isinstance(raw.get("overview"), str) and raw["overview"].strip():
+        out["overview"] = raw["overview"].strip()
+    return out
+
+
 def apply_summaries(entries: list[dict], summaries: dict | None) -> list[str]:
     """要約を entry に入れる。要約が得られなかった entry の key を返す。"""
     smap = (summaries or {}).get("entries") or {}

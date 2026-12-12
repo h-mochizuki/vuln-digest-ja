@@ -598,6 +598,7 @@ def finalize_day(draft: dict, summaries: dict | None, flash: bool = False) -> tu
     確定のときは、その日の日付で過去の日に書き足した EPSS の続報を消してから書き足し直す（作り直しで重ならないように）。
     """
     problems: list[str] = []
+    summaries = E.sanitize_summaries(summaries)
     draft.pop("mode", None)
     needs_overview = draft.pop("_needs_overview", False)
     pending = [e for e in draft["entries"] if e.get("summary") is None]
