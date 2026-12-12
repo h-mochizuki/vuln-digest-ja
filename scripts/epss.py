@@ -13,8 +13,9 @@ import gzip
 import io
 import json
 import re
-import urllib.request
 from pathlib import Path
+
+import net as N  # scripts/ の中のモジュール（呼び出し側が scripts/ を sys.path に入れている）
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8")).get("epss") or {}
@@ -25,9 +26,8 @@ UA = "vuln-digest-ja/1.0"
 
 
 def download(url: str, dest: Path) -> None:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=120) as res:
-        body = res.read()
+    """一時的な失敗は再試行する（net.py）。まだ公開されていない日付（404）はすぐに例外を投げる。"""
+    body, _ = N.get(url, {"User-Agent": UA}, timeout=120)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(body)
 

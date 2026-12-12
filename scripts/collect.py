@@ -24,7 +24,6 @@ import re
 import sys
 import urllib.error
 import urllib.parse
-import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -34,6 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import entries as E  # noqa: E402
 import epss as P  # noqa: E402
+import net as N  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -57,9 +57,8 @@ NS = {
 
 
 def http_get(url: str, headers: dict | None = None) -> tuple[bytes, dict]:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
-    with urllib.request.urlopen(req, timeout=60) as res:
-        return res.read(), dict(res.headers)
+    """一時的な失敗は再試行する（net.py）。"""
+    return N.get(url, {"User-Agent": UA, **(headers or {})}, timeout=60)
 
 
 def trim(text: str | None) -> str:
