@@ -4489,6 +4489,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-114713"
     },
     {
@@ -4523,6 +4524,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-123039"
     },
     {
@@ -4558,6 +4560,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-64564"
     },
     {
@@ -4593,6 +4596,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-98432"
     },
     {
@@ -4644,6 +4648,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-122006"
     },
     {
@@ -4679,6 +4684,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-63979"
     },
     {
@@ -4714,6 +4720,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-63984"
     },
     {
@@ -4749,6 +4756,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-63978"
     },
     {
@@ -4784,6 +4792,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-63825"
     },
     {
@@ -4819,6 +4828,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-64523"
     },
     {
@@ -4854,6 +4864,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-63857"
     },
     {
@@ -4914,6 +4925,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-100397"
     },
     {
@@ -4949,6 +4961,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-125347"
     },
     {
@@ -4984,6 +4997,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-126859"
     },
     {
@@ -5019,6 +5033,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-17131"
     },
     {
@@ -5105,6 +5120,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-118740"
     },
     {
@@ -5140,6 +5156,7 @@
         "priority": "中",
         "generated": true
       },
+      "priority": "中",
       "_entry": "CVE-2026-75048"
     },
     {
@@ -5175,6 +5192,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-123285"
     },
     {
@@ -5210,6 +5228,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-17117"
     },
     {
@@ -5245,6 +5264,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-17132"
     },
     {
@@ -5280,6 +5300,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-63976"
     },
     {
@@ -5315,6 +5336,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64522"
     },
     {
@@ -5350,6 +5372,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-125344"
     },
     {
@@ -5385,6 +5408,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-123836"
     },
     {
@@ -5420,6 +5444,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-17134"
     },
     {
@@ -5455,6 +5480,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-125348"
     },
     {
@@ -5490,6 +5516,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-86378"
     },
     {
@@ -5525,6 +5552,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-10859"
     },
     {
@@ -5560,6 +5588,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-63974"
     },
     {
@@ -5595,6 +5624,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-116651"
     },
     {
@@ -5630,6 +5660,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-116650"
     },
     {
@@ -5665,6 +5696,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-11376"
     },
     {
@@ -5700,6 +5732,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-101542"
     },
     {
@@ -5735,6 +5768,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-126880"
     },
     {
@@ -5770,6 +5804,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-126881"
     },
     {
@@ -5805,6 +5840,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-126879"
     },
     {
@@ -5840,6 +5876,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-11724"
     },
     {
@@ -5875,6 +5912,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-126847"
     },
     {
@@ -5910,6 +5948,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-126849"
     },
     {
@@ -5945,6 +5984,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-126861"
     },
     {
@@ -5980,6 +6020,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-126840"
     },
     {
@@ -6015,6 +6056,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-126860"
     },
     {
@@ -6050,6 +6092,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64467"
     },
     {
@@ -6085,6 +6128,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64475"
     },
     {
@@ -6120,6 +6164,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-86502"
     },
     {
@@ -6155,6 +6200,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64490"
     },
     {
@@ -6191,6 +6237,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-20591"
     },
     {
@@ -6226,6 +6273,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-125343"
     },
     {
@@ -6261,6 +6309,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64515"
     },
     {
@@ -6296,6 +6345,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-17114"
     },
     {
@@ -6331,6 +6381,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-17129"
     },
     {
@@ -6366,6 +6417,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-123834"
     },
     {
@@ -6401,6 +6453,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-113373"
     },
     {
@@ -6436,6 +6489,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-121167"
     },
     {
@@ -6471,6 +6525,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64531"
     },
     {
@@ -6506,6 +6561,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-86504"
     },
     {
@@ -6541,6 +6597,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64529"
     },
     {
@@ -6576,6 +6633,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64471"
     },
     {
@@ -6611,6 +6669,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64470"
     },
     {
@@ -6646,6 +6705,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64455"
     },
     {
@@ -6681,6 +6741,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64570"
     },
     {
@@ -6716,6 +6777,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64481"
     },
     {
@@ -6751,6 +6813,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-63822"
     },
     {
@@ -6786,6 +6849,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64485"
     },
     {
@@ -6821,6 +6885,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-63826"
     },
     {
@@ -6856,6 +6921,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-98107"
     },
     {
@@ -6891,6 +6957,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64463"
     },
     {
@@ -6926,6 +6993,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64532"
     },
     {
@@ -6961,6 +7029,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-63977"
     },
     {
@@ -6996,6 +7065,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64567"
     },
     {
@@ -7031,6 +7101,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-63827"
     },
     {
@@ -7076,6 +7147,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-125323"
     },
     {
@@ -7111,6 +7183,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-101541"
     },
     {
@@ -7146,6 +7219,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-101540"
     },
     {
@@ -7181,6 +7255,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64456"
     },
     {
@@ -7216,6 +7291,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-64524"
     },
     {
@@ -7267,6 +7343,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-126081"
     },
     {
@@ -7312,6 +7389,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-125327"
     },
     {
@@ -7347,6 +7425,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-118036"
     },
     {
@@ -7382,6 +7461,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-63980"
     },
     {
@@ -7423,6 +7503,7 @@
         "priority": "緊急",
         "title_ja": "バラクーダネットワークスのemail security gateway 300 ファームウェア等の複数製品における代替パスまたはチャネルを使用した認証回避に関する脆弱性"
       },
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-10",
         "key": "CVE-2026-116606",
@@ -7472,6 +7553,7 @@
         "priority": "高",
         "title_ja": "バラクーダネットワークスのemail security gateway 300 ファームウェア等の複数製品におけるOS コマンドインジェクションの脆弱性"
       },
+      "priority": "高",
       "_followup": {
         "date": "2026-11-10",
         "key": "CVE-2026-111560",
@@ -7505,6 +7587,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-118035"
     },
     {
@@ -7532,6 +7615,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-123287"
     },
     {
@@ -7559,6 +7643,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-118037"
     },
     {
@@ -7586,6 +7671,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-126883"
     },
     {
@@ -7613,6 +7699,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-126877"
     },
     {
@@ -7640,6 +7727,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-118039"
     },
     {
@@ -7667,6 +7755,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-101543"
     },
     {
@@ -7694,6 +7783,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-98108"
     },
     {
@@ -7754,6 +7844,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-20585"
     },
     {
@@ -7784,6 +7875,7 @@
           "CWE-407"
         ]
       },
+      "priority": "高",
       "_entry": "CVE-2026-126190"
     },
     {
@@ -7815,6 +7907,7 @@
           "CWE-1325"
         ]
       },
+      "priority": "高",
       "_entry": "CVE-2026-126366"
     },
     {
@@ -7842,6 +7935,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-121227"
     },
     {
@@ -7869,6 +7963,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-63883"
     },
     {
@@ -7896,6 +7991,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-118038"
     },
     {
@@ -7923,6 +8019,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-63838"
     },
     {
@@ -7950,6 +8047,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-64487"
     },
     {
@@ -7977,6 +8075,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-64477"
     },
     {
@@ -8004,6 +8103,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-64496"
     },
     {
@@ -8031,6 +8131,7 @@
           "date": "2026-11-12"
         }
       },
+      "priority": "高",
       "_entry": "CVE-2026-64460"
     },
     {
@@ -8061,6 +8162,7 @@
           "CWE-787"
         ]
       },
+      "priority": "高",
       "_entry": "CVE-2026-128067"
     }
   ]

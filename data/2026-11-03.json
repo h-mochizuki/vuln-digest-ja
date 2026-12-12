@@ -156,6 +156,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-119977"
     },
     {
@@ -207,6 +208,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-62374"
     }
   ],

@@ -481,6 +481,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "GHSA-47w9-6r3f-938g"
     },
     {
@@ -517,6 +518,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "GHSA-pjff-c2wc-f6jm"
     },
     {
@@ -553,6 +555,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "GHSA-fmc8-p6q7-75cc"
     },
     {
@@ -589,6 +592,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "GHSA-vghh-5rfx-xhq8"
     },
     {
@@ -625,6 +629,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "GHSA-jpf8-86f3-wp38"
     },
     {
@@ -661,6 +666,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "GHSA-9j25-mm2h-2f76"
     },
     {
@@ -699,6 +705,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-33050"
     },
     {
@@ -735,6 +742,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "GHSA-7mr3-28h5-m5vx"
     },
     {
@@ -771,6 +779,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "GHSA-qx75-2p3r-pwm5"
     },
     {
@@ -815,6 +824,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-62284"
     }
   ],

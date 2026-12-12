@@ -78,6 +78,9 @@ class FollowupTest(unittest.TestCase):
         old = E.json.loads((self.data_dir / f"{self.OLD_DAY}.json").read_text(encoding="utf-8"))
         (u,) = old["entries"][0]["updates"]
         self.assertEqual((u["date"], u["level"], u["priority_to"]), (self.DAY, 1, LEVEL1["priority"]))
+        # 照合用の items にも反映する（vuln-check-local は priority をそのまま使う）
+        g1 = next(i for i in old["items"] if i["id"] == "G1")
+        self.assertEqual((g1["priority"], g1.get("epss_raised")), (LEVEL1["priority"], True))
 
         # 続報を出したあとは、その段階を通知済みとして扱う
         write_day(self.data_dir, E.finalize_doc(doc))
@@ -87,6 +90,8 @@ class FollowupTest(unittest.TestCase):
         self.assertEqual(E.remove_updates_since(self.data_dir, self.DAY), [self.OLD_DAY])
         old = E.json.loads((self.data_dir / f"{self.OLD_DAY}.json").read_text(encoding="utf-8"))
         self.assertNotIn("updates", old["entries"][0])
+        g1 = next(i for i in old["items"] if i["id"] == "G1")
+        self.assertEqual((g1["priority"], g1.get("epss_raised")), ("中", None))
 
 
 if __name__ == "__main__":
