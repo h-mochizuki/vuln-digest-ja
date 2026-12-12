@@ -17,29 +17,37 @@ on:
         required: false
         default: ""
 
-permissions:
-  contents: write
-  issues: write # 要約や取得に失敗したときに Issue で知らせる
-  pages: write
-  id-token: write
+# 権限はジョブごとに必要な分だけ与える
+permissions: {}
 
 concurrency:
   group: daily-digest
   cancel-in-progress: false
 
+# Claude は外部から取得した文章（説明文など）を読むため、文中の指示に従ってファイルを書き換えられるおそれがある。
+# そこで Claude は読み取り権限だけの summarize ジョブで動かし、受け渡すのは work/summaries.json だけにする。
+# summarize ジョブの作業ディレクトリで何が書き換えられても、publish ジョブは checkout し直したものを使うので影響しない。
 jobs:
-  digest:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      has_new: ${{ steps.prepare.outputs.has_new }}
+      mode: ${{ steps.prepare.outputs.mode }}
+      date: ${{ steps.prepare.outputs.date }}
+      count: ${{ steps.prepare.outputs.count }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: Collect vulnerabilities for the target day
-        id: collect
         run: python scripts/collect.py --mode "$MODE" ${DATE:+--date "$DATE"}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -50,10 +58,42 @@ jobs:
         id: prepare
         run: python scripts/prepare.py
 
-      - name: Summarize in Japanese with Claude
+      - name: Upload work files
+        uses: actions/upload-artifact@v7
+        with:
+          name: work
+          path: work/
+          retention-days: 1
+
+      - name: Upload input for the summary
         if: steps.prepare.outputs.has_new == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: summarize-input
+          path: work/new_entries.json
+          retention-days: 1
+
+  summarize:
+    needs: prepare
+    if: needs.prepare.outputs.has_new == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true # 要約に失敗しても原文でレポートを出す
+    permissions:
+      contents: read # 書き込み権限を持たせない
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false # 認証情報を作業ディレクトリに残さない
+
+      - name: Download input
+        uses: actions/download-artifact@v8
+        with:
+          name: summarize-input
+          path: work/
+
+      - name: Summarize in Japanese with Claude
         uses: anthropics/claude-code-action@v1
-        continue-on-error: true # 要約に失敗しても原文でレポートを出す
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -64,6 +104,44 @@ jobs:
             --model claude-sonnet-5-5
             --max-turns 15
             --allowedTools "Read,Write"
+
+      - name: Upload summaries
+        uses: actions/upload-artifact@v7
+        with:
+          name: summaries
+          path: work/summaries.json
+          if-no-files-found: warn
+          retention-days: 1
+
+  publish:
+    needs: [prepare, summarize]
+    # summarize が失敗・スキップでも、原文でレポートを出す
+    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write # 要約や取得に失敗したときに Issue で知らせる
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Download work files
+        uses: actions/download-artifact@v8
+        with:
+          name: work
+          path: work/
+
+      - name: Download summaries
+        if: needs.prepare.outputs.has_new == 'true'
+        continue-on-error: true # 要約がなければ原文で出す（render.py が Issue で知らせる）
+        uses: actions/download-artifact@v8
+        with:
+          name: summaries
+          path: work/
 
       - name: Render report
         id: render
@@ -86,9 +164,9 @@ jobs:
 
       - name: Commit and push
         env:
-          MODE: ${{ steps.prepare.outputs.mode }}
-          DAY: ${{ steps.prepare.outputs.date }}
-          COUNT: ${{ steps.prepare.outputs.count }}
+          MODE: ${{ needs.prepare.outputs.mode }}
+          DAY: ${{ needs.prepare.outputs.date }}
+          COUNT: ${{ needs.prepare.outputs.count }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898900+github-actions[bot]@users.noreply.github.com"
@@ -103,12 +181,16 @@ jobs:
 
   # ビルドとデプロイを別ジョブにする（同一ジョブだとアップロード直後に成果物が見つからないことがある）
   build:
-    needs: digest
+    needs: publish
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read # configure-pages が Pages の設定を読む
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ github.ref_name }} # digest ジョブが push した最新のコミットを使う
+          ref: ${{ github.ref_name }} # publish ジョブが push した最新のコミットを使う
+          persist-credentials: false
       - uses: actions/configure-pages@v6
       - uses: actions/jekyll-build-pages@v1
         with:
@@ -119,6 +201,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
