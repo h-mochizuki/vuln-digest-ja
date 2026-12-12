@@ -58,3 +58,19 @@ python3 scripts/rebuild.py --from 2026-11-01 --to 2026-12-01 --resume
 - 終了日を省くと前日までを作り直します（今日の分は翌朝の実行が確定します）。作り直した日までの速報は消します。
 - 終わったら `data` `docs` `state` をコミットして push します。Pages は次の実行で更新されます。
 - JVN は年ごとの RSS（`jvndb_YYYY.rdf`、100MB 前後）と新着 RSS を合わせて使います。MyJVN API は 2026-12 時点で 404 を返すため使っていません。
+
+## Actions の更新（Dependabot）
+
+ワークフローで使う Actions は、タグではなく commit SHA で固定しています（タグは後から別の commit に付け替えられるため）。`# v6.1.0` のように、行の末尾に版を書いています。
+
+更新は Dependabot が毎週月曜に1つの PR にまとめて出します。公開から7日たっていない版は待ちます。PR が来たら、次を確かめてからマージしてください。
+
+- PR のチェック（ワークフロー `Check`）が通っているか。actionlint でワークフローの書き方を確かめ、要約なしで収集から Pages のビルドまで同じ Actions で動かします（Claude は使いません。push も公開もしません）
+- 変わるのは `uses:` の SHA と末尾の版だけか
+- メジャー版が上がるもの（`v6` → `v7` など）は、リリースノートで入力や権限の変更がないか
+
+`Check` で確かめられないのは `claude-code-action` と `deploy-pages` だけです。これらはマージ後の毎朝の定時実行で確かめます。要約に失敗しても原文で公開され、Issue で知らせるので、失敗したら PR を Revert してください。
+
+actionlint の版を上げるときは、`check.yml` の `ACTIONLINT_VERSION` と `ACTIONLINT_SHA256` を一緒に変えます（SHA256 は `gh api repos/rhysd/actionlint/releases/tags/v<版> --jq '.assets[]|select(.name|endswith("linux_amd64.tar.gz"))|.digest'`）。
+
+手で版を上げるときも SHA で書きます。SHA は `git ls-remote --tags https://github.com/<owner>/<repo>.git` で確かめられます（`^{}` の付いた行が commit です）。
