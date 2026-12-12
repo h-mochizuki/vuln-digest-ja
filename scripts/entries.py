@@ -663,6 +663,7 @@ def apply_followup_updates(doc: dict, data_dir: Path) -> list[str]:
                     ups.append(update)
                 break
     for d, target in changed.items():
+        finalize_doc(target)  # 照合用の items の優先度にも反映する
         (data_dir / f"{d}.json").write_text(json.dumps(target, ensure_ascii=False, indent=2), encoding="utf-8")
     return sorted(changed)
 
@@ -686,22 +687,46 @@ def remove_updates_since(data_dir: Path, start: str, end: str | None = None) -> 
                     del e["updates"]
                 hit = True
         if hit:
+            finalize_doc(doc)
             path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
             changed.append(path.stem)
     return changed
 
 
+def final_priority(base: str, entry: dict) -> dict:
+    """照合用の最終的な優先度。base に、後日の EPSS の続報（entry の updates）で上がった分を反映する。
+
+    {"priority": 優先度} を返し、EPSS の続報で上がったときは "epss_raised": True も付ける。
+    """
+    prio = base
+    for u in entry.get("updates") or []:
+        if u.get("kind") == "epss" and u.get("priority_to") in PRIORITY_ORDER:
+            prio = higher(prio, u["priority_to"])
+    return {"priority": prio, **({"epss_raised": True} if prio != base else {})}
+
+
 def finalize_doc(doc: dict) -> dict:
-    """保存用に、vuln-check-local 互換の items / overflow_items を付ける。"""
+    """保存用に、vuln-check-local 互換の items / overflow_items を付ける（作り直しても同じ結果になる）。
+
+    各件の priority は、まとめが決めた最終的な優先度（vuln-check-local はこれをそのまま使う）。
+    - entries: 要約の優先度（KEV などの下限を反映済み）
+    - followups: EPSS の続報は上げた先の優先度、それ以外は情報源の既定の優先度
+    - overflow_entries: 情報源の既定の優先度（深刻度に、KEV・国内の注意喚起・SSVC・EPSS の下限を加えたもの）
+    entries と overflow_entries は、後日の EPSS の続報で上がった分も反映する。
+    """
     items = []
     for e in doc["entries"]:
+        base = (e.get("summary") or {}).get("priority")
+        base = base if base in PRIORITY_ORDER else entry_default_priority(e)
         for s in e["sources"]:
-            items.append({**s, "summary": e["summary"], "_entry": e["key"]})
+            items.append({**s, "summary": e["summary"], **final_priority(base, e), "_entry": e["key"]})
     for f in doc["followups"]:
         it = f["item"]
         prio = it["extra"]["priority_to"] if it["source"] == "epss" else default_priority(it)
-        items.append({**it, "summary": {"priority": prio, "title_ja": it["title"]}, "_followup": f["original"]})
-    overflow_items = [{**s, "_entry": e["key"]} for e in doc["overflow_entries"] for s in e["sources"]]
+        items.append({**it, "summary": {"priority": prio, "title_ja": it["title"]}, "priority": prio,
+                      "_followup": f["original"]})
+    overflow_items = [{**s, **final_priority(default_priority(s), e), "_entry": e["key"]}
+                      for e in doc["overflow_entries"] for s in e["sources"]]
     doc["items"] = items
     doc["overflow_items"] = overflow_items
     return doc

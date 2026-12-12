@@ -675,17 +675,25 @@ def rerender_day(day: str) -> None:
 
 
 def rerender_all() -> int:
-    """data/*.json から日次レポートとホーム・月別アーカイブを作り直す（要約はし直さない）。"""
-    n = 0
+    """data/*.json から日次レポートとホーム・月別アーカイブを作り直す（要約はし直さない）。
+
+    照合用の items / overflow_items も今の決め方で作り直し、変わった日のデータは書き直す。
+    """
+    n = refreshed = 0
     for path in sorted(DATA.glob("*.json")):
         doc = load_json(path)
         if not doc or doc.get("version") != E.VERSION:
             continue
+        before = json.dumps(doc, ensure_ascii=False, indent=2)
+        after = json.dumps(E.finalize_doc(doc), ensure_ascii=False, indent=2)
+        if after != before:
+            path.write_text(after, encoding="utf-8")
+            refreshed += 1
         if doc_has_content(doc):
             (REPORTS / f'{doc["date"]}.md').write_text(render_report(doc), encoding="utf-8")
             n += 1
     render_site()
-    print(f"[info] {n}日分のレポートを作り直しました")
+    print(f"[info] {n}日分のレポートを作り直しました（照合用の items を書き直したデータ: {refreshed}日分）")
     return 0
 
 

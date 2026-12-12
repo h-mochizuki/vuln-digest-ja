@@ -1045,6 +1045,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-61500"
     },
     {
@@ -1084,6 +1085,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-125160"
     },
     {
@@ -1119,6 +1121,7 @@
         "priority": "緊急",
         "generated": true
       },
+      "priority": "緊急",
       "_entry": "CVE-2026-4810"
     },
     {
@@ -1166,6 +1169,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-119969"
     },
     {
@@ -1211,6 +1215,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-119925"
     },
     {
@@ -1258,6 +1263,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-119967"
     },
     {
@@ -1305,6 +1311,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-119964"
     },
     {
@@ -1352,6 +1359,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-119963"
     },
     {
@@ -1399,6 +1407,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-119962"
     },
     {
@@ -1446,6 +1455,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-119961"
     },
     {
@@ -1481,6 +1491,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-137907"
     },
     {
@@ -1532,6 +1543,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-95953"
     },
     {
@@ -1583,6 +1595,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-95942"
     },
     {
@@ -1630,6 +1643,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-119929"
     },
     {
@@ -1669,6 +1683,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-119966"
     },
     {
@@ -1708,6 +1723,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-119960"
     },
     {
@@ -1743,6 +1759,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-61512"
     },
     {
@@ -1778,6 +1795,7 @@
         "priority": "高",
         "generated": true
       },
+      "priority": "高",
       "_entry": "CVE-2026-61513"
     },
     {
@@ -1815,6 +1833,7 @@
         "priority": "緊急",
         "title_ja": "Drupalにおける例外的な状態のチェックに関する脆弱性"
       },
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-27",
         "key": "CVE-2026-136716",
@@ -1856,6 +1875,7 @@
         "priority": "緊急",
         "title_ja": "Drupalにおける重要な機能に対する認証の欠如に関する脆弱性"
       },
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-24",
         "key": "CVE-2026-132165",

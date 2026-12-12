@@ -105,6 +105,7 @@
         "priority": "緊急",
         "title_ja": "EPSS が 82.1%（上位 1%未満）に上昇（50% 以上）"
       },
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-13",
         "key": "CVE-2026-98432",
@@ -139,6 +140,7 @@
         "priority": "高",
         "title_ja": "EPSS が 15.8%（上位 3%）に上昇（10% 以上）"
       },
+      "priority": "高",
       "_followup": {
         "date": "2026-11-16",
         "key": "CVE-2026-119618",
