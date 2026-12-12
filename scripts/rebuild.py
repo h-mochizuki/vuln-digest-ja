@@ -131,12 +131,30 @@ def load_epss(day: str) -> dict | None:
         return None
 
 
+def worktree_snapshot() -> str:
+    """作業ツリーの状態（変更・未追跡・無視されたファイルの一覧と、追跡中のファイルの差分）。work/ は除く。"""
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    status = [line for line in git("status", "--porcelain=v1", "--untracked-files=all", "--ignored").splitlines()
+              if not line[3:].startswith("work/")]
+    return "\n".join(status) + "\n" + git("diff", "HEAD", "--binary")
+
+
+class TamperedError(RuntimeError):
+    pass
+
+
 def summarize(model: str) -> dict | None:
     out = WORK / "summaries.json"
     for attempt in (1, 2):
         out.unlink(missing_ok=True)
+        # 要約の材料は外部の文章なので、Claude が work/ 以外を書き換えていないかを前後で確かめる
+        before = worktree_snapshot()
         res = subprocess.run(["claude", "-p", PROMPT, "--model", model, "--max-turns", "15",
                               "--allowedTools", "Read,Write"], cwd=ROOT, capture_output=True, text=True, timeout=1800)
+        if worktree_snapshot() != before:
+            raise TamperedError("要約の実行中に work/ 以外のファイルが変わりました。"
+                                "`git status` と `git diff` で中身を確かめてから作り直しを再開してください。")
         summaries = R.load_json(out) if out.exists() else None
         if summaries:
             return summaries
@@ -217,7 +235,11 @@ def main() -> int:
                 json.dumps({"date": day, "entries": E.claude_input(todo), "groups": E.pending_groups(doc)},
                            ensure_ascii=False, indent=2), encoding="utf-8")
             started = time.time()
-            summaries = summarize(args.model)
+            try:
+                summaries = summarize(args.model)
+            except TamperedError as e:
+                print(f"[error] {day}: {e}", file=sys.stderr)
+                return 2
             print(f"[info] {day}: {len(todo)}件を要約（{time.time() - started:.0f}秒）")
         doc, problems = R.finalize_day(doc, summaries)
         for p in problems:
