@@ -16,6 +16,7 @@ collect.py ──▶ prepare.py ──▶ Claude（日本語要約）──▶ r
 | `scripts/render.py` | 要約を入れて `data/` と `docs/` を作る |
 | `scripts/entries.py` | まとめ・続報・上限・優先度の判定（prepare.py と rebuild.py が共通で使う） |
 | `scripts/epss.py` | EPSS の取得と段階の判定 |
+| `scripts/net.py` | HTTP の取得。一時的な失敗（接続エラー・タイムアウト・5xx・429）は、5秒・15秒おいて最大3回まで試す |
 | `scripts/rebuild.py` | 過去のまとめを作り直す（手元で実行） |
 | `tests/` | 単体テスト（`python3 -m unittest discover -s tests`。PR では `Check` が実行する） |
 | `.github/workflows/daily-digest.yml` | 毎日の確定・手動の速報と Pages への公開 |
