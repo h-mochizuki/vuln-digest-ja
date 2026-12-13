@@ -182,6 +182,8 @@ jobs:
   # ビルドとデプロイを別ジョブにする（同一ジョブだとアップロード直後に成果物が見つからないことがある）
   build:
     needs: publish
+    # summarize がスキップされた日（新着 0 件）も、publish が成功していれば公開する
+    if: ${{ !cancelled() && needs.publish.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -200,6 +202,7 @@ jobs:
 
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
