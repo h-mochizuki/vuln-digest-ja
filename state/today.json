@@ -1,0 +1,521 @@
+{
+  "version": 2,
+  "date": "2026-12-16",
+  "overview": "本日は GitHub Advisory 由来の OSS 脆弱性5件で、いずれも優先度は「高」です。KEV 掲載や国内向け注意喚起はありません。Elixir/Erlang の HTTP 系ライブラリ hpax（CVE-2026-58226）と Mint（CVE-2026-56810）には、認証なしでリモートから攻撃できるサービス拒否の脆弱性があり、PoC が公開され攻撃の自動化も可能と評価されています（EPSS は低めですが、公開直後のため危険度を低く見るべきではありません）。network-ai は署名検証が実質無効で権限昇格が可能（CVSS 8.6）、Coder の VS Code 拡張は悪意あるリポジトリを開くだけでコマンドが実行されるおそれがあります。",
+  "entries": [
+    {
+      "key": "CVE-2026-58226",
+      "cves": [
+        "CVE-2026-58226"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-jj2p-32j7-whj2",
+          "source": "ghsa",
+          "title": "hpax: Unbounded HPACK integer decoding can cause CPU denial of service",
+          "description": "### Summary `hpax`, the Elixir HPACK (HTTP/2 header compression) decoder used by the Mint/Bandit ecosystem, decodes HPACK variable-length integers with no cap on the decoded value or the number of continuation octets. An unauthenticated remote attacker who can send an HTTP/2 header block to any server using this decoder can supply a single integer built from a long run of continuation octets, forcing the decoder into superlinear (≈O(N²)) bignum arithmetic. Each small, cheaply-crafted request costs the server a large, attacker-controlled amount of CPU (a denial-of-service amplification). ### Details HPACK encodes an integer that does not fit in its prefix by continuing it across following octets: each octet with the high bit set contributes 7 more value bits and signals \"more to come\", and the first octet with the high bit clear terminates the integer. The bug is in `decode_remaining_integer/3` in `lib/hpax/types.ex`, reached from the integer entry point `decode_integer/2` and ultimately from the public `HPAX.decode/2` in `lib/hpax.ex`. The routine accumulates the running value as `int + (value <<< m)`, where the shift amount `m` grows by 7 for every continuation octet consumed. The only stopping conditions are the terminating octet and a fallback clause that returns `:error` on truncated/empty input. Nothing halts decoding because the integer grew too large or because too many octets were consumed: there is no value cap and no octet-count cap. Because BEAM integers are arbitr…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-58226"
+          ],
+          "products": [
+            "erlang:hpax"
+          ],
+          "published": "2026-12-15T16:22:06Z",
+          "url": "https://github.com/advisories/GHSA-jj2p-32j7-whj2",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "erlang",
+                "name": "hpax",
+                "vulnerable": ">= 0.1.1, < 1.0.4",
+                "patched": "1.0.4"
+              }
+            ],
+            "cwes": [
+              "CWE-407"
+            ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+            "ssvc": {
+              "cve": "CVE-2026-58226",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-07-06"
+            },
+            "epss": {
+              "cve": "CVE-2026-58226",
+              "score": 0.00574,
+              "percentile": 0.48974,
+              "date": "2026-12-15"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "hpax: HPACK整数デコードの無制限処理によるCPU DoS",
+        "summary_ja": "Elixir 製 HTTP/2 ヘッダ圧縮（HPACK）デコーダ hpax は、可変長整数のデコード時に値や継続オクテット数の上限を設けていません。認証不要のリモート攻撃者が、長く連なる継続オクテットを含む小さなヘッダブロックを送るだけで、サーバに大きな CPU 負荷をかけてサービス拒否を引き起こせます。CISA SSVC では PoC が公開済みで、攻撃の自動化が可能と評価されています。",
+        "affected_ja": "Erlang/Elixir パッケージ hpax 0.1.1 以上 1.0.4 未満（Mint/Bandit などで利用）",
+        "action_ja": "hpax を 1.0.4 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-56810",
+      "cves": [
+        "CVE-2026-56810"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-c59h-fq4p-r36r",
+          "source": "ghsa",
+          "title": "Mint HTTP/1 chunked response decoder allows unbounded memory consumption",
+          "description": "### Summary Mint (`Mint.HTTP1`) contains an unbounded-memory denial of service in its chunked transfer-encoding decoder. When decoding a `chunked` response body, Mint buffers every partial fragment of the current chunk in memory and does not release it to the caller until the full declared chunk length has arrived. The chunk size is read straight from the server and parsed with no upper bound, so a malicious or compromised server can announce one enormous chunk and then dribble bytes without ever completing it, forcing the client to accumulate the whole (never-finished) chunk in memory. Any unauthenticated remote server that a Mint client can be steered to reach (via a redirect, SSRF, or webhook fetch) can trigger it. ### Details The bug lives in `Mint.HTTP1`'s chunked-body decoder in `lib/mint/http1.ex`, primarily `decode_body/5` and its helper `add_body_to_buffer/2`. **1. Unbounded chunk-size parsing.** The chunk size line is parsed with `Integer.parse(data, 16)` with no maximum. A server can declare a chunk of arbitrary size, e.g. a size line of `7FFFFFFF` (~2 GiB). **2. Buffer-until-complete decoding.** For a chunk of declared `size`, the decoder computes `new_size = size - byte_size(data)` and, while the chunk is not yet complete (`new_size > 0`), appends every received fragment to `request.data_buffer` via `add_body_to_buffer/2` (an unbounded iolist). Data is only emitted to the caller once the full declared length has been received, when `add_body/3` collapses and flus…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-56810"
+          ],
+          "products": [
+            "erlang:mint"
+          ],
+          "published": "2026-12-15T19:43:57Z",
+          "url": "https://github.com/advisories/GHSA-c59h-fq4p-r36r",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "erlang",
+                "name": "mint",
+                "vulnerable": ">= 0.5.0, < 1.9.1",
+                "patched": "1.9.1"
+              }
+            ],
+            "cwes": [
+              "CWE-770"
+            ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+            "ssvc": {
+              "cve": "CVE-2026-56810",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-07-06"
+            },
+            "epss": {
+              "cve": "CVE-2026-56810",
+              "score": 0.00429,
+              "percentile": 0.38998,
+              "date": "2026-12-15"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Mint: HTTP/1チャンク応答デコーダのメモリ枯渇DoS",
+        "summary_ja": "Elixir 製 HTTP クライアント Mint は、チャンク転送エンコーディングの応答をデコードする際、チャンクサイズに上限を設けずに受信済みデータをすべてメモリに保持します。悪意のある、または侵害されたサーバが巨大なチャンクを宣言して少しずつ送ることで、クライアントのメモリを枯渇させられます。リダイレクトや SSRF 経由で攻撃者のサーバに接続させられる場合にも悪用されえます。CISA SSVC では PoC が公開済みで、攻撃の自動化が可能と評価されています。",
+        "affected_ja": "Erlang/Elixir パッケージ mint 0.5.0 以上 1.9.1 未満",
+        "action_ja": "mint を 1.9.1 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "GHSA-3jf7-33vc-hgf4",
+      "cves": [],
+      "sources": [
+        {
+          "id": "GHSA-3jf7-33vc-hgf4",
+          "source": "ghsa",
+          "title": "network-ai: APSAdapter fail-open signature verification enables privilege escalation",
+          "description": "### Summary `APSAdapter` in `network-ai` initialises with a `verificationMode` of `'local'` by default. When no custom `verifySignature` callback is provided, the built-in fallback verifier at `adapters/aps-adapter.ts:267–269` treats **any non-empty string** as a valid cryptographic signature. An unauthenticated network attacker can submit a forged APS delegation payload carrying an arbitrary `scope` (e.g. `shell:exec`) and a single-character `signature`, bypass signature verification entirely, and obtain a signed `SHELL_EXEC` permission-grant token from `AuthGuardian`. This constitutes a complete privilege-escalation path with no authentication requirement at the adapter layer. ### Details `APSAdapter.verifyDelegation()` contains the following default implementation: ```ts // adapters/aps-adapter.ts:267-269 // Default: non-empty signature + valid depth = trusted // In production, replace with actual crypto verification return delegation.signature.length > 0; ``` The vulnerability arises from a fail-open default: if a caller initialises `APSAdapter` without supplying a `verifySignature` callback, the library never performs any real cryptographic check. The full exploit chain is as follows: 1. **`adapters/adapter-registry.ts:437`** — The public `executeAgent(agentId, payload, context)` entry point accepts caller-controlled payload with no authentication guard at the adapter layer. 2. **`adapters/adapter-registry.ts:525`** — The registry dispatches the payload verbatim to the r…",
+          "severity": "high",
+          "cvss": 8.6,
+          "cves": [],
+          "products": [
+            "npm:network-ai"
+          ],
+          "published": "2026-12-15T16:30:33Z",
+          "url": "https://github.com/advisories/GHSA-3jf7-33vc-hgf4",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "network-ai",
+                "vulnerable": "<= 5.13.3",
+                "patched": "5.13.4"
+              }
+            ],
+            "cwes": [
+              "CWE-347"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "network-ai: APSAdapterの署名検証欠如による権限昇格",
+        "summary_ja": "network-ai の APSAdapter は既定でローカル検証モードで動作し、独自の検証コールバックがない場合、空でない文字列であれば何でも有効な署名として扱います。認証なしのネットワーク攻撃者が、任意のスコープ（例: shell:exec）と1文字の偽署名を含むペイロードを送るだけで、AuthGuardian から署名済みの権限付与トークンを取得できます。",
+        "affected_ja": "npm パッケージ network-ai 5.13.3 以下",
+        "action_ja": "network-ai を 5.13.4 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-69154",
+      "cves": [
+        "CVE-2026-69154"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-9q2g-22gh-hmgg",
+          "source": "ghsa",
+          "title": "Coder VS Code extension allowed workspace settings to trigger command execution",
+          "description": "### Impact The Coder extension for VS Code allowed workspace and folder settings to override security-sensitive Coder settings. A malicious repository could include a `.vscode/settings.json` file that changed settings such as `coder.headerCommand` or `coder.tlsCertRefreshCommand`, which the extension later executed as shell commands. Other affected settings could redirect the Coder CLI binary or download source, inject CLI or SSH flags, replace TLS material, disable TLS verification, or change identity and credential-storage behavior. An attacker needs to convince a victim with the Coder extension installed to open a malicious workspace or repository. When the extension activates and reads the affected settings, attacker-controlled commands may execute with the victim user's privileges. The issue also applied to untrusted workspaces because the extension declared untrusted workspace support without preventing these workspace-controlled settings from being consumed. ### Affected versions Coder VS Code extension versions greater than or equal to 0.1.20 and earlier than 1.14.6 are affected. ### Patches The issue is fixed in version [1.14.6](https://github.com/coder/vscode-coder/releases/tag/v1.14.6). The fix marks security-sensitive settings as `machine` or `application` scoped in the VS Code extension manifest, so VS Code ignores workspace and folder values for those settings before they reach the extension. ### Workarounds Upgrade to version 1.14.6 or later. If upgrading immed…",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-69154"
+          ],
+          "products": [
+            "npm:coder.coder-remote"
+          ],
+          "published": "2026-12-15T21:12:36Z",
+          "url": "https://github.com/advisories/GHSA-9q2g-22gh-hmgg",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "coder.coder-remote",
+                "vulnerable": ">= 0.1.20, < 1.14.6",
+                "patched": "1.14.6"
+              }
+            ],
+            "cwes": [
+              "CWE-15"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-69154",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-18"
+            },
+            "epss": {
+              "cve": "CVE-2026-69154",
+              "score": 0.00189,
+              "percentile": 0.08662,
+              "date": "2026-12-15"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Coder VS Code拡張: ワークスペース設定経由のコマンド実行",
+        "summary_ja": "Coder の VS Code 拡張は、ワークスペースやフォルダの設定で、セキュリティ上重要な設定を上書きできました。悪意あるリポジトリの .vscode/settings.json で coder.headerCommand などを書き換えると、拡張が有効化された際にそのコマンドがシェルで実行されます。そのほか CLI の差し替え、TLS 検証の無効化、認証情報の扱いの変更も可能でした。被害者が当該リポジトリを開く必要があります。",
+        "affected_ja": "Coder VS Code 拡張（coder.coder-remote）0.1.20 以上 1.14.6 未満",
+        "action_ja": "拡張を 1.14.6 以降へアップデートしてください。出所不明のリポジトリをワークスペースとして開かないよう注意してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "GHSA-vp5h-xh25-44wf",
+      "cves": [],
+      "sources": [
+        {
+          "id": "GHSA-vp5h-xh25-44wf",
+          "source": "ghsa",
+          "title": "MPP EVM payment proofs can be replayed across challenges",
+          "description": "## Impact `MPP.Methods.EVM.verify/2` (up to and including v0.6.2) verified an already-broadcast on-chain payment by fetching the transaction receipt and matching a transfer purely on `token`/`to`/`amount` (ERC-20) or `to`/`value` (native). It performed **no single-use binding** of the transaction-hash proof to a challenge or to prior use. The generic `MPP.Plug` dedup store keys on `challenge.id`, which is freshly generated per 402 response, so it did **not** prevent reuse of the same settled transaction hash. On a static-price route, one historical transfer matching the charge's `token`/`to`/`amount` could therefore satisfy an unbounded number of future charges (payment-proof replay). Unlike the Tempo method — which enforces single-use via an attribution-memo binding plus an optional tx-hash dedup store — the EVM method had neither guard. ## Patch The EVM method now supports an optional `\"store\"` config (a module implementing `MPP.Tempo.Store`, or `{MPP.Tempo.ConCacheStore, opts}`) that makes each on-chain transaction hash single-use: the canonical (lowercased) hash is checked before verification and atomically committed (`check_and_mark/2`, with a non-atomic `put/2` fallback) after successful verification — keyed on the tx hash, not the per-402 challenge id. Store misconfiguration is rejected at init via `validate_config!`. ## Residual limitation With a store configured each transaction is single-use, but the hash-pointer credential carries no on-chain binding to a specific …",
+          "severity": "high",
+          "cvss": null,
+          "cves": [],
+          "products": [
+            "erlang:mpp"
+          ],
+          "published": "2026-12-15T16:57:31Z",
+          "url": "https://github.com/advisories/GHSA-vp5h-xh25-44wf",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "erlang",
+                "name": "mpp",
+                "vulnerable": ">= 0.3.0, < 0.6.3",
+                "patched": "0.6.3"
+              }
+            ],
+            "cwes": [
+              "CWE-294"
+            ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "MPP EVM: 支払い証明を別のチャレンジで再利用可能",
+        "summary_ja": "MPP.Methods.EVM.verify/2 は、ブロードキャスト済みトランザクションを token・宛先・金額だけで照合し、チャレンジや過去の使用との単回利用の紐付けを行っていませんでした。固定価格のルートでは、過去の一度の送金で条件に合うものを使い回して、以降の課金を何度でも通過できる（支払い証明のリプレイ）おそれがあります。",
+        "affected_ja": "Erlang/Elixir パッケージ mpp 0.3.0 以上 0.6.3 未満（0.6.2 まで）",
+        "action_ja": "mpp を 0.6.3 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [],
+  "overflow_entries": [],
+  "groups": {},
+  "alerts": [],
+  "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-12-15"
+  },
+  "items": [
+    {
+      "id": "GHSA-jj2p-32j7-whj2",
+      "source": "ghsa",
+      "title": "hpax: Unbounded HPACK integer decoding can cause CPU denial of service",
+      "description": "### Summary `hpax`, the Elixir HPACK (HTTP/2 header compression) decoder used by the Mint/Bandit ecosystem, decodes HPACK variable-length integers with no cap on the decoded value or the number of continuation octets. An unauthenticated remote attacker who can send an HTTP/2 header block to any server using this decoder can supply a single integer built from a long run of continuation octets, forcing the decoder into superlinear (≈O(N²)) bignum arithmetic. Each small, cheaply-crafted request costs the server a large, attacker-controlled amount of CPU (a denial-of-service amplification). ### Details HPACK encodes an integer that does not fit in its prefix by continuing it across following octets: each octet with the high bit set contributes 7 more value bits and signals \"more to come\", and the first octet with the high bit clear terminates the integer. The bug is in `decode_remaining_integer/3` in `lib/hpax/types.ex`, reached from the integer entry point `decode_integer/2` and ultimately from the public `HPAX.decode/2` in `lib/hpax.ex`. The routine accumulates the running value as `int + (value <<< m)`, where the shift amount `m` grows by 7 for every continuation octet consumed. The only stopping conditions are the terminating octet and a fallback clause that returns `:error` on truncated/empty input. Nothing halts decoding because the integer grew too large or because too many octets were consumed: there is no value cap and no octet-count cap. Because BEAM integers are arbitr…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-58226"
+      ],
+      "products": [
+        "erlang:hpax"
+      ],
+      "published": "2026-12-15T16:22:06Z",
+      "url": "https://github.com/advisories/GHSA-jj2p-32j7-whj2",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "erlang",
+            "name": "hpax",
+            "vulnerable": ">= 0.1.1, < 1.0.4",
+            "patched": "1.0.4"
+          }
+        ],
+        "cwes": [
+          "CWE-407"
+        ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "ssvc": {
+          "cve": "CVE-2026-58226",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-07-06"
+        },
+        "epss": {
+          "cve": "CVE-2026-58226",
+          "score": 0.00574,
+          "percentile": 0.48974,
+          "date": "2026-12-15"
+        }
+      },
+      "summary": {
+        "title_ja": "hpax: HPACK整数デコードの無制限処理によるCPU DoS",
+        "summary_ja": "Elixir 製 HTTP/2 ヘッダ圧縮（HPACK）デコーダ hpax は、可変長整数のデコード時に値や継続オクテット数の上限を設けていません。認証不要のリモート攻撃者が、長く連なる継続オクテットを含む小さなヘッダブロックを送るだけで、サーバに大きな CPU 負荷をかけてサービス拒否を引き起こせます。CISA SSVC では PoC が公開済みで、攻撃の自動化が可能と評価されています。",
+        "affected_ja": "Erlang/Elixir パッケージ hpax 0.1.1 以上 1.0.4 未満（Mint/Bandit などで利用）",
+        "action_ja": "hpax を 1.0.4 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-58226"
+    },
+    {
+      "id": "GHSA-c59h-fq4p-r36r",
+      "source": "ghsa",
+      "title": "Mint HTTP/1 chunked response decoder allows unbounded memory consumption",
+      "description": "### Summary Mint (`Mint.HTTP1`) contains an unbounded-memory denial of service in its chunked transfer-encoding decoder. When decoding a `chunked` response body, Mint buffers every partial fragment of the current chunk in memory and does not release it to the caller until the full declared chunk length has arrived. The chunk size is read straight from the server and parsed with no upper bound, so a malicious or compromised server can announce one enormous chunk and then dribble bytes without ever completing it, forcing the client to accumulate the whole (never-finished) chunk in memory. Any unauthenticated remote server that a Mint client can be steered to reach (via a redirect, SSRF, or webhook fetch) can trigger it. ### Details The bug lives in `Mint.HTTP1`'s chunked-body decoder in `lib/mint/http1.ex`, primarily `decode_body/5` and its helper `add_body_to_buffer/2`. **1. Unbounded chunk-size parsing.** The chunk size line is parsed with `Integer.parse(data, 16)` with no maximum. A server can declare a chunk of arbitrary size, e.g. a size line of `7FFFFFFF` (~2 GiB). **2. Buffer-until-complete decoding.** For a chunk of declared `size`, the decoder computes `new_size = size - byte_size(data)` and, while the chunk is not yet complete (`new_size > 0`), appends every received fragment to `request.data_buffer` via `add_body_to_buffer/2` (an unbounded iolist). Data is only emitted to the caller once the full declared length has been received, when `add_body/3` collapses and flus…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-56810"
+      ],
+      "products": [
+        "erlang:mint"
+      ],
+      "published": "2026-12-15T19:43:57Z",
+      "url": "https://github.com/advisories/GHSA-c59h-fq4p-r36r",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "erlang",
+            "name": "mint",
+            "vulnerable": ">= 0.5.0, < 1.9.1",
+            "patched": "1.9.1"
+          }
+        ],
+        "cwes": [
+          "CWE-770"
+        ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "ssvc": {
+          "cve": "CVE-2026-56810",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-07-06"
+        },
+        "epss": {
+          "cve": "CVE-2026-56810",
+          "score": 0.00429,
+          "percentile": 0.38998,
+          "date": "2026-12-15"
+        }
+      },
+      "summary": {
+        "title_ja": "Mint: HTTP/1チャンク応答デコーダのメモリ枯渇DoS",
+        "summary_ja": "Elixir 製 HTTP クライアント Mint は、チャンク転送エンコーディングの応答をデコードする際、チャンクサイズに上限を設けずに受信済みデータをすべてメモリに保持します。悪意のある、または侵害されたサーバが巨大なチャンクを宣言して少しずつ送ることで、クライアントのメモリを枯渇させられます。リダイレクトや SSRF 経由で攻撃者のサーバに接続させられる場合にも悪用されえます。CISA SSVC では PoC が公開済みで、攻撃の自動化が可能と評価されています。",
+        "affected_ja": "Erlang/Elixir パッケージ mint 0.5.0 以上 1.9.1 未満",
+        "action_ja": "mint を 1.9.1 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-56810"
+    },
+    {
+      "id": "GHSA-3jf7-33vc-hgf4",
+      "source": "ghsa",
+      "title": "network-ai: APSAdapter fail-open signature verification enables privilege escalation",
+      "description": "### Summary `APSAdapter` in `network-ai` initialises with a `verificationMode` of `'local'` by default. When no custom `verifySignature` callback is provided, the built-in fallback verifier at `adapters/aps-adapter.ts:267–269` treats **any non-empty string** as a valid cryptographic signature. An unauthenticated network attacker can submit a forged APS delegation payload carrying an arbitrary `scope` (e.g. `shell:exec`) and a single-character `signature`, bypass signature verification entirely, and obtain a signed `SHELL_EXEC` permission-grant token from `AuthGuardian`. This constitutes a complete privilege-escalation path with no authentication requirement at the adapter layer. ### Details `APSAdapter.verifyDelegation()` contains the following default implementation: ```ts // adapters/aps-adapter.ts:267-269 // Default: non-empty signature + valid depth = trusted // In production, replace with actual crypto verification return delegation.signature.length > 0; ``` The vulnerability arises from a fail-open default: if a caller initialises `APSAdapter` without supplying a `verifySignature` callback, the library never performs any real cryptographic check. The full exploit chain is as follows: 1. **`adapters/adapter-registry.ts:437`** — The public `executeAgent(agentId, payload, context)` entry point accepts caller-controlled payload with no authentication guard at the adapter layer. 2. **`adapters/adapter-registry.ts:525`** — The registry dispatches the payload verbatim to the r…",
+      "severity": "high",
+      "cvss": 8.6,
+      "cves": [],
+      "products": [
+        "npm:network-ai"
+      ],
+      "published": "2026-12-15T16:30:33Z",
+      "url": "https://github.com/advisories/GHSA-3jf7-33vc-hgf4",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "network-ai",
+            "vulnerable": "<= 5.13.3",
+            "patched": "5.13.4"
+          }
+        ],
+        "cwes": [
+          "CWE-347"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L"
+      },
+      "summary": {
+        "title_ja": "network-ai: APSAdapterの署名検証欠如による権限昇格",
+        "summary_ja": "network-ai の APSAdapter は既定でローカル検証モードで動作し、独自の検証コールバックがない場合、空でない文字列であれば何でも有効な署名として扱います。認証なしのネットワーク攻撃者が、任意のスコープ（例: shell:exec）と1文字の偽署名を含むペイロードを送るだけで、AuthGuardian から署名済みの権限付与トークンを取得できます。",
+        "affected_ja": "npm パッケージ network-ai 5.13.3 以下",
+        "action_ja": "network-ai を 5.13.4 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "GHSA-3jf7-33vc-hgf4"
+    },
+    {
+      "id": "GHSA-9q2g-22gh-hmgg",
+      "source": "ghsa",
+      "title": "Coder VS Code extension allowed workspace settings to trigger command execution",
+      "description": "### Impact The Coder extension for VS Code allowed workspace and folder settings to override security-sensitive Coder settings. A malicious repository could include a `.vscode/settings.json` file that changed settings such as `coder.headerCommand` or `coder.tlsCertRefreshCommand`, which the extension later executed as shell commands. Other affected settings could redirect the Coder CLI binary or download source, inject CLI or SSH flags, replace TLS material, disable TLS verification, or change identity and credential-storage behavior. An attacker needs to convince a victim with the Coder extension installed to open a malicious workspace or repository. When the extension activates and reads the affected settings, attacker-controlled commands may execute with the victim user's privileges. The issue also applied to untrusted workspaces because the extension declared untrusted workspace support without preventing these workspace-controlled settings from being consumed. ### Affected versions Coder VS Code extension versions greater than or equal to 0.1.20 and earlier than 1.14.6 are affected. ### Patches The issue is fixed in version [1.14.6](https://github.com/coder/vscode-coder/releases/tag/v1.14.6). The fix marks security-sensitive settings as `machine` or `application` scoped in the VS Code extension manifest, so VS Code ignores workspace and folder values for those settings before they reach the extension. ### Workarounds Upgrade to version 1.14.6 or later. If upgrading immed…",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-69154"
+      ],
+      "products": [
+        "npm:coder.coder-remote"
+      ],
+      "published": "2026-12-15T21:12:36Z",
+      "url": "https://github.com/advisories/GHSA-9q2g-22gh-hmgg",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "coder.coder-remote",
+            "vulnerable": ">= 0.1.20, < 1.14.6",
+            "patched": "1.14.6"
+          }
+        ],
+        "cwes": [
+          "CWE-15"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-69154",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-18"
+        },
+        "epss": {
+          "cve": "CVE-2026-69154",
+          "score": 0.00189,
+          "percentile": 0.08662,
+          "date": "2026-12-15"
+        }
+      },
+      "summary": {
+        "title_ja": "Coder VS Code拡張: ワークスペース設定経由のコマンド実行",
+        "summary_ja": "Coder の VS Code 拡張は、ワークスペースやフォルダの設定で、セキュリティ上重要な設定を上書きできました。悪意あるリポジトリの .vscode/settings.json で coder.headerCommand などを書き換えると、拡張が有効化された際にそのコマンドがシェルで実行されます。そのほか CLI の差し替え、TLS 検証の無効化、認証情報の扱いの変更も可能でした。被害者が当該リポジトリを開く必要があります。",
+        "affected_ja": "Coder VS Code 拡張（coder.coder-remote）0.1.20 以上 1.14.6 未満",
+        "action_ja": "拡張を 1.14.6 以降へアップデートしてください。出所不明のリポジトリをワークスペースとして開かないよう注意してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-69154"
+    },
+    {
+      "id": "GHSA-vp5h-xh25-44wf",
+      "source": "ghsa",
+      "title": "MPP EVM payment proofs can be replayed across challenges",
+      "description": "## Impact `MPP.Methods.EVM.verify/2` (up to and including v0.6.2) verified an already-broadcast on-chain payment by fetching the transaction receipt and matching a transfer purely on `token`/`to`/`amount` (ERC-20) or `to`/`value` (native). It performed **no single-use binding** of the transaction-hash proof to a challenge or to prior use. The generic `MPP.Plug` dedup store keys on `challenge.id`, which is freshly generated per 402 response, so it did **not** prevent reuse of the same settled transaction hash. On a static-price route, one historical transfer matching the charge's `token`/`to`/`amount` could therefore satisfy an unbounded number of future charges (payment-proof replay). Unlike the Tempo method — which enforces single-use via an attribution-memo binding plus an optional tx-hash dedup store — the EVM method had neither guard. ## Patch The EVM method now supports an optional `\"store\"` config (a module implementing `MPP.Tempo.Store`, or `{MPP.Tempo.ConCacheStore, opts}`) that makes each on-chain transaction hash single-use: the canonical (lowercased) hash is checked before verification and atomically committed (`check_and_mark/2`, with a non-atomic `put/2` fallback) after successful verification — keyed on the tx hash, not the per-402 challenge id. Store misconfiguration is rejected at init via `validate_config!`. ## Residual limitation With a store configured each transaction is single-use, but the hash-pointer credential carries no on-chain binding to a specific …",
+      "severity": "high",
+      "cvss": null,
+      "cves": [],
+      "products": [
+        "erlang:mpp"
+      ],
+      "published": "2026-12-15T16:57:31Z",
+      "url": "https://github.com/advisories/GHSA-vp5h-xh25-44wf",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "erlang",
+            "name": "mpp",
+            "vulnerable": ">= 0.3.0, < 0.6.3",
+            "patched": "0.6.3"
+          }
+        ],
+        "cwes": [
+          "CWE-294"
+        ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+      },
+      "summary": {
+        "title_ja": "MPP EVM: 支払い証明を別のチャレンジで再利用可能",
+        "summary_ja": "MPP.Methods.EVM.verify/2 は、ブロードキャスト済みトランザクションを token・宛先・金額だけで照合し、チャレンジや過去の使用との単回利用の紐付けを行っていませんでした。固定価格のルートでは、過去の一度の送金で条件に合うものを使い回して、以降の課金を何度でも通過できる（支払い証明のリプレイ）おそれがあります。",
+        "affected_ja": "Erlang/Elixir パッケージ mpp 0.3.0 以上 0.6.3 未満（0.6.2 まで）",
+        "action_ja": "mpp を 0.6.3 以降へアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "GHSA-vp5h-xh25-44wf"
+    }
+  ],
+  "overflow_items": [],
+  "generated_at_jst": "12:23"
+}
