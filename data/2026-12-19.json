@@ -1,0 +1,403 @@
+{
+  "version": 2,
+  "date": "2026-12-19",
+  "overview": "2026-12-19 は GitHub Advisory 由来の OSS 脆弱性 4 件で、KEV 掲載や国内向け注意喚起はありません。最も注意すべきは CI で使われる plumber の任意コード実行・任意ファイル読み取り（CVSS 8.8）で、信頼できないブランチ（フォークの PR など）を解析する構成では CI のトークンやシークレットが危険にさらされます。pretalx の保存型 XSS（CVSS 8.7）、zserio-runtime の DoS（CVE-2026-61657、認証不要でリモートから攻撃可能、自動化可能）、TerriaJS Server の SSRF（CVE-2026-34583、認証不要）も、いずれも修正版が出ているため早めのアップデートを推奨します。",
+  "entries": [
+    {
+      "key": "GHSA-w2xj-4v44-6rqr",
+      "cves": [],
+      "sources": [
+        {
+          "id": "GHSA-w2xj-4v44-6rqr",
+          "source": "ghsa",
+          "title": "plumber: Remote Code Execution and Arbitrary File Read from Untrusted Repositories",
+          "description": "### Overview Plumber reads settings and CI files from the repository it analyzes. When plumber runs against an untrusted branch, for example a fork pull request or merge request pipeline, those files are controlled by the attacker. Two separate flaws let a crafted repository act on the machine that runs `plumber analyze`. This matters most in CI. How much it exposes depends on the platform and the trigger: some setups only give the attacker an ephemeral runner, while others expose the job's tokens and secrets. See the Impact section for details. Issue 1 (remote code execution) was fixed in v0.3.86. Issue 2 (arbitrary file read) was fixed in v0.3.87. Upgrade to v0.3.87 or later to get both fixes. ## Issue 1: Remote code execution via gitleaksPath in .plumber.yaml ### Summary `plumber analyze` runs the binary named by the `gitleaksPath` field of `.plumber.yaml`, and `.plumber.yaml` is read from the repository being analyzed. When plumber scans an untrusted branch, that file and any file committed next to it are controlled by the attacker. An attacker can set `gitleaksPath` to an executable they committed to the repository, and plumber will run it. This runs arbitrary code on the runner with whatever access the CI job has. How much that is depends on the platform and the trigger, described in the Impact section. ### Details The secret detection control (`pipelineMustNotLeakSecretsInConfig`) runs a `gitleaks` binary. The path of that binary comes from the control's `gitleaksPath`…",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [],
+          "products": [
+            "actions:getplumber/plumber",
+            "go:github.com/getplumber/plumber"
+          ],
+          "published": "2026-12-18T17:58:43Z",
+          "url": "https://github.com/advisories/GHSA-w2xj-4v44-6rqr",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "actions",
+                "name": "getplumber/plumber",
+                "vulnerable": "<= 0.3.86",
+                "patched": "0.3.87"
+              },
+              {
+                "ecosystem": "go",
+                "name": "github.com/getplumber/plumber",
+                "vulnerable": "<= 0.3.86",
+                "patched": "0.3.87"
+              }
+            ],
+            "cwes": [
+              "CWE-22",
+              "CWE-73"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "plumber: 任意コード実行と任意ファイル読み取り",
+        "summary_ja": "plumber は解析対象リポジトリの .plumber.yaml などの設定を読み込みますが、信頼できないブランチ（フォークの PR など）を解析すると、攻撃者がこれらのファイルを制御できます。gitleaksPath に攻撃者がコミットした実行ファイルを指定されると、任意コードが実行されます（v0.3.86 で修正）。別の問題として任意ファイル読み取りも可能です（v0.3.87 で修正）。CI のプラットフォームやトリガーによっては、ジョブのトークンやシークレットが露出します。",
+        "affected_ja": "getplumber/plumber（GitHub Actions および Go モジュール github.com/getplumber/plumber）の 0.3.86 以前",
+        "action_ja": "v0.3.87 以降にアップデートしてください。それまでは、信頼できないブランチに対して plumber analyze を実行しないようにしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "GHSA-5948-5q78-cvg6",
+      "cves": [],
+      "sources": [
+        {
+          "id": "GHSA-5948-5q78-cvg6",
+          "source": "ghsa",
+          "title": "pretalx: Stored Cross-Site Scripting in Organiser Backend",
+          "description": "## Summary Several stored cross-site scripting (XSS) issues let one pretalx user execute JavaScript in the browser of another user viewing the organiser backend. They fall into two classes by who can attack: ### Class A: submitter to organiser A proposal submitter (an unprivileged, self-registered speaker) was able to store HTML in a proposal that executes JavaScript in the browser of an organiser or reviewer who later viewed that proposal. The application's `script-src 'self'` Content Security Policy was bypassed because submitters can also upload files (via the CfP *Resources* field) that ended up served from the same origin with an executable content type. Together these allowed full script execution in an authenticated organiser session. There were three issues found in this category: - **I: DOMPurify bypass** The organiser-side Markdown preview sanitised proposal content client-side with DOMPurify in its default configuration, which keeps `data-*` attributes. htmx is loaded in the organiser backend, so a stored `data-hx-get` / `data-hx-trigger` gadget survived sanitisation and htmx fetched attacker-chosen URLs and swapped their body into the DOM as HTML. - **II: CSP bypass via uploaded files.** In affected versions, the \"Resources\" field accepted uploads of any type, including files that are served from the pretalx origin with a JavaScript content type. With `script-src 'self'`, such a file executes when referenced as a ` `, turning any HTML injection into arbitrary Java…",
+          "severity": "high",
+          "cvss": 8.7,
+          "cves": [],
+          "products": [
+            "pip:pretalx"
+          ],
+          "published": "2026-12-18T17:39:45Z",
+          "url": "https://github.com/advisories/GHSA-5948-5q78-cvg6",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "pip",
+                "name": "pretalx",
+                "vulnerable": "< 2026.2.0",
+                "patched": "2026.2.0"
+              }
+            ],
+            "cwes": [
+              "CWE-79",
+              "CWE-434"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "pretalx: 管理画面における保存型 XSS",
+        "summary_ja": "pretalx では、一般の発表提案者が提案内容に HTML を保存し、運営者やレビュアーが閲覧したときに JavaScript を実行させることができます。DOMPurify の既定設定が data-* 属性を残すため htmx 経由で HTML が挿入されること、および Resources フィールドにアップロードした任意の種類のファイルが同一オリジンから JavaScript として配信され CSP（script-src 'self'）を回避できることが原因です。運営者のログインセッション上で任意のスクリプトが実行されます。",
+        "affected_ja": "pip パッケージ pretalx の 2026.2.0 未満",
+        "action_ja": "pretalx 2026.2.0 以降にアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-61657",
+      "cves": [
+        "CVE-2026-61657"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-m257-f4fp-gr9f",
+          "source": "ghsa",
+          "title": "zserio-runtime: Denial of service via unchecked variable-size array preallocation",
+          "description": "## Summary The fix for GHSA-cwq5-8pvq-j65j shipped in zserio-runtime 2.18.1 is incomplete. The new bounds check in `Array.read()` is gated on `arrayTraits.isBitSizeOfConstant()`, which returns `false` for variable-size element types including strings and complex structs. For those types the check is never reached, `rawArray.reset(readSize)` executes unconditionally with an attacker-controlled value, and a 5-byte payload declaring `Integer.MAX_VALUE` elements causes an attempted ~16 GB heap allocation that crashes any process parsing untrusted zserio data — with no authentication required. ## Details **File:** `compiler/extensions/java/runtime/src/zserio/runtime/array/Array.java` The partial fix added a bounds check inside an `if (arrayTraits.isBitSizeOfConstant())` block: ```java if (arrayType == ArrayType.AUTO) { readSize = reader.readVarSize(); // attacker-controlled } if (arrayTraits.isBitSizeOfConstant()) { // bounds check — only executed for fixed-size primitive types final int elementSize = arrayTraits.bitSizeOf(reader.getBitPosition(), ArrayElement.Dummy); if (reader.getBitPosition() + (long)readSize * elementSize > reader.getBufferBitSize()) { throw new IOException(\"Array: Array size exceeds buffer length!\"); } } rawArray.reset(readSize); // ← always executes; no guard for variable-size types ``` Two widely-used trait classes return `false` for `isBitSizeOfConstant()`, bypassing the guard: - **`StringArrayTraits`** — `compiler/extensions/java/runtime/src/zserio/runtim…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-61657"
+          ],
+          "products": [
+            "maven:io.github.ndsev:zserio-runtime"
+          ],
+          "published": "2026-12-18T19:21:17Z",
+          "url": "https://github.com/advisories/GHSA-m257-f4fp-gr9f",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "io.github.ndsev:zserio-runtime",
+                "vulnerable": "< 2.18.2",
+                "patched": "2.18.2"
+              }
+            ],
+            "cwes": [
+              "CWE-789"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-61657",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-12-02"
+            },
+            "epss": {
+              "cve": "CVE-2026-61657",
+              "score": 0.00816,
+              "percentile": 0.58946,
+              "date": "2026-12-18"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "zserio-runtime: 可変長配列の事前確保による DoS",
+        "summary_ja": "zserio-runtime 2.18.1 での以前の修正が不完全で、文字列や複合構造体など可変長の要素型では配列サイズの検証が行われません。攻撃者が細工した 5 バイト程度のデータで Integer.MAX_VALUE 個の要素を宣言すると、約 16GB のヒープ確保が試みられ、信頼できない zserio データを解析するプロセスがクラッシュします。認証なしでリモートから攻撃でき、攻撃の自動化も可能と評価されています（EPSS は 0.008、SSVC の悪用状況は none）。",
+        "affected_ja": "Maven パッケージ io.github.ndsev:zserio-runtime の 2.18.2 未満",
+        "action_ja": "2.18.2 以降にアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-34583",
+      "cves": [
+        "CVE-2026-34583"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-r86g-382c-jjp2",
+          "source": "ghsa",
+          "title": "TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering",
+          "description": "The `blacklistedAddresses` array does not include all reserved and special-purpose IPv4 and IPv6 ranges. This allows direct-IP SSRF to certain non-global address spaces. ### Details The current blacklist includes common private ranges but omits several important blocks. #### Missing IPv4 ranges * `0.0.0.0/8` * `100.64.0.0/10` (Carrier-Grade NAT) * `192.0.0.0/24` * `192.0.2.0/24` (TEST-NET-1) * `198.18.0.0/15` * `198.51.100.0/24` * `203.0.113.0/24` * `224.0.0.0/4` (multicast) * `240.0.0.0/4` (reserved) #### Missing IPv6 ranges * `::/128` (unspecified) * `fe80::/10` (link-local) * `ff00::/8` (multicast) * `2001:db8::/32` (documentation) * `2001:10::/28` * `::ffff:0:0/96` (IPv4-mapped) * `fec0::/10` Example bypass: ``` GET /proxy?url=http://[::ffff:127.0.0.1]/ ``` If not explicitly blocked, this may reach localhost via IPv4-mapped IPv6. ### PoC Example direct access: ``` GET /proxy?url=http://100.64.1.5/ ``` or ``` GET /proxy?url=http://[fe80::1]/ ``` If routable internally, the proxy may connect. ### Impact Allows: * Access to non-global infrastructure * Access to multicast endpoints * Exploitation in dual-stack environments * Bypass via IPv4-mapped IPv6 ### Recommended Patch Instead of maintaining a static CIDR blacklist, use semantic IP classification. Use `ipaddr.js` and reject any IP whose range is not `unicast`. Example: ```js const ipaddr = require('ipaddr.js'); function isAllowedIp(address) { const ip = ipaddr.parse(address); return ip.range() === 'unicast'; } ``` Replac…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-34583"
+          ],
+          "products": [
+            "npm:terriajs-server"
+          ],
+          "published": "2026-12-18T23:13:21Z",
+          "url": "https://github.com/advisories/GHSA-r86g-382c-jjp2",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "terriajs-server",
+                "vulnerable": "< 5.0.0-alpha.2",
+                "patched": "5.0.0-alpha.2"
+              }
+            ],
+            "cwes": [
+              "CWE-284",
+              "CWE-693",
+              "CWE-918"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "TerriaJS Server: 予約 IP の除外漏れによる SSRF",
+        "summary_ja": "TerriaJS Server の blacklistedAddresses には、CGN（100.64.0.0/10）、リンクローカル、マルチキャスト、IPv4 射影 IPv6 アドレスなど一部の予約・特殊用途のアドレス範囲が含まれていません。そのため、/proxy?url= 経由で内部や非グローバルなアドレスへ、認証なしでリクエストを送らせる SSRF が可能です（例: http://[::ffff:127.0.0.1]/）。内部ネットワークの情報を読み取られるおそれがあります。",
+        "affected_ja": "npm パッケージ terriajs-server の 5.0.0-alpha.2 未満",
+        "action_ja": "5.0.0-alpha.2 以降にアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [],
+  "overflow_entries": [],
+  "groups": {},
+  "alerts": [],
+  "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-12-18"
+  },
+  "items": [
+    {
+      "id": "GHSA-w2xj-4v44-6rqr",
+      "source": "ghsa",
+      "title": "plumber: Remote Code Execution and Arbitrary File Read from Untrusted Repositories",
+      "description": "### Overview Plumber reads settings and CI files from the repository it analyzes. When plumber runs against an untrusted branch, for example a fork pull request or merge request pipeline, those files are controlled by the attacker. Two separate flaws let a crafted repository act on the machine that runs `plumber analyze`. This matters most in CI. How much it exposes depends on the platform and the trigger: some setups only give the attacker an ephemeral runner, while others expose the job's tokens and secrets. See the Impact section for details. Issue 1 (remote code execution) was fixed in v0.3.86. Issue 2 (arbitrary file read) was fixed in v0.3.87. Upgrade to v0.3.87 or later to get both fixes. ## Issue 1: Remote code execution via gitleaksPath in .plumber.yaml ### Summary `plumber analyze` runs the binary named by the `gitleaksPath` field of `.plumber.yaml`, and `.plumber.yaml` is read from the repository being analyzed. When plumber scans an untrusted branch, that file and any file committed next to it are controlled by the attacker. An attacker can set `gitleaksPath` to an executable they committed to the repository, and plumber will run it. This runs arbitrary code on the runner with whatever access the CI job has. How much that is depends on the platform and the trigger, described in the Impact section. ### Details The secret detection control (`pipelineMustNotLeakSecretsInConfig`) runs a `gitleaks` binary. The path of that binary comes from the control's `gitleaksPath`…",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [],
+      "products": [
+        "actions:getplumber/plumber",
+        "go:github.com/getplumber/plumber"
+      ],
+      "published": "2026-12-18T17:58:43Z",
+      "url": "https://github.com/advisories/GHSA-w2xj-4v44-6rqr",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "actions",
+            "name": "getplumber/plumber",
+            "vulnerable": "<= 0.3.86",
+            "patched": "0.3.87"
+          },
+          {
+            "ecosystem": "go",
+            "name": "github.com/getplumber/plumber",
+            "vulnerable": "<= 0.3.86",
+            "patched": "0.3.87"
+          }
+        ],
+        "cwes": [
+          "CWE-22",
+          "CWE-73"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+      },
+      "summary": {
+        "title_ja": "plumber: 任意コード実行と任意ファイル読み取り",
+        "summary_ja": "plumber は解析対象リポジトリの .plumber.yaml などの設定を読み込みますが、信頼できないブランチ（フォークの PR など）を解析すると、攻撃者がこれらのファイルを制御できます。gitleaksPath に攻撃者がコミットした実行ファイルを指定されると、任意コードが実行されます（v0.3.86 で修正）。別の問題として任意ファイル読み取りも可能です（v0.3.87 で修正）。CI のプラットフォームやトリガーによっては、ジョブのトークンやシークレットが露出します。",
+        "affected_ja": "getplumber/plumber（GitHub Actions および Go モジュール github.com/getplumber/plumber）の 0.3.86 以前",
+        "action_ja": "v0.3.87 以降にアップデートしてください。それまでは、信頼できないブランチに対して plumber analyze を実行しないようにしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "GHSA-w2xj-4v44-6rqr"
+    },
+    {
+      "id": "GHSA-5948-5q78-cvg6",
+      "source": "ghsa",
+      "title": "pretalx: Stored Cross-Site Scripting in Organiser Backend",
+      "description": "## Summary Several stored cross-site scripting (XSS) issues let one pretalx user execute JavaScript in the browser of another user viewing the organiser backend. They fall into two classes by who can attack: ### Class A: submitter to organiser A proposal submitter (an unprivileged, self-registered speaker) was able to store HTML in a proposal that executes JavaScript in the browser of an organiser or reviewer who later viewed that proposal. The application's `script-src 'self'` Content Security Policy was bypassed because submitters can also upload files (via the CfP *Resources* field) that ended up served from the same origin with an executable content type. Together these allowed full script execution in an authenticated organiser session. There were three issues found in this category: - **I: DOMPurify bypass** The organiser-side Markdown preview sanitised proposal content client-side with DOMPurify in its default configuration, which keeps `data-*` attributes. htmx is loaded in the organiser backend, so a stored `data-hx-get` / `data-hx-trigger` gadget survived sanitisation and htmx fetched attacker-chosen URLs and swapped their body into the DOM as HTML. - **II: CSP bypass via uploaded files.** In affected versions, the \"Resources\" field accepted uploads of any type, including files that are served from the pretalx origin with a JavaScript content type. With `script-src 'self'`, such a file executes when referenced as a ` `, turning any HTML injection into arbitrary Java…",
+      "severity": "high",
+      "cvss": 8.7,
+      "cves": [],
+      "products": [
+        "pip:pretalx"
+      ],
+      "published": "2026-12-18T17:39:45Z",
+      "url": "https://github.com/advisories/GHSA-5948-5q78-cvg6",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "pretalx",
+            "vulnerable": "< 2026.2.0",
+            "patched": "2026.2.0"
+          }
+        ],
+        "cwes": [
+          "CWE-79",
+          "CWE-434"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N"
+      },
+      "summary": {
+        "title_ja": "pretalx: 管理画面における保存型 XSS",
+        "summary_ja": "pretalx では、一般の発表提案者が提案内容に HTML を保存し、運営者やレビュアーが閲覧したときに JavaScript を実行させることができます。DOMPurify の既定設定が data-* 属性を残すため htmx 経由で HTML が挿入されること、および Resources フィールドにアップロードした任意の種類のファイルが同一オリジンから JavaScript として配信され CSP（script-src 'self'）を回避できることが原因です。運営者のログインセッション上で任意のスクリプトが実行されます。",
+        "affected_ja": "pip パッケージ pretalx の 2026.2.0 未満",
+        "action_ja": "pretalx 2026.2.0 以降にアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "GHSA-5948-5q78-cvg6"
+    },
+    {
+      "id": "GHSA-m257-f4fp-gr9f",
+      "source": "ghsa",
+      "title": "zserio-runtime: Denial of service via unchecked variable-size array preallocation",
+      "description": "## Summary The fix for GHSA-cwq5-8pvq-j65j shipped in zserio-runtime 2.18.1 is incomplete. The new bounds check in `Array.read()` is gated on `arrayTraits.isBitSizeOfConstant()`, which returns `false` for variable-size element types including strings and complex structs. For those types the check is never reached, `rawArray.reset(readSize)` executes unconditionally with an attacker-controlled value, and a 5-byte payload declaring `Integer.MAX_VALUE` elements causes an attempted ~16 GB heap allocation that crashes any process parsing untrusted zserio data — with no authentication required. ## Details **File:** `compiler/extensions/java/runtime/src/zserio/runtime/array/Array.java` The partial fix added a bounds check inside an `if (arrayTraits.isBitSizeOfConstant())` block: ```java if (arrayType == ArrayType.AUTO) { readSize = reader.readVarSize(); // attacker-controlled } if (arrayTraits.isBitSizeOfConstant()) { // bounds check — only executed for fixed-size primitive types final int elementSize = arrayTraits.bitSizeOf(reader.getBitPosition(), ArrayElement.Dummy); if (reader.getBitPosition() + (long)readSize * elementSize > reader.getBufferBitSize()) { throw new IOException(\"Array: Array size exceeds buffer length!\"); } } rawArray.reset(readSize); // ← always executes; no guard for variable-size types ``` Two widely-used trait classes return `false` for `isBitSizeOfConstant()`, bypassing the guard: - **`StringArrayTraits`** — `compiler/extensions/java/runtime/src/zserio/runtim…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-61657"
+      ],
+      "products": [
+        "maven:io.github.ndsev:zserio-runtime"
+      ],
+      "published": "2026-12-18T19:21:17Z",
+      "url": "https://github.com/advisories/GHSA-m257-f4fp-gr9f",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "io.github.ndsev:zserio-runtime",
+            "vulnerable": "< 2.18.2",
+            "patched": "2.18.2"
+          }
+        ],
+        "cwes": [
+          "CWE-789"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-61657",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-12-02"
+        },
+        "epss": {
+          "cve": "CVE-2026-61657",
+          "score": 0.00816,
+          "percentile": 0.58946,
+          "date": "2026-12-18"
+        }
+      },
+      "summary": {
+        "title_ja": "zserio-runtime: 可変長配列の事前確保による DoS",
+        "summary_ja": "zserio-runtime 2.18.1 での以前の修正が不完全で、文字列や複合構造体など可変長の要素型では配列サイズの検証が行われません。攻撃者が細工した 5 バイト程度のデータで Integer.MAX_VALUE 個の要素を宣言すると、約 16GB のヒープ確保が試みられ、信頼できない zserio データを解析するプロセスがクラッシュします。認証なしでリモートから攻撃でき、攻撃の自動化も可能と評価されています（EPSS は 0.008、SSVC の悪用状況は none）。",
+        "affected_ja": "Maven パッケージ io.github.ndsev:zserio-runtime の 2.18.2 未満",
+        "action_ja": "2.18.2 以降にアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-61657"
+    },
+    {
+      "id": "GHSA-r86g-382c-jjp2",
+      "source": "ghsa",
+      "title": "TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering",
+      "description": "The `blacklistedAddresses` array does not include all reserved and special-purpose IPv4 and IPv6 ranges. This allows direct-IP SSRF to certain non-global address spaces. ### Details The current blacklist includes common private ranges but omits several important blocks. #### Missing IPv4 ranges * `0.0.0.0/8` * `100.64.0.0/10` (Carrier-Grade NAT) * `192.0.0.0/24` * `192.0.2.0/24` (TEST-NET-1) * `198.18.0.0/15` * `198.51.100.0/24` * `203.0.113.0/24` * `224.0.0.0/4` (multicast) * `240.0.0.0/4` (reserved) #### Missing IPv6 ranges * `::/128` (unspecified) * `fe80::/10` (link-local) * `ff00::/8` (multicast) * `2001:db8::/32` (documentation) * `2001:10::/28` * `::ffff:0:0/96` (IPv4-mapped) * `fec0::/10` Example bypass: ``` GET /proxy?url=http://[::ffff:127.0.0.1]/ ``` If not explicitly blocked, this may reach localhost via IPv4-mapped IPv6. ### PoC Example direct access: ``` GET /proxy?url=http://100.64.1.5/ ``` or ``` GET /proxy?url=http://[fe80::1]/ ``` If routable internally, the proxy may connect. ### Impact Allows: * Access to non-global infrastructure * Access to multicast endpoints * Exploitation in dual-stack environments * Bypass via IPv4-mapped IPv6 ### Recommended Patch Instead of maintaining a static CIDR blacklist, use semantic IP classification. Use `ipaddr.js` and reject any IP whose range is not `unicast`. Example: ```js const ipaddr = require('ipaddr.js'); function isAllowedIp(address) { const ip = ipaddr.parse(address); return ip.range() === 'unicast'; } ``` Replac…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-34583"
+      ],
+      "products": [
+        "npm:terriajs-server"
+      ],
+      "published": "2026-12-18T23:13:21Z",
+      "url": "https://github.com/advisories/GHSA-r86g-382c-jjp2",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "terriajs-server",
+            "vulnerable": "< 5.0.0-alpha.2",
+            "patched": "5.0.0-alpha.2"
+          }
+        ],
+        "cwes": [
+          "CWE-284",
+          "CWE-693",
+          "CWE-918"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+      },
+      "summary": {
+        "title_ja": "TerriaJS Server: 予約 IP の除外漏れによる SSRF",
+        "summary_ja": "TerriaJS Server の blacklistedAddresses には、CGN（100.64.0.0/10）、リンクローカル、マルチキャスト、IPv4 射影 IPv6 アドレスなど一部の予約・特殊用途のアドレス範囲が含まれていません。そのため、/proxy?url= 経由で内部や非グローバルなアドレスへ、認証なしでリクエストを送らせる SSRF が可能です（例: http://[::ffff:127.0.0.1]/）。内部ネットワークの情報を読み取られるおそれがあります。",
+        "affected_ja": "npm パッケージ terriajs-server の 5.0.0-alpha.2 未満",
+        "action_ja": "5.0.0-alpha.2 以降にアップデートしてください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-34583"
+    }
+  ],
+  "overflow_items": []
+}
