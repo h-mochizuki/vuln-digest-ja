@@ -36,6 +36,29 @@
       "url": "https://www.ipa.go.jp/security/alert-rss.rdf"
     }
   },
+  "news": {
+    "enabled": true,
+    "max_per_day": 40,
+    "excerpt_max_chars": 300,
+    "feeds": {
+      "itmedia": {
+        "name": "ITmedia NEWS",
+        "url": "https://rss.itmedia.co.jp/rss/2.0/news_security.xml"
+      },
+      "security_next": {
+        "name": "Security NEXT",
+        "url": "https://www.security-next.com/feed"
+      },
+      "bleepingcomputer": {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/feed/"
+      },
+      "thehackernews": {
+        "name": "The Hacker News",
+        "url": "https://feeds.feedburner.com/TheHackersNews"
+      }
+    }
+  },
   "vulnrichment": {
     "enabled": true,
     "url": "https://raw.githubusercontent.com/cisagov/vulnrichment/develop/{year}/{bucket}/{cve}.json",

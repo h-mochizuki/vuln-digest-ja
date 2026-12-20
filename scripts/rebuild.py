@@ -193,6 +193,14 @@ def main() -> int:
         for a in alerts:
             if a["date"] and args.start <= a["date"] <= args.end:
                 alerts_by_day.setdefault(a["date"], []).append(a)
+    news_by_day: dict[str, list[dict]] = {}
+    ncfg = C.CONFIG.get("news") or {}
+    if ncfg.get("enabled"):  # 注意喚起と同じく、RSS にある分（直近のもの）だけ
+        news, errs = C.collect_news(ncfg, lambda ident, d: args.start <= d <= args.end)
+        for e in errs:
+            print(f"[warn] news: {e}", file=sys.stderr)
+        for a in news:
+            news_by_day.setdefault(a["date"], []).append(a)
     if (C.CONFIG.get("vulnrichment") or {}).get("enabled"):
         err = C.annotate_ssvc(items)
         if err:
@@ -223,6 +231,7 @@ def main() -> int:
         doc, todo = E.build_day(day, by_day.get(day, []), None, reported, R.MAX_ENTRIES,
                                 R.CONFIG.get("max_summaries_per_day"), R.CONFIG.get("grouping"))
         E.add_alerts(doc, alerts_by_day.get(day, []), reported)
+        E.add_news(doc, news_by_day.get(day, []))
         n_epss = E.add_epss_followups(doc, R.DATA, epss)
         doc["rebuilt"] = True
         doc["_new_errors"] = [] if epss or not P.ENABLED else [f"epss: {day} の前日分を取得できませんでした"]

@@ -12,6 +12,8 @@
   （prepare.py が、以前に載せた項目の EPSS の続報を判定するのにも使う）
 - JPCERT/CC の注意喚起・IPA の重要なセキュリティ情報は、項目にはせず alerts として書き出す。
   タイトルに CVE があれば、その CVE の項目に extra.alerts を付ける
+- セキュリティ全般のインシデント・ニュース（RSS のタイトルと抜粋だけ）は、項目にはせず news として書き出す。
+  公開日（日本時間）が対象日のものだけを拾い、遅れて出てきたものは拾わない。1日 max_per_day 件まで
 - CISA Vulnrichment の SSVC（悪用の状況: none / poc / active など）を、各項目に extra.ssvc として付ける
 - 標準ライブラリのみで動作する。
 """
@@ -27,6 +29,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from html import unescape
 from pathlib import Path
 
@@ -61,12 +64,12 @@ def http_get(url: str, headers: dict | None = None) -> tuple[bytes, dict]:
     return N.get(url, {"User-Agent": UA, **(headers or {})}, timeout=60)
 
 
-def trim(text: str | None) -> str:
+def trim(text: str | None, limit: int | None = None) -> str:
     if not text:
         return ""
     text = re.sub(r"<[^>]+>", " ", unescape(text))
     text = re.sub(r"\s+", " ", text).strip()
-    limit = CONFIG["description_max_chars"]
+    limit = limit or CONFIG["description_max_chars"]
     return text if len(text) <= limit else text[:limit] + "…"
 
 
@@ -93,6 +96,17 @@ def parse_dt(value: str | None) -> datetime | None:
     try:
         dt = datetime.fromisoformat(v)
     except ValueError:
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def parse_rfc822(value: str | None) -> datetime | None:
+    """RSS 2.0 の pubDate（Sat, 19 Dec 2026 10:26:32 -0500）を読む。"""
+    if not value:
+        return None
+    try:
+        dt = parsedate_to_datetime(value.strip())
+    except (TypeError, ValueError):
         return None
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
@@ -367,6 +381,89 @@ def annotate_alerts(items: list[dict]) -> None:
             it.setdefault("extra", {})["alerts"] = list({a["url"]: a for a in hits}.values())
 
 
+# ---------------------------------------------------------------- インシデント・ニュース
+
+def parse_feed(body: bytes) -> list[dict]:
+    """RSS 1.0（RDF）と RSS 2.0 の記事を {title, link, description, dt} の一覧にする（フィードの順のまま）。"""
+    root = ET.fromstring(body)
+    if root.tag == f"{{{NS['rdf']}}}RDF":
+        items = root.findall("rss:item", NS)
+        title_tag, link_tag, desc_tag = "rss:title", "rss:link", "rss:description"
+    else:
+        items = root.findall("channel/item")
+        title_tag, link_tag, desc_tag = "title", "link", "description"
+    out = []
+    for it in items:
+        dt = parse_dt(it.findtext("dc:date", namespaces=NS)) or parse_rfc822(it.findtext("pubDate"))
+        out.append({"title": it.findtext(title_tag, default="", namespaces=NS),
+                    "link": it.findtext(link_tag, default="", namespaces=NS).strip(),
+                    "description": it.findtext(desc_tag, default="", namespaces=NS),
+                    "dt": dt})
+    return out
+
+
+def news_article(source: str, name: str, raw: dict, excerpt_chars: int) -> dict | None:
+    """フィードの記事を news の形にする。リンク・タイトル・公開日のどれかがないものは捨てる。"""
+    title = re.sub(r"\s+", " ", unescape(raw["title"])).strip()
+    link = raw["link"]
+    if not (title and raw["dt"] and re.match(r"^https?://", link)):
+        return None
+    return {"id": link, "source": source, "source_name": name, "title": title, "url": link,
+            "published": raw["dt"].isoformat(), "date": raw["dt"].astimezone(JST).date().isoformat(),
+            "excerpt": trim(raw["description"], excerpt_chars)}
+
+
+def pick_news(articles: list[dict], limit: int) -> list[dict]:
+    """1日分の記事から limit 件を選ぶ。1つの情報源に偏らないよう、情報源ごとに新しい順で1件ずつ交互に取る。"""
+    by_source: dict[str, list[dict]] = {}
+    for a in sorted(articles, key=lambda a: a["published"], reverse=True):
+        by_source.setdefault(a["source"], []).append(a)
+    picked: list[dict] = []
+    queues = list(by_source.values())
+    while len(picked) < limit and any(queues):
+        for q in queues:
+            if q and len(picked) < limit:
+                picked.append(q.pop(0))
+    return sorted(picked, key=lambda a: a["published"], reverse=True)
+
+
+def collect_news(cfg: dict, want) -> tuple[list[dict], list[str]]:
+    """ニュースの RSS を取得し、want(id, 日付) で選んだ記事を、日付ごとに max_per_day 件までにして返す。
+
+    記事の本文は取得しない（タイトルと RSS の抜粋だけ）。同じ URL が複数の情報源にあれば、設定で先のものを使う。
+    """
+    excerpt_chars = int(cfg.get("excerpt_max_chars", 300))
+    limit = int(cfg.get("max_per_day", 40))
+    seen: set[str] = set()
+    by_date: dict[str, list[dict]] = {}
+    errors = []
+    for source, feed in (cfg.get("feeds") or {}).items():
+        if not feed.get("enabled", True) or not feed.get("url"):
+            continue
+        try:
+            raws = parse_feed(http_get(feed["url"])[0])
+        except Exception as e:  # 1つの情報源の失敗で全体を止めない
+            errors.append(f"{source}: {type(e).__name__}: {e}")
+            print(f"[warn] {source} failed: {e}", file=sys.stderr)
+            continue
+        n = 0
+        for raw in raws:
+            a = news_article(source, feed.get("name") or source, raw, excerpt_chars)
+            if not a or a["id"] in seen or not want(a["id"], a["date"]):
+                continue
+            seen.add(a["id"])
+            by_date.setdefault(a["date"], []).append(a)
+            n += 1
+        print(f"[info] {source}: ニュース {n}件（フィード全体 {len(raws)}件）")
+    news = []
+    for d in sorted(by_date):
+        picked = pick_news(by_date[d], limit)
+        if len(picked) < len(by_date[d]):
+            print(f"[info] news: {d} は {len(by_date[d])}件のうち {limit}件に絞りました")
+        news += picked
+    return news, errors
+
+
 # ---------------------------------------------------------------- CISA Vulnrichment（SSVC）
 
 SSVC_ORDER = {"active": 0, "poc": 1, "none": 2}
@@ -501,6 +598,11 @@ def main() -> int:
         alerts, errs = collect_alerts(acfg, scope)
         errors += [f"alerts: {e}" for e in errs]
         annotate_alerts(all_items)
+    news: list[dict] = []
+    ncfg = CONFIG.get("news") or {}
+    if ncfg.get("enabled"):
+        news, errs = collect_news(ncfg, lambda ident, d: d == date and ident not in scope.known)
+        errors += [f"news: {e}" for e in errs]
     if (CONFIG.get("vulnrichment") or {}).get("enabled"):
         try:  # 取得に失敗しても、SSVC なしで続ける
             err = annotate_ssvc(all_items)
@@ -525,6 +627,7 @@ def main() -> int:
         "generated_at": NOW.isoformat(),
         "items": all_items,
         "alerts": alerts,
+        "news": news,
         "errors": errors,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[info] total: {len(all_items)} item(s)")
