@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "date": "2026-12-20",
+  "overview": null,
+  "entries": [],
+  "followups": [],
+  "overflow_entries": [],
+  "groups": {},
+  "alerts": [],
+  "news": [
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "published": "2026-12-19T10:26:32-05:00",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "published": "2026-12-19T10:17:34-05:00",
+      "date": "2026-12-20"
+    }
+  ],
+  "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-12-19"
+  },
+  "news_topics": [
+    {
+      "key": "news-dd53c142f6",
+      "title_ja": "コナミの通販サイトで不正アクセス、最大224万件の会員情報に影響",
+      "summary_ja": "コナミが、オンラインストア「Konami Style」のアカウント情報を保存するシステムに第三者が不正にアクセスしたと公表したと報じられている。影響を受けた可能性があるのは最大約224万件のアカウントで、2003年までさかのぼるデータが含まれるとされる。",
+      "impact_ja": "Konami Style の利用者が対象で、情報の具体的な内容は不明。利用者は公式の案内を確認し、同じパスワードを使い回している他サービスでも変更することが望ましい。",
+      "priority": "高",
+      "items": [
+        "news-dd53c142f6"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-f595eb2636",
+      "title_ja": "GitHub の Issue に偽の修正案、Codex・Claude Code のリポジトリにも",
+      "summary_ja": "攻撃者が GitHub のバグ報告に、内容に合わせた偽の修正方法を返信していると報じられている。返信は PowerShell コマンドの実行を促し、実行するとマルウェアに感染する。OpenAI の Codex や Anthropic の Claude Code のリポジトリを含む多数のプロジェクトで確認されたという。",
+      "impact_ja": "OSS の利用者や開発者が対象。Issue のコメントに書かれたコマンドは、内容と出所を確認せずに実行しないこと。",
+      "priority": "高",
+      "items": [
+        "news-f595eb2636"
+      ],
+      "generated": true
+    }
+  ],
+  "items": [],
+  "overflow_items": []
+}
