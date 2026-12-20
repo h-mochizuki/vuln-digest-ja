@@ -212,11 +212,235 @@
   "overflow_entries": [],
   "groups": {},
   "alerts": [],
+  "news": [
+    {
+      "id": "https://www.itmedia.co.jp/news/article/2612/19/2000004207/",
+      "source": "itmedia",
+      "source_name": "ITmedia NEWS",
+      "official": false,
+      "title": "1Password、不正アクセスの調査結果を公表 偽の採用面接が発端、保管庫の流出なし",
+      "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004207/",
+      "published": "2026-12-19T18:56:09+09:00",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "published": "2026-12-19T12:53:54+05:30",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
+      "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
+      "published": "2026-12-19T12:27:04+05:30",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+      "published": "2026-12-19T12:19:06+05:30",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+      "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "published": "2026-12-18T23:15:31+05:30",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "published": "2026-12-18T23:14:35+05:30",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+      "published": "2026-12-18T17:41:27-05:00",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "FreshBooks takes accounting platform offline after security threat",
+      "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+      "published": "2026-12-18T16:11:31-05:00",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+      "published": "2026-12-18T15:12:09-05:00",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Side-channel attack could leak 1Password vault data to any site",
+      "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+      "published": "2026-12-18T14:54:51-05:00",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Chatbots Are Your Frontline and Your Biggest Risk",
+      "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
+      "published": "2026-12-18T10:00:10-05:00",
+      "date": "2026-12-19"
+    }
+  ],
   "errors": [],
   "epss": {
     "model_version": "v2026.06.15",
     "score_date": "2026-12-18"
   },
+  "news_topics": [
+    {
+      "key": "news-76687b0fff",
+      "title_ja": "Mitel MiCollab/MiVoice の8件の脆弱性が悪用",
+      "summary_ja": "Mitel は、MiCollab と MiVoice Business Solution Virtual Instance (MiVB SVI) の8件の脆弱性が攻撃者に悪用されていることを認めたと報じられている。対策用の強化スクリプトを更新して公開した数日後の確認で、重大なリモートコード実行の不具合も含まれるという。",
+      "impact_ja": "MiCollab や MiVB SVI の利用者は、Mitel の案内に沿って強化スクリプトの適用や修正の確認を急ぐ必要がある。",
+      "priority": "緊急",
+      "items": [
+        "news-76687b0fff"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-fb7a1aeafc",
+      "title_ja": "Acronis Backup プラグインの2件の脆弱性が悪用",
+      "summary_ja": "CISA が、cPanel および WebHost Manager (WHM) 向け Acronis Backup プラグインの重大度の高い2件の脆弱性を KEV カタログに追加したと報じられている。実際に悪用されているとの報告を受けた措置という。",
+      "impact_ja": "cPanel/WHM 環境で Acronis Backup プラグインを使うホスティングサーバーの管理者は、ベンダーの案内を確認して早急に対応する必要がある。",
+      "priority": "緊急",
+      "items": [
+        "news-fb7a1aeafc"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-a325a7c33d",
+      "title_ja": "Linux カーネル TCP の重大な欠陥、通常接続でも発動",
+      "summary_ja": "Google Project Zero の Jann Horn 氏が、Linux カーネルの TCP コードにある重大な欠陥を、通常の TCP 接続1本だけで発動できたとする検証結果を公開したと報じられている。Multipath TCP を無効にしていても、この欠陥の影響を免れないことが示されたという。",
+      "impact_ja": "Multipath TCP を無効にしているだけでは安全とは言えない。Linux サーバーの管理者は、カーネルの修正状況を確認する必要がある。",
+      "priority": "高",
+      "items": [
+        "news-a325a7c33d"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-0bd52de74c",
+      "title_ja": "1Password の不正アクセス調査結果、保管庫の流出なし",
+      "summary_ja": "1Password を手掛ける AgileBits が、11月に発生した不正アクセスの調査結果を公表したと報じられている。LinkedIn での偽の採用面接を装う攻撃が発端で、GitHub トークンが悪用され、一部顧客の氏名やメールアドレスなどが流出した。暗号化された保管庫やパスワードへの影響はないとしている。",
+      "impact_ja": "一部の顧客は氏名やメールアドレスが流出しているため、フィッシングなどに注意が必要。",
+      "priority": "高",
+      "items": [
+        "news-0bd52de74c"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-f2bf7c7ca8",
+      "title_ja": "Quest Diagnostics の情報漏えい、約245万人に影響",
+      "summary_ja": "臨床検査大手の Quest Diagnostics は、10月に公表した情報漏えいで、約245万人の個人情報と医療情報が流出したことを確認したと報じられている。",
+      "impact_ja": "対象者は個人情報と医療情報が流出している。通知を受けた場合は、案内に従って対応する必要がある。",
+      "priority": "高",
+      "items": [
+        "news-f2bf7c7ca8"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-8e65929329",
+      "title_ja": "ポーランドの Orlen と Tauron がサイバー攻撃被害",
+      "summary_ja": "ポーランドのエネルギー大手 Orlen と Tauron の2社がサイバー攻撃を受け、業務に支障が出て、ガソリンスタンドでの販売にも影響したと報じられている。データが侵害された可能性もあるという。",
+      "impact_ja": "両社の利用者は、販売や関連サービスへの影響が出る可能性がある。データ侵害の有無は不明。",
+      "priority": "高",
+      "items": [
+        "news-8e65929329"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-96d4e41f6a",
+      "title_ja": "FreshBooks が脅威検知でシステムを停止",
+      "summary_ja": "クラウド型の会計・請求書サービス FreshBooks が、セキュリティ上の脅威を検知したとして木曜日にシステムを停止したと報じられている。顧客は24時間以上、アカウントにアクセスできない状態が続いたという。",
+      "impact_ja": "利用者は会計・請求業務に支障が出ている。脅威の内容や情報流出の有無は不明。",
+      "priority": "中",
+      "items": [
+        "news-96d4e41f6a"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-80944e86e4",
+      "title_ja": "1Password 拡張機能のサイドチャネル攻撃の脆弱性",
+      "summary_ja": "1Password のブラウザ拡張機能に、既定の設定のままだと、保管庫のロック解除中に訪れた任意のサイトへメールアドレス、氏名、クレジットカード情報が漏れる可能性のある脆弱性があると報じられている。",
+      "impact_ja": "ブラウザ拡張機能の利用者は、修正版の提供状況を確認し、必要に応じて更新する必要がある。修正状況は不明。",
+      "priority": "中",
+      "items": [
+        "news-80944e86e4"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-3f7cfb7c7d",
+      "title_ja": "新種のバックドア SUOMIRAT が ClickFix で拡散",
+      "summary_ja": "改ざんされた WordPress サイトと KongTuke の TDS を使った ClickFix の攻撃で、Rust 製の新しいバックドア SUOMIRAT が配布されていると報じられている。悪意のあるローダー DLL として届き、ワーム的な機能も持つという。",
+      "impact_ja": "ClickFix の偽の指示に従ってコマンドを実行しないよう注意が必要。WordPress サイトの管理者は改ざんの有無を確認する必要がある。",
+      "priority": "中",
+      "items": [
+        "news-3f7cfb7c7d"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-2bccd79387",
+      "title_ja": "偽の Meta Muse アプリが Facebook アカウントを乗っ取り",
+      "summary_ja": "Apple の App Store で公開されていた5つの偽の Meta Muse アプリが、2要素認証を設定していても Facebook アカウントを乗っ取るものだったと報じられている。詳しい手口は抜粋からは不明。",
+      "impact_ja": "該当するアプリを入れた利用者は、アカウントの状況を確認し、パスワードの変更などを検討する必要がある。",
+      "priority": "中",
+      "items": [
+        "news-2bccd79387"
+      ],
+      "generated": true
+    }
+  ],
   "items": [
     {
       "id": "GHSA-w2xj-4v44-6rqr",
