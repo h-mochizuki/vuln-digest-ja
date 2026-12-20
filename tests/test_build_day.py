@@ -192,7 +192,8 @@ if __name__ == "__main__":
 class NewsTest(unittest.TestCase):
     def test_add_news_keeps_only_listed_fields(self):
         doc, _ = build([])
-        art = {"id": "https://n/1", "source": "jp", "source_name": "JP", "title": "T", "url": "https://n/1",
+        art = {"id": "https://n/1", "source": "jp", "source_name": "JP", "official": False, "title": "T",
+               "url": "https://n/1",
                "published": "2026-12-10T09:00:00+09:00", "date": DAY, "excerpt": "本文の抜粋"}
         self.assertEqual(E.add_news(doc, [art]), 1)
         self.assertEqual(doc["news"], [{k: art[k] for k in E.NEWS_FIELDS}])

@@ -8,6 +8,8 @@
 | `followups` | 続報。`item`（新しく出た情報源の情報。EPSS の続報は `source: "epss"` で、`extra` に新しい EPSS と優先度の変化）と `original`（最初に載せた日と項目） |
 | `overflow_entries` | 上限を超えた項目（要約なし） |
 | `groups` | 同じ製品の項目のまとめ。キーはグループの id（`group-<最初の CVE>`）で、`product_key`・`kind`（`product` か、ベンダー単位の `vendor`）・`product`（表示用の製品名）・`summary`（`title_ja`・`summary_ja`・`action_ja`）を持つ。属する項目には `entries[].group` にこの id が入る |
+| `news` | インシデント・ニュースの記事。`id`（URL）・`source`・`source_name`（出典）・`official`（公式発表なら true、報道なら false）・`title`・`url`・`published`・`date`。RSS の抜粋は保存しない。このキーを足す前の日にはない |
+| `news_topics` | Claude が選び、同じ出来事をまとめたニュースの話題。`key`（最初の記事の key。`news-` と URL の SHA-1 の先頭10文字）・`title_ja`・`summary_ja`・`impact_ja`・`priority`・`items`（含まれる記事の key）。要約がなければ `null` かキーなし |
 | `alerts` | 国内の注意喚起。`source`（`jpcert` / `ipa`）・`title`・`url`・`date`・`updated`・`cves`（タイトルにある CVE）・`related`（関連する項目へのリンク先 `{cve, date, key}`） |
 
 情報源の `extra` には、`cvss_vector`（JVN・GHSA の CVSS ベクタ）、KEV の `references`（`notes` 欄のベンダー情報の URL。`extra.kev.references` も同じ）、`vendors`（JVN・KEV のベンダー名）、`alerts`（関連する国内の注意喚起）、`ssvc`（CISA の評価。`exploitation`・`automatable`・`technical_impact`・`date`）が入ります。
