@@ -7,13 +7,14 @@
 - 前の日に載せた CVE だけからなるものは「続報」にする（要約しない）
 - 以前に載せた項目の EPSS が上の段階に上がったものも「続報」にする（work/epss_scores.csv.gz を使う）
 - 国内の注意喚起（JPCERT/CC・IPA）は、関連する項目へのリンクを付けて doc["alerts"] に入れる
-- セキュリティ全般のインシデント・ニュースは doc["news"] に入れる（見出し・URL・出典・公開日だけ）
+- セキュリティ全般のインシデント・ニュースは doc["news"] に入れる（見出し・URL・出典・公開日だけ）。
+  記事の集まりが以前と同じなら要約を引き継ぎ、そうでなければ見出しと RSS の抜粋を Claude に渡して、その日の分をまとめ直させる
 - 要約する項目は max_entries_per_day 件まで。超えた分は要約なしで一覧に載せる
   （KEV 掲載・critical を含む項目は上限に関係なく要約する。同じ製品の項目はまとめて1件と数える）
 
 出力:
   work/day_draft.json   … その日の data（要約前）。render.py が要約を入れて保存する
-  work/new_entries.json … Claude に要約させる項目（entries・groups）と、要約済みの項目（known。overview 用）
+  work/new_entries.json … Claude に要約させる項目（entries・groups・news）と、要約済みの項目（known。overview 用）
 """
 from __future__ import annotations
 
@@ -61,7 +62,10 @@ def prepare(new: dict, data_dir: Path, work_dir: Path, max_entries: int,
     if olds:
         print(f"[info] 以前の要約を引き継ぎました: 項目 {n_e}件・グループ {n_g}件"
               + ("・全体のまとめ" if kept_overview else ""))
+    if E.reuse_news(doc, olds):
+        print("[info] インシデント・ニュースの要約を引き継ぎました")
     to_summarize = [e for e in doc["entries"] if e.get("summary") is None]
+    news = E.claude_news_input(doc, new.get("news") or []) if E.news_pending(doc) else []
     groups = E.pending_groups(doc)
     doc["mode"] = mode
     doc["_needs_overview"] = bool(doc["entries"]) and not kept_overview
@@ -73,8 +77,8 @@ def prepare(new: dict, data_dir: Path, work_dir: Path, max_entries: int,
               "priority": e["summary"].get("priority"), "group": e.get("group")}
              for e in doc["entries"] if e.get("summary") is not None]
     (work_dir / "new_entries.json").write_text(
-        json.dumps({"date": date, "entries": E.claude_input(to_summarize), "groups": groups, "known": known},
-                   ensure_ascii=False, indent=2),
+        json.dumps({"date": date, "entries": E.claude_input(to_summarize), "groups": groups, "known": known,
+                    "news": news}, ensure_ascii=False, indent=2),
         encoding="utf-8")
     return doc, to_summarize
 
@@ -84,8 +88,9 @@ def main() -> int:
     doc, to_summarize = prepare(new, DATA, WORK, CONFIG["max_entries_per_day"], CONFIG.get("max_summaries_per_day"))
     added_over = len(doc["overflow_entries"])
     print(f"[info] 要約する項目: {len(to_summarize)}件 ／ 続報: {len(doc['followups'])}件 ／ 要約なし（上限超過）: {added_over}件")
-    # 要約する項目・グループがなくても、全体のまとめを書き直す必要があれば Claude を呼ぶ
-    has_new = "true" if to_summarize or E.pending_groups(doc) or doc["_needs_overview"] else "false"
+    # 要約する項目・グループがなくても、全体のまとめを書き直す・ニュースをまとめる必要があれば Claude を呼ぶ
+    has_new = ("true" if to_summarize or E.pending_groups(doc) or doc["_needs_overview"] or E.news_pending(doc)
+               else "false")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
             f.write(f"has_new={has_new}\ncount={len(doc['entries'])}\ndate={doc['date']}\nmode={doc['mode']}\n")

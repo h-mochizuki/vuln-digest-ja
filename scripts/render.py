@@ -140,8 +140,8 @@ def entry_ssvc(entry: dict) -> dict | None:
 
 
 def doc_has_content(doc: dict) -> bool:
-    """日次レポートを作るか（新規・続報・要約なし・国内の注意喚起のどれかがある）。"""
-    return bool(doc["entries"] or doc["followups"] or doc["overflow_entries"] or doc.get("alerts"))
+    """日次レポートを作るか（新規・続報・要約なし・国内の注意喚起・ニュースのどれかがある）。"""
+    return bool(doc["entries"] or doc["followups"] or doc["overflow_entries"] or doc.get("alerts") or doc.get("news"))
 
 
 def kev_info(entry: dict) -> dict | None:
@@ -215,6 +215,9 @@ def render_report(doc: dict, flash: bool = False) -> str:
     alerts = doc.get("alerts") or []
     if alerts:
         lines.append(f"| {section_link('国内の注意喚起', len(alerts), 'alerts')}（JPCERT/CC・IPA） | {len(alerts)} |")
+    n_news = news_count(doc)
+    if n_news:
+        lines.append(f"| {section_link('インシデント・ニュース', n_news, 'news')}（CVE の有無によらない報道など） | {n_news} |")
     if overflow:
         lines.append(f"| {section_link('要約なし', len(overflow), 'overflow')}（上限: {LIMIT_NOTE}） | {len(overflow)} |")
     lines.append("")
@@ -264,6 +267,8 @@ def render_report(doc: dict, flash: bool = False) -> str:
     if doc.get("overview"):
         lines += ["## 今日のポイント", "", esc(doc["overview"]), ""]
 
+    lines += render_news(doc)
+
     if entries:
         units = display_units(entries)
         groups = doc.get("groups") or {}
@@ -311,6 +316,62 @@ def render_report(doc: dict, flash: bool = False) -> str:
         lines.append("")
     lines.append(SORT_SCRIPT.format(prefix="../"))
     return "\n".join(lines) + "\n"
+
+
+NEWS_INTRO = ("CVE が付いていないものも含めた、セキュリティ全般の事件・ニュースです。"
+              "記事の見出しと抜粋をもとに要約しているので、詳しくは出典の記事を確かめてください。")
+
+
+def news_count(doc: dict) -> int:
+    """ニュースの件数（要約があれば話題の数、なければ記事の数）。"""
+    topics = doc.get("news_topics")
+    return len(topics) if topics is not None and doc.get("news") else len(doc.get("news") or [])
+
+
+def news_kind(a: dict) -> str:
+    return "公式" if a.get("official") else "報道"
+
+
+def attr(url: str) -> str:
+    """HTML の属性値に入れる URL（収集時に http(s) だけにしてある）。"""
+    return html.escape(url, quote=True).replace("{", "%7B").replace("}", "%7D")
+
+
+def render_news(doc: dict) -> list[str]:
+    """インシデント・ニュースの欄。リンクは収集した記事の URL だけを使う（Claude の出力からは取らない）。"""
+    arts = sorted(doc.get("news") or [], key=lambda a: a.get("published") or "", reverse=True)
+    if not arts:
+        return []
+    lines = ['<h2 id="news">📰 インシデント・ニュース</h2>', ""]
+    topics = doc.get("news_topics")
+    if topics is None:
+        lines += ["CVE が付いていないものも含めた、セキュリティ全般の事件・ニュースです。"
+                  "日本語の要約を生成できなかったため、記事の見出しをそのまま載せています。", "",
+                  "| 公開日 | 見出し | 出典 |", "|---|---|---|"]
+        for a in arts:
+            lines.append(f'| {esc(a.get("date") or "-")} | [{esc(a["title"])}]({a["url"]}) | '
+                         f'{esc(a.get("source_name"))}（{news_kind(a)}） |')
+        return lines + [""]
+    by_key = {E.news_key(a): a for a in arts}
+    lines += [NEWS_INTRO, ""]
+    if topics:
+        lines += ["| 優先度 | 話題 | 出典 |", "|---|---|---|"]
+        for t in sorted(topics, key=lambda t: E.PRIORITY_ORDER.get(t["priority"], 9)):
+            body = f'<a id="{esc(anchor(t["key"]))}"></a>**{esc(t["title_ja"])}**<br>{esc(t["summary_ja"])}'
+            if t.get("impact_ja"):
+                body += f'<br>影響: {esc(t["impact_ja"])}'
+            links = "<br>".join(f'[{esc(by_key[k].get("source_name"))}]({by_key[k]["url"]})（{news_kind(by_key[k])}）'
+                                for k in t["items"] if k in by_key)
+            lines.append(f'| {priority_cell(t["priority"])} | {body} | {links or "-"} |')
+        lines.append("")
+    used = {k for t in topics for k in t["items"]}
+    rest = [a for k, a in by_key.items() if k not in used]
+    if rest:
+        lines += [f"<details><summary>要約に含めなかった記事（{len(rest)}件）</summary>", "", "<ul>"]
+        lines += [f'<li><a href="{attr(a["url"])}">{esc(a["title"])}</a>（{esc(a.get("source_name"))}・{news_kind(a)}）</li>'
+                  for a in rest]
+        lines += ["</ul>", "</details>", ""]
+    return lines
 
 
 def section_link(label: str, n: int, target: str) -> str:
@@ -441,6 +502,7 @@ def load_days() -> list[dict]:
             "overflow": len(doc.get("overflow_entries") or []),
             "errors": len(doc.get("errors") or []),
             "alerts": len(doc.get("alerts") or []),
+            "news": news_count(doc),
             "urgent": sum(1 for e in entries if (e.get("summary") or {}).get("priority") == "緊急"),
             "high": sum(1 for e in entries if (e.get("summary") or {}).get("priority") == "高"),
         })
@@ -448,7 +510,7 @@ def load_days() -> list[dict]:
 
 
 def has_report(d: dict) -> bool:
-    return bool(d["total"] or d["followups"] or d["overflow"] or d.get("alerts"))
+    return bool(d["total"] or d["followups"] or d["overflow"] or d.get("alerts") or d.get("news"))
 
 
 def day_table(days: list[dict], prefix: str) -> list[str]:
@@ -459,6 +521,8 @@ def day_table(days: list[dict], prefix: str) -> list[str]:
             notes.append(f'要約なし {d["overflow"]}')
         if d.get("alerts"):
             notes.append(f'🇯🇵注意喚起 {d["alerts"]}')
+        if d.get("news"):
+            notes.append(f'📰ニュース {d["news"]}')
         if has_report(d):
             date_cell = f'[{d["date"]}]({prefix}reports/{d["date"]}.html)'
         else:  # 0件の日はレポートを作らないので、リンクなしで行だけ出す
@@ -575,8 +639,17 @@ def search_record(d: str, e: dict, overflow: bool) -> dict:
     return rec
 
 
+def news_search_record(d: str, t: dict, arts: dict[str, dict]) -> dict:
+    """ニュースの話題の検索用の1件分（n: ニュース。c は空、s は ["news"]）。"""
+    items = [arts[k] for k in t["items"] if k in arts]
+    x = [t.get("summary_ja") or "", t.get("impact_ja") or "", *(a.get("title") or "" for a in items),
+         *(a.get("source_name") or "" for a in items)]
+    return {"d": d, "k": t["key"], "c": [], "t": t["title_ja"], "x": " ".join(dict.fromkeys(v for v in x if v)),
+            "p": t["priority"], "s": ["news"], "n": 1}
+
+
 def write_search_index() -> None:
-    """data/*.json の全項目（新規と要約なし）を docs/assets/search-index.json にまとめる（新しい日付順）。"""
+    """data/*.json の全項目（新規・要約なし・ニュースの話題）を docs/assets/search-index.json にまとめる（新しい日付順）。"""
     records = []
     for path in sorted(DATA.glob("*.json"), reverse=True):
         doc = load_json(path)
@@ -584,6 +657,8 @@ def write_search_index() -> None:
             continue
         records += [search_record(doc["date"], e, False) for e in sort_entries(doc["entries"])]
         records += [search_record(doc["date"], e, True) for e in doc["overflow_entries"]]
+        arts = {E.news_key(a): a for a in doc.get("news") or []}
+        records += [news_search_record(doc["date"], t, arts) for t in doc.get("news_topics") or []]
     out = DOCS / "assets" / "search-index.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(records, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -603,6 +678,12 @@ def finalize_day(draft: dict, summaries: dict | None, flash: bool = False) -> tu
     needs_overview = draft.pop("_needs_overview", False)
     pending = [e for e in draft["entries"] if e.get("summary") is None]
     pending_groups = E.pending_groups(draft)
+    news_pending = E.news_pending(draft)
+    if news_pending:
+        if not E.apply_news_topics(draft, summaries):
+            problems.append("インシデント・ニュースの日本語要約が生成されませんでした（記事の見出しをそのまま掲載）。")
+        elif not draft["news_topics"] and (summaries or {}).get("news"):
+            problems.append("インシデント・ニュースの要約に、その日の記事と対応するものがありませんでした（記事の見出しを折りたたんで掲載）。")
     if pending or pending_groups or needs_overview:
         missing = E.apply_summaries(pending, summaries) + E.apply_group_summaries(draft, summaries)
         if summaries is None:
@@ -706,7 +787,7 @@ def main() -> int:
         return 1
     flash = draft.get("mode") == "today"
     needs_summary = (any(e.get("summary") is None for e in draft["entries"]) or E.pending_groups(draft)
-                     or draft.get("_needs_overview"))
+                     or draft.get("_needs_overview") or E.news_pending(draft))
     summaries = load_json(WORK / "summaries.json") if needs_summary else None
     doc, problems = finalize_day(draft, summaries, flash=flash)
     write_problems(doc["date"] + ("（速報）" if flash else ""), problems)

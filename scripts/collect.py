@@ -452,6 +452,7 @@ def collect_news(cfg: dict, want) -> tuple[list[dict], list[str]]:
             if not a or a["id"] in seen or not want(a["id"], a["date"]):
                 continue
             seen.add(a["id"])
+            a["official"] = bool(feed.get("official"))  # 公式発表か（既定は報道）
             by_date.setdefault(a["date"], []).append(a)
             n += 1
         print(f"[info] {source}: ニュース {n}件（フィード全体 {len(raws)}件）")

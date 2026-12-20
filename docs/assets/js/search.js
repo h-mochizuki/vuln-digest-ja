@@ -7,7 +7,7 @@
   var PAGE = 100; // 一度に表示する件数
   var BADGE = { "緊急": "🔴 緊急", "高": "🟠 高", "中": "🟡 中", "低": "⚪ 低", "": "要約なし" };
   var ORDER = { "緊急": 0, "高": 1, "中": 2, "低": 3, "": 4 };
-  var SRC = { kev: "KEV", jvn: "JVN", ghsa: "GHSA" };
+  var SRC = { kev: "KEV", jvn: "JVN", ghsa: "GHSA", news: "📰ニュース" };
 
   var form = document.getElementById("search-form");
   var q = document.getElementById("q");
@@ -75,7 +75,8 @@
   }
 
   function row(r) {
-    var label = r.k + (r.c.length > 1 || (r.c.length === 1 && r.c[0] !== r.k) ? "（" + r.c.join(", ") + "）" : "");
+    // ニュースの話題（r.n）は key が内部の ID なので、「ニュース」と表示する
+    var label = r.n ? "📰 ニュース" : r.k + (r.c.length > 1 || (r.c.length === 1 && r.c[0] !== r.k) ? "（" + r.c.join(", ") + "）" : "");
     var src = r.s.map(function (s) { return s === "kev" ? "🚨KEV" : SRC[s]; });
     if (r.v && r.s.indexOf("kev") < 0) src.unshift("🚨KEV掲載済み");
     var notes = r.e != null ? '<br><small>EPSS ' + r.e.toFixed(1) + "%</small>" : "";

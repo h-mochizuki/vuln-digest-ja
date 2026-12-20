@@ -10,7 +10,8 @@
 - 同じベンダーの製品が同じ回に多く出た日（月例パッチなど）は、ベンダー単位で1つのグループにする
 - 国内の注意喚起（JPCERT/CC・IPA）は doc["alerts"] に持ち、関連する CVE の項目へのリンクを付ける
 - 以前に載せた entry の EPSS が上の段階に上がったら「続報（source: epss）」にし、元の entry に updates を追記する
-- セキュリティ全般のインシデント・ニュースは doc["news"] に持つ（CVE ごとの項目とは別。RSS の抜粋は保存しない）
+- セキュリティ全般のインシデント・ニュースは doc["news"] に持つ（CVE ごとの項目とは別。RSS の抜粋は保存しない）。
+  Claude が選んで同じ話題をまとめた要約は doc["news_topics"] に持つ（要約がなければ None）
 
 data/YYYY-MM-DD.json（version 2）の形:
   entries / followups / overflow_entries に加え、vuln-check-local 互換の items / overflow_items も持つ。
@@ -18,6 +19,7 @@ data/YYYY-MM-DD.json（version 2）の形:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from datetime import date as Date, timedelta
@@ -480,7 +482,64 @@ def add_alerts(doc: dict, alerts: list[dict], reported: dict[str, dict]) -> int:
     return n
 
 
-NEWS_FIELDS = ("id", "source", "source_name", "title", "url", "published", "date")
+NEWS_FIELDS = ("id", "source", "source_name", "official", "title", "url", "published", "date")
+NEWS_TOPIC_FIELDS = ("title_ja", "summary_ja", "impact_ja", "priority")
+MAX_NEWS_TOPICS = 30
+
+
+def news_key(article: dict) -> str:
+    """記事の key（URL から作る。Claude との受け渡しとページのアンカーに使う）。"""
+    return "news-" + hashlib.sha1(article["id"].encode("utf-8")).hexdigest()[:10]
+
+
+def news_pending(doc: dict) -> bool:
+    """ニュースがあり、まだ要約していないか。"""
+    return bool(doc.get("news")) and doc.get("news_topics") is None
+
+
+def reuse_news(doc: dict, olds: list[dict]) -> bool:
+    """以前に作った同じ日のまとめから、記事の集まりが同じならニュースの要約を引き継ぐ。"""
+    keys = {news_key(a) for a in doc.get("news") or []}
+    if not keys:
+        return False
+    for old in olds:
+        if old.get("news_topics") is not None and {news_key(a) for a in old.get("news") or []} == keys:
+            doc["news_topics"] = [dict(t) for t in old["news_topics"]]
+            return True
+    return False
+
+
+def claude_news_input(doc: dict, collected: list[dict]) -> list[dict]:
+    """Claude に渡すニュース（見出しと RSS の抜粋だけ）。抜粋は data に保存しないので、収集した分（collected）から取る。"""
+    excerpts = {a["id"]: a.get("excerpt") or "" for a in collected}
+    return [{"key": news_key(a), "source_name": a.get("source_name"), "official": bool(a.get("official")),
+             "title": a.get("title"), "excerpt": excerpts.get(a["id"], ""), "published": a.get("published")}
+            for a in doc.get("news") or []]
+
+
+def apply_news_topics(doc: dict, summaries: dict | None) -> bool:
+    """Claude が書いた話題を doc["news_topics"] に入れる。要約がなければ False（news_topics は None のまま）。
+
+    リンクは Claude の出力からは取らない。話題に入れる記事は key で受け取り、その日の記事にあるものだけを使う。
+    1つの記事は最初の話題にだけ入れる。
+    """
+    raw = (summaries or {}).get("news")
+    if raw is None:
+        return False
+    keys = {news_key(a) for a in doc.get("news") or []}
+    used: set[str] = set()
+    topics = []
+    for t in raw:
+        items = [k for k in dict.fromkeys(t.get("items") or []) if k in keys and k not in used]
+        if not items or not t.get("title_ja") or not t.get("summary_ja"):
+            continue
+        used.update(items)
+        topics.append({"key": items[0], "title_ja": t["title_ja"], "summary_ja": t["summary_ja"],
+                       "impact_ja": t.get("impact_ja") or "",
+                       "priority": t["priority"] if t.get("priority") in PRIORITY_ORDER else "中",
+                       "items": items, "generated": True})
+    doc["news_topics"] = topics
+    return True
 
 
 def add_news(doc: dict, news: list[dict]) -> int:
@@ -535,6 +594,15 @@ def sanitize_summaries(raw) -> dict | None:
         return {k: v for k, v in ((str(k), pick(s, fields)) for k, s in src.items()) if v}
 
     out = {"entries": table("entries", SUMMARY_FIELDS), "groups": table("groups", GROUP_SUMMARY_FIELDS)}
+    if isinstance(raw.get("news"), list):  # ないときと、載せる話題がない（空のリスト）ときを分ける
+        topics = []
+        for t in raw["news"][:MAX_NEWS_TOPICS]:
+            fields = pick(t, NEWS_TOPIC_FIELDS)
+            items = t.get("items") if isinstance(t, dict) else None
+            items = [k.strip() for k in items if isinstance(k, str) and k.strip()] if isinstance(items, list) else []
+            if fields and items:
+                topics.append({**fields, "items": items})
+        out["news"] = topics
     if isinstance(raw.get("overview"), str) and raw["overview"].strip():
         out["overview"] = raw["overview"].strip()
     return out

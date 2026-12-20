@@ -239,21 +239,23 @@ def main() -> int:
         if n_epss:
             print(f"[info] {day}: EPSS の続報 {n_epss}件")
         summaries = None
-        if todo and not args.no_claude:
+        needs_claude = bool(todo) or E.news_pending(doc)
+        if needs_claude and not args.no_claude:
+            news = E.claude_news_input(doc, news_by_day.get(day, [])) if E.news_pending(doc) else []
             (WORK / "new_entries.json").write_text(
-                json.dumps({"date": day, "entries": E.claude_input(todo), "groups": E.pending_groups(doc)},
-                           ensure_ascii=False, indent=2), encoding="utf-8")
+                json.dumps({"date": day, "entries": E.claude_input(todo), "groups": E.pending_groups(doc),
+                            "news": news}, ensure_ascii=False, indent=2), encoding="utf-8")
             started = time.time()
             try:
                 summaries = summarize(args.model)
             except TamperedError as e:
                 print(f"[error] {day}: {e}", file=sys.stderr)
                 return 2
-            print(f"[info] {day}: {len(todo)}件を要約（{time.time() - started:.0f}秒）")
+            print(f"[info] {day}: {len(todo)}件・ニュース {len(news)}件を要約（{time.time() - started:.0f}秒）")
         doc, problems = R.finalize_day(doc, summaries)
         for p in problems:
             print(f"[warn] {day}: {p}", file=sys.stderr)
-        if todo and not args.no_claude and summaries is None:
+        if needs_claude and not args.no_claude and summaries is None:
             # 利用上限などで要約できなかった。この日は未完了のまま残し、--resume で続きから作り直す
             doc["rebuilt"] = False
             path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")

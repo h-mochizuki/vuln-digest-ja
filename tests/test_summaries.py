@@ -107,5 +107,66 @@ class ClaudeInputTest(unittest.TestCase):
         self.assertNotIn("previous", out["sources"][0])
 
 
+def news_doc(*urls, topics=None):
+    doc = {"date": "2026-12-10", "entries": [], "groups": {},
+           "news": [{"id": u, "source": "jp", "source_name": "JP", "official": False, "title": f"見出し {u}",
+                     "url": u, "published": "2026-12-10T09:00:00+09:00", "date": "2026-12-10"} for u in urls]}
+    if topics is not None:
+        doc["news_topics"] = topics
+    return doc
+
+
+class NewsSummaryTest(unittest.TestCase):
+    def test_sanitize_news(self):
+        out = E.sanitize_summaries({"news": [
+            {"title_ja": " 見出し ", "summary_ja": "要約", "priority": "高", "items": ["news-a", 1, " "], "url": "https://evil"},
+            {"title_ja": "記事なし", "summary_ja": "x", "items": []},
+            "文字列",
+        ]})
+        self.assertEqual(out["news"], [{"title_ja": "見出し", "summary_ja": "要約", "priority": "高", "items": ["news-a"]}])
+        self.assertNotIn("news", E.sanitize_summaries({"entries": {}}))  # ないときは「要約なし」と区別する
+        self.assertEqual(E.sanitize_summaries({"news": []})["news"], [])  # 載せるものがない
+        many = [{"title_ja": "t", "summary_ja": "s", "items": ["k"]}] * (E.MAX_NEWS_TOPICS + 5)
+        self.assertEqual(len(E.sanitize_summaries({"news": many})["news"]), E.MAX_NEWS_TOPICS)
+
+    def test_apply_news_topics(self):
+        doc = news_doc("https://n/1", "https://n/2", "https://n/3")
+        k1, k2, k3 = (E.news_key(a) for a in doc["news"])
+        ok = E.apply_news_topics(doc, {"news": [
+            {"title_ja": "A", "summary_ja": "a", "priority": "最優先", "items": [k1, k2, k1, "news-unknown"]},
+            {"title_ja": "B", "summary_ja": "b", "priority": "低", "items": [k2]},  # k2 は先の話題で使った
+            {"title_ja": "C", "summary_ja": "c", "items": ["news-unknown"]},
+        ]})
+        self.assertTrue(ok)
+        self.assertEqual(len(doc["news_topics"]), 1)
+        t = doc["news_topics"][0]
+        self.assertEqual((t["key"], t["items"], t["priority"]), (k1, [k1, k2], "中"))  # 不正な優先度は「中」
+        self.assertFalse(E.news_pending(doc))
+
+    def test_apply_without_news_keeps_pending(self):
+        doc = news_doc("https://n/1")
+        self.assertTrue(E.news_pending(doc))
+        self.assertFalse(E.apply_news_topics(doc, {"entries": {}}))
+        self.assertFalse(E.apply_news_topics(doc, None))
+        self.assertTrue(E.news_pending(doc))
+        self.assertFalse(E.news_pending(news_doc()))  # 記事がなければ要約しない
+
+    def test_reuse_news_only_when_same_articles(self):
+        topics = [{"key": "x", "title_ja": "A", "summary_ja": "a", "priority": "高", "items": ["x"]}]
+        old = news_doc("https://n/1", "https://n/2", topics=topics)
+        doc = news_doc("https://n/2", "https://n/1")
+        self.assertTrue(E.reuse_news(doc, [old]))
+        self.assertEqual(doc["news_topics"], topics)
+        doc = news_doc("https://n/1", "https://n/3")
+        self.assertFalse(E.reuse_news(doc, [old]))
+        self.assertTrue(E.news_pending(doc))
+
+    def test_claude_news_input_takes_excerpt_from_collected(self):
+        doc = news_doc("https://n/1")
+        got = E.claude_news_input(doc, [{"id": "https://n/1", "excerpt": "抜粋"}])
+        self.assertEqual(got, [{"key": E.news_key(doc["news"][0]), "source_name": "JP", "official": False,
+                                "title": "見出し https://n/1", "excerpt": "抜粋", "published": "2026-12-10T09:00:00+09:00"}])
+
+
 if __name__ == "__main__":
     unittest.main()
