@@ -10,9 +10,11 @@
 - 同じベンダーの製品が同じ回に多く出た日（月例パッチなど）は、ベンダー単位で1つのグループにする
 - 国内の注意喚起（JPCERT/CC・IPA）は doc["alerts"] に持ち、関連する CVE の項目へのリンクを付ける
 - 以前に載せた entry の EPSS が上の段階に上がったら「続報（source: epss）」にし、元の entry に updates を追記する
+- セキュリティ全般のインシデント・ニュースは doc["news"] に持つ（CVE ごとの項目とは別。RSS の抜粋は保存しない）
 
 data/YYYY-MM-DD.json（version 2）の形:
   entries / followups / overflow_entries に加え、vuln-check-local 互換の items / overflow_items も持つ。
+  news は後から足したキーなので、古い日のデータにはない（読むときは doc.get("news") を使う）。
 """
 from __future__ import annotations
 
@@ -340,7 +342,7 @@ def reported_index(data_dir: Path, before: str) -> dict[str, dict]:
 
 
 def known_ids(data_dir: Path, exclude: str) -> set[str]:
-    """exclude 以外の日のデータに載っている ID（情報源・続報・国内の注意喚起）。
+    """exclude 以外の日のデータに載っている ID（情報源・続報・国内の注意喚起・ニュース）。
 
     対象日より前の日付の項目を「遅れて出てきたもの」として拾うときに、すでに載せたものを除くために使う。
     """
@@ -356,6 +358,7 @@ def known_ids(data_dir: Path, exclude: str) -> set[str]:
             ids.update(s["id"] for s in e.get("sources") or [])
         ids.update(f["item"]["id"] for f in doc.get("followups") or [])
         ids.update(a["id"] for a in doc.get("alerts") or [] if a.get("id"))
+        ids.update(n["id"] for n in doc.get("news") or [] if n.get("id"))
     return ids
 
 
@@ -413,7 +416,7 @@ def add_to_index(index: dict[str, dict], doc: dict) -> None:
 
 def empty_doc(date: str) -> dict:
     return {"version": VERSION, "date": date, "overview": None, "entries": [], "followups": [],
-            "overflow_entries": [], "groups": {}, "alerts": [], "errors": []}
+            "overflow_entries": [], "groups": {}, "alerts": [], "news": [], "errors": []}
 
 
 def build_day(date: str, new_items: list[dict], prev_doc: dict | None, reported: dict[str, dict],
@@ -472,6 +475,22 @@ def add_alerts(doc: dict, alerts: list[dict], reported: dict[str, dict]) -> int:
             elif c in reported:
                 related.append({"cve": c, **reported[c]})
         doc["alerts"].append({**a, "related": related})
+        have.add(a["id"])
+        n += 1
+    return n
+
+
+NEWS_FIELDS = ("id", "source", "source_name", "title", "url", "published", "date")
+
+
+def add_news(doc: dict, news: list[dict]) -> int:
+    """インシデント・ニュースを doc["news"] に足す。保存するのは見出し・URL・出典・公開日だけ（RSS の抜粋は入れない）。"""
+    have = {n["id"] for n in doc.setdefault("news", [])}
+    n = 0
+    for a in news:
+        if a["id"] in have:
+            continue
+        doc["news"].append({k: a.get(k) for k in NEWS_FIELDS})
         have.add(a["id"])
         n += 1
     return n

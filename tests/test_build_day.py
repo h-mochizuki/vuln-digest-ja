@@ -1,7 +1,9 @@
 """1日分のまとめ方（CVE でまとめる・続報・上限・同じ製品やベンダーのグループ）。"""
+import tempfile
 import unittest
+from pathlib import Path
 
-from helpers import entry, item
+from helpers import entry, item, write_day
 
 import entries as E
 
@@ -185,3 +187,25 @@ class FinalizeDocTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewsTest(unittest.TestCase):
+    def test_add_news_keeps_only_listed_fields(self):
+        doc, _ = build([])
+        art = {"id": "https://n/1", "source": "jp", "source_name": "JP", "title": "T", "url": "https://n/1",
+               "published": "2026-12-10T09:00:00+09:00", "date": DAY, "excerpt": "本文の抜粋"}
+        self.assertEqual(E.add_news(doc, [art]), 1)
+        self.assertEqual(doc["news"], [{k: art[k] for k in E.NEWS_FIELDS}])
+        self.assertNotIn("excerpt", doc["news"][0])  # RSS の抜粋は保存しない
+        self.assertEqual(E.add_news(doc, [art]), 0)  # 同じものは足さない
+
+    def test_add_news_to_old_doc_without_key(self):
+        doc = {"date": DAY}
+        self.assertEqual(E.add_news(doc, [{"id": "https://n/1"}]), 1)
+        self.assertEqual(doc["news"][0]["id"], "https://n/1")
+
+    def test_known_ids_include_news(self):
+        with tempfile.TemporaryDirectory() as d:
+            write_day(Path(d), {"date": "2026-12-09", "news": [{"id": "https://n/old"}]})
+            write_day(Path(d), {"date": DAY, "news": [{"id": "https://n/today"}]})
+            self.assertEqual(E.known_ids(Path(d), DAY), {"https://n/old"})  # 対象日の分は除く

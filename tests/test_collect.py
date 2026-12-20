@@ -1,5 +1,6 @@
 """情報源のデータを項目の形に変える処理（通信はしない）。"""
 import unittest
+from unittest import mock
 import xml.etree.ElementTree as ET
 
 import helpers  # noqa: F401  scripts/ を import できるようにする
@@ -128,3 +129,103 @@ class HelpersTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+NEWS_RDF = """<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns="http://purl.org/rss/1.0/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <item>
+    <title>Acme 社に不正アクセス  顧客情報が流出</title>
+    <link>https://news.example.jp/a1</link>
+    <description>&lt;p&gt;Acme 社は   不正アクセスを公表した。&lt;/p&gt;</description>
+    <dc:date>2026-12-10T09:00:00+09:00</dc:date>
+  </item>
+  <item>
+    <title>前日の記事</title>
+    <link>https://news.example.jp/a0</link>
+    <dc:date>2026-12-09T23:59:00+09:00</dc:date>
+  </item>
+  <item>
+    <title>リンクなし</title>
+    <dc:date>2026-12-10T10:00:00+09:00</dc:date>
+  </item>
+</rdf:RDF>"""
+
+NEWS_RSS2 = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <item>
+    <title>Acme breach exposes customer data</title>
+    <link>https://en.example.com/b1</link>
+    <description><![CDATA[Acme disclosed a breach.]]></description>
+    <pubDate>Wed, 09 Dec 2026 20:00:00 -0500</pubDate>
+  </item>
+  <item>
+    <title>Same URL as the Japanese feed</title>
+    <link>https://news.example.jp/a1</link>
+    <pubDate>Thu, 10 Dec 2026 01:00:00 +0000</pubDate>
+  </item>
+  <item>
+    <title>Bad date</title>
+    <link>https://en.example.com/b2</link>
+    <pubDate>someday</pubDate>
+  </item>
+</channel></rss>"""
+
+
+class NewsTest(unittest.TestCase):
+    def test_parse_feed_rdf_and_rss2(self):
+        rdf = C.parse_feed(NEWS_RDF.encode())
+        self.assertEqual([r["link"] for r in rdf], ["https://news.example.jp/a1", "https://news.example.jp/a0", ""])
+        self.assertEqual(rdf[0]["dt"].isoformat(), "2026-12-10T09:00:00+09:00")
+        rss = C.parse_feed(NEWS_RSS2.encode())
+        self.assertEqual(rss[0]["title"], "Acme breach exposes customer data")
+        self.assertEqual(C.jst_date(rss[0]["dt"]), "2026-12-10")  # 米国東部 9日 20時 = 日本時間 10日 10時
+        self.assertIsNone(rss[2]["dt"])
+
+    def test_news_article(self):
+        a = C.news_article("jp", "JP News", C.parse_feed(NEWS_RDF.encode())[0], 10)
+        self.assertEqual(a["id"], "https://news.example.jp/a1")
+        self.assertEqual(a["title"], "Acme 社に不正アクセス 顧客情報が流出")
+        self.assertEqual(a["source_name"], "JP News")
+        self.assertEqual(a["date"], "2026-12-10")
+        self.assertEqual(a["excerpt"], "Acme 社は 不正…")  # HTML を外し、指定の文字数で切る
+        raws = C.parse_feed(NEWS_RDF.encode()) + C.parse_feed(NEWS_RSS2.encode())
+        self.assertIsNone(C.news_article("jp", "JP", raws[2], 10))  # リンクなし
+        self.assertIsNone(C.news_article("en", "EN", raws[5], 10))  # 日付が読めない
+        self.assertIsNone(C.news_article("x", "X", {**raws[0], "link": "javascript:alert(1)"}, 10))
+
+    def test_pick_news_alternates_sources(self):
+        arts = [{"id": f"{s}{i}", "source": s, "published": f"2026-12-10T0{i}:00:00+09:00"}
+                for s in ("a", "b") for i in range(1, 5)] + [{"id": "c1", "source": "c",
+                                                              "published": "2026-12-10T00:30:00+09:00"}]
+        picked = C.pick_news(arts, 5)
+        self.assertEqual(sorted(p["id"] for p in picked), ["a3", "a4", "b3", "b4", "c1"])
+        self.assertEqual(picked[0]["published"], "2026-12-10T04:00:00+09:00")  # 新しい順
+        self.assertEqual(len(C.pick_news(arts, 100)), 9)
+
+    def test_collect_news(self):
+        feeds = {"https://jp/rss": NEWS_RDF, "https://en/rss": NEWS_RSS2}
+
+        def fake_get(url, headers=None):
+            if url not in feeds:
+                raise OSError("down")
+            return feeds[url].encode(), {}
+
+        cfg = {"max_per_day": 40, "excerpt_max_chars": 300, "feeds": {
+            "jp": {"name": "JP", "url": "https://jp/rss"},
+            "en": {"name": "EN", "url": "https://en/rss"},
+            "off": {"name": "OFF", "url": "https://off/rss", "enabled": False},
+            "down": {"name": "DOWN", "url": "https://down/rss"},
+        }}
+        with mock.patch.object(C, "http_get", fake_get), mock.patch("sys.stderr"), mock.patch("sys.stdout"):
+            news, errors = C.collect_news(cfg, lambda ident, d: d == "2026-12-10" and ident != "https://en.example.com/b9")
+        # 前日の記事は拾わない。同じ URL は設定で先の情報源（jp）を使う
+        self.assertEqual({(n["source"], n["id"]) for n in news},
+                         {("jp", "https://news.example.jp/a1"), ("en", "https://en.example.com/b1")})
+        self.assertEqual(len(errors), 1)
+        self.assertTrue(errors[0].startswith("down: OSError"))
+
+        cfg["max_per_day"] = 1
+        with mock.patch.object(C, "http_get", fake_get), mock.patch("sys.stderr"), mock.patch("sys.stdout"):
+            news, _ = C.collect_news(cfg, lambda ident, d: True)
+        self.assertEqual(sorted(n["date"] for n in news), ["2026-12-09", "2026-12-10"])  # 日付ごとに上限
