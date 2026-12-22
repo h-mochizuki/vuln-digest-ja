@@ -298,7 +298,19 @@
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "updates": [
+        {
+          "date": "2026-12-22",
+          "kind": "epss",
+          "cve": "CVE-2026-123007",
+          "score": 0.9065,
+          "percentile": 0.99807,
+          "level": 2,
+          "priority_from": "高",
+          "priority_to": "緊急"
+        }
+      ]
     },
     {
       "key": "CVE-2026-123633",
@@ -9253,7 +9265,8 @@
         "priority": "高",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
+      "epss_raised": true,
       "_entry": "CVE-2026-123007"
     },
     {
