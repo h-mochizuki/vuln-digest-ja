@@ -583,7 +583,19 @@
         "priority": "緊急",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "updates": [
+        {
+          "date": "2026-12-23",
+          "kind": "epss",
+          "cve": "CVE-2026-143945",
+          "score": 0.17675,
+          "percentile": 0.97308,
+          "level": 1,
+          "priority_from": "緊急",
+          "priority_to": "緊急"
+        }
+      ]
     },
     {
       "key": "CVE-2026-136558",
