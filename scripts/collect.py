@@ -8,6 +8,8 @@
 - KEV は追加日、JVN・GitHub Advisory は公開日、国内の注意喚起は公開日（いずれも日本時間）で対象日を決める。
 - 対象日より前（late_days 日以内）の日付で、どの日のデータ（data/*.json）にもまだ載っていないものは、
   遅れて出てきたものとして対象日に入れる。既読の記録は持たないので、同じ日に何度実行しても同じものを集める。
+- JVN の新着 RSS（約500件）から対象日の分が押し出されていたら、jvn_gap として記録する。その後 late_days 日の間、
+  年ごとの RSS が更新されたら読み、欠けた日の項目だけを、遅れて出てきたものとして拾う
 - EPSS は対象日の前日の日付のスコア（なければ最新）を work/epss_scores.csv.gz に保存し、各項目に extra.epss を付ける
   （prepare.py が、以前に載せた項目の EPSS の続報を判定するのにも使う）
 - JPCERT/CC の注意喚起・IPA の重要なセキュリティ情報は、項目にはせず alerts として書き出す。
@@ -20,6 +22,7 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import re
@@ -29,7 +32,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
-from email.utils import parsedate_to_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 from html import unescape
 from pathlib import Path
 
@@ -204,7 +207,7 @@ def jvn_gap(issued: list[datetime], date: str) -> str | None:
     if oldest <= datetime.fromisoformat(date).replace(tzinfo=JST):
         return None
     return (f"新着 RSS（{len(issued)}件）に {oldest:%Y-%m-%d %H:%M} より前の分がなく、"
-            f"{date} の JVN の項目が欠けている可能性があります")
+            f"{date} の JVN の項目が欠けている可能性があります（年ごとの RSS に載りしだい、毎朝の実行で補います）")
 
 
 def collect_jvn(cfg: dict, scope, errors: list[str]) -> list[dict]:
@@ -227,6 +230,58 @@ def collect_jvn(cfg: dict, scope, errors: list[str]) -> list[dict]:
         errors.append(f"jvn: {gap}")
         print(f"[warn] jvn: {gap}", file=sys.stderr)
     return items
+
+
+def jvn_backfill_state(data_dir: Path, scope) -> tuple[list[str], dict[str, str]]:
+    """(JVN が欠けた可能性のある日, 読み終えた年ごとの RSS の Last-Modified)。scope の期間の、対象日より前の日を調べる。"""
+    gaps, read = [], {}
+    for path in sorted(data_dir.glob("*.json")):  # 古い順。後の日の記録で上書きする
+        if not scope.start <= path.stem < scope.date:
+            continue
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        if doc.get("jvn_gap"):
+            gaps.append(path.stem)
+        read.update(doc.get("jvn_year_feeds") or {})
+    return gaps, read
+
+
+def backfill_jvn(cfg: dict, scope, gaps: list[str], read: dict[str, str], have: set[str]) -> tuple[list[dict], dict[str, str]]:
+    """欠けた可能性のある日（gaps）の JVN の項目を、年ごとの RSS から拾う。(項目, 今回読んだ RSS の Last-Modified) を返す。
+
+    年ごとの RSS は大きい（1年分で100MB 前後）うえ、週1回ほどしか更新されない。前に読んだとき（初回は欠けた日の初め）
+    より後に更新されたものだけを取得する。更新がなければ、サーバーは中身のない 304 を返す。
+    RSS は ID の年で分かれていて、年明けは前年の ID も多いので、前年の分も読む。
+    """
+    items: list[dict] = []
+    now_read: dict[str, str] = {}
+    first = datetime.fromisoformat(gaps[0]).replace(tzinfo=JST).astimezone(timezone.utc)
+    years = sorted({int(g[:4]) - n for g in gaps for n in (0, 1)})
+    for year in years:
+        since = read.get(str(year)) or format_datetime(first, usegmt=True)
+        try:
+            body, headers = http_get(cfg["year_url"].format(year=year), {"If-Modified-Since": since})
+        except urllib.error.HTTPError as e:
+            if e.code == 304:
+                print(f"[info] jvn: {year} 年分の RSS は {since} から更新されていません")
+                continue
+            raise
+        for _, el in ET.iterparse(io.BytesIO(body), events=("end",)):
+            if el.tag != f'{{{NS["rss"]}}}item':
+                continue
+            ident = el.findtext("sec:identifier", default="", namespaces=NS).strip()
+            issued = parse_dt(el.findtext("dcterms:issued", namespaces=NS))
+            d = jst_date(issued)
+            if d in gaps and ident and ident not in have and scope(ident, d):
+                have.add(ident)
+                item = jvn_item(el, cfg, ident, issued)
+                if item:
+                    items.append(item)
+            el.clear()
+        modified = next((v for k, v in headers.items() if k.lower() == "last-modified"), None)
+        if modified:
+            now_read[str(year)] = modified
+    print(f"[info] jvn: {'・'.join(gaps)} の欠けた分を年ごとの RSS から {len(items)}件拾いました")
+    return items, now_read
 
 
 def jvn_item(it, cfg: dict, ident: str, issued: datetime | None) -> dict | None:
@@ -593,6 +648,7 @@ def main() -> int:
     print(f"[info] 対象日: {date}（{'速報' if args.mode == 'today' else '確定'}。遅れて出てきたものは {scope.start} 以降を拾う）")
 
     all_items, errors = [], []
+    jvn_gap_found, jvn_year_feeds = False, {}
     for name, cfg in CONFIG["sources"].items():
         if not cfg.get("enabled", True):
             continue
@@ -600,7 +656,17 @@ def main() -> int:
             if name == "kev":
                 items = collect_kev(cfg, scope)
             elif name == "jvn":
+                n_errors = len(errors)
                 items = collect_jvn(cfg, scope, errors)
+                jvn_gap_found = len(errors) > n_errors
+                gaps, read = jvn_backfill_state(DATA, scope)
+                if gaps and args.mode == "daily":
+                    try:  # 失敗しても新着 RSS の分は載せる。読んだ記録が残らないので、次の実行でまた試す
+                        more, jvn_year_feeds = backfill_jvn(cfg, scope, gaps, read, {i["id"] for i in items})
+                        items += more
+                    except Exception as e:
+                        errors.append(f"jvn（{'・'.join(gaps)} の欠けた分）: {type(e).__name__}: {e}")
+                        print(f"[warn] jvn backfill failed: {e}", file=sys.stderr)
             elif name == "ghsa":
                 items = collect_ghsa(cfg, scope)
             else:
@@ -652,6 +718,8 @@ def main() -> int:
         "alerts": alerts,
         "news": news,
         "errors": errors,
+        "jvn_gap": jvn_gap_found,
+        "jvn_year_feeds": jvn_year_feeds,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[info] total: {len(all_items)} item(s)")
     return 0

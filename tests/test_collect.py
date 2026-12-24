@@ -1,7 +1,10 @@
 """情報源のデータを項目の形に変える処理（通信はしない）。"""
 import io
+import tempfile
 import unittest
-from contextlib import redirect_stderr
+import urllib.error
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
 from unittest import mock
 import xml.etree.ElementTree as ET
 
@@ -93,6 +96,50 @@ class JvnGapTest(unittest.TestCase):
                     redirect_stderr(io.StringIO()):
                 items = C.collect_jvn({**JVN_CFG, "url": "x"}, C.Scope(date, 0, set()), errors)
             self.assertEqual((len(items), len(errors)), (n, n))
+
+
+class JvnBackfillTest(unittest.TestCase):
+    """欠けた日の項目を、年ごとの RSS から拾う。"""
+    CFG = {**JVN_CFG, "year_url": "https://jvn.example/{year}"}
+    MODIFIED = "Sun, 13 Dec 2026 00:02:25 GMT"
+
+    def run_backfill(self, gaps, known=(), have=(), read=None):
+        requests = {}
+
+        def get(url, headers):
+            requests[url[-4:]] = headers["If-Modified-Since"]
+            if url.endswith("2025"):
+                raise urllib.error.HTTPError(url, 304, "Not Modified", {}, None)
+            return JVN_RDF.encode(), {"Last-Modified": self.MODIFIED}
+        with mock.patch.object(C, "http_get", side_effect=get), redirect_stdout(io.StringIO()):
+            items, feeds = C.backfill_jvn(self.CFG, C.Scope("2026-12-13", 7, set(known)), gaps, read or {}, set(have))
+        return [i["id"] for i in items], feeds, requests
+
+    def test_picks_only_items_of_gap_days(self):
+        ids, feeds, requests = self.run_backfill(["2026-12-10"])
+        self.assertEqual(ids, ["JVNDB-2026-012345"])
+        self.assertEqual(feeds, {"2026": self.MODIFIED})  # 304 の年は記録しない
+        self.assertEqual(requests, {y: "Wed, 09 Dec 2026 15:00:00 GMT" for y in ("2025", "2026")})  # 欠けた日の初め
+        self.assertEqual(self.run_backfill(["2026-12-11"])[0], [])
+
+    def test_skips_items_already_listed_or_collected(self):
+        self.assertEqual(self.run_backfill(["2026-12-10"], known=["JVNDB-2026-012345"])[0], [])
+        self.assertEqual(self.run_backfill(["2026-12-10"], have=["JVNDB-2026-012345"])[0], [])
+
+    def test_asks_only_for_changes_since_last_read(self):
+        requests = self.run_backfill(["2026-12-10"], read={"2026": self.MODIFIED})[2]
+        self.assertEqual(requests["2026"], self.MODIFIED)
+
+    def test_state_comes_from_earlier_days_in_range(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for d, extra in (("2026-12-05", {"jvn_gap": True}), ("2026-12-07", {"jvn_gap": True}),
+                             ("2026-12-08", {"jvn_year_feeds": {"2026": "old"}}),
+                             ("2026-12-09", {"jvn_year_feeds": {"2026": "new"}}),
+                             ("2026-12-13", {"jvn_gap": True, "jvn_year_feeds": {"2026": "self"}})):
+                helpers.write_day(Path(tmp), {"date": d, **extra})
+            # 期間（7日）より前の日と、対象日そのものは見ない（同じ日を実行し直しても同じ結果になる）
+            self.assertEqual(C.jvn_backfill_state(Path(tmp), C.Scope("2026-12-13", 7, set())),
+                             (["2026-12-07"], {"2026": "new"}))
 
 
 class KevTest(unittest.TestCase):
