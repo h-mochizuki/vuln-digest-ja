@@ -53,6 +53,7 @@ python3 -m unittest discover -s tests
 ## 過去のまとめを作り直す
 
 期間を指定して、公開日・追加日ごとにまとめを作り直します。手元で実行し、要約には手元の `claude` コマンドを使います。
+取得元に残っていないものは作り直すと消えるので、先に複製で試して比べてください。その手順は Skill `rebuild-digest`（`.claude/skills/rebuild-digest/SKILL.md`）にあり、Claude Code に「11月分を作り直して」のように頼むと使われます。
 
 ```bash
 # 要約せずに構成だけ確かめる（数秒）
