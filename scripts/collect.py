@@ -192,18 +192,40 @@ def kev_item(v: dict) -> dict:
     }
 
 
-def collect_jvn(cfg: dict, scope) -> list[dict]:
+def jvn_gap(issued: list[datetime], date: str) -> str | None:
+    """新着 RSS が対象日の途中からしかなければ、その旨の文を返す。
+
+    新着 RSS は新しい順に約500件しかないので、公開が多い日は、対象日の早い時間の分が押し出されて欠けることがある。
+    取得そのものは成功するため、ここで調べないと気づけない。
+    """
+    if not issued:
+        return None
+    oldest = min(issued).astimezone(JST)
+    if oldest <= datetime.fromisoformat(date).replace(tzinfo=JST):
+        return None
+    return (f"新着 RSS（{len(issued)}件）に {oldest:%Y-%m-%d %H:%M} より前の分がなく、"
+            f"{date} の JVN の項目が欠けている可能性があります")
+
+
+def collect_jvn(cfg: dict, scope, errors: list[str]) -> list[dict]:
     body, _ = http_get(cfg["url"])
     root = ET.fromstring(body)
     items = []
+    all_issued = []
     for it in root.findall("rss:item", NS):
         ident = it.findtext("sec:identifier", default="", namespaces=NS).strip()
         issued = parse_dt(it.findtext("dcterms:issued", namespaces=NS))
+        if issued:
+            all_issued.append(issued)
         if not ident or not scope(ident, jst_date(issued)):
             continue
         item = jvn_item(it, cfg, ident, issued)
         if item:
             items.append(item)
+    gap = jvn_gap(all_issued, scope.date)
+    if gap:
+        errors.append(f"jvn: {gap}")
+        print(f"[warn] jvn: {gap}", file=sys.stderr)
     return items
 
 
@@ -578,7 +600,7 @@ def main() -> int:
             if name == "kev":
                 items = collect_kev(cfg, scope)
             elif name == "jvn":
-                items = collect_jvn(cfg, scope)
+                items = collect_jvn(cfg, scope, errors)
             elif name == "ghsa":
                 items = collect_ghsa(cfg, scope)
             else:
