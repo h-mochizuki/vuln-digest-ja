@@ -62,8 +62,7 @@ def sort_entries(entries: list[dict]) -> list[dict]:
     return sorted(entries, key=lambda e: (E.PRIORITY_ORDER[e["summary"]["priority"]], E.entry_rank(e)))
 
 
-FOLLOWUP_KIND = {"kev": "🚨 CISA KEV に追加（悪用を確認）", "jvn": "JVN iPedia に掲載", "ghsa": "GitHub Advisory に掲載",
-                 "epss": "📈 EPSS が上昇（悪用の可能性が上昇）"}
+FOLLOWUP_KIND = {"jvn": "JVN iPedia に掲載", "ghsa": "GitHub Advisory に掲載"}  # KEV・EPSS は悪用の欄に出す
 
 
 def short_date(d: str) -> str:
@@ -86,7 +85,7 @@ def raised_priority(entry: dict) -> str | None:
 def update_note(u: dict) -> str:
     change = (f'優先度を {PRIORITY_BADGE[u["priority_from"]]} から {PRIORITY_BADGE[u["priority_to"]]} に引き上げ'
               if u["priority_to"] != u["priority_from"] else f'優先度は {PRIORITY_BADGE[u["priority_to"]]} のまま')
-    return (f'[{short_date(u["date"])}]({u["date"]}.html#followups) に {esc(u["cve"])} の EPSS が '
+    return (f'[{short_date(u["date"])}]({u["date"]}.html#exploited) に {esc(u["cve"])} の EPSS が '
             f'{P.fmt(u)}に上昇し、{change}')
 
 
@@ -156,6 +155,18 @@ def kev_info(entry: dict) -> dict | None:
     return None
 
 
+def is_exploited(entry: dict) -> bool:
+    """悪用が確認されているか（KEV 掲載、または CISA の SSVC が active）。"""
+    return any(E.is_kev(s) or E.ssvc_exploitation(s) == "active" for s in entry["sources"])
+
+
+def exploited_by(entry: dict) -> str:
+    """悪用を確認した情報源と日付（日付がなければ名前だけ）。"""
+    info = kev_info(entry)
+    name, day = ("CISA KEV", info.get("date_added")) if info else ("CISA SSVC", (entry_ssvc(entry) or {}).get("date"))
+    return f"{name}（{esc(day)}）" if day else name
+
+
 REMOTE_MARK = "🌐"  # 認証なし・ユーザー操作なしでネットワークから攻撃できる
 
 
@@ -207,25 +218,59 @@ def render_report(doc: dict, flash: bool = False) -> str:
     if flash:
         lines += [f"> ⏳ **暫定版です。** {d} の 0:00 から {doc.get('generated_at_jst') or '作成時点'} までの分です。"
                   "翌朝 7:00 ごろの実行で確定版に置き換わります。構成や要約は確定版で変わることがあります。", ""]
-    lines += [
-        "| 区分 | 件数 |", "|---|---|",
-        f"| {section_link('新規', len(entries), 'list')}（CVE ごとにまとめた件数） | {len(entries)} |",
-        f"| {section_link('続報', len(followups), 'followups')}（以前に載せた CVE の新しい情報） | {len(followups)} |",
-    ]
-    alerts = doc.get("alerts") or []
-    if alerts:
-        lines.append(f"| {section_link('国内の注意喚起', len(alerts), 'alerts')}（JPCERT/CC・IPA） | {len(alerts)} |")
-    n_news = news_count(doc)
-    if n_news:
-        lines.append(f"| {section_link('インシデント・ニュース', n_news, 'news')}（CVE の有無によらない報道など） | {n_news} |")
-    if overflow:
-        lines.append(f"| {section_link('要約なし', len(overflow), 'overflow')}（上限: {LIMIT_NOTE}） | {len(overflow)} |")
-    lines.append("")
-    lines += source_count_table(entries, followups, overflow)
     if doc.get("errors"):
         lines += ["> ⚠️ 取得に失敗した情報源があります: " + esc("; ".join(doc["errors"])), ""]
     if entries and not all(e["summary"].get("generated") for e in entries):
         lines += ["> ℹ️ 一部の項目は日本語要約を生成できなかったため、原文を表示しています。", ""]
+
+    if doc.get("overview"):
+        lines += ["## 今日のポイント", "", esc(doc["overview"]), ""]
+
+    alerts = doc.get("alerts") or []
+    n_news = news_count(doc)
+    exploited = [e for e in entries if is_exploited(e)]
+    epss_followups = [f for f in followups if f["item"]["source"] == "epss"]
+    other_followups = [f for f in followups if f["item"]["source"] not in ("kev", "epss")]  # 悪用の欄に出したものは除く
+    n_exploited = len(exploited) + len(kev_followups) + len(epss_followups)
+    # 目次を兼ねるので、下の各欄と同じ順にする
+    rows = [
+        ("🚨 悪用の確認・可能性の増大", n_exploited, "exploited",
+         f"新規 {len(exploited)}・以前に掲載 {len(kev_followups) + len(epss_followups)}"),
+        ("🇯🇵 国内の注意喚起", len(alerts), "alerts", "JPCERT/CC・IPA"),
+        ("📰 インシデント・ニュース", n_news, "news", "CVE の有無によらない報道など"),
+        ("新規の脆弱性", len(entries), "list", "CVE ごとにまとめた件数"),
+        ("続報", len(other_followups), "followups", "以前に載せた CVE の新しい情報。悪用に関するものは上の欄"),
+        ("要約なし", len(overflow), "overflow", f"上限: {LIMIT_NOTE}"),
+    ]
+    lines += ["| 区分 | 件数 |", "|---|---|"]
+    lines += [f"| {section_link(label, n, target)}（{note}） | {n} |" for label, n, target, note in rows if n]
+    lines.append("")
+
+    if n_exploited:
+        lines += ['<h2 id="exploited">🚨 悪用の確認・可能性の増大</h2>', ""]
+    if exploited or kev_followups:
+        lines += ["### 悪用が確認された脆弱性", "",
+                  "| CVE | 内容 | 悪用の確認 | 掲載 |", "|---|---|---|---|"]
+        for e in exploited:
+            lines.append(f'| [{esc(e["key"])}](#{anchor(e["key"])}) | {esc(e["summary"]["title_ja"])} | '
+                         f'{exploited_by(e)} | 新規 |')
+        for f in kev_followups:
+            it, o = f["item"], f["original"]
+            lines.append(f'| [{esc(o["cve"])}]({it["url"]}) | {esc(it["title"])} | CISA KEV（{esc(it.get("published"))}） | '
+                         f'[{o["date"]}]({o["date"]}.html#{anchor(o["key"])}) に掲載 |')
+        lines.append("")
+    if epss_followups:
+        lines += ["### 📈 以前に載せた脆弱性で、悪用される可能性が高まったもの", "",
+                  "EPSS（今後30日以内に悪用される確率の推定値）が上の段階に上がった項目です。", "",
+                  "| CVE | EPSS | 優先度 | 最初に載せた日 |", "|---|---|---|---|"]
+        for f in epss_followups:
+            it, o = f["item"], f["original"]
+            ex = it["extra"]
+            prio = (f'{PRIORITY_BADGE[ex["priority_from"]]} → {PRIORITY_BADGE[ex["priority_to"]]}'
+                    if ex["priority_from"] != ex["priority_to"] else f'{PRIORITY_BADGE[ex["priority_to"]]}（変わらず）')
+            lines.append(f'| [{esc(o["cve"])}]({it["url"]}) | {P.fmt(ex["epss"])} | {prio} | '
+                         f'[{o["date"]}]({o["date"]}.html#{anchor(o["key"])}) |')
+        lines.append("")
 
     if alerts:
         lines += ['<h2 id="alerts">🇯🇵 国内の注意喚起（JPCERT/CC・IPA）</h2>', "",
@@ -241,39 +286,14 @@ def render_report(doc: dict, flash: bool = False) -> str:
                          f'{esc(a.get("date") or "-")} | {related} |')
         lines.append("")
 
-    if kev_followups:
-        lines += ["## 🚨 以前に載せた脆弱性で、悪用が確認されました", "",
-                  "| CVE | 内容 | KEV 追加日 | 最初に載せた日 |", "|---|---|---|---|"]
-        for f in kev_followups:
-            it, o = f["item"], f["original"]
-            lines.append(f'| [{esc(o["cve"])}]({it["url"]}) | {esc(it["title"])} | {esc(it.get("published"))} | '
-                         f'[{o["date"]}]({o["date"]}.html#{anchor(o["key"])}) |')
-        lines.append("")
-
-    epss_followups = [f for f in followups if f["item"]["source"] == "epss"]
-    if epss_followups:
-        lines += ["## 📈 以前に載せた脆弱性で、悪用される可能性が高まりました", "",
-                  "EPSS（今後30日以内に悪用される確率の推定値）が上の段階に上がった項目です。", "",
-                  "| CVE | EPSS | 優先度 | 最初に載せた日 |", "|---|---|---|---|"]
-        for f in epss_followups:
-            it, o = f["item"], f["original"]
-            ex = it["extra"]
-            prio = (f'{PRIORITY_BADGE[ex["priority_from"]]} → {PRIORITY_BADGE[ex["priority_to"]]}'
-                    if ex["priority_from"] != ex["priority_to"] else f'{PRIORITY_BADGE[ex["priority_to"]]}（変わらず）')
-            lines.append(f'| [{esc(o["cve"])}]({it["url"]}) | {P.fmt(ex["epss"])} | {prio} | '
-                         f'[{o["date"]}]({o["date"]}.html#{anchor(o["key"])}) |')
-        lines.append("")
-
-    if doc.get("overview"):
-        lines += ["## 今日のポイント", "", esc(doc["overview"]), ""]
-
     lines += render_news(doc)
 
     if entries:
         units = display_units(entries)
         groups = doc.get("groups") or {}
-        lines += ['<h2 id="list">一覧</h2>', "",
-                  f"{REMOTE_MARK} は、認証なし・ユーザー操作なしでネットワークから攻撃できるものです（CVSS による）。"
+        lines += ['<h2 id="list">新規の脆弱性</h2>', ""]
+        lines += source_count_table(entries, followups, overflow)
+        lines += [f"{REMOTE_MARK} は、認証なし・ユーザー操作なしでネットワークから攻撃できるものです（CVSS による）。"
                   "同じ製品の項目は1行にまとめています。", "",
                   "| 優先度 | CVE / ID | 概要 | 情報源 |", "|---|---|---|---|"]
         for gid, es in units:
@@ -287,14 +307,14 @@ def render_report(doc: dict, flash: bool = False) -> str:
                                                    if raised and raised != s["priority"] else "")
             lines.append(f'| {prio} | [{esc(e["key"])}](#{anchor(e["key"])}) | '
                          f'{remote_mark(es)}{esc(s["title_ja"])} | {sources_cell(e)} |')
-        lines += ["", "## 詳細", ""]
+        lines += ["", "## 新規の脆弱性の詳細", ""]
         for gid, es in units:
             lines += render_group(gid, groups.get(gid) or {}, es) if gid else render_entry(es[0])
 
-    if followups:
+    if other_followups:
         lines += ['<h2 id="followups">続報</h2>', "", "以前に載せた CVE について、別の情報源から新しく出た情報です。", "",
                   "| 種類 | CVE | 内容 | 最初に載せた日 |", "|---|---|---|---|"]
-        for f in followups:
+        for f in other_followups:
             it, o = f["item"], f["original"]
             lines.append(f'| {FOLLOWUP_KIND[it["source"]]} | [{esc(o["cve"])}]({it["url"]}) | {esc(it["title"])} | '
                          f'[{o["date"]}]({o["date"]}.html#{anchor(o["key"])}) |')
