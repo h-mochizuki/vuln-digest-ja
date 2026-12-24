@@ -38,7 +38,7 @@ CACHE = WORK / "rebuild"
 JST = timezone(timedelta(hours=9))
 PROMPT = ("prompts/summarize.md を読み、その指示に従って work/new_entries.json の内容を日本語で要約し、"
           "結果を work/summaries.json に書き出してください。")
-JVN_YEAR_URL = "https://jvndb.jvn.jp/ja/rss/years/jvndb_{year}.rdf"
+JVN_YEAR_URL = C.CONFIG["sources"]["jvn"]["year_url"]
 
 
 def jst_date(dt: datetime | None) -> str | None:

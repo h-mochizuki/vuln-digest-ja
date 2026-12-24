@@ -15,6 +15,7 @@
     "jvn": {
       "enabled": true,
       "url": "https://jvndb.jvn.jp/ja/rss/jvndb_new.rdf",
+      "year_url": "https://jvndb.jvn.jp/ja/rss/years/jvndb_{year}.rdf",
       "min_cvss": 7.0,
       "include_unscored": false,
       "always_include_jpcert": true

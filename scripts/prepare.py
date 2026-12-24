@@ -70,6 +70,9 @@ def prepare(new: dict, data_dir: Path, work_dir: Path, max_entries: int,
     doc["mode"] = mode
     doc["_needs_overview"] = bool(doc["entries"]) and not kept_overview
     doc["errors"] = list(new.get("errors") or [])
+    for k in ("jvn_gap", "jvn_year_feeds"):  # 欠けた JVN の項目を、後の日の実行で補うための記録
+        if new.get(k):
+            doc[k] = new[k]
     doc["_new_errors"] = list(new.get("errors") or [])  # 通知用。保存時に消す
     work_dir.mkdir(exist_ok=True)
     (work_dir / "day_draft.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")

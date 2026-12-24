@@ -16,4 +16,6 @@
 | `items` / `overflow_items` | 上の3つを、情報源ごとの1件ずつに展開したもの（各件に要約と優先度付き）。照合にはこちらが簡単。各件の `priority` は、まとめが決めた最終的な優先度（要約の優先度、要約なしは深刻度に KEV・国内の注意喚起・SSVC・EPSS の下限を加えたもの。後日の EPSS の続報で上がった分も反映し、そのときは `epss_raised: true`）。vuln-check-local はこれをそのまま使う |
 | `overview` | 今日のポイント |
 | `errors` | 取得に失敗した情報源 |
+| `jvn_gap` | その日の JVN の項目が欠けている可能性があれば `true`（なければキーなし）。後の日の実行で補っても残る |
+| `jvn_year_feeds` | 欠けた分を補うために読んだ年ごとの RSS（年 → `Last-Modified`）。同じ内容を取り直さないための記録 |
 | `epss` | その日に使った EPSS のモデル（`model_version`）とスコアの日付（`score_date`）。モデルが変わった日は `rebaseline`（続報を出さずに基準にした段階） |
