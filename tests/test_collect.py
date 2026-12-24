@@ -1,5 +1,7 @@
 """情報源のデータを項目の形に変える処理（通信はしない）。"""
+import io
 import unittest
+from contextlib import redirect_stderr
 from unittest import mock
 import xml.etree.ElementTree as ET
 
@@ -63,6 +65,34 @@ class JvnTest(unittest.TestCase):
         items = self.items()
         self.assertIsNone(items["JVNDB-2026-012346"])
         self.assertTrue(items["JVNDB-2026-000123"]["extra"]["jpcert"])
+
+
+class JvnGapTest(unittest.TestCase):
+    """新着 RSS（約500件）から、対象日の分が押し出されていないか。"""
+
+    def issued(self, *values):
+        return [C.parse_dt(v) for v in values]
+
+    def test_feed_reaching_before_target_day_is_ok(self):
+        self.assertIsNone(C.jvn_gap(self.issued("2026-12-11T10:00+09:00", "2026-12-09T23:59+09:00"), "2026-12-10"))
+        self.assertIsNone(C.jvn_gap(self.issued("2026-12-10T00:00+09:00"), "2026-12-10"))
+        self.assertIsNone(C.jvn_gap([], "2026-12-10"))
+
+    def test_feed_starting_in_the_middle_of_target_day(self):
+        gap = C.jvn_gap(self.issued("2026-12-11T10:00+09:00", "2026-12-10T12:38+09:00"), "2026-12-10")
+        self.assertIn("2026-12-10 12:38 より前", gap)
+
+    def test_compares_in_japan_time(self):
+        # 12/9 15:30 UTC は、日本時間では 12/10 0:30
+        self.assertIsNotNone(C.jvn_gap(self.issued("2026-12-09T15:30:00Z"), "2026-12-10"))
+
+    def test_collect_jvn_reports_gap_and_keeps_items(self):
+        for date, n in (("2026-12-10", 1), ("2026-12-11", 0)):  # RSS は 12/10 10:15 の分から
+            errors = []
+            with mock.patch.object(C, "http_get", return_value=(JVN_RDF.encode(), {})), \
+                    redirect_stderr(io.StringIO()):
+                items = C.collect_jvn({**JVN_CFG, "url": "x"}, C.Scope(date, 0, set()), errors)
+            self.assertEqual((len(items), len(errors)), (n, n))
 
 
 class KevTest(unittest.TestCase):
