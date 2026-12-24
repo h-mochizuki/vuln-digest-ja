@@ -8,7 +8,8 @@
 - KEV は追加日、JVN は公開日（年ごとの RSS）、GitHub Advisory は公開日で、日本時間の日付に振り分ける
 - 古い日から順に作るので、別の日に載せた CVE は「続報」になる
 - EPSS は、毎朝の定期実行と同じく前日の日付のスコア（過去分の CSV）を使う。以前に載せた項目の EPSS が
-  上の段階に上がった日は続報にし、元の日の項目にも書き足す（作り直す期間の分は、作り直す前に消す）
+  上の段階に上がった日は続報にし、元の日の項目にも書き足す（作り直す期間の分は、作り直す前に消す）。
+  期間より後の日に出した続報は、作り直した項目に書き足し直す
 - 国内の注意喚起は RSS に残っている直近の分だけを照合する（古い期間には付かない）。SSVC は今の評価を使う
 - 要約は手元の claude コマンド（Claude サブスクリプション）で1日ずつ行う
 - 終了日の既定は前日（今日の分は、翌朝の定期実行が確定する）。作り直した日までの速報（state/today.json）は消す
@@ -57,6 +58,12 @@ def fetch_kev(start: str, end: str) -> list[dict]:
     return items
 
 
+def jvn_years(start: str, end: str) -> range:
+    """読む年ごとの RSS の年。RSS は ID の年で分かれていて、前年・前々年の ID が後から公開されることがあるので、
+    2年前の分から読む（2026年11〜12月には JVNDB-2024-… と JVNDB-2025-… が公開されていた）。"""
+    return range(int(start[:4]) - 2, int(end[:4]) + 1)
+
+
 def fetch_jvn(start: str, end: str) -> list[dict]:
     """年ごとの RSS と、今の新着 RSS（直近約500件）を合わせて読む。
 
@@ -65,7 +72,7 @@ def fetch_jvn(start: str, end: str) -> list[dict]:
     cfg = C.CONFIG["sources"]["jvn"]
     CACHE.mkdir(parents=True, exist_ok=True)
     feeds = []
-    for year in range(int(start[:4]), int(end[:4]) + 1):
+    for year in jvn_years(start, end):
         path = CACHE / f"jvndb_{year}.rdf"
         if not path.exists() or time.time() - path.stat().st_mtime > 6 * 3600:
             print(f"[info] JVN {year} 年分の RSS を取得しています（100MB 前後）…")
@@ -129,6 +136,22 @@ def load_epss(day: str) -> dict | None:
         path.unlink(missing_ok=True)
         print(f"[warn] {day}: EPSS（{prev}）を取得できませんでした: {e}", file=sys.stderr)
         return None
+
+
+def reapply_later_updates(data_dir: Path, start: str, end: str) -> list[str]:
+    """end より後の日に出した EPSS の続報を、作り直した日（start〜end）の項目に書き足し直す。書き換えた日付を返す。
+
+    続報は後の日のデータに残っているが、元の日の項目への書き足しは、作り直すと消えるため。
+    """
+    changed: set[str] = set()
+    for path in sorted(data_dir.glob("*.json")):
+        if path.stem <= end:
+            continue
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        followups = [f for f in doc.get("followups") or [] if start <= f["original"]["date"] <= end]
+        if followups:
+            changed.update(E.apply_followup_updates({"date": doc["date"], "followups": followups}, data_dir))
+    return sorted(changed)
 
 
 def worktree_snapshot() -> str:
@@ -213,7 +236,7 @@ def main() -> int:
         for day in days:
             for p in (R.DATA / f"{day}.json", R.REPORTS / f"{day}.md"):
                 p.unlink(missing_ok=True)
-        for d in E.remove_updates_since(R.DATA, args.start):  # 作り直す期間に出した EPSS の続報を、元の日から消す
+        for d in E.remove_updates_since(R.DATA, args.start, args.end):  # 作り直す期間に出した EPSS の続報を、元の日から消す
             R.rerender_day(d)
 
     reported = E.reported_index(R.DATA, args.start)
@@ -266,6 +289,9 @@ def main() -> int:
         E.add_to_index(reported, doc)
 
     if not stopped:
+        for d in reapply_later_updates(R.DATA, args.start, args.end):
+            R.rerender_day(d)
+            print(f"[info] 期間より後に出した EPSS の続報を {d} の項目に書き足し直しました")
         R.clear_flash(args.end)
     R.render_site()
     return 2 if stopped else 0  # 2: 要約に失敗して中断した（--resume で続きから）
