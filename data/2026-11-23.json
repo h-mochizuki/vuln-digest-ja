@@ -1,7 +1,7 @@
 {
   "version": 2,
   "date": "2026-11-23",
-  "overview": "今日は CISA KEV に新規掲載された2件で、どちらも実際に悪用が確認されています。Project MONAI の MONAI Label はパストラバーサルにより、認証なしのリモート攻撃者が任意ファイルを書き込め、リモートコード実行につながる可能性があります（EPSS は 0.038 と 0.1 未満ですが、悪用は確認済みです）。N-able MailAssure (SpamExperts) には SSRF があり、認証済み API ユーザーが内部ホストへ接続できます。いずれも KEV の対応期限は 2026-11-26 で、該当製品を利用している場合は早急にベンダーの案内に従って対応してください。",
+  "overview": "CISA KEV に Project MONAI の MONAI Label（CVE-2026-133968）と N-able MailAssure（CVE-2026-134624）の2件が追加され、いずれも実際に悪用が確認されています。特に MONAI Label のパス・トラバーサルは、認証なしでリモートから任意のファイルを書き込め、リモートコード実行につながる恐れがあり、攻撃の自動化も可能とされているため最優先で対応してください。N-able MailAssure の SSRF は認証済みの API ユーザーが対象ですが、内部サービスへ不正なデータを送れるため注意が必要です。このほか Gradio にも、偽造した Host ヘッダーで運用者の Hugging Face トークンを不正利用できる脆弱性が公開されています。",
   "entries": [
     {
       "key": "CVE-2026-133968",
@@ -31,6 +31,22 @@
             "cwes": [
               "CWE-24"
             ],
+            "references": [
+              "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94",
+              "https://github.com/Project-MONAI/MONAILabel/pull/1915",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ],
+            "vendors": [
+              "Project MONAI"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-133968",
+              "exploitation": "active",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-11-23"
+            },
             "epss": {
               "cve": "CVE-2026-133968",
               "score": 0.03759,
@@ -41,11 +57,11 @@
         }
       ],
       "summary": {
-        "title_ja": "Project MONAI MONAI Label のパストラバーサル",
-        "summary_ja": "MONAI Label にパストラバーサルの脆弱性があり、認証なしのリモート攻撃者が意図されたデータストアのディレクトリ外に任意のファイルを書き込める可能性があります。これによりリモートコード実行に至る可能性があります。CISA KEV に掲載されており、悪用が確認されています（ランサムウェアでの悪用は不明）。EPSS は 0.038（パーセンタイル 0.90）です。",
+        "title_ja": "MONAI Label のパス・トラバーサル（悪用確認済み）",
+        "summary_ja": "Project MONAI の MONAI Label にパス・トラバーサルの脆弱性があり、認証なしのリモートの攻撃者が、データストアのディレクトリ外に任意のファイルを書き込めます。これによりリモートコード実行に至る可能性があります。CISA KEV に掲載されて実際に悪用が確認されており、SSVC では攻撃の自動化が可能（automatable: yes）と評価されています。EPSS は 0.04 です。",
         "affected_ja": "Project MONAI MONAI Label（影響を受けるバージョンは不明）",
-        "action_ja": "ベンダーの案内に従って緩和策や更新を適用してください。緩和策がない場合は製品の利用中止が求められています（KEV の対応期限は 2026-11-26）。インターネットへの公開状況も確認してください。",
-        "priority": "高",
+        "action_ja": "ベンダーの指示に従って緩和策や修正を直ちに適用してください。CISA の対応期限は 2026-11-26 です。緩和策がない場合は製品の利用中止を検討してください。",
+        "priority": "緊急",
         "generated": true
       },
       "previous": []
@@ -77,16 +93,85 @@
             "ransomware": "Unknown",
             "cwes": [
               "CWE-918"
-            ]
+            ],
+            "references": [
+              "https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ],
+            "vendors": [
+              "N-able"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-134624",
+              "exploitation": "active",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-23"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "N-able MailAssure (SpamExperts) の SSRF",
-        "summary_ja": "N-able MailAssure (SpamExperts) の LDAP 同期の接続確認機能に SSRF の脆弱性があります。認証済みの API ユーザーが任意の内部ホストとポートに接続して到達可否を調べ、内部サービスに細工したデータを送信できる可能性があります。CISA KEV に掲載されており、悪用が確認されています（ランサムウェアでの悪用は不明）。",
-        "affected_ja": "N-able MailAssure (SpamExperts)（影響を受けるバージョンは不明）",
-        "action_ja": "ベンダーの案内に従って緩和策や更新を適用してください。緩和策がない場合は製品の利用中止が求められています（KEV の対応期限は 2026-11-26）。",
+        "title_ja": "N-able MailAssure の SSRF（悪用確認済み）",
+        "summary_ja": "N-able MailAssure（SpamExperts）の LDAP 同期の接続確認機能に SSRF の脆弱性があります。認証済みの API ユーザーが任意の内部ホストやポートへ接続して到達可否を調べ、内部サービスへ細工したデータを送れます。CISA KEV に掲載されて実際に悪用が確認されており、SSVC でも悪用は active、技術的影響は total と評価されています。",
+        "affected_ja": "N-able MailAssure（SpamExperts）（影響を受けるバージョンは不明）",
+        "action_ja": "N-able のセキュリティアドバイザリに従って緩和策や修正を適用してください。CISA の対応期限は 2026-11-26 です。API ユーザーの権限や内部ネットワークへの到達範囲も見直してください。",
         "priority": "高",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-134825",
+      "cves": [
+        "CVE-2026-134825"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-4cx6-qfwr-9vfq",
+          "source": "ghsa",
+          "title": "Gradio run-history endpoints can use the operator's Hugging Face token through a forged Host header",
+          "description": "Gradio 6.27.0 before 6.32.0 contains an authentication bypass vulnerability in gradio/history.py that allows remote unauthenticated attackers to use the operator's locally saved Hugging Face token by sending a forged Host: localhost header. When ssr_mode is enabled, requests proxied through the local Node SSR server pass the loopback check, letting attackers call run history endpoints to list buckets, read records and assets, and write buckets under the operator's account.",
+          "severity": "high",
+          "cvss": 6.5,
+          "cves": [
+            "CVE-2026-134825"
+          ],
+          "products": [
+            "pip:gradio"
+          ],
+          "published": "2026-11-23T00:30:27Z",
+          "url": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "pip",
+                "name": "gradio",
+                "vulnerable": ">= 6.27.0, < 6.32.0",
+                "patched": "6.32.0"
+              }
+            ],
+            "cwes": [
+              "CWE-290"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
+            "ssvc": {
+              "cve": "CVE-2026-134825",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "partial",
+              "date": "2026-11-24"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Gradio の履歴 API で Host 偽造により HF トークン悪用",
+        "summary_ja": "Gradio の gradio/history.py に認証回避の脆弱性があり、ssr_mode が有効な場合、リモートの未認証の攻撃者が偽造した Host: localhost ヘッダーを送ると、運用者がローカルに保存している Hugging Face トークンを使えます。これにより、実行履歴のエンドポイント経由で、運用者のアカウント上のバケット一覧や記録・アセットの読み取り、バケットへの書き込みが可能になります。CVSS は 6.5 で、攻撃条件の複雑さが高いとされています。SSVC では悪用は確認されていません（none）。",
+        "affected_ja": "pip の gradio 6.27.0 以上 6.32.0 未満（ssr_mode 有効時）",
+        "action_ja": "gradio を 6.32.0 以降へアップデートしてください。アップデートできない場合は ssr_mode の無効化を検討してください。",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -94,6 +179,9 @@
   ],
   "followups": [],
   "overflow_entries": [],
+  "groups": {},
+  "alerts": [],
+  "news": [],
   "errors": [],
   "epss": {
     "model_version": "v2026.06.15",
@@ -123,6 +211,22 @@
         "cwes": [
           "CWE-24"
         ],
+        "references": [
+          "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94",
+          "https://github.com/Project-MONAI/MONAILabel/pull/1915",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "Project MONAI"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-133968",
+          "exploitation": "active",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-11-23"
+        },
         "epss": {
           "cve": "CVE-2026-133968",
           "score": 0.03759,
@@ -131,14 +235,14 @@
         }
       },
       "summary": {
-        "title_ja": "Project MONAI MONAI Label のパストラバーサル",
-        "summary_ja": "MONAI Label にパストラバーサルの脆弱性があり、認証なしのリモート攻撃者が意図されたデータストアのディレクトリ外に任意のファイルを書き込める可能性があります。これによりリモートコード実行に至る可能性があります。CISA KEV に掲載されており、悪用が確認されています（ランサムウェアでの悪用は不明）。EPSS は 0.038（パーセンタイル 0.90）です。",
+        "title_ja": "MONAI Label のパス・トラバーサル（悪用確認済み）",
+        "summary_ja": "Project MONAI の MONAI Label にパス・トラバーサルの脆弱性があり、認証なしのリモートの攻撃者が、データストアのディレクトリ外に任意のファイルを書き込めます。これによりリモートコード実行に至る可能性があります。CISA KEV に掲載されて実際に悪用が確認されており、SSVC では攻撃の自動化が可能（automatable: yes）と評価されています。EPSS は 0.04 です。",
         "affected_ja": "Project MONAI MONAI Label（影響を受けるバージョンは不明）",
-        "action_ja": "ベンダーの案内に従って緩和策や更新を適用してください。緩和策がない場合は製品の利用中止が求められています（KEV の対応期限は 2026-11-26）。インターネットへの公開状況も確認してください。",
-        "priority": "高",
+        "action_ja": "ベンダーの指示に従って緩和策や修正を直ちに適用してください。CISA の対応期限は 2026-11-26 です。緩和策がない場合は製品の利用中止を検討してください。",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-133968"
     },
     {
@@ -162,18 +266,80 @@
         "ransomware": "Unknown",
         "cwes": [
           "CWE-918"
-        ]
+        ],
+        "references": [
+          "https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "N-able"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-134624",
+          "exploitation": "active",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-23"
+        }
       },
       "summary": {
-        "title_ja": "N-able MailAssure (SpamExperts) の SSRF",
-        "summary_ja": "N-able MailAssure (SpamExperts) の LDAP 同期の接続確認機能に SSRF の脆弱性があります。認証済みの API ユーザーが任意の内部ホストとポートに接続して到達可否を調べ、内部サービスに細工したデータを送信できる可能性があります。CISA KEV に掲載されており、悪用が確認されています（ランサムウェアでの悪用は不明）。",
-        "affected_ja": "N-able MailAssure (SpamExperts)（影響を受けるバージョンは不明）",
-        "action_ja": "ベンダーの案内に従って緩和策や更新を適用してください。緩和策がない場合は製品の利用中止が求められています（KEV の対応期限は 2026-11-26）。",
+        "title_ja": "N-able MailAssure の SSRF（悪用確認済み）",
+        "summary_ja": "N-able MailAssure（SpamExperts）の LDAP 同期の接続確認機能に SSRF の脆弱性があります。認証済みの API ユーザーが任意の内部ホストやポートへ接続して到達可否を調べ、内部サービスへ細工したデータを送れます。CISA KEV に掲載されて実際に悪用が確認されており、SSVC でも悪用は active、技術的影響は total と評価されています。",
+        "affected_ja": "N-able MailAssure（SpamExperts）（影響を受けるバージョンは不明）",
+        "action_ja": "N-able のセキュリティアドバイザリに従って緩和策や修正を適用してください。CISA の対応期限は 2026-11-26 です。API ユーザーの権限や内部ネットワークへの到達範囲も見直してください。",
         "priority": "高",
         "generated": true
       },
       "priority": "高",
       "_entry": "CVE-2026-134624"
+    },
+    {
+      "id": "GHSA-4cx6-qfwr-9vfq",
+      "source": "ghsa",
+      "title": "Gradio run-history endpoints can use the operator's Hugging Face token through a forged Host header",
+      "description": "Gradio 6.27.0 before 6.32.0 contains an authentication bypass vulnerability in gradio/history.py that allows remote unauthenticated attackers to use the operator's locally saved Hugging Face token by sending a forged Host: localhost header. When ssr_mode is enabled, requests proxied through the local Node SSR server pass the loopback check, letting attackers call run history endpoints to list buckets, read records and assets, and write buckets under the operator's account.",
+      "severity": "high",
+      "cvss": 6.5,
+      "cves": [
+        "CVE-2026-134825"
+      ],
+      "products": [
+        "pip:gradio"
+      ],
+      "published": "2026-11-23T00:30:27Z",
+      "url": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "gradio",
+            "vulnerable": ">= 6.27.0, < 6.32.0",
+            "patched": "6.32.0"
+          }
+        ],
+        "cwes": [
+          "CWE-290"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
+        "ssvc": {
+          "cve": "CVE-2026-134825",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "partial",
+          "date": "2026-11-24"
+        }
+      },
+      "summary": {
+        "title_ja": "Gradio の履歴 API で Host 偽造により HF トークン悪用",
+        "summary_ja": "Gradio の gradio/history.py に認証回避の脆弱性があり、ssr_mode が有効な場合、リモートの未認証の攻撃者が偽造した Host: localhost ヘッダーを送ると、運用者がローカルに保存している Hugging Face トークンを使えます。これにより、実行履歴のエンドポイント経由で、運用者のアカウント上のバケット一覧や記録・アセットの読み取り、バケットへの書き込みが可能になります。CVSS は 6.5 で、攻撃条件の複雑さが高いとされています。SSVC では悪用は確認されていません（none）。",
+        "affected_ja": "pip の gradio 6.27.0 以上 6.32.0 未満（ssr_mode 有効時）",
+        "action_ja": "gradio を 6.32.0 以降へアップデートしてください。アップデートできない場合は ssr_mode の無効化を検討してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-134825"
     }
   ],
   "overflow_items": []

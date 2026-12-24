@@ -1,7 +1,7 @@
 {
   "version": 2,
   "date": "2026-11-14",
-  "overview": "今日検知した10件はすべて GitHub Advisory 由来の OSS ライブラリの脆弱性で、CISA KEV への掲載や悪用の確認はなく、EPSS も最大0.006程度と低い状態です（公開直後のため、これを理由に危険度が低いとは言えません）。CVSS 7.5 の DoS 系が中心で、NLTK（pip）は5件が同時に公開され、3.10.4 への更新でまとめて対処できます。AutoMapper（nuget）の2件は StackOverflowException でプロセスが終了する問題で、攻撃者が制御できる深くネストしたデータをマッピングしている場合は優先して更新してください。ほかに dnspython、Soup Sieve、ag-psd で、信頼できない入力を処理する際のリソース枯渇の問題があります。",
+  "overview": "11月14日は、Python・npm・.NET の OSS ライブラリに関する GitHub Advisory が中心で、KEV 掲載（悪用確認済み）や国内向けの注意喚起はありません。多くが CVSS 7.5 の認証不要・リモートからのサービス拒否（DoS）で、NLTK（5件）、AutoMapper（2件）、Soup Sieve、dnspython、ag-psd が対象です。ほとんどで PoC が公開されており攻撃の自動化も可能とされるため、信頼できない入力を処理するアプリケーションは早めの更新が必要です。EPSS は高くありませんが、公開直後のため危険度が低いとは言えません。",
   "entries": [
     {
       "key": "CVE-2026-126299",
@@ -37,6 +37,14 @@
               "CWE-400",
               "CWE-407"
             ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-126299",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-13"
+            },
             "epss": {
               "cve": "CVE-2026-126299",
               "score": 0.00582,
@@ -47,67 +55,15 @@
         }
       ],
       "summary": {
-        "title_ja": "NLTK CCG レキシコンパーサの二次時間 DoS",
-        "summary_ja": "NLTK の nltk.ccg.lexicon.fromstring は、幅の広い括弧内や長い演算子の連鎖を処理する際に計算量が入力幅の二乗になります。信頼できない CCG レキシコン文字列を解析するサービスでは、数 MB の入力で長時間 CPU を占有され、サービス拒否に至る可能性があります。認証やユーザー操作は不要です。",
+        "title_ja": "NLTK: CCG 語彙パーサの二次時間 DoS",
+        "summary_ja": "NLTK の CCG 語彙パーサ nltk.ccg.lexicon.fromstring に、入力の幅に対して二次時間の処理が2か所あります。細工した数 MB の入力を渡すと、数十秒にわたり CPU を占有されます。認証・ユーザー操作は不要で、リモートから攻撃でき、PoC が公開されています。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない入力を CCG レキシコンとして解析しないようにしてください。",
+        "action_ja": "nltk 3.10.4 以降へ更新してください。信頼できない CCG 語彙文字列をパースしないようにしてください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
-    },
-    {
-      "key": "CVE-2026-126298",
-      "cves": [
-        "CVE-2026-126298"
-      ],
-      "sources": [
-        {
-          "id": "GHSA-r53h-rw34-8h97",
-          "source": "ghsa",
-          "title": "NLTK: Quadratic-time CPU denial of service in Tree.chomsky_normal_form right-factor binarization via list.pop(0)",
-          "description": "## Summary `Tree.chomsky_normal_form()` binarizes a parse tree and defaults to right factoring. For a node with N children the right-factor branch repeatedly removes the first element of a working list with `list.pop(0)`, which shifts all remaining elements each time, so binarizing one wide node costs O(N^2). An application that converts an attacker-supplied treebank tree to Chomsky Normal Form can be forced into tens of seconds of single-threaded CPU by one wide flat tree. No authentication or user interaction is required. ## Root Cause In the default right-factor branch the transform executes `curNode[0:] = [nodeCopy.pop(0), newNode]` inside a loop over the N children of a node. `list.pop(0)` is O(len) because it shifts every remaining element down by one; performed N-2 times over a shrinking length-N list this sums to O(N^2). The left-factor branch instead uses `nodeCopy.pop()` (removing the last element), which is O(1) and linear overall, so the two branches differ only by this front-versus-back removal. No cap is placed on the child count of a node, and the public `Tree.fromstring` parser accepts an arbitrarily wide bracketed tree. ```text Affected function: - nltk.tree.transforms.chomsky_normal_form (nltk/tree/transforms.py; right-factor sink at line 168, O(1) left control at line 179) Public entry points: nltk.tree.Tree.chomsky_normal_form (nltk/tree/tree.py:455, default factor=\"right\"); nltk.tree.Tree.fromstring (nltk/tree/tree.py:592). ``` ## Impact An attacker who c…",
-          "severity": "high",
-          "cvss": 7.5,
-          "cves": [
-            "CVE-2026-126298"
-          ],
-          "products": [
-            "pip:nltk"
-          ],
-          "published": "2026-11-14T00:07:59Z",
-          "url": "https://github.com/advisories/GHSA-r53h-rw34-8h97",
-          "extra": {
-            "packages": [
-              {
-                "ecosystem": "pip",
-                "name": "nltk",
-                "vulnerable": "<= 3.10.3",
-                "patched": "3.10.4"
-              }
-            ],
-            "cwes": [
-              "CWE-400",
-              "CWE-407"
-            ],
-            "epss": {
-              "cve": "CVE-2026-126298",
-              "score": 0.00582,
-              "percentile": 0.48336,
-              "date": "2026-11-13"
-            }
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "NLTK Tree.chomsky_normal_form の二次時間 DoS",
-        "summary_ja": "NLTK の Tree.chomsky_normal_form() は、既定の右因子化で list.pop(0) を繰り返すため、子ノードが多いノードの処理量が二乗になります。攻撃者が与えた幅広いツリーを変換するアプリケーションでは、CPU を長時間占有されサービス拒否に至る可能性があります。認証やユーザー操作は不要です。",
-        "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できないツリーの CNF 変換は避けてください。",
-        "priority": "高",
-        "generated": true
-      },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-126299"
     },
     {
       "key": "CVE-2026-126297",
@@ -143,6 +99,14 @@
               "CWE-400",
               "CWE-407"
             ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-126297",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-17"
+            },
             "epss": {
               "cve": "CVE-2026-126297",
               "score": 0.00582,
@@ -153,14 +117,15 @@
         }
       ],
       "summary": {
-        "title_ja": "NLTK ConllCorpusReader の SRL 処理で二次時間 DoS",
-        "summary_ja": "NLTK の ConllCorpusReader.srl_instances() は、述語ごとにスパン列を再走査するため、計算量が述語数の二乗に比例します。攻撃者が用意した CoNLL SRL コーパスを読み込むアプリケーションでは、CPU を長時間占有されサービス拒否に至る可能性があります。認証やユーザー操作は不要です。",
+        "title_ja": "NLTK: CoNLL SRL 読み込みの二次時間 DoS",
+        "summary_ja": "ConllCorpusReader.srl_instances() が、述語ごとにスパン列を再走査するため、処理量が二次的に増えます。攻撃者が用意した CoNLL コーパスを読み込むと、数十秒の CPU 占有が起こり得ます。認証・ユーザー操作は不要で、リモートから攻撃でき、PoC が公開されています。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない CoNLL コーパスの読み込みは避けてください。",
+        "action_ja": "nltk 3.10.4 以降へ更新してください。外部由来の CoNLL コーパスの読み込みには注意してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-126299"
     },
     {
       "key": "CVE-2026-126304",
@@ -195,6 +160,14 @@
             "cwes": [
               "CWE-59"
             ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "ssvc": {
+              "cve": "CVE-2026-126304",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-18"
+            },
             "epss": {
               "cve": "CVE-2026-126304",
               "score": 0.00522,
@@ -205,14 +178,15 @@
         }
       ],
       "summary": {
-        "title_ja": "NLTK YCOECorpusReader のシンボリックリンク回避",
-        "summary_ja": "NLTK の YCOECorpusReader は、psd / pos ディレクトリがシンボリックリンクでも解決せず受け入れます。そのため、攻撃者が細工した YCOE コーパスを pathsec.ENFORCE=True で読み込んでも、コーパスのルート外にあるデータサンドボックス内のファイル内容を読み出される可能性があります。",
+        "title_ja": "NLTK: YCOE リーダーのシンボリックリンク回避",
+        "summary_ja": "YCOECorpusReader は、psd や pos というディレクトリのシンボリックリンクを字句的にしか検査しません。このため、細工した YCOE コーパスを読み込むと、コーパスのルート外にある、データサンドボックス内の別ファイルの内容を読み出せます。コーパスごとの閉じ込め（pathsec）が破られ、情報漏えい（機密性への影響が大きい）につながります。PoC が公開されています。",
         "affected_ja": "pip: nltk 3.10.0 以上 3.10.3 以下",
-        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない YCOE コーパスは読み込まないでください。",
+        "action_ja": "nltk 3.10.4 以降へ更新してください。出所が不明な YCOE コーパスは読み込まないでください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-126299"
     },
     {
       "key": "CVE-2026-126303",
@@ -248,6 +222,14 @@
               "CWE-400",
               "CWE-407"
             ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-126303",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-13"
+            },
             "epss": {
               "cve": "CVE-2026-126303",
               "score": 0.00488,
@@ -258,14 +240,77 @@
         }
       ],
       "summary": {
-        "title_ja": "NLTK SteppingRecursiveDescentParser の CPU 無制限消費",
-        "summary_ja": "NLTK の SteppingRecursiveDescentParser.parse() には時間やステップ数の上限がありません。あいまい、または自己埋め込みの文法を与えられると、1回の parse() が CPU を占有し続け、サービス拒否に至る可能性があります。基底クラスの max_time による保護はこのクラスでは有効にできません。",
+        "title_ja": "NLTK: 段階実行の再帰下降パーサで CPU 枯渇",
+        "summary_ja": "SteppingRecursiveDescentParser.parse() には、時間や手順数の上限がありません。曖昧な文法や自己埋め込み文法では、短い入力でも CPU コアを占有し続け、DoS になります。基底クラスの max_time による保護がこのクラスでは働きません。PoC が公開されています。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない文法をこのパーサに渡さないようにしてください。",
+        "action_ja": "nltk 3.10.4 以降へ更新してください。外部から文法を受け付ける用途では、このパーサを使わないでください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-126299"
+    },
+    {
+      "key": "CVE-2026-126298",
+      "cves": [
+        "CVE-2026-126298"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-r53h-rw34-8h97",
+          "source": "ghsa",
+          "title": "NLTK: Quadratic-time CPU denial of service in Tree.chomsky_normal_form right-factor binarization via list.pop(0)",
+          "description": "## Summary `Tree.chomsky_normal_form()` binarizes a parse tree and defaults to right factoring. For a node with N children the right-factor branch repeatedly removes the first element of a working list with `list.pop(0)`, which shifts all remaining elements each time, so binarizing one wide node costs O(N^2). An application that converts an attacker-supplied treebank tree to Chomsky Normal Form can be forced into tens of seconds of single-threaded CPU by one wide flat tree. No authentication or user interaction is required. ## Root Cause In the default right-factor branch the transform executes `curNode[0:] = [nodeCopy.pop(0), newNode]` inside a loop over the N children of a node. `list.pop(0)` is O(len) because it shifts every remaining element down by one; performed N-2 times over a shrinking length-N list this sums to O(N^2). The left-factor branch instead uses `nodeCopy.pop()` (removing the last element), which is O(1) and linear overall, so the two branches differ only by this front-versus-back removal. No cap is placed on the child count of a node, and the public `Tree.fromstring` parser accepts an arbitrarily wide bracketed tree. ```text Affected function: - nltk.tree.transforms.chomsky_normal_form (nltk/tree/transforms.py; right-factor sink at line 168, O(1) left control at line 179) Public entry points: nltk.tree.Tree.chomsky_normal_form (nltk/tree/tree.py:455, default factor=\"right\"); nltk.tree.Tree.fromstring (nltk/tree/tree.py:592). ``` ## Impact An attacker who c…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-126298"
+          ],
+          "products": [
+            "pip:nltk"
+          ],
+          "published": "2026-11-14T00:07:59Z",
+          "url": "https://github.com/advisories/GHSA-r53h-rw34-8h97",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "pip",
+                "name": "nltk",
+                "vulnerable": "<= 3.10.3",
+                "patched": "3.10.4"
+              }
+            ],
+            "cwes": [
+              "CWE-400",
+              "CWE-407"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-126298",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-13"
+            },
+            "epss": {
+              "cve": "CVE-2026-126298",
+              "score": 0.00582,
+              "percentile": 0.48336,
+              "date": "2026-11-13"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "NLTK: Tree の Chomsky 標準形変換で二次時間 DoS",
+        "summary_ja": "Tree.chomsky_normal_form() の右因子分解が list.pop(0) を繰り返すため、子の多いノードで処理量が二次的に増えます。攻撃者が用意した幅の広い木を変換すると、数十秒の CPU 占有が起こり得ます。認証・ユーザー操作は不要です。CISA SSVC の悪用状況は none です。",
+        "affected_ja": "pip: nltk 3.10.3 以前",
+        "action_ja": "nltk 3.10.4 以降へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-126299"
     },
     {
       "key": "CVE-2026-126191",
@@ -300,6 +345,14 @@
             "cwes": [
               "CWE-1333"
             ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-126191",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-13"
+            },
             "epss": {
               "cve": "CVE-2026-126191",
               "score": 0.00434,
@@ -310,10 +363,10 @@
         }
       ],
       "summary": {
-        "title_ja": "Soup Sieve セレクタ解析の指数的 ReDoS",
-        "summary_ja": "Soup Sieve の CSS セレクタ用正規表現は、曖昧な数字エスケープ（\\9）が連続すると指数的なバックトラックを起こします。soupsieve.compile() や BeautifulSoup の .select() に信頼できないセレクタ文字列を渡すアプリケーションでは、約60バイトの文字列でワーカーが長時間停止する可能性があります。",
+        "title_ja": "Soup Sieve: セレクタのコンパイルで指数的 ReDoS",
+        "summary_ja": "CSS セレクタの識別子を処理する正規表現が、\\9 の連続で指数的なバックトラックを起こします。soupsieve.compile() や BeautifulSoup の .select() で、約60バイトの文字列でもワーカーが長時間止まります。ユーザーが指定したセレクタを受け付けるアプリケーションが影響を受け、PoC が公開されています。",
         "affected_ja": "pip: soupsieve 2.10 以前",
-        "action_ja": "soupsieve 3.0.2 以降へアップデートしてください。3.0.0 は PyPI から取り下げられているため使用しないでください。",
+        "action_ja": "3.0.2 以降へ更新してください。アドバイザリによると 3.0.0 は PyPI から yank されています。ユーザー入力のセレクタをそのままコンパイルしないでください。",
         "priority": "高",
         "generated": true
       },
@@ -352,6 +405,14 @@
             "cwes": [
               "CWE-789"
             ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-62297",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-02"
+            },
             "epss": {
               "cve": "CVE-2026-62297",
               "score": 0.00339,
@@ -362,10 +423,10 @@
         }
       ],
       "summary": {
-        "title_ja": "ag-psd 細工した PSD によるメモリ枯渇",
-        "summary_ja": "ag-psd の readPsd() は、ヘッダに宣言された幅・高さなどの値を検証する前にバッファを確保します。52バイトの細工した PSD で約3GB のメモリが確保され、プロセスが OOM で終了する可能性があります。信頼できない PSD を読み込むサービスはリモートから DoS を受けるおそれがあります。",
+        "title_ja": "ag-psd: 細工した PSD でメモリ枯渇",
+        "summary_ja": "readPsd() は、ヘッダーに書かれた寸法を検証する前にバッファを確保します。そのため、52バイトの PSD でも約3GB のメモリが確保され、環境によってはプロセスが OOM で終了します。信頼できない PSD を読み込むサービスはリモートから DoS を受けます。PoC が公開されています。",
         "affected_ja": "npm: ag-psd 31.0.0 未満",
-        "action_ja": "ag-psd 31.0.0 以降へアップデートしてください。",
+        "action_ja": "ag-psd 31.0.0 以降へ更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -404,15 +465,23 @@
             "cwes": [
               "CWE-400",
               "CWE-770"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-128089",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-18"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "dnspython WKS レコードによるメモリ・CPU 過剰消費",
-        "summary_ja": "dnspython の from_text() は、WKS レコードのサービス番号が 0〜65535 の範囲内か検証せず、その値でビットマップを拡張します。攻撃者がゾーンファイルの種別とデータを制御できる場合、過大なメモリ確保や CPU 浪費でサービス拒否に至る可能性があります。",
+        "title_ja": "dnspython: WKS レコードでメモリ・CPU 過剰消費",
+        "summary_ja": "ゾーンファイルの WKS レコードを from_text() で読むとき、サービス番号が 0〜65535 の範囲か検査されません。細工した値でビットマップが極端に拡大され、メモリや CPU を過剰に消費します。攻撃者がゾーンファイル形式のテキストを与えられる場合に DoS になり、PoC が公開されています。",
         "affected_ja": "pip: dnspython 2.9.2 未満",
-        "action_ja": "dnspython 2.9.2 以降へアップデートしてください。",
+        "action_ja": "dnspython 2.9.2 以降へ更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -457,19 +526,28 @@
             ],
             "cwes": [
               "CWE-674"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-128082",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-13"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "AutoMapper コンストラクタ引数経由の無制限再帰",
-        "summary_ja": "AutoMapper の MaxDepth は、コンストラクタ引数（位置指定 record など）を経由する再帰では適用されません。深くネストしたデータをマッピングすると StackOverflowException が発生し、捕捉できずプロセスが終了します。CVE-2026-32933 の対策を回避する問題です。",
-        "affected_ja": "nuget: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
-        "action_ja": "15.x 系は 15.1.4 以降、16.x 系は 16.3.0 以降へアップデートしてください。",
+        "title_ja": "AutoMapper: コンストラクタ経由の再帰でクラッシュ",
+        "summary_ja": "MaxDepth の深さカウントが、コンストラクタ引数（位置指定の record など）を経由する再帰には働きません。深くネストした入力を渡すと StackOverflowException が起き、捕捉できずプロセスが終了します。CVE-2026-32933 の対策を回避するもので、PoC が公開されています。",
+        "affected_ja": "NuGet: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
+        "action_ja": "15.x 系は 15.1.4、16.x 系は 16.3.0 以降へ更新してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-128082"
     },
     {
       "key": "CVE-2026-128081",
@@ -510,23 +588,58 @@
             ],
             "cwes": [
               "CWE-674"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-128081",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-18"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "AutoMapper MaxDepth を回避する無制限再帰 DoS",
-        "summary_ja": "AutoMapper の MaxDepth は、派生型マップ、object やインターフェース型のメンバー、Dictionary / ExpandoObject、再帰的な型コンバーターでは効きません。攻撃者が与えた深くネストしたデータをこれらの経路でマッピングすると StackOverflowException が発生し、プロセスが終了します。",
-        "affected_ja": "nuget: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
-        "action_ja": "15.x 系は 15.1.4 以降、16.x 系は 16.3.0 以降へアップデートしてください。更新後は深すぎる入力が捕捉可能な例外になります。",
+        "title_ja": "AutoMapper: MaxDepth を回避する再帰で DoS",
+        "summary_ja": "多態マップ、object やインターフェース型のメンバー、Dictionary・ExpandoObject、再帰的な型コンバーターでは、MaxDepth が適用されません。深くネストした入力で StackOverflowException が起き、プロセスが終了します。CISA SSVC の悪用状況は none です。",
+        "affected_ja": "NuGet: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
+        "action_ja": "15.x 系は 15.1.4、16.x 系は 16.3.0 以降へ更新してください。修正後は、スタック不足が捕捉可能な例外になります。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-128082"
     }
   ],
   "followups": [],
   "overflow_entries": [],
+  "groups": {
+    "group-cve-2026-126299": {
+      "product_key": "pip:nltk",
+      "kind": "product",
+      "product": "pip:nltk",
+      "summary": {
+        "title_ja": "NLTK の DoS とパス制限回避",
+        "summary_ja": "NLTK 3.10.3 以前で、CCG パーサ・CoNLL 読み込み・木の変換・再帰下降パーサの4件の CPU 枯渇（DoS）と、YCOE リーダーのシンボリックリンク回避1件が同時に公開されました。いずれも CVSS 7.5 で認証不要です。外部由来のコーパスや文法を処理する用途が特に影響を受けます。",
+        "action_ja": "5件とも nltk 3.10.4 で修正されているため、まとめて更新してください。",
+        "generated": true
+      }
+    },
+    "group-cve-2026-128082": {
+      "product_key": "nuget:automapper",
+      "kind": "product",
+      "product": "nuget:AutoMapper",
+      "summary": {
+        "title_ja": "AutoMapper の再帰制限回避による DoS",
+        "summary_ja": "AutoMapper の MaxDepth が、コンストラクタ引数経由など複数のマッピング経路で効かず、深いネストの入力で StackOverflowException を起こす2件です。この例外は捕捉できず、プロセスが終了します。",
+        "action_ja": "15.x 系は 15.1.4、16.x 系は 16.3.0 以降へ更新してください。",
+        "generated": true
+      }
+    }
+  },
+  "alerts": [],
+  "news": [],
   "errors": [],
   "epss": {
     "model_version": "v2026.06.15",
@@ -562,6 +675,14 @@
           "CWE-400",
           "CWE-407"
         ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-126299",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-13"
+        },
         "epss": {
           "cve": "CVE-2026-126299",
           "score": 0.00582,
@@ -570,61 +691,15 @@
         }
       },
       "summary": {
-        "title_ja": "NLTK CCG レキシコンパーサの二次時間 DoS",
-        "summary_ja": "NLTK の nltk.ccg.lexicon.fromstring は、幅の広い括弧内や長い演算子の連鎖を処理する際に計算量が入力幅の二乗になります。信頼できない CCG レキシコン文字列を解析するサービスでは、数 MB の入力で長時間 CPU を占有され、サービス拒否に至る可能性があります。認証やユーザー操作は不要です。",
+        "title_ja": "NLTK: CCG 語彙パーサの二次時間 DoS",
+        "summary_ja": "NLTK の CCG 語彙パーサ nltk.ccg.lexicon.fromstring に、入力の幅に対して二次時間の処理が2か所あります。細工した数 MB の入力を渡すと、数十秒にわたり CPU を占有されます。認証・ユーザー操作は不要で、リモートから攻撃でき、PoC が公開されています。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない入力を CCG レキシコンとして解析しないようにしてください。",
+        "action_ja": "nltk 3.10.4 以降へ更新してください。信頼できない CCG 語彙文字列をパースしないようにしてください。",
         "priority": "高",
         "generated": true
       },
       "priority": "高",
       "_entry": "CVE-2026-126299"
-    },
-    {
-      "id": "GHSA-r53h-rw34-8h97",
-      "source": "ghsa",
-      "title": "NLTK: Quadratic-time CPU denial of service in Tree.chomsky_normal_form right-factor binarization via list.pop(0)",
-      "description": "## Summary `Tree.chomsky_normal_form()` binarizes a parse tree and defaults to right factoring. For a node with N children the right-factor branch repeatedly removes the first element of a working list with `list.pop(0)`, which shifts all remaining elements each time, so binarizing one wide node costs O(N^2). An application that converts an attacker-supplied treebank tree to Chomsky Normal Form can be forced into tens of seconds of single-threaded CPU by one wide flat tree. No authentication or user interaction is required. ## Root Cause In the default right-factor branch the transform executes `curNode[0:] = [nodeCopy.pop(0), newNode]` inside a loop over the N children of a node. `list.pop(0)` is O(len) because it shifts every remaining element down by one; performed N-2 times over a shrinking length-N list this sums to O(N^2). The left-factor branch instead uses `nodeCopy.pop()` (removing the last element), which is O(1) and linear overall, so the two branches differ only by this front-versus-back removal. No cap is placed on the child count of a node, and the public `Tree.fromstring` parser accepts an arbitrarily wide bracketed tree. ```text Affected function: - nltk.tree.transforms.chomsky_normal_form (nltk/tree/transforms.py; right-factor sink at line 168, O(1) left control at line 179) Public entry points: nltk.tree.Tree.chomsky_normal_form (nltk/tree/tree.py:455, default factor=\"right\"); nltk.tree.Tree.fromstring (nltk/tree/tree.py:592). ``` ## Impact An attacker who c…",
-      "severity": "high",
-      "cvss": 7.5,
-      "cves": [
-        "CVE-2026-126298"
-      ],
-      "products": [
-        "pip:nltk"
-      ],
-      "published": "2026-11-14T00:07:59Z",
-      "url": "https://github.com/advisories/GHSA-r53h-rw34-8h97",
-      "extra": {
-        "packages": [
-          {
-            "ecosystem": "pip",
-            "name": "nltk",
-            "vulnerable": "<= 3.10.3",
-            "patched": "3.10.4"
-          }
-        ],
-        "cwes": [
-          "CWE-400",
-          "CWE-407"
-        ],
-        "epss": {
-          "cve": "CVE-2026-126298",
-          "score": 0.00582,
-          "percentile": 0.48336,
-          "date": "2026-11-13"
-        }
-      },
-      "summary": {
-        "title_ja": "NLTK Tree.chomsky_normal_form の二次時間 DoS",
-        "summary_ja": "NLTK の Tree.chomsky_normal_form() は、既定の右因子化で list.pop(0) を繰り返すため、子ノードが多いノードの処理量が二乗になります。攻撃者が与えた幅広いツリーを変換するアプリケーションでは、CPU を長時間占有されサービス拒否に至る可能性があります。認証やユーザー操作は不要です。",
-        "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できないツリーの CNF 変換は避けてください。",
-        "priority": "高",
-        "generated": true
-      },
-      "priority": "高",
-      "_entry": "CVE-2026-126298"
     },
     {
       "id": "GHSA-v8f3-6phw-6mh9",
@@ -654,6 +729,14 @@
           "CWE-400",
           "CWE-407"
         ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-126297",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-17"
+        },
         "epss": {
           "cve": "CVE-2026-126297",
           "score": 0.00582,
@@ -662,10 +745,10 @@
         }
       },
       "summary": {
-        "title_ja": "NLTK ConllCorpusReader の SRL 処理で二次時間 DoS",
-        "summary_ja": "NLTK の ConllCorpusReader.srl_instances() は、述語ごとにスパン列を再走査するため、計算量が述語数の二乗に比例します。攻撃者が用意した CoNLL SRL コーパスを読み込むアプリケーションでは、CPU を長時間占有されサービス拒否に至る可能性があります。認証やユーザー操作は不要です。",
+        "title_ja": "NLTK: CoNLL SRL 読み込みの二次時間 DoS",
+        "summary_ja": "ConllCorpusReader.srl_instances() が、述語ごとにスパン列を再走査するため、処理量が二次的に増えます。攻撃者が用意した CoNLL コーパスを読み込むと、数十秒の CPU 占有が起こり得ます。認証・ユーザー操作は不要で、リモートから攻撃でき、PoC が公開されています。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない CoNLL コーパスの読み込みは避けてください。",
+        "action_ja": "nltk 3.10.4 以降へ更新してください。外部由来の CoNLL コーパスの読み込みには注意してください。",
         "priority": "高",
         "generated": true
       },
@@ -699,6 +782,14 @@
         "cwes": [
           "CWE-59"
         ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "ssvc": {
+          "cve": "CVE-2026-126304",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-18"
+        },
         "epss": {
           "cve": "CVE-2026-126304",
           "score": 0.00522,
@@ -707,10 +798,10 @@
         }
       },
       "summary": {
-        "title_ja": "NLTK YCOECorpusReader のシンボリックリンク回避",
-        "summary_ja": "NLTK の YCOECorpusReader は、psd / pos ディレクトリがシンボリックリンクでも解決せず受け入れます。そのため、攻撃者が細工した YCOE コーパスを pathsec.ENFORCE=True で読み込んでも、コーパスのルート外にあるデータサンドボックス内のファイル内容を読み出される可能性があります。",
+        "title_ja": "NLTK: YCOE リーダーのシンボリックリンク回避",
+        "summary_ja": "YCOECorpusReader は、psd や pos というディレクトリのシンボリックリンクを字句的にしか検査しません。このため、細工した YCOE コーパスを読み込むと、コーパスのルート外にある、データサンドボックス内の別ファイルの内容を読み出せます。コーパスごとの閉じ込め（pathsec）が破られ、情報漏えい（機密性への影響が大きい）につながります。PoC が公開されています。",
         "affected_ja": "pip: nltk 3.10.0 以上 3.10.3 以下",
-        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない YCOE コーパスは読み込まないでください。",
+        "action_ja": "nltk 3.10.4 以降へ更新してください。出所が不明な YCOE コーパスは読み込まないでください。",
         "priority": "高",
         "generated": true
       },
@@ -745,6 +836,14 @@
           "CWE-400",
           "CWE-407"
         ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-126303",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-13"
+        },
         "epss": {
           "cve": "CVE-2026-126303",
           "score": 0.00488,
@@ -753,15 +852,69 @@
         }
       },
       "summary": {
-        "title_ja": "NLTK SteppingRecursiveDescentParser の CPU 無制限消費",
-        "summary_ja": "NLTK の SteppingRecursiveDescentParser.parse() には時間やステップ数の上限がありません。あいまい、または自己埋め込みの文法を与えられると、1回の parse() が CPU を占有し続け、サービス拒否に至る可能性があります。基底クラスの max_time による保護はこのクラスでは有効にできません。",
+        "title_ja": "NLTK: 段階実行の再帰下降パーサで CPU 枯渇",
+        "summary_ja": "SteppingRecursiveDescentParser.parse() には、時間や手順数の上限がありません。曖昧な文法や自己埋め込み文法では、短い入力でも CPU コアを占有し続け、DoS になります。基底クラスの max_time による保護がこのクラスでは働きません。PoC が公開されています。",
         "affected_ja": "pip: nltk 3.10.3 以前",
-        "action_ja": "nltk 3.10.4 以降へアップデートしてください。信頼できない文法をこのパーサに渡さないようにしてください。",
+        "action_ja": "nltk 3.10.4 以降へ更新してください。外部から文法を受け付ける用途では、このパーサを使わないでください。",
         "priority": "高",
         "generated": true
       },
       "priority": "高",
       "_entry": "CVE-2026-126303"
+    },
+    {
+      "id": "GHSA-r53h-rw34-8h97",
+      "source": "ghsa",
+      "title": "NLTK: Quadratic-time CPU denial of service in Tree.chomsky_normal_form right-factor binarization via list.pop(0)",
+      "description": "## Summary `Tree.chomsky_normal_form()` binarizes a parse tree and defaults to right factoring. For a node with N children the right-factor branch repeatedly removes the first element of a working list with `list.pop(0)`, which shifts all remaining elements each time, so binarizing one wide node costs O(N^2). An application that converts an attacker-supplied treebank tree to Chomsky Normal Form can be forced into tens of seconds of single-threaded CPU by one wide flat tree. No authentication or user interaction is required. ## Root Cause In the default right-factor branch the transform executes `curNode[0:] = [nodeCopy.pop(0), newNode]` inside a loop over the N children of a node. `list.pop(0)` is O(len) because it shifts every remaining element down by one; performed N-2 times over a shrinking length-N list this sums to O(N^2). The left-factor branch instead uses `nodeCopy.pop()` (removing the last element), which is O(1) and linear overall, so the two branches differ only by this front-versus-back removal. No cap is placed on the child count of a node, and the public `Tree.fromstring` parser accepts an arbitrarily wide bracketed tree. ```text Affected function: - nltk.tree.transforms.chomsky_normal_form (nltk/tree/transforms.py; right-factor sink at line 168, O(1) left control at line 179) Public entry points: nltk.tree.Tree.chomsky_normal_form (nltk/tree/tree.py:455, default factor=\"right\"); nltk.tree.Tree.fromstring (nltk/tree/tree.py:592). ``` ## Impact An attacker who c…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-126298"
+      ],
+      "products": [
+        "pip:nltk"
+      ],
+      "published": "2026-11-14T00:07:59Z",
+      "url": "https://github.com/advisories/GHSA-r53h-rw34-8h97",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "nltk",
+            "vulnerable": "<= 3.10.3",
+            "patched": "3.10.4"
+          }
+        ],
+        "cwes": [
+          "CWE-400",
+          "CWE-407"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-126298",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-13"
+        },
+        "epss": {
+          "cve": "CVE-2026-126298",
+          "score": 0.00582,
+          "percentile": 0.48336,
+          "date": "2026-11-13"
+        }
+      },
+      "summary": {
+        "title_ja": "NLTK: Tree の Chomsky 標準形変換で二次時間 DoS",
+        "summary_ja": "Tree.chomsky_normal_form() の右因子分解が list.pop(0) を繰り返すため、子の多いノードで処理量が二次的に増えます。攻撃者が用意した幅の広い木を変換すると、数十秒の CPU 占有が起こり得ます。認証・ユーザー操作は不要です。CISA SSVC の悪用状況は none です。",
+        "affected_ja": "pip: nltk 3.10.3 以前",
+        "action_ja": "nltk 3.10.4 以降へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-126298"
     },
     {
       "id": "GHSA-6655-6qjp-jx7x",
@@ -790,6 +943,14 @@
         "cwes": [
           "CWE-1333"
         ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-126191",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-13"
+        },
         "epss": {
           "cve": "CVE-2026-126191",
           "score": 0.00434,
@@ -798,10 +959,10 @@
         }
       },
       "summary": {
-        "title_ja": "Soup Sieve セレクタ解析の指数的 ReDoS",
-        "summary_ja": "Soup Sieve の CSS セレクタ用正規表現は、曖昧な数字エスケープ（\\9）が連続すると指数的なバックトラックを起こします。soupsieve.compile() や BeautifulSoup の .select() に信頼できないセレクタ文字列を渡すアプリケーションでは、約60バイトの文字列でワーカーが長時間停止する可能性があります。",
+        "title_ja": "Soup Sieve: セレクタのコンパイルで指数的 ReDoS",
+        "summary_ja": "CSS セレクタの識別子を処理する正規表現が、\\9 の連続で指数的なバックトラックを起こします。soupsieve.compile() や BeautifulSoup の .select() で、約60バイトの文字列でもワーカーが長時間止まります。ユーザーが指定したセレクタを受け付けるアプリケーションが影響を受け、PoC が公開されています。",
         "affected_ja": "pip: soupsieve 2.10 以前",
-        "action_ja": "soupsieve 3.0.2 以降へアップデートしてください。3.0.0 は PyPI から取り下げられているため使用しないでください。",
+        "action_ja": "3.0.2 以降へ更新してください。アドバイザリによると 3.0.0 は PyPI から yank されています。ユーザー入力のセレクタをそのままコンパイルしないでください。",
         "priority": "高",
         "generated": true
       },
@@ -835,6 +996,14 @@
         "cwes": [
           "CWE-789"
         ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-62297",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-02"
+        },
         "epss": {
           "cve": "CVE-2026-62297",
           "score": 0.00339,
@@ -843,10 +1012,10 @@
         }
       },
       "summary": {
-        "title_ja": "ag-psd 細工した PSD によるメモリ枯渇",
-        "summary_ja": "ag-psd の readPsd() は、ヘッダに宣言された幅・高さなどの値を検証する前にバッファを確保します。52バイトの細工した PSD で約3GB のメモリが確保され、プロセスが OOM で終了する可能性があります。信頼できない PSD を読み込むサービスはリモートから DoS を受けるおそれがあります。",
+        "title_ja": "ag-psd: 細工した PSD でメモリ枯渇",
+        "summary_ja": "readPsd() は、ヘッダーに書かれた寸法を検証する前にバッファを確保します。そのため、52バイトの PSD でも約3GB のメモリが確保され、環境によってはプロセスが OOM で終了します。信頼できない PSD を読み込むサービスはリモートから DoS を受けます。PoC が公開されています。",
         "affected_ja": "npm: ag-psd 31.0.0 未満",
-        "action_ja": "ag-psd 31.0.0 以降へアップデートしてください。",
+        "action_ja": "ag-psd 31.0.0 以降へ更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -880,13 +1049,21 @@
         "cwes": [
           "CWE-400",
           "CWE-770"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-128089",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-18"
+        }
       },
       "summary": {
-        "title_ja": "dnspython WKS レコードによるメモリ・CPU 過剰消費",
-        "summary_ja": "dnspython の from_text() は、WKS レコードのサービス番号が 0〜65535 の範囲内か検証せず、その値でビットマップを拡張します。攻撃者がゾーンファイルの種別とデータを制御できる場合、過大なメモリ確保や CPU 浪費でサービス拒否に至る可能性があります。",
+        "title_ja": "dnspython: WKS レコードでメモリ・CPU 過剰消費",
+        "summary_ja": "ゾーンファイルの WKS レコードを from_text() で読むとき、サービス番号が 0〜65535 の範囲か検査されません。細工した値でビットマップが極端に拡大され、メモリや CPU を過剰に消費します。攻撃者がゾーンファイル形式のテキストを与えられる場合に DoS になり、PoC が公開されています。",
         "affected_ja": "pip: dnspython 2.9.2 未満",
-        "action_ja": "dnspython 2.9.2 以降へアップデートしてください。",
+        "action_ja": "dnspython 2.9.2 以降へ更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -926,13 +1103,21 @@
         ],
         "cwes": [
           "CWE-674"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-128082",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-13"
+        }
       },
       "summary": {
-        "title_ja": "AutoMapper コンストラクタ引数経由の無制限再帰",
-        "summary_ja": "AutoMapper の MaxDepth は、コンストラクタ引数（位置指定 record など）を経由する再帰では適用されません。深くネストしたデータをマッピングすると StackOverflowException が発生し、捕捉できずプロセスが終了します。CVE-2026-32933 の対策を回避する問題です。",
-        "affected_ja": "nuget: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
-        "action_ja": "15.x 系は 15.1.4 以降、16.x 系は 16.3.0 以降へアップデートしてください。",
+        "title_ja": "AutoMapper: コンストラクタ経由の再帰でクラッシュ",
+        "summary_ja": "MaxDepth の深さカウントが、コンストラクタ引数（位置指定の record など）を経由する再帰には働きません。深くネストした入力を渡すと StackOverflowException が起き、捕捉できずプロセスが終了します。CVE-2026-32933 の対策を回避するもので、PoC が公開されています。",
+        "affected_ja": "NuGet: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
+        "action_ja": "15.x 系は 15.1.4、16.x 系は 16.3.0 以降へ更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -972,13 +1157,21 @@
         ],
         "cwes": [
           "CWE-674"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-128081",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-18"
+        }
       },
       "summary": {
-        "title_ja": "AutoMapper MaxDepth を回避する無制限再帰 DoS",
-        "summary_ja": "AutoMapper の MaxDepth は、派生型マップ、object やインターフェース型のメンバー、Dictionary / ExpandoObject、再帰的な型コンバーターでは効きません。攻撃者が与えた深くネストしたデータをこれらの経路でマッピングすると StackOverflowException が発生し、プロセスが終了します。",
-        "affected_ja": "nuget: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
-        "action_ja": "15.x 系は 15.1.4 以降、16.x 系は 16.3.0 以降へアップデートしてください。更新後は深すぎる入力が捕捉可能な例外になります。",
+        "title_ja": "AutoMapper: MaxDepth を回避する再帰で DoS",
+        "summary_ja": "多態マップ、object やインターフェース型のメンバー、Dictionary・ExpandoObject、再帰的な型コンバーターでは、MaxDepth が適用されません。深くネストした入力で StackOverflowException が起き、プロセスが終了します。CISA SSVC の悪用状況は none です。",
+        "affected_ja": "NuGet: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
+        "action_ja": "15.x 系は 15.1.4、16.x 系は 16.3.0 以降へ更新してください。修正後は、スタック不足が捕捉可能な例外になります。",
         "priority": "高",
         "generated": true
       },

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "date": "2026-11-03",
-  "overview": "CISA KEV に追加された WordPress Core の TOCTOU 競合状態の脆弱性(CVE-2026-119977)が最も注意が必要です。実際に悪用が確認されており、アップグレード中に認証なしでサーバー上のコードを実行される恐れがあります。広く使われる製品のため緊急扱いです。EPSS は 0.006 と低いですが、公開直後で KEV 掲載済みのため、これを理由に危険度を低く見るべきではありません。もう1件は npm の SD-JWT ライブラリ(@sd-jwt/decode / @sd-jwt/core)で、改ざんされた Disclosure が拒否されず黙って破棄される問題(CVE-2026-62374)です。重大度は high で、悪用は確認されていません。",
+  "overview": "WordPress Core の TOCTOU 競合状態の脆弱性（CVE-2026-119977）が CISA KEV に追加され、実際の悪用が確認されています（SSVC は active）。認証なしでアップグレード中のサーバー上でコードを実行される恐れがあり、広く使われる製品のため最優先で対応してください。EPSS は 0.006 と低いものの、公開直後のため危険度が低いことを意味しません。ほかに npm の SD-JWT ライブラリ @sd-jwt/decode・@sd-jwt/core で、改ざんされた Disclosure が拒否されず黙って除外される問題が公開され、PoC の公開が確認されています。",
   "entries": [
     {
       "key": "CVE-2026-119977",
@@ -31,6 +31,22 @@
             "cwes": [
               "CWE-367"
             ],
+            "references": [
+              "https://wordpress.org/news/2026/10/wordpress-7-1-4",
+              "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-core/wordpress-core-470-713-unauthenticated-upgrade-window-staged-installer-remote-code-execution",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ],
+            "vendors": [
+              "WordPress"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-119977",
+              "exploitation": "active",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-03"
+            },
             "epss": {
               "cve": "CVE-2026-119977",
               "score": 0.006,
@@ -41,10 +57,10 @@
         }
       ],
       "summary": {
-        "title_ja": "WordPress Core の TOCTOU 競合状態によるコード実行",
-        "summary_ja": "WordPress Core のフルパッケージ更新では、予測可能で Web からアクセスできる一時配置パスが使われます。このため TOCTOU(確認時と使用時のずれ)の競合状態が生じます。認証なしの攻撃者が、アップグレード実行中にサーバー上で任意のコードを実行できる可能性があります。CISA KEV に掲載されており、実際に悪用が確認されています。ランサムウェアでの悪用は不明です。",
-        "affected_ja": "WordPress Core(影響を受ける具体的なバージョンは情報源に記載がなく不明)",
-        "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。KEV の対応期限は 2026-11-06 です。緩和策がない場合は製品の利用中止が求められています。インターネットへの露出状況も確認してください。",
+        "title_ja": "WordPress Core のアップグレード時 TOCTOU 競合状態（悪用確認済み）",
+        "summary_ja": "WordPress Core のフルパッケージによるコア更新では、予測可能でWeb経由でアクセスできる一時配置用パスが使われます。このため、更新中の時間帯に認証なしの攻撃者がサーバー上でコードを実行できる恐れがあります。CISA KEV に掲載されており、実際の悪用が確認されています（SSVC の exploitation は active、技術的影響は total）。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "WordPress Core（影響を受けるバージョンの範囲は不明）",
+        "action_ja": "ベンダーの案内に従って修正版への更新や緩和策を適用してください。CISA KEV の対応期限は 2026-11-06 です。更新できない場合は利用の中止も検討し、侵害の有無の確認も行ってください。",
         "priority": "緊急",
         "generated": true
       },
@@ -90,6 +106,14 @@
             "cwes": [
               "CWE-176"
             ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+            "ssvc": {
+              "cve": "CVE-2026-62374",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-04"
+            },
             "epss": {
               "cve": "CVE-2026-62374",
               "score": 0.00226,
@@ -100,10 +124,10 @@
         }
       ],
       "summary": {
-        "title_ja": "SD-JWT JS の改ざん Disclosure が拒否されず破棄される",
-        "summary_ja": "@sd-jwt/decode 0.19.0 は、改ざんされて Issuer 署名の _sd ダイジェストと一致しなくなった Disclosure を拒否しません。黙って破棄し、減らされた claim だけを成功として返します。悪意あるホルダーは、検証側に本来より少ない claim を渡せます。鍵バインディングを強制しない場合は、経路上の攻撃者にも同じことができます。不正な UTF-8 も U+FFFD に置換して読み込まれ、RFC 9901 が求める拒否が行われません。",
-        "affected_ja": "npm: @sd-jwt/decode(0.19.0 以下)、@sd-jwt/core(0.19.0 以下)",
-        "action_ja": "@sd-jwt/core は 0.20.0 に更新してください。@sd-jwt/decode は修正バージョンが未提供のため、最新情報を確認し、それまでは検証側で Disclosure の欠落を検出する対策を検討してください。",
+        "title_ja": "SD-JWT JS: 改ざんされた Disclosure が拒否されず除外される",
+        "summary_ja": "@sd-jwt/decode 0.19.0 は、Disclosure が改ざんされて Issuer 署名済みの `_sd` のダイジェストと一致しなくなっても、提示を拒否しません。不一致の Disclosure を黙って捨て、減らされた claim だけを成功として返します。Holder が意図的に claim を減らして提示でき、Key Binding を強制しない検証側では経路上の攻撃者も同様のことができます。PoC が公開されており、SSVC では自動化可能とされています。",
+        "affected_ja": "npm: @sd-jwt/decode（0.19.0 以下、修正版は記載なし）、@sd-jwt/core（0.19.0 以下）",
+        "action_ja": "@sd-jwt/core を 0.20.0 に更新してください。@sd-jwt/decode は修正バージョンが記載されていないため、アドバイザリで最新の情報を確認してください。",
         "priority": "高",
         "generated": true
       },
@@ -112,6 +136,9 @@
   ],
   "followups": [],
   "overflow_entries": [],
+  "groups": {},
+  "alerts": [],
+  "news": [],
   "errors": [],
   "epss": {
     "model_version": "v2026.06.15",
@@ -141,6 +168,22 @@
         "cwes": [
           "CWE-367"
         ],
+        "references": [
+          "https://wordpress.org/news/2026/10/wordpress-7-1-4",
+          "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-core/wordpress-core-470-713-unauthenticated-upgrade-window-staged-installer-remote-code-execution",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "WordPress"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-119977",
+          "exploitation": "active",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-03"
+        },
         "epss": {
           "cve": "CVE-2026-119977",
           "score": 0.006,
@@ -149,10 +192,10 @@
         }
       },
       "summary": {
-        "title_ja": "WordPress Core の TOCTOU 競合状態によるコード実行",
-        "summary_ja": "WordPress Core のフルパッケージ更新では、予測可能で Web からアクセスできる一時配置パスが使われます。このため TOCTOU(確認時と使用時のずれ)の競合状態が生じます。認証なしの攻撃者が、アップグレード実行中にサーバー上で任意のコードを実行できる可能性があります。CISA KEV に掲載されており、実際に悪用が確認されています。ランサムウェアでの悪用は不明です。",
-        "affected_ja": "WordPress Core(影響を受ける具体的なバージョンは情報源に記載がなく不明)",
-        "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。KEV の対応期限は 2026-11-06 です。緩和策がない場合は製品の利用中止が求められています。インターネットへの露出状況も確認してください。",
+        "title_ja": "WordPress Core のアップグレード時 TOCTOU 競合状態（悪用確認済み）",
+        "summary_ja": "WordPress Core のフルパッケージによるコア更新では、予測可能でWeb経由でアクセスできる一時配置用パスが使われます。このため、更新中の時間帯に認証なしの攻撃者がサーバー上でコードを実行できる恐れがあります。CISA KEV に掲載されており、実際の悪用が確認されています（SSVC の exploitation は active、技術的影響は total）。ランサムウェアでの悪用は不明です。",
+        "affected_ja": "WordPress Core（影響を受けるバージョンの範囲は不明）",
+        "action_ja": "ベンダーの案内に従って修正版への更新や緩和策を適用してください。CISA KEV の対応期限は 2026-11-06 です。更新できない場合は利用の中止も検討し、侵害の有無の確認も行ってください。",
         "priority": "緊急",
         "generated": true
       },
@@ -193,6 +236,14 @@
         "cwes": [
           "CWE-176"
         ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+        "ssvc": {
+          "cve": "CVE-2026-62374",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-04"
+        },
         "epss": {
           "cve": "CVE-2026-62374",
           "score": 0.00226,
@@ -201,10 +252,10 @@
         }
       },
       "summary": {
-        "title_ja": "SD-JWT JS の改ざん Disclosure が拒否されず破棄される",
-        "summary_ja": "@sd-jwt/decode 0.19.0 は、改ざんされて Issuer 署名の _sd ダイジェストと一致しなくなった Disclosure を拒否しません。黙って破棄し、減らされた claim だけを成功として返します。悪意あるホルダーは、検証側に本来より少ない claim を渡せます。鍵バインディングを強制しない場合は、経路上の攻撃者にも同じことができます。不正な UTF-8 も U+FFFD に置換して読み込まれ、RFC 9901 が求める拒否が行われません。",
-        "affected_ja": "npm: @sd-jwt/decode(0.19.0 以下)、@sd-jwt/core(0.19.0 以下)",
-        "action_ja": "@sd-jwt/core は 0.20.0 に更新してください。@sd-jwt/decode は修正バージョンが未提供のため、最新情報を確認し、それまでは検証側で Disclosure の欠落を検出する対策を検討してください。",
+        "title_ja": "SD-JWT JS: 改ざんされた Disclosure が拒否されず除外される",
+        "summary_ja": "@sd-jwt/decode 0.19.0 は、Disclosure が改ざんされて Issuer 署名済みの `_sd` のダイジェストと一致しなくなっても、提示を拒否しません。不一致の Disclosure を黙って捨て、減らされた claim だけを成功として返します。Holder が意図的に claim を減らして提示でき、Key Binding を強制しない検証側では経路上の攻撃者も同様のことができます。PoC が公開されており、SSVC では自動化可能とされています。",
+        "affected_ja": "npm: @sd-jwt/decode（0.19.0 以下、修正版は記載なし）、@sd-jwt/core（0.19.0 以下）",
+        "action_ja": "@sd-jwt/core を 0.20.0 に更新してください。@sd-jwt/decode は修正バージョンが記載されていないため、アドバイザリで最新の情報を確認してください。",
         "priority": "高",
         "generated": true
       },

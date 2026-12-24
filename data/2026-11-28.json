@@ -5,6 +5,9 @@
   "entries": [],
   "followups": [],
   "overflow_entries": [],
+  "groups": {},
+  "alerts": [],
+  "news": [],
   "errors": [],
   "epss": {
     "model_version": "v2026.06.15",

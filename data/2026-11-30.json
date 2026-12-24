@@ -1,7 +1,7 @@
 {
   "version": 2,
   "date": "2026-11-30",
-  "overview": "CISA KEV に新たに2件（Rejetto HFS の管理者セッション偽造による任意コード実行、TYPO3 CMS の情報漏えい）が掲載され、実際に悪用が確認されています。いずれも EPSS は低め（0.02 以下）ですが、公開直後の値であり、KEV 掲載の事実を重く見るべきです。Google Agent Development Kit（ADK）には CVSS 9.8 の認証欠如による遠隔コード実行があり、1.28.1 以降への更新と再デプロイが必要です。そのほか、Windows のメッセージキューイング（MSMQ）や Cred SSP、IIS でネットワーク経由のコード実行につながる脆弱性が複数あり、グラフィックスカーネルやインストーラーなどの権限昇格、FFmpeg、VeraCrypt（Linux）の脆弱性も含まれます。EPSS が 0.1 以上のものは今日はありません。",
+  "overview": "2026-11-30 は、CISA KEV に Rejetto HFS（CVE-2026-61500）と TYPO3 CMS（CVE-2026-125160）が追加され、どちらも悪用が確認されています。特に HFS は認証なしで管理者セッションを偽造してコード実行まで到達でき、攻撃の自動化も可能です。Google Agent Development Kit（CVE-2026-4810）と Apache Struts の認可回避（CVE-2026-133644・CVE-2026-133649・CVE-2026-133642）は、CVSS 9.1〜9.8 で認証なしにネットワーク経由で攻撃できます。Struts は 6.13.0 / 7.5.0 の同時リリースで 7 件が修正されました。そのほか、マイクロソフト製品の脆弱性 12 件（Windows メッセージキューイングの遠隔コード実行など）、VeraCrypt（Linux）の root 権限奪取、FFmpeg のバッファオーバーフローが公開されています。EPSS が 0.1 以上のものはありません。ただし公開直後の CVE は EPSS が低くなりがちなので、それだけで危険度が低いとは言えません。",
   "entries": [
     {
       "key": "CVE-2026-61500",
@@ -31,6 +31,21 @@
             "cwes": [
               "CWE-338"
             ],
+            "references": [
+              "https://github.com/rejetto/hfs/releases/tag/v3.2.1",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ],
+            "vendors": [
+              "Rejetto"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-61500",
+              "exploitation": "active",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-11-30"
+            },
             "epss": {
               "cve": "CVE-2026-61500",
               "score": 0.02274,
@@ -41,10 +56,10 @@
         }
       ],
       "summary": {
-        "title_ja": "Rejetto HFS：脆弱な乱数生成による管理者セッション偽造とコード実行",
-        "summary_ja": "Rejetto HTTP File Server (HFS) は暗号学的に弱い疑似乱数生成器を使用しています。認証なしのリモート攻撃者は、ログイン応答内の予測可能な値からセッション Cookie の署名鍵を復元し、管理者セッション Cookie を偽造できます。さらに server_code 設定機能を通じて任意のコードを実行できます。CISA KEV に掲載されており、実際に悪用が確認されています（ランサムウェアでの利用は不明）。",
-        "affected_ja": "Rejetto HTTP File Server (HFS)（影響バージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策を適用してください。CISA の対応期限は 2026-12-03 です。緩和策がない場合は製品の利用中止を検討してください。インターネットに公開している場合は侵害の有無も確認してください。",
+        "title_ja": "Rejetto HFS: 弱い乱数による管理者権限奪取とコード実行",
+        "summary_ja": "Rejetto HTTP File Server (HFS) は暗号学的に弱い乱数生成器を使っており、ログイン応答に含まれる予測可能な値からセッション Cookie の署名鍵を復元できます。認証なしのリモート攻撃者は、これを使って管理者セッション Cookie を偽造し、server_code 設定機能を通じて任意のコードを実行できます。CISA KEV に掲載された悪用確認済みの脆弱性で、SSVC では悪用 active・自動化可能とされています。",
+        "affected_ja": "Rejetto HTTP File Server (HFS)。影響を受けるバージョンの範囲は不明（修正版は v3.2.1 とみられるが、情報源には明記なし）。",
+        "action_ja": "ベンダーの案内に従って v3.2.1 のリリースを確認し、更新してください。緩和策が取れない場合は利用の中止を検討してください。CISA の対応期限は 2026-12-03 です。",
         "priority": "高",
         "generated": true
       },
@@ -78,6 +93,21 @@
             "cwes": [
               "CWE-209"
             ],
+            "references": [
+              "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ],
+            "vendors": [
+              "TYPO3"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-125160",
+              "exploitation": "active",
+              "automatable": "no",
+              "technical_impact": "partial",
+              "date": "2026-11-30"
+            },
             "epss": {
               "cve": "CVE-2026-125160",
               "score": 0.00524,
@@ -88,14 +118,122 @@
         }
       ],
       "summary": {
-        "title_ja": "TYPO3 CMS：エラーメッセージ経由の情報漏えい",
-        "summary_ja": "TYPO3 CMS で、エラーメッセージに機密情報が含まれる問題があります。認証なしのリモート攻撃者は、アップロード先ストレージのパスや、アップロードしたファイルの公開 URL を特定できます。環境によってはクロスサイトスクリプティングにつながる可能性があります。CISA KEV に掲載されており、実際に悪用が確認されています（ランサムウェアでの利用は不明）。",
-        "affected_ja": "TYPO3 CMS（影響バージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策を適用してください。CISA の対応期限は 2026-12-14 です。緩和策がない場合は製品の利用中止を検討してください。",
+        "title_ja": "TYPO3 CMS: エラーメッセージによる情報漏えい",
+        "summary_ja": "TYPO3 CMS のエラーメッセージに機微な情報が含まれ、認証なしのリモート攻撃者がアップロード先のストレージパスを知り、アップロードしたファイルの公開 URL を特定できます。構成によってはクロスサイトスクリプティングにつながる可能性があります。CISA KEV に掲載された悪用確認済みの脆弱性です。",
+        "affected_ja": "TYPO3 CMS。影響を受けるバージョンは情報源に記載がなく、不明。",
+        "action_ja": "TYPO3 のセキュリティアドバイザリ（TYPO3-CORE-SA-2026-029）に従って修正版へ更新してください。CISA の対応期限は 2026-12-14 です。",
         "priority": "高",
         "generated": true
       },
       "previous": []
+    },
+    {
+      "key": "CVE-2026-61512",
+      "cves": [
+        "CVE-2026-61512"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045368",
+          "source": "jvn",
+          "title": "IDRIXのVeraCryptにおけるOS コマンドインジェクションの脆弱性",
+          "description": "Linux上のVeraCrypt 1.26.30未満のバージョンには、CoreUnix::CheckFilesystemにコマンドインジェクションの脆弱性が存在します。この脆弱性により、同一UIDアクセス権を持ち、かつ昇格されたCoreServiceセッションがアクティブなローカル攻撃者は、サニタイズされていないVirtualDevice値をシェルコマンド文字列に注入して任意のコマンドを実行できます。攻撃者は/proc/＜pid＞/fd/＜n＞を通じてリクエストパイプを再オープンし、/dev/null; ＜command＞のような細工されたVirtualDevice値を供給することで、root権限で任意のコマンドを実行することが可能です。",
+          "severity": "high",
+          "cvss": 7.0,
+          "cves": [
+            "CVE-2026-61512"
+          ],
+          "products": [
+            "IDRIX VeraCrypt"
+          ],
+          "published": "2026-11-30T10:00:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045368.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "IDRIX"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-61512",
+              "exploitation": "poc",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-25"
+            },
+            "epss": {
+              "cve": "CVE-2026-61512",
+              "score": 0.0149,
+              "percentile": 0.74396,
+              "date": "2026-11-29"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "VeraCrypt(Linux): OSコマンドインジェクションでroot権限",
+        "summary_ja": "Linux 版 VeraCrypt の CoreUnix::CheckFilesystem で、VirtualDevice の値が無害化されずにシェルコマンドに渡されます。同一 UID で昇格済みの CoreService セッションがある場合、ローカルの攻撃者が細工した値を送り、root 権限で任意のコマンドを実行できます。PoC が公開されていますが、悪用は確認されていません。",
+        "affected_ja": "Linux 上の IDRIX VeraCrypt 1.26.30 未満。",
+        "action_ja": "VeraCrypt 1.26.30 以降へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-61512"
+    },
+    {
+      "key": "CVE-2026-61513",
+      "cves": [
+        "CVE-2026-61513"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-045367",
+          "source": "jvn",
+          "title": "IDRIXのVeraCryptにおけるファイル名やパス名の外部制御に関する脆弱性",
+          "description": "Linux上のVeraCryptバージョン1.26.31までには、昇格されたCoreServiceにおいて不適切なパス制限の脆弱性が存在します。これは、SetFileOwnerRequestからのパスと所有者UIDをLinuxのCoreUnix::SetFileOwner内でターゲット検証を行わずに直接chown()に渡しているためです。昇格されたCoreServiceセッションがアクティブで、同一UIDのアクセス権を持つ攻撃者は、/proc/＜pid＞/fd/＜n＞を介してリクエストパイプを再度開くことにより、/etc/passwdや/etc/shadowなどの任意のシステムファイルの所有権を奪取し、完全なroot権限を乗っ取ることが可能です。",
+          "severity": "high",
+          "cvss": 7.0,
+          "cves": [
+            "CVE-2026-61513"
+          ],
+          "products": [
+            "IDRIX VeraCrypt"
+          ],
+          "published": "2026-11-30T10:00:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045367.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "IDRIX"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-61513",
+              "exploitation": "poc",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-24"
+            },
+            "epss": {
+              "cve": "CVE-2026-61513",
+              "score": 0.00288,
+              "percentile": 0.13969,
+              "date": "2026-11-29"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "VeraCrypt(Linux): パス検証不備で任意ファイルの所有権奪取",
+        "summary_ja": "Linux 版 VeraCrypt の昇格済み CoreService は、SetFileOwnerRequest で受け取ったパスと所有者 UID を検証せずに chown() へ渡します。昇格済みセッションがあり同一 UID の攻撃者は、/etc/passwd や /etc/shadow などの所有権を奪い、root 権限を完全に乗っ取れます。PoC が公開されていますが、悪用は確認されていません。",
+        "affected_ja": "Linux 上の IDRIX VeraCrypt 1.26.31 まで（JVN の記載による）。",
+        "action_ja": "修正済みバージョンは情報源に明記がありません。VeraCrypt の最新版を確認して更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-61512"
     },
     {
       "key": "CVE-2026-4810",
@@ -121,6 +259,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "Google"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-4810",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-04-13"
+            },
             "epss": {
               "cve": "CVE-2026-4810",
               "score": 0.02029,
@@ -131,14 +279,385 @@
         }
       ],
       "summary": {
-        "title_ja": "Google ADK：認証欠如による任意コード実行",
-        "summary_ja": "Google Agent Development Kit (ADK) に、コードインジェクションと重要な機能に対する認証の欠如があります。認証されていないリモートの攻撃者が、ADK インスタンスをホストするサーバー上で任意のコードを実行できる可能性があります。CVSS は 9.8（Critical）です。",
-        "affected_ja": "Google ADK の Python（OSS）版、Cloud Run 上および GKE 上の ADK：1.7.0（2.0.0a1 を含む）から 1.28.1（2.0.0a2）までが対象と記載されています。",
-        "action_ja": "1.28.1 または 2.0.0a2 に更新し、本番環境へ再デプロイしてください。ADK Web をローカルで実行している場合もローカルインスタンスを更新してください。",
+        "title_ja": "Google ADK: 認証欠如によるリモートコード実行",
+        "summary_ja": "Google Agent Development Kit (ADK) のコードインジェクションと認証欠如により、認証なしのリモート攻撃者が ADK インスタンスをホストするサーバー上で任意のコードを実行できる可能性があります。CVSS 9.8 で、認証・ユーザー操作とも不要なためネットワーク経由で攻撃でき、SSVC では自動化可能とされています。現時点で悪用は確認されていません。",
+        "affected_ja": "Python（OSS）、Cloud Run、GKE 上の ADK 1.7.0（2.0.0a1）〜 1.28.1（2.0.0a2）。ローカルで ADK Web を動かしている場合も対象。",
+        "action_ja": "ADK を 1.28.1（または 2.0.0a2）にアップグレードし、本番環境へ再デプロイしてください。ローカルの ADK Web も更新が必要です。",
         "priority": "緊急",
         "generated": true
       },
       "previous": []
+    },
+    {
+      "key": "CVE-2026-133644",
+      "cves": [
+        "CVE-2026-133644"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-c4ww-8wjx-7f4w",
+          "source": "ghsa",
+          "title": "Apache Struts: HTTP method restriction on action's default method not enforced",
+          "description": "Incorrect authorization vulnerability in Apache Struts. An action can restrict which HTTP methods it accepts with the HTTP method annotations such as @HttpPost. When the annotation is placed on the action's default method and the action mapping does not name that method explicitly, the restriction is not enforced and the action can be invoked with any HTTP method. Applications that do not use these annotations are not affected. Actions that carry the annotation on the action class enforce the restriction as documented. This issue affects Apache Struts: from 6.2.0 through 6.13.0, from 7.0.0 through 7.4.0. Users are recommended to upgrade to version 7.5.0, which fixes the issue. The 6.x maintenance line does not carry the fix; on 6.x, declare the restriction on the action class instead of on the method.",
+          "severity": "critical",
+          "cvss": 9.8,
+          "cves": [
+            "CVE-2026-133644"
+          ],
+          "products": [
+            "maven:org.apache.struts:struts2-core",
+            "maven:org.apache.struts:struts2-rest-plugin",
+            "maven:org.apache.struts:struts2-bean-validation-plugin"
+          ],
+          "published": "2026-11-30T12:30:30Z",
+          "url": "https://github.com/advisories/GHSA-c4ww-8wjx-7f4w",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-core",
+                "vulnerable": ">= 6.2.0, < 7.5.0",
+                "patched": "7.5.0"
+              },
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-rest-plugin",
+                "vulnerable": ">= 6.2.0, < 7.5.0",
+                "patched": "7.5.0"
+              },
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-bean-validation-plugin",
+                "vulnerable": ">= 6.2.0, < 7.5.0",
+                "patched": "7.5.0"
+              }
+            ],
+            "cwes": [
+              "CWE-863"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-133644",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-12-04"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apache Struts: 既定メソッドで HTTP メソッド制限が効かない",
+        "summary_ja": "Struts の @HttpPost などの HTTP メソッド制限を、アクションの既定メソッドに付け、マッピングでそのメソッドを明示しない場合、制限が適用されず任意の HTTP メソッドで呼び出せます。認証不要でネットワーク経由で攻撃でき、CVSS は 9.8 です。これらのアノテーションを使わないアプリケーションは影響を受けません。",
+        "affected_ja": "Apache Struts 6.2.0〜6.13.0、7.0.0〜7.4.0（struts2-core、struts2-rest-plugin、struts2-bean-validation-plugin）。",
+        "action_ja": "7.5.0 へ更新してください。6.x 系には修正がないため、6.x ではメソッドではなくアクションクラスに制限を付けてください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-133649",
+      "cves": [
+        "CVE-2026-133649"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-pjj3-3jg9-6632",
+          "source": "ghsa",
+          "title": "Apache Struts: HTTP method restriction on an action class is not enforced",
+          "description": "Incorrect authorization vulnerability in Apache Struts. Struts can restrict an action to a set of HTTP methods through annotations declared either on the action class or on the action method. In Struts 6.9.0 a restriction declared only on the action class is not enforced when the action configuration names the method to be invoked, so a request that uses a method the application intended to reject is accepted and the action runs. Applications that do not use these annotations are not affected. Neither are applications that declare the restriction on the invoked method, nor actions left to the default method. Struts 6.8.0 and earlier are not affected, and no release on the 7.x maintenance line is affected. This issue affects Apache Struts: 6.9.0. Users are recommended to upgrade to version 6.10.0, which fixes the issue.",
+          "severity": "critical",
+          "cvss": 9.8,
+          "cves": [
+            "CVE-2026-133649"
+          ],
+          "products": [
+            "maven:org.apache.struts:struts2-core"
+          ],
+          "published": "2026-11-30T12:30:28Z",
+          "url": "https://github.com/advisories/GHSA-pjj3-3jg9-6632",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-core",
+                "vulnerable": ">= 6.9.0, < 6.10.0",
+                "patched": "6.10.0"
+              }
+            ],
+            "cwes": [
+              "CWE-863"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-133649",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-12-04"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apache Struts 6.9.0: クラスレベルの HTTP メソッド制限が無効",
+        "summary_ja": "Struts 6.9.0 では、アクションクラスにだけ付けた HTTP メソッド制限が、設定で呼び出すメソッド名を指定している場合に適用されません。そのため拒否したいメソッドのリクエストでもアクションが実行されます。認証不要でネットワーク経由で攻撃でき、CVSS は 9.8 です。",
+        "affected_ja": "Apache Struts 6.9.0 のみ（6.8.0 以前と 7.x は影響なし）。",
+        "action_ja": "6.10.0 へ更新してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-133649"
+    },
+    {
+      "key": "CVE-2026-133642",
+      "cves": [
+        "CVE-2026-133642"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-mxcr-j5q5-7m98",
+          "source": "ghsa",
+          "title": "Apache Struts: Path-based access control bypass via action path mapping",
+          "description": "Interpretation conflict vulnerability in Apache Struts. When deciding which action a request invokes, Struts derived the path from the request as it was received rather than from the path the servlet container had already decoded and normalised. The two can differ, so a request can be authorized by the container, by a filter or by a reverse proxy under one path and executed by Struts as a different action. Where access to actions is restricted by URL pattern in front of Struts, such as a security-constraint, a URL-pattern filter or a proxy rule, that restriction can be bypassed. For the same reason, a request could be handled by Struts although its path matched struts.action.excludePattern. Applications that enforce authorization inside Struts, for example with an interceptor on the action, apply it to the action that actually runs and are not affected by the bypass. This issue affects Apache Struts: from 2.1.2 through 2.3.37, from 2.5.0 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0. Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.",
+          "severity": "critical",
+          "cvss": 9.1,
+          "cves": [
+            "CVE-2026-133642"
+          ],
+          "products": [
+            "maven:org.apache.struts:struts2-core",
+            "maven:org.apache.struts:struts2-core"
+          ],
+          "published": "2026-11-30T12:30:29Z",
+          "url": "https://github.com/advisories/GHSA-mxcr-j5q5-7m98",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-core",
+                "vulnerable": ">= 7.0.0, < 7.5.0",
+                "patched": "7.5.0"
+              },
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-core",
+                "vulnerable": ">= 2.1.2, < 6.13.0",
+                "patched": "6.13.0"
+              }
+            ],
+            "cwes": [
+              "CWE-436"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "ssvc": {
+              "cve": "CVE-2026-133642",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-12-04"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apache Struts: アクションパス解釈の差異でアクセス制御を回避",
+        "summary_ja": "Struts がサーブレットコンテナで正規化済みのパスではなく受信時のパスからアクションを決めるため、コンテナ・フィルター・リバースプロキシが許可した URL と実際に実行されるアクションがずれます。URL パターンで制限している場合、その制限を回避でき、excludePattern に一致するパスも処理されます。認証不要でネットワーク経由で攻撃でき、CVSS は 9.1 です。Struts 内のインターセプタで認可している場合は影響を受けません。",
+        "affected_ja": "Apache Struts 2.1.2〜2.3.37、2.5.0〜2.5.33、6.0.0〜6.12.0、7.0.0〜7.4.0。",
+        "action_ja": "6.13.0 または 7.5.0 へ更新してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-133649"
+    },
+    {
+      "key": "CVE-2026-133638",
+      "cves": [
+        "CVE-2026-133638"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-33cv-52c3-g6g9",
+          "source": "ghsa",
+          "title": "Apache Struts: CSRF token bypass in Execute and Wait Interceptor",
+          "description": "Cross-site request forgery (CSRF) vulnerability in Apache Struts. If the application uses the Execute and Wait Interceptor, a request to such an action could cause the Token Interceptor and the Token Session Interceptor to accept a token the application never issued, so a cross-site request could defeat the protection these interceptors give against cross-site request forgery. Applications that do not use the Execute and Wait Interceptor, or that do not rely on the Token Interceptor or the Token Session Interceptor, are not affected. This issue affects Apache Struts: from 2.1.2 through 2.3.37, from 2.5.0 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0. Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-133638"
+          ],
+          "products": [
+            "maven:org.apache.struts:struts2-core",
+            "maven:org.apache.struts:struts2-core"
+          ],
+          "published": "2026-11-30T12:30:29Z",
+          "url": "https://github.com/advisories/GHSA-33cv-52c3-g6g9",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-core",
+                "vulnerable": ">= 7.0.0, < 7.5.0",
+                "patched": "7.5.0"
+              },
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-core",
+                "vulnerable": ">= 2.1.2, < 6.13.0",
+                "patched": "6.13.0"
+              }
+            ],
+            "cwes": [
+              "CWE-352"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-133638",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-04"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apache Struts: Execute and Wait での CSRF トークン回避",
+        "summary_ja": "Execute and Wait インターセプタを使うアクションでは、Token / Token Session インターセプタが発行していないトークンを受け入れる場合があります。その結果、クロスサイトのリクエストで CSRF 対策を回避できます。攻撃にはユーザー操作が必要で、CVSS は 8.8 です。",
+        "affected_ja": "Apache Struts 2.1.2〜2.3.37、2.5.0〜2.5.33、6.0.0〜6.12.0、7.0.0〜7.4.0（Execute and Wait と Token 系インターセプタを併用する場合）。",
+        "action_ja": "6.13.0 または 7.5.0 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-133649"
+    },
+    {
+      "key": "CVE-2026-133640",
+      "cves": [
+        "CVE-2026-133640"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-mq7h-p8jq-h3pp",
+          "source": "ghsa",
+          "title": "Apache Struts: Denial of service via decimal request parameter conversion",
+          "description": "Asymmetric resource consumption (amplification) vulnerability in Apache Struts. The fix released for CVE-2026-104712 in Struts 6.12.0 and 7.4.0 does not cover all affected values. When a request parameter is bound to an arbitrary-precision decimal (java.math.BigDecimal) property that is then rendered as text through the property tag or a form field, the framework can still produce a response many orders of magnitude larger than the request, allowing an unauthenticated remote attacker to exhaust server CPU and outbound network capacity with sustained low-volume traffic. Applications that do not bind request parameters to BigDecimal properties, or never render such a property as text through the property tag or a form field, are not affected. Properties of other numeric types are not affected. This issue affects Apache Struts: from 2.5.12 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0. Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-133640"
+          ],
+          "products": [
+            "maven:org.apache.struts:struts2-core",
+            "maven:org.apache.struts:struts2-core"
+          ],
+          "published": "2026-11-30T12:30:29Z",
+          "url": "https://github.com/advisories/GHSA-mq7h-p8jq-h3pp",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-core",
+                "vulnerable": ">= 7.0.0, < 7.5.0",
+                "patched": "7.5.0"
+              },
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-core",
+                "vulnerable": ">= 2.5.12, < 6.13.0",
+                "patched": "6.13.0"
+              }
+            ],
+            "cwes": [
+              "CWE-405"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-133640",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-12-01"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apache Struts: BigDecimal 表示によるサービス拒否",
+        "summary_ja": "CVE-2026-104712 の修正（6.12.0 / 7.4.0）が不十分で、BigDecimal プロパティに束縛した値を property タグやフォームで表示すると、リクエストより桁違いに大きな応答が生成されます。認証なしのリモート攻撃者は、少量の通信で CPU と送信帯域を使い切らせることができます。CVSS は 7.5 です。",
+        "affected_ja": "Apache Struts 2.5.12〜2.5.33、6.0.0〜6.12.0、7.0.0〜7.4.0（BigDecimal を束縛して表示する場合）。",
+        "action_ja": "6.13.0 または 7.5.0 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-133649"
+    },
+    {
+      "key": "CVE-2026-133641",
+      "cves": [
+        "CVE-2026-133641"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-6c5p-fc94-w7q4",
+          "source": "ghsa",
+          "title": "Apache Struts: Denial of service via BigDecimal request parameter rendering and localized messages",
+          "description": "Asymmetric resource consumption (amplification) vulnerability in Apache Struts. When a request parameter is bound to an arbitrary-precision decimal (java.math.BigDecimal) property that is then rendered through the number tag, or passed as an argument into a localized message, including the error message of a validator that rejects the value, the framework can build a string many orders of magnitude larger than the request that produced it. The string is built on the server whether or not it is sent to the client, allowing an unauthenticated remote attacker to exhaust server CPU and memory. Applications that do not bind request parameters to BigDecimal properties, or that neither render them with the number tag nor pass them into localized messages, are not affected. Properties of other numeric types are not affected. This issue affects Apache Struts: from 2.5.12 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0. Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-133641"
+          ],
+          "products": [
+            "maven:org.apache.struts:struts2-core",
+            "maven:org.apache.struts:struts2-core"
+          ],
+          "published": "2026-11-30T12:30:29Z",
+          "url": "https://github.com/advisories/GHSA-6c5p-fc94-w7q4",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-core",
+                "vulnerable": ">= 7.0.0, < 7.5.0",
+                "patched": "7.5.0"
+              },
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-core",
+                "vulnerable": ">= 2.5.12, < 6.13.0",
+                "patched": "6.13.0"
+              }
+            ],
+            "cwes": [
+              "CWE-405"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-133641",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-12-01"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apache Struts: BigDecimal と多言語メッセージによるDoS",
+        "summary_ja": "BigDecimal プロパティに束縛した値を number タグで表示するか、バリデータのエラーメッセージなど多言語メッセージの引数に渡すと、サーバー側で非常に大きな文字列が生成されます。クライアントに送られなくても生成されるため、認証なしのリモート攻撃者が CPU とメモリを枯渇させられます。CVSS は 7.5 です。",
+        "affected_ja": "Apache Struts 2.5.12〜2.5.33、6.0.0〜6.12.0、7.0.0〜7.4.0（BigDecimal を束縛して該当する使い方をする場合）。",
+        "action_ja": "6.13.0 または 7.5.0 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-133649"
     },
     {
       "key": "CVE-2026-119969",
@@ -176,6 +695,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-119969",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-10"
+            },
             "epss": {
               "cve": "CVE-2026-119969",
               "score": 0.00819,
@@ -186,14 +715,15 @@
         }
       ],
       "summary": {
-        "title_ja": "Windows：グラフィックフォントのヒープオーバーフロー",
-        "summary_ja": "Windows のグラフィックフォント処理にヒープベースのバッファオーバーフローがあります。権限のない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.8 で、悪用にはユーザー操作が必要です。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows: グラフィックフォントのヒープオーバーフロー",
+        "summary_ja": "Windows のグラフィックフォント処理にヒープベースのバッファオーバーフローがあり、権限のない攻撃者がネットワーク経由でコードを実行できる可能性があります。攻撃にはユーザー操作が必要です（CVSS 8.8）。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-119969"
     },
     {
       "key": "CVE-2026-119925",
@@ -229,6 +759,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-119925",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-10"
+            },
             "epss": {
               "cve": "CVE-2026-119925",
               "score": 0.00333,
@@ -239,14 +779,15 @@
         }
       ],
       "summary": {
-        "title_ja": "Windows テキストサービスフレームワークの境界外読み取り",
-        "summary_ja": "Windows のテキストサービスフレームワークに境界外読み取りの脆弱性があります。認証された攻撃者がローカルで権限を昇格できます。CVSS は 8.8 です。",
-        "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows テキストサービス: 境界外読み取りで権限昇格",
+        "summary_ja": "Windows のテキストサービスフレームワークに境界外読み取りがあり、ローカルの認証済み攻撃者が権限を昇格できます（CVSS 8.8）。",
+        "affected_ja": "Windows 10（1809〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-119969"
     },
     {
       "key": "CVE-2026-119967",
@@ -284,6 +825,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-119967",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-10"
+            },
             "epss": {
               "cve": "CVE-2026-119967",
               "score": 0.00707,
@@ -294,14 +845,15 @@
         }
       ],
       "summary": {
-        "title_ja": "Windows MSMQ キューマネージャの解放後メモリ使用",
-        "summary_ja": "Windows メッセージキューイング（MSMQ）のキューマネージャに use-after-free があります。認証なしの攻撃者がネットワーク経由でコードを実行する可能性があります。CVSS は 8.1 で、攻撃の複雑さは高いとされています。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。MSMQ を使用していない場合は無効化も検討してください。",
+        "title_ja": "Windows メッセージキューイング: UAFでコード実行",
+        "summary_ja": "Windows メッセージキューイングのキューマネージャに use-after-free があり、認証のない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作は不要ですが、攻撃条件が複雑なため CVSS は 8.1 です。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。不要な場合は Message Queuing サービスの無効化も検討してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-119969"
     },
     {
       "key": "CVE-2026-119964",
@@ -339,6 +891,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-119964",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-10"
+            },
             "epss": {
               "cve": "CVE-2026-119964",
               "score": 0.00707,
@@ -349,14 +911,15 @@
         }
       ],
       "summary": {
-        "title_ja": "Windows MSMQ の二重解放によるコード実行",
-        "summary_ja": "Windows メッセージキューイング（MSMQ）に二重解放の脆弱性があります。認証なしの攻撃者がネットワーク経由でコードを実行する可能性があります。CVSS は 8.1 で、攻撃の複雑さは高いとされています。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。MSMQ を使用していない場合は無効化も検討してください。",
+        "title_ja": "Windows メッセージキューイング: 二重解放でコード実行",
+        "summary_ja": "Windows メッセージキューイングの二重解放により、未承認の攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 8.1 です。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。不要な場合は Message Queuing サービスの無効化も検討してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-119969"
     },
     {
       "key": "CVE-2026-119963",
@@ -394,6 +957,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-119963",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-10"
+            },
             "epss": {
               "cve": "CVE-2026-119963",
               "score": 0.00707,
@@ -404,14 +977,15 @@
         }
       ],
       "summary": {
-        "title_ja": "Windows MSMQ の二重解放によるコード実行（別 CVE）",
-        "summary_ja": "Windows メッセージキューイング（MSMQ）に二重解放の脆弱性があります。認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.1 で、攻撃の複雑さは高いとされています。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。MSMQ を使用していない場合は無効化も検討してください。",
+        "title_ja": "Windows メッセージキューイング: 二重解放でコード実行",
+        "summary_ja": "Windows メッセージキューイングにも二重解放の脆弱性があり、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 8.1 です。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。不要な場合は Message Queuing サービスの無効化も検討してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-119969"
     },
     {
       "key": "CVE-2026-119962",
@@ -449,6 +1023,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-119962",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-10"
+            },
             "epss": {
               "cve": "CVE-2026-119962",
               "score": 0.00707,
@@ -459,14 +1043,15 @@
         }
       ],
       "summary": {
-        "title_ja": "Windows Cred SSP の二重解放によるコード実行",
-        "summary_ja": "Windows の Cred SSP プロバイダーのプロトコルに二重解放（ダブルフリー）の脆弱性があります。認証なしの攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。CVSS は 8.1 で、攻撃の複雑さは高いとされています。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows Cred SSP: 二重解放でリモートコード実行",
+        "summary_ja": "Windows Cred SSP プロバイダーのプロトコルに二重解放があり、認可されていない攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 8.1 です。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-119969"
     },
     {
       "key": "CVE-2026-119961",
@@ -504,6 +1089,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-119961",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-10"
+            },
             "epss": {
               "cve": "CVE-2026-119961",
               "score": 0.00542,
@@ -514,57 +1109,15 @@
         }
       ],
       "summary": {
-        "title_ja": "Windows IIS の競合状態によるコード実行",
-        "summary_ja": "Windows の Internet Information Services (IIS) に、共有リソースの同期不備（競合状態）があります。認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.1 で、攻撃の複雑さは高いとされています。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。IIS を公開している環境では優先して対応してください。",
+        "title_ja": "Windows IIS: 競合状態でリモートコード実行",
+        "summary_ja": "Windows Internet Information Services で、同期が不適切な共有リソースの同時実行（競合状態）により、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 8.1 です。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。IIS を公開している環境は優先して対応してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
-    },
-    {
-      "key": "CVE-2026-137907",
-      "cves": [
-        "CVE-2026-137907"
-      ],
-      "sources": [
-        {
-          "id": "JVNDB-2026-045374",
-          "source": "jvn",
-          "title": "FFmpegにおける境界外書き込みに関する脆弱性",
-          "description": "FFmpeg 3.0から8.1.3未満のバージョンには、libavfilter/vf_boxblur.c内にヒープバッファオーバーフローの脆弱性が存在します。この脆弱性は、query_formats()が16ビットを超えるピクセルフォーマットを受け入れる一方で、ぼかしの一時バッファがピクセルあたりわずか2バイトしか保持しないことにより発生します。攻撃者はPFMやOpenEXRイメージなどの細工された32ビットフロートメディアを提供でき、これがboxblurフィルターによって処理されると、一時バッファがオーバーフローし、アプリケーションのクラッシュやコードの実行を引き起こす可能性があります。",
-          "severity": "high",
-          "cvss": 7.8,
-          "cves": [
-            "CVE-2026-137907"
-          ],
-          "products": [
-            "FFmpeg FFmpeg"
-          ],
-          "published": "2026-11-30T10:00:00+09:00",
-          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045374.html",
-          "extra": {
-            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-            "jpcert": false,
-            "epss": {
-              "cve": "CVE-2026-137907",
-              "score": 0.00408,
-              "percentile": 0.26703,
-              "date": "2026-11-29"
-            }
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "FFmpeg：boxblur フィルターのヒープオーバーフロー",
-        "summary_ja": "FFmpeg の libavfilter/vf_boxblur.c にヒープバッファオーバーフローがあります。細工された 32 ビット浮動小数点メディア（PFM や OpenEXR 画像など）を boxblur フィルターで処理すると、一時バッファがあふれます。その結果、アプリケーションのクラッシュやコード実行につながる可能性があります。CVSS は 7.8 です。",
-        "affected_ja": "FFmpeg 3.0 以上 8.1.3 未満",
-        "action_ja": "FFmpeg 8.1.3 以降へ更新してください。更新できない間は、信頼できないメディアに boxblur フィルターを適用しないでください。",
-        "priority": "高",
-        "generated": true
-      },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-119969"
     },
     {
       "key": "CVE-2026-95953",
@@ -606,6 +1159,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-95953",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-11"
+            },
             "epss": {
               "cve": "CVE-2026-95953",
               "score": 0.00333,
@@ -616,14 +1179,15 @@
         }
       ],
       "summary": {
-        "title_ja": "Windows グラフィックスカーネルの境界外読み取り（権限昇格）",
-        "summary_ja": "Windows のグラフィックスカーネルに境界外読み取りの脆弱性があります。認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
-        "affected_ja": "Microsoft 365 Copilot、Office 2021 LTSC、Office 2024 LTSC、Office 365、Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows グラフィックスカーネル: 境界外読み取りで権限昇格",
+        "summary_ja": "Windows グラフィックスカーネルに境界外読み取りがあり、ローカルの認可された攻撃者が権限を昇格できます（CVSS 7.8）。",
+        "affected_ja": "Microsoft 365 Copilot、Office 2021/2024 LTSC、Office 365、Windows 10、Windows 11、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-119969"
     },
     {
       "key": "CVE-2026-95942",
@@ -665,6 +1229,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-95942",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-11"
+            },
             "epss": {
               "cve": "CVE-2026-95942",
               "score": 0.00333,
@@ -675,14 +1249,15 @@
         }
       ],
       "summary": {
-        "title_ja": "Windows グラフィックスカーネルの境界外読み取り（別 CVE）",
-        "summary_ja": "Windows のグラフィックスカーネルに境界外読み取りの脆弱性があります。認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
-        "affected_ja": "Microsoft 365 Copilot、Office 2021 LTSC、Office 2024 LTSC、Office 365、Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows グラフィックスカーネル: 境界外読み取りで権限昇格",
+        "summary_ja": "Windows Graphics Kernel に境界外読み取りがあり、ローカルの認可された攻撃者が特権を昇格できます（CVSS 7.8）。CVE-2026-95953 と同じ種類の脆弱性で、対象製品も同じです。",
+        "affected_ja": "Microsoft 365 Copilot、Office 2021/2024 LTSC、Office 365、Windows 10、Windows 11、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-119969"
     },
     {
       "key": "CVE-2026-119929",
@@ -720,6 +1295,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-119929",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-10"
+            },
             "epss": {
               "cve": "CVE-2026-119929",
               "score": 0.00333,
@@ -730,14 +1315,15 @@
         }
       ],
       "summary": {
-        "title_ja": "Windows インストーラーの解放後メモリ使用（権限昇格）",
-        "summary_ja": "Windows インストーラーに use-after-free の脆弱性があります。認証された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows インストーラー: UAFで権限昇格",
+        "summary_ja": "Windows インストーラーに use-after-free があり、ローカルの認証済み攻撃者が特権を昇格できます（CVSS 7.8）。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-119969"
     },
     {
       "key": "CVE-2026-119966",
@@ -767,6 +1353,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-119966",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-10"
+            },
             "epss": {
               "cve": "CVE-2026-119966",
               "score": 0.00276,
@@ -777,14 +1373,15 @@
         }
       ],
       "summary": {
-        "title_ja": "Windows グラフィックスカーネルの整数オーバーフロー",
-        "summary_ja": "Windows のグラフィックスカーネルに整数オーバーフロー（ラップアラウンド）があります。認証済みの攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 7.5 で、攻撃の複雑さは高く、高い権限が必要です。",
-        "affected_ja": "Windows 11（23H2、24H2、25H2、26H2）、Windows Server 2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows グラフィックスカーネル: 整数オーバーフローで権限昇格",
+        "summary_ja": "Windows グラフィックスカーネルに整数オーバーフロー（ラップアラウンド）があり、ローカルの認証済み攻撃者が権限を昇格できる可能性があります。攻撃条件が複雑で高い権限が必要なため、CVSS は 7.5 です。",
+        "affected_ja": "Windows 11（23H2〜26H2）、Windows Server 2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-119969"
     },
     {
       "key": "CVE-2026-119960",
@@ -814,6 +1411,16 @@
           "extra": {
             "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-119960",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-10"
+            },
             "epss": {
               "cve": "CVE-2026-119960",
               "score": 0.00276,
@@ -824,96 +1431,125 @@
         }
       ],
       "summary": {
-        "title_ja": "Windows Hyper-V の未初期化リソース使用（権限昇格）",
-        "summary_ja": "Windows の Hyper-V に、未初期化リソースを使用する脆弱性があります。認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.5 で、攻撃の複雑さは高く、高い権限が必要です。",
-        "affected_ja": "Windows 11（24H2、25H2、26H1、26H2）、Windows Server 2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows Hyper-V: 未初期化リソースで権限昇格",
+        "summary_ja": "Windows Hyper-V で未初期化のリソースが使われ、ローカルの認可された攻撃者が特権を昇格できる可能性があります。攻撃条件が複雑で高い権限が必要なため、CVSS は 7.5 です。",
+        "affected_ja": "Windows 11（24H2〜26H2）、Windows Server 2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-119969"
+    },
+    {
+      "key": "CVE-2026-133637",
+      "cves": [
+        "CVE-2026-133637"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-2www-j5fx-7287",
+          "source": "ghsa",
+          "title": "Apache Struts: Remote Code Execution via Bean Validation Plugin error messages",
+          "description": "Improper neutralization of special elements used in an expression language statement ('Expression Language Injection') vulnerability in Apache Struts. If the application uses the Bean Validation plugin, a validation message that places the submitted value into its text could be evaluated as an expression rather than shown as text, which may lead to remote code execution. This can happen with validation constraints whose standard message already includes the value being validated. Struts 7 is affected only when the OGNL allowlist is disabled; it is enabled by default. Applications that do not use the Bean Validation plugin are not affected. This issue affects Apache Struts: from 2.5.0 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0. Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-133637"
+          ],
+          "products": [
+            "maven:org.apache.struts:struts2-bean-validation-plugin",
+            "maven:org.apache.struts:struts2-bean-validation-plugin"
+          ],
+          "published": "2026-11-30T12:30:29Z",
+          "url": "https://github.com/advisories/GHSA-2www-j5fx-7287",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-bean-validation-plugin",
+                "vulnerable": ">= 7.0.0, < 7.5.0",
+                "patched": "7.5.0"
+              },
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.struts:struts2-bean-validation-plugin",
+                "vulnerable": ">= 2.5.0, < 6.13.0",
+                "patched": "6.13.0"
+              }
+            ],
+            "cwes": [
+              "CWE-917"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-133637",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-30"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apache Struts Bean Validation: 式言語インジェクションでRCE",
+        "summary_ja": "Bean Validation プラグインを使う場合、検証メッセージに入力値が含まれると、それが文字列ではなく式として評価され、リモートコード実行につながる可能性があります。標準メッセージに検証対象の値を含む制約で起こり得ます。攻撃には低権限の認証が必要で、CVSS は 8.8 です。Struts 7 は OGNL 許可リストを無効にした場合のみ影響を受けます（既定は有効）。",
+        "affected_ja": "struts2-bean-validation-plugin（Apache Struts 2.5.0〜2.5.33、6.0.0〜6.12.0、7.0.0〜7.4.0）。",
+        "action_ja": "6.13.0 または 7.5.0 へ更新してください。",
         "priority": "高",
         "generated": true
       },
       "previous": []
     },
     {
-      "key": "CVE-2026-61512",
+      "key": "CVE-2026-137907",
       "cves": [
-        "CVE-2026-61512"
+        "CVE-2026-137907"
       ],
       "sources": [
         {
-          "id": "JVNDB-2026-045368",
+          "id": "JVNDB-2026-045374",
           "source": "jvn",
-          "title": "IDRIXのVeraCryptにおけるOS コマンドインジェクションの脆弱性",
-          "description": "Linux上のVeraCrypt 1.26.30未満のバージョンには、CoreUnix::CheckFilesystemにコマンドインジェクションの脆弱性が存在します。この脆弱性により、同一UIDアクセス権を持ち、かつ昇格されたCoreServiceセッションがアクティブなローカル攻撃者は、サニタイズされていないVirtualDevice値をシェルコマンド文字列に注入して任意のコマンドを実行できます。攻撃者は/proc/＜pid＞/fd/＜n＞を通じてリクエストパイプを再オープンし、/dev/null; ＜command＞のような細工されたVirtualDevice値を供給することで、root権限で任意のコマンドを実行することが可能です。",
+          "title": "FFmpegにおける境界外書き込みに関する脆弱性",
+          "description": "FFmpeg 3.0から8.1.3未満のバージョンには、libavfilter/vf_boxblur.c内にヒープバッファオーバーフローの脆弱性が存在します。この脆弱性は、query_formats()が16ビットを超えるピクセルフォーマットを受け入れる一方で、ぼかしの一時バッファがピクセルあたりわずか2バイトしか保持しないことにより発生します。攻撃者はPFMやOpenEXRイメージなどの細工された32ビットフロートメディアを提供でき、これがboxblurフィルターによって処理されると、一時バッファがオーバーフローし、アプリケーションのクラッシュやコードの実行を引き起こす可能性があります。",
           "severity": "high",
-          "cvss": 7.0,
+          "cvss": 7.8,
           "cves": [
-            "CVE-2026-61512"
+            "CVE-2026-137907"
           ],
           "products": [
-            "IDRIX VeraCrypt"
+            "FFmpeg FFmpeg"
           ],
           "published": "2026-11-30T10:00:00+09:00",
-          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045368.html",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045374.html",
           "extra": {
-            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
             "jpcert": false,
+            "vendors": [
+              "FFmpeg"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-137907",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-03"
+            },
             "epss": {
-              "cve": "CVE-2026-61512",
-              "score": 0.0149,
-              "percentile": 0.74396,
+              "cve": "CVE-2026-137907",
+              "score": 0.00408,
+              "percentile": 0.26703,
               "date": "2026-11-29"
             }
           }
         }
       ],
       "summary": {
-        "title_ja": "VeraCrypt（Linux）：OS コマンドインジェクション",
-        "summary_ja": "Linux 版 VeraCrypt の CoreUnix::CheckFilesystem にコマンドインジェクションがあります。同一 UID で、昇格済みの CoreService セッションがアクティブなローカル攻撃者が、サニタイズされていない VirtualDevice 値をシェルコマンドに注入できます。その結果、root 権限で任意のコマンドを実行できます。CVSS は 7.0 です。",
-        "affected_ja": "Linux 版 VeraCrypt 1.26.30 未満",
-        "action_ja": "VeraCrypt を 1.26.30 以降に更新してください。",
-        "priority": "高",
-        "generated": true
-      },
-      "previous": []
-    },
-    {
-      "key": "CVE-2026-61513",
-      "cves": [
-        "CVE-2026-61513"
-      ],
-      "sources": [
-        {
-          "id": "JVNDB-2026-045367",
-          "source": "jvn",
-          "title": "IDRIXのVeraCryptにおけるファイル名やパス名の外部制御に関する脆弱性",
-          "description": "Linux上のVeraCryptバージョン1.26.31までには、昇格されたCoreServiceにおいて不適切なパス制限の脆弱性が存在します。これは、SetFileOwnerRequestからのパスと所有者UIDをLinuxのCoreUnix::SetFileOwner内でターゲット検証を行わずに直接chown()に渡しているためです。昇格されたCoreServiceセッションがアクティブで、同一UIDのアクセス権を持つ攻撃者は、/proc/＜pid＞/fd/＜n＞を介してリクエストパイプを再度開くことにより、/etc/passwdや/etc/shadowなどの任意のシステムファイルの所有権を奪取し、完全なroot権限を乗っ取ることが可能です。",
-          "severity": "high",
-          "cvss": 7.0,
-          "cves": [
-            "CVE-2026-61513"
-          ],
-          "products": [
-            "IDRIX VeraCrypt"
-          ],
-          "published": "2026-11-30T10:00:00+09:00",
-          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045367.html",
-          "extra": {
-            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "jpcert": false,
-            "epss": {
-              "cve": "CVE-2026-61513",
-              "score": 0.00288,
-              "percentile": 0.13969,
-              "date": "2026-11-29"
-            }
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "VeraCrypt（Linux）：任意ファイルの所有権奪取",
-        "summary_ja": "Linux 版 VeraCrypt の昇格済み CoreService で、SetFileOwnerRequest のパスと所有者 UID が検証されないまま chown() に渡されます。同一 UID で、昇格済みセッションがアクティブな攻撃者は、/etc/passwd や /etc/shadow などの所有権を奪い、root 権限を乗っ取れます。CVSS は 7.0 です。",
-        "affected_ja": "Linux 版 VeraCrypt 1.26.31 まで",
-        "action_ja": "VeraCrypt の修正版へ更新してください。修正バージョンは情報源に明記されておらず不明のため、開発元の情報を確認してください。",
+        "title_ja": "FFmpeg boxblur: ヒープバッファオーバーフロー",
+        "summary_ja": "FFmpeg の libavfilter/vf_boxblur.c で、16 ビットを超えるピクセルフォーマットを受け入れる一方、一時バッファが 1 ピクセルあたり 2 バイトしかないため、ヒープバッファオーバーフローが起きます。細工した 32 ビット浮動小数点のメディア（PFM、OpenEXR など）を boxblur フィルターで処理すると、クラッシュやコード実行につながる可能性があります。悪用は確認されておらず、CVSS は 7.8 です。",
+        "affected_ja": "FFmpeg 3.0 以降 8.1.3 未満。",
+        "action_ja": "FFmpeg 8.1.3 以降へ更新してください。更新できない場合は、信頼できないメディアに boxblur フィルターを使わないでください。",
         "priority": "高",
         "generated": true
       },
@@ -940,11 +1576,26 @@
         "extra": {
           "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
           "jpcert": false,
+          "vendors": [
+            "Drupal"
+          ],
           "kev": {
             "cve": "CVE-2026-136716",
             "date_added": "2026-11-27",
             "due_date": "2026-11-30",
-            "ransomware": "Unknown"
+            "ransomware": "Unknown",
+            "references": [
+              "https://www.drupal.org/sa-core-2026-019",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ]
+          },
+          "ssvc": {
+            "cve": "CVE-2026-136716",
+            "exploitation": "active",
+            "automatable": "yes",
+            "technical_impact": "total",
+            "date": "2026-11-27"
           },
           "epss": {
             "cve": "CVE-2026-136716",
@@ -955,7 +1606,7 @@
         }
       },
       "original": {
-        "date": "2026-11-27",
+        "date": "2026-11-26",
         "key": "CVE-2026-136716",
         "cve": "CVE-2026-136716"
       }
@@ -979,11 +1630,26 @@
         "extra": {
           "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
           "jpcert": false,
+          "vendors": [
+            "Drupal"
+          ],
           "kev": {
             "cve": "CVE-2026-132165",
             "date_added": "2026-11-24",
             "due_date": "2026-11-27",
-            "ransomware": "Unknown"
+            "ransomware": "Unknown",
+            "references": [
+              "https://www.drupal.org/sa-core-2026-017",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ]
+          },
+          "ssvc": {
+            "cve": "CVE-2026-132165",
+            "exploitation": "active",
+            "automatable": "no",
+            "technical_impact": "total",
+            "date": "2026-11-27"
           },
           "epss": {
             "cve": "CVE-2026-132165",
@@ -1001,6 +1667,43 @@
     }
   ],
   "overflow_entries": [],
+  "groups": {
+    "group-cve-2026-61512": {
+      "product_key": "idrix veracrypt",
+      "kind": "product",
+      "product": "IDRIX VeraCrypt",
+      "summary": {
+        "title_ja": "VeraCrypt(Linux): root権限の奪取につながる2件",
+        "summary_ja": "Linux 版 VeraCrypt の昇格済み CoreService に起因する脆弱性が 2 件あります。OS コマンドインジェクションと、検証なしの chown によるファイル所有権の奪取で、どちらも同一 UID のローカル攻撃者が root 権限を得られます。いずれも PoC が公開されていますが、悪用は確認されていません。",
+        "action_ja": "VeraCrypt を最新版へ更新してください。コマンドインジェクションは 1.26.30 で修正されています。もう一方の修正バージョンは情報源に明記がありません。",
+        "generated": true
+      }
+    },
+    "group-cve-2026-133649": {
+      "product_key": "maven:org.apache.struts:struts2-core",
+      "kind": "product",
+      "product": "maven:org.apache.struts:struts2-core",
+      "summary": {
+        "title_ja": "Apache Struts: 認可回避・DoS・CSRF など",
+        "summary_ja": "Apache Struts の 6.13.0 / 7.5.0 で、HTTP メソッド制限の不備、パスの解釈差によるアクセス制御の回避、BigDecimal を使う DoS、CSRF トークンの回避などがまとめて修正されました。認証なしで攻撃できる CVSS 9.1〜9.8 の認可回避が特に危険です。同じ日に公開された Bean Validation プラグインの式言語インジェクション（RCE の可能性、CVE-2026-133637）も同時に修正されています。",
+        "action_ja": "6.x 系は 6.13.0、7.x 系は 7.5.0 へ更新してください。6.9.0 だけに影響する CVE-2026-133649 は 6.10.0 以降で修正されます。",
+        "generated": true
+      }
+    },
+    "group-cve-2026-119969": {
+      "product_key": "vendor:マイクロソフト",
+      "kind": "vendor",
+      "product": "マイクロソフト の製品",
+      "summary": {
+        "title_ja": "マイクロソフト製品の月例セキュリティ更新",
+        "summary_ja": "Windows を中心とした 12 件の脆弱性で、いずれも CVSS 7.5 以上です。特に危険なのは、認証なしでネットワーク経由のコード実行につながる Windows メッセージキューイング（3 件）、Cred SSP、IIS（競合状態）、グラフィックフォントのヒープオーバーフローです。そのほか、グラフィックスカーネル、テキストサービス、インストーラー、Hyper-V には権限昇格の脆弱性があります。悪用は確認されていません。",
+        "action_ja": "11 月のセキュリティ更新プログラムを適用してください。IIS を公開しているサーバーと、メッセージキューイングを有効にしているシステムは優先して対応してください。",
+        "generated": true
+      }
+    }
+  },
+  "alerts": [],
+  "news": [],
   "errors": [],
   "epss": {
     "model_version": "v2026.06.15",
@@ -1030,6 +1733,21 @@
         "cwes": [
           "CWE-338"
         ],
+        "references": [
+          "https://github.com/rejetto/hfs/releases/tag/v3.2.1",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "Rejetto"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-61500",
+          "exploitation": "active",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-11-30"
+        },
         "epss": {
           "cve": "CVE-2026-61500",
           "score": 0.02274,
@@ -1038,10 +1756,10 @@
         }
       },
       "summary": {
-        "title_ja": "Rejetto HFS：脆弱な乱数生成による管理者セッション偽造とコード実行",
-        "summary_ja": "Rejetto HTTP File Server (HFS) は暗号学的に弱い疑似乱数生成器を使用しています。認証なしのリモート攻撃者は、ログイン応答内の予測可能な値からセッション Cookie の署名鍵を復元し、管理者セッション Cookie を偽造できます。さらに server_code 設定機能を通じて任意のコードを実行できます。CISA KEV に掲載されており、実際に悪用が確認されています（ランサムウェアでの利用は不明）。",
-        "affected_ja": "Rejetto HTTP File Server (HFS)（影響バージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策を適用してください。CISA の対応期限は 2026-12-03 です。緩和策がない場合は製品の利用中止を検討してください。インターネットに公開している場合は侵害の有無も確認してください。",
+        "title_ja": "Rejetto HFS: 弱い乱数による管理者権限奪取とコード実行",
+        "summary_ja": "Rejetto HTTP File Server (HFS) は暗号学的に弱い乱数生成器を使っており、ログイン応答に含まれる予測可能な値からセッション Cookie の署名鍵を復元できます。認証なしのリモート攻撃者は、これを使って管理者セッション Cookie を偽造し、server_code 設定機能を通じて任意のコードを実行できます。CISA KEV に掲載された悪用確認済みの脆弱性で、SSVC では悪用 active・自動化可能とされています。",
+        "affected_ja": "Rejetto HTTP File Server (HFS)。影響を受けるバージョンの範囲は不明（修正版は v3.2.1 とみられるが、情報源には明記なし）。",
+        "action_ja": "ベンダーの案内に従って v3.2.1 のリリースを確認し、更新してください。緩和策が取れない場合は利用の中止を検討してください。CISA の対応期限は 2026-12-03 です。",
         "priority": "高",
         "generated": true
       },
@@ -1070,6 +1788,21 @@
         "cwes": [
           "CWE-209"
         ],
+        "references": [
+          "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "TYPO3"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-125160",
+          "exploitation": "active",
+          "automatable": "no",
+          "technical_impact": "partial",
+          "date": "2026-11-30"
+        },
         "epss": {
           "cve": "CVE-2026-125160",
           "score": 0.00524,
@@ -1078,15 +1811,107 @@
         }
       },
       "summary": {
-        "title_ja": "TYPO3 CMS：エラーメッセージ経由の情報漏えい",
-        "summary_ja": "TYPO3 CMS で、エラーメッセージに機密情報が含まれる問題があります。認証なしのリモート攻撃者は、アップロード先ストレージのパスや、アップロードしたファイルの公開 URL を特定できます。環境によってはクロスサイトスクリプティングにつながる可能性があります。CISA KEV に掲載されており、実際に悪用が確認されています（ランサムウェアでの利用は不明）。",
-        "affected_ja": "TYPO3 CMS（影響バージョンは不明）",
-        "action_ja": "ベンダーの指示に従って緩和策を適用してください。CISA の対応期限は 2026-12-14 です。緩和策がない場合は製品の利用中止を検討してください。",
+        "title_ja": "TYPO3 CMS: エラーメッセージによる情報漏えい",
+        "summary_ja": "TYPO3 CMS のエラーメッセージに機微な情報が含まれ、認証なしのリモート攻撃者がアップロード先のストレージパスを知り、アップロードしたファイルの公開 URL を特定できます。構成によってはクロスサイトスクリプティングにつながる可能性があります。CISA KEV に掲載された悪用確認済みの脆弱性です。",
+        "affected_ja": "TYPO3 CMS。影響を受けるバージョンは情報源に記載がなく、不明。",
+        "action_ja": "TYPO3 のセキュリティアドバイザリ（TYPO3-CORE-SA-2026-029）に従って修正版へ更新してください。CISA の対応期限は 2026-12-14 です。",
         "priority": "高",
         "generated": true
       },
       "priority": "高",
       "_entry": "CVE-2026-125160"
+    },
+    {
+      "id": "JVNDB-2026-045368",
+      "source": "jvn",
+      "title": "IDRIXのVeraCryptにおけるOS コマンドインジェクションの脆弱性",
+      "description": "Linux上のVeraCrypt 1.26.30未満のバージョンには、CoreUnix::CheckFilesystemにコマンドインジェクションの脆弱性が存在します。この脆弱性により、同一UIDアクセス権を持ち、かつ昇格されたCoreServiceセッションがアクティブなローカル攻撃者は、サニタイズされていないVirtualDevice値をシェルコマンド文字列に注入して任意のコマンドを実行できます。攻撃者は/proc/＜pid＞/fd/＜n＞を通じてリクエストパイプを再オープンし、/dev/null; ＜command＞のような細工されたVirtualDevice値を供給することで、root権限で任意のコマンドを実行することが可能です。",
+      "severity": "high",
+      "cvss": 7.0,
+      "cves": [
+        "CVE-2026-61512"
+      ],
+      "products": [
+        "IDRIX VeraCrypt"
+      ],
+      "published": "2026-11-30T10:00:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045368.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "IDRIX"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-61512",
+          "exploitation": "poc",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-25"
+        },
+        "epss": {
+          "cve": "CVE-2026-61512",
+          "score": 0.0149,
+          "percentile": 0.74396,
+          "date": "2026-11-29"
+        }
+      },
+      "summary": {
+        "title_ja": "VeraCrypt(Linux): OSコマンドインジェクションでroot権限",
+        "summary_ja": "Linux 版 VeraCrypt の CoreUnix::CheckFilesystem で、VirtualDevice の値が無害化されずにシェルコマンドに渡されます。同一 UID で昇格済みの CoreService セッションがある場合、ローカルの攻撃者が細工した値を送り、root 権限で任意のコマンドを実行できます。PoC が公開されていますが、悪用は確認されていません。",
+        "affected_ja": "Linux 上の IDRIX VeraCrypt 1.26.30 未満。",
+        "action_ja": "VeraCrypt 1.26.30 以降へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-61512"
+    },
+    {
+      "id": "JVNDB-2026-045367",
+      "source": "jvn",
+      "title": "IDRIXのVeraCryptにおけるファイル名やパス名の外部制御に関する脆弱性",
+      "description": "Linux上のVeraCryptバージョン1.26.31までには、昇格されたCoreServiceにおいて不適切なパス制限の脆弱性が存在します。これは、SetFileOwnerRequestからのパスと所有者UIDをLinuxのCoreUnix::SetFileOwner内でターゲット検証を行わずに直接chown()に渡しているためです。昇格されたCoreServiceセッションがアクティブで、同一UIDのアクセス権を持つ攻撃者は、/proc/＜pid＞/fd/＜n＞を介してリクエストパイプを再度開くことにより、/etc/passwdや/etc/shadowなどの任意のシステムファイルの所有権を奪取し、完全なroot権限を乗っ取ることが可能です。",
+      "severity": "high",
+      "cvss": 7.0,
+      "cves": [
+        "CVE-2026-61513"
+      ],
+      "products": [
+        "IDRIX VeraCrypt"
+      ],
+      "published": "2026-11-30T10:00:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045367.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "IDRIX"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-61513",
+          "exploitation": "poc",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-24"
+        },
+        "epss": {
+          "cve": "CVE-2026-61513",
+          "score": 0.00288,
+          "percentile": 0.13969,
+          "date": "2026-11-29"
+        }
+      },
+      "summary": {
+        "title_ja": "VeraCrypt(Linux): パス検証不備で任意ファイルの所有権奪取",
+        "summary_ja": "Linux 版 VeraCrypt の昇格済み CoreService は、SetFileOwnerRequest で受け取ったパスと所有者 UID を検証せずに chown() へ渡します。昇格済みセッションがあり同一 UID の攻撃者は、/etc/passwd や /etc/shadow などの所有権を奪い、root 権限を完全に乗っ取れます。PoC が公開されていますが、悪用は確認されていません。",
+        "affected_ja": "Linux 上の IDRIX VeraCrypt 1.26.31 まで（JVN の記載による）。",
+        "action_ja": "修正済みバージョンは情報源に明記がありません。VeraCrypt の最新版を確認して更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-61513"
     },
     {
       "id": "JVNDB-2026-045363",
@@ -1106,6 +1931,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "Google"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-4810",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-04-13"
+        },
         "epss": {
           "cve": "CVE-2026-4810",
           "score": 0.02029,
@@ -1114,15 +1949,339 @@
         }
       },
       "summary": {
-        "title_ja": "Google ADK：認証欠如による任意コード実行",
-        "summary_ja": "Google Agent Development Kit (ADK) に、コードインジェクションと重要な機能に対する認証の欠如があります。認証されていないリモートの攻撃者が、ADK インスタンスをホストするサーバー上で任意のコードを実行できる可能性があります。CVSS は 9.8（Critical）です。",
-        "affected_ja": "Google ADK の Python（OSS）版、Cloud Run 上および GKE 上の ADK：1.7.0（2.0.0a1 を含む）から 1.28.1（2.0.0a2）までが対象と記載されています。",
-        "action_ja": "1.28.1 または 2.0.0a2 に更新し、本番環境へ再デプロイしてください。ADK Web をローカルで実行している場合もローカルインスタンスを更新してください。",
+        "title_ja": "Google ADK: 認証欠如によるリモートコード実行",
+        "summary_ja": "Google Agent Development Kit (ADK) のコードインジェクションと認証欠如により、認証なしのリモート攻撃者が ADK インスタンスをホストするサーバー上で任意のコードを実行できる可能性があります。CVSS 9.8 で、認証・ユーザー操作とも不要なためネットワーク経由で攻撃でき、SSVC では自動化可能とされています。現時点で悪用は確認されていません。",
+        "affected_ja": "Python（OSS）、Cloud Run、GKE 上の ADK 1.7.0（2.0.0a1）〜 1.28.1（2.0.0a2）。ローカルで ADK Web を動かしている場合も対象。",
+        "action_ja": "ADK を 1.28.1（または 2.0.0a2）にアップグレードし、本番環境へ再デプロイしてください。ローカルの ADK Web も更新が必要です。",
         "priority": "緊急",
         "generated": true
       },
       "priority": "緊急",
       "_entry": "CVE-2026-4810"
+    },
+    {
+      "id": "GHSA-c4ww-8wjx-7f4w",
+      "source": "ghsa",
+      "title": "Apache Struts: HTTP method restriction on action's default method not enforced",
+      "description": "Incorrect authorization vulnerability in Apache Struts. An action can restrict which HTTP methods it accepts with the HTTP method annotations such as @HttpPost. When the annotation is placed on the action's default method and the action mapping does not name that method explicitly, the restriction is not enforced and the action can be invoked with any HTTP method. Applications that do not use these annotations are not affected. Actions that carry the annotation on the action class enforce the restriction as documented. This issue affects Apache Struts: from 6.2.0 through 6.13.0, from 7.0.0 through 7.4.0. Users are recommended to upgrade to version 7.5.0, which fixes the issue. The 6.x maintenance line does not carry the fix; on 6.x, declare the restriction on the action class instead of on the method.",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-133644"
+      ],
+      "products": [
+        "maven:org.apache.struts:struts2-core",
+        "maven:org.apache.struts:struts2-rest-plugin",
+        "maven:org.apache.struts:struts2-bean-validation-plugin"
+      ],
+      "published": "2026-11-30T12:30:30Z",
+      "url": "https://github.com/advisories/GHSA-c4ww-8wjx-7f4w",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-core",
+            "vulnerable": ">= 6.2.0, < 7.5.0",
+            "patched": "7.5.0"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-rest-plugin",
+            "vulnerable": ">= 6.2.0, < 7.5.0",
+            "patched": "7.5.0"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-bean-validation-plugin",
+            "vulnerable": ">= 6.2.0, < 7.5.0",
+            "patched": "7.5.0"
+          }
+        ],
+        "cwes": [
+          "CWE-863"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-133644",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-12-04"
+        }
+      },
+      "summary": {
+        "title_ja": "Apache Struts: 既定メソッドで HTTP メソッド制限が効かない",
+        "summary_ja": "Struts の @HttpPost などの HTTP メソッド制限を、アクションの既定メソッドに付け、マッピングでそのメソッドを明示しない場合、制限が適用されず任意の HTTP メソッドで呼び出せます。認証不要でネットワーク経由で攻撃でき、CVSS は 9.8 です。これらのアノテーションを使わないアプリケーションは影響を受けません。",
+        "affected_ja": "Apache Struts 6.2.0〜6.13.0、7.0.0〜7.4.0（struts2-core、struts2-rest-plugin、struts2-bean-validation-plugin）。",
+        "action_ja": "7.5.0 へ更新してください。6.x 系には修正がないため、6.x ではメソッドではなくアクションクラスに制限を付けてください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "priority": "緊急",
+      "_entry": "CVE-2026-133644"
+    },
+    {
+      "id": "GHSA-pjj3-3jg9-6632",
+      "source": "ghsa",
+      "title": "Apache Struts: HTTP method restriction on an action class is not enforced",
+      "description": "Incorrect authorization vulnerability in Apache Struts. Struts can restrict an action to a set of HTTP methods through annotations declared either on the action class or on the action method. In Struts 6.9.0 a restriction declared only on the action class is not enforced when the action configuration names the method to be invoked, so a request that uses a method the application intended to reject is accepted and the action runs. Applications that do not use these annotations are not affected. Neither are applications that declare the restriction on the invoked method, nor actions left to the default method. Struts 6.8.0 and earlier are not affected, and no release on the 7.x maintenance line is affected. This issue affects Apache Struts: 6.9.0. Users are recommended to upgrade to version 6.10.0, which fixes the issue.",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-133649"
+      ],
+      "products": [
+        "maven:org.apache.struts:struts2-core"
+      ],
+      "published": "2026-11-30T12:30:28Z",
+      "url": "https://github.com/advisories/GHSA-pjj3-3jg9-6632",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-core",
+            "vulnerable": ">= 6.9.0, < 6.10.0",
+            "patched": "6.10.0"
+          }
+        ],
+        "cwes": [
+          "CWE-863"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-133649",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-12-04"
+        }
+      },
+      "summary": {
+        "title_ja": "Apache Struts 6.9.0: クラスレベルの HTTP メソッド制限が無効",
+        "summary_ja": "Struts 6.9.0 では、アクションクラスにだけ付けた HTTP メソッド制限が、設定で呼び出すメソッド名を指定している場合に適用されません。そのため拒否したいメソッドのリクエストでもアクションが実行されます。認証不要でネットワーク経由で攻撃でき、CVSS は 9.8 です。",
+        "affected_ja": "Apache Struts 6.9.0 のみ（6.8.0 以前と 7.x は影響なし）。",
+        "action_ja": "6.10.0 へ更新してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "priority": "緊急",
+      "_entry": "CVE-2026-133649"
+    },
+    {
+      "id": "GHSA-mxcr-j5q5-7m98",
+      "source": "ghsa",
+      "title": "Apache Struts: Path-based access control bypass via action path mapping",
+      "description": "Interpretation conflict vulnerability in Apache Struts. When deciding which action a request invokes, Struts derived the path from the request as it was received rather than from the path the servlet container had already decoded and normalised. The two can differ, so a request can be authorized by the container, by a filter or by a reverse proxy under one path and executed by Struts as a different action. Where access to actions is restricted by URL pattern in front of Struts, such as a security-constraint, a URL-pattern filter or a proxy rule, that restriction can be bypassed. For the same reason, a request could be handled by Struts although its path matched struts.action.excludePattern. Applications that enforce authorization inside Struts, for example with an interceptor on the action, apply it to the action that actually runs and are not affected by the bypass. This issue affects Apache Struts: from 2.1.2 through 2.3.37, from 2.5.0 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0. Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.",
+      "severity": "critical",
+      "cvss": 9.1,
+      "cves": [
+        "CVE-2026-133642"
+      ],
+      "products": [
+        "maven:org.apache.struts:struts2-core",
+        "maven:org.apache.struts:struts2-core"
+      ],
+      "published": "2026-11-30T12:30:29Z",
+      "url": "https://github.com/advisories/GHSA-mxcr-j5q5-7m98",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-core",
+            "vulnerable": ">= 7.0.0, < 7.5.0",
+            "patched": "7.5.0"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-core",
+            "vulnerable": ">= 2.1.2, < 6.13.0",
+            "patched": "6.13.0"
+          }
+        ],
+        "cwes": [
+          "CWE-436"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "ssvc": {
+          "cve": "CVE-2026-133642",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-12-04"
+        }
+      },
+      "summary": {
+        "title_ja": "Apache Struts: アクションパス解釈の差異でアクセス制御を回避",
+        "summary_ja": "Struts がサーブレットコンテナで正規化済みのパスではなく受信時のパスからアクションを決めるため、コンテナ・フィルター・リバースプロキシが許可した URL と実際に実行されるアクションがずれます。URL パターンで制限している場合、その制限を回避でき、excludePattern に一致するパスも処理されます。認証不要でネットワーク経由で攻撃でき、CVSS は 9.1 です。Struts 内のインターセプタで認可している場合は影響を受けません。",
+        "affected_ja": "Apache Struts 2.1.2〜2.3.37、2.5.0〜2.5.33、6.0.0〜6.12.0、7.0.0〜7.4.0。",
+        "action_ja": "6.13.0 または 7.5.0 へ更新してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "priority": "緊急",
+      "_entry": "CVE-2026-133642"
+    },
+    {
+      "id": "GHSA-33cv-52c3-g6g9",
+      "source": "ghsa",
+      "title": "Apache Struts: CSRF token bypass in Execute and Wait Interceptor",
+      "description": "Cross-site request forgery (CSRF) vulnerability in Apache Struts. If the application uses the Execute and Wait Interceptor, a request to such an action could cause the Token Interceptor and the Token Session Interceptor to accept a token the application never issued, so a cross-site request could defeat the protection these interceptors give against cross-site request forgery. Applications that do not use the Execute and Wait Interceptor, or that do not rely on the Token Interceptor or the Token Session Interceptor, are not affected. This issue affects Apache Struts: from 2.1.2 through 2.3.37, from 2.5.0 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0. Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-133638"
+      ],
+      "products": [
+        "maven:org.apache.struts:struts2-core",
+        "maven:org.apache.struts:struts2-core"
+      ],
+      "published": "2026-11-30T12:30:29Z",
+      "url": "https://github.com/advisories/GHSA-33cv-52c3-g6g9",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-core",
+            "vulnerable": ">= 7.0.0, < 7.5.0",
+            "patched": "7.5.0"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-core",
+            "vulnerable": ">= 2.1.2, < 6.13.0",
+            "patched": "6.13.0"
+          }
+        ],
+        "cwes": [
+          "CWE-352"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-133638",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-04"
+        }
+      },
+      "summary": {
+        "title_ja": "Apache Struts: Execute and Wait での CSRF トークン回避",
+        "summary_ja": "Execute and Wait インターセプタを使うアクションでは、Token / Token Session インターセプタが発行していないトークンを受け入れる場合があります。その結果、クロスサイトのリクエストで CSRF 対策を回避できます。攻撃にはユーザー操作が必要で、CVSS は 8.8 です。",
+        "affected_ja": "Apache Struts 2.1.2〜2.3.37、2.5.0〜2.5.33、6.0.0〜6.12.0、7.0.0〜7.4.0（Execute and Wait と Token 系インターセプタを併用する場合）。",
+        "action_ja": "6.13.0 または 7.5.0 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-133638"
+    },
+    {
+      "id": "GHSA-mq7h-p8jq-h3pp",
+      "source": "ghsa",
+      "title": "Apache Struts: Denial of service via decimal request parameter conversion",
+      "description": "Asymmetric resource consumption (amplification) vulnerability in Apache Struts. The fix released for CVE-2026-104712 in Struts 6.12.0 and 7.4.0 does not cover all affected values. When a request parameter is bound to an arbitrary-precision decimal (java.math.BigDecimal) property that is then rendered as text through the property tag or a form field, the framework can still produce a response many orders of magnitude larger than the request, allowing an unauthenticated remote attacker to exhaust server CPU and outbound network capacity with sustained low-volume traffic. Applications that do not bind request parameters to BigDecimal properties, or never render such a property as text through the property tag or a form field, are not affected. Properties of other numeric types are not affected. This issue affects Apache Struts: from 2.5.12 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0. Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-133640"
+      ],
+      "products": [
+        "maven:org.apache.struts:struts2-core",
+        "maven:org.apache.struts:struts2-core"
+      ],
+      "published": "2026-11-30T12:30:29Z",
+      "url": "https://github.com/advisories/GHSA-mq7h-p8jq-h3pp",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-core",
+            "vulnerable": ">= 7.0.0, < 7.5.0",
+            "patched": "7.5.0"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-core",
+            "vulnerable": ">= 2.5.12, < 6.13.0",
+            "patched": "6.13.0"
+          }
+        ],
+        "cwes": [
+          "CWE-405"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-133640",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-12-01"
+        }
+      },
+      "summary": {
+        "title_ja": "Apache Struts: BigDecimal 表示によるサービス拒否",
+        "summary_ja": "CVE-2026-104712 の修正（6.12.0 / 7.4.0）が不十分で、BigDecimal プロパティに束縛した値を property タグやフォームで表示すると、リクエストより桁違いに大きな応答が生成されます。認証なしのリモート攻撃者は、少量の通信で CPU と送信帯域を使い切らせることができます。CVSS は 7.5 です。",
+        "affected_ja": "Apache Struts 2.5.12〜2.5.33、6.0.0〜6.12.0、7.0.0〜7.4.0（BigDecimal を束縛して表示する場合）。",
+        "action_ja": "6.13.0 または 7.5.0 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-133640"
+    },
+    {
+      "id": "GHSA-6c5p-fc94-w7q4",
+      "source": "ghsa",
+      "title": "Apache Struts: Denial of service via BigDecimal request parameter rendering and localized messages",
+      "description": "Asymmetric resource consumption (amplification) vulnerability in Apache Struts. When a request parameter is bound to an arbitrary-precision decimal (java.math.BigDecimal) property that is then rendered through the number tag, or passed as an argument into a localized message, including the error message of a validator that rejects the value, the framework can build a string many orders of magnitude larger than the request that produced it. The string is built on the server whether or not it is sent to the client, allowing an unauthenticated remote attacker to exhaust server CPU and memory. Applications that do not bind request parameters to BigDecimal properties, or that neither render them with the number tag nor pass them into localized messages, are not affected. Properties of other numeric types are not affected. This issue affects Apache Struts: from 2.5.12 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0. Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-133641"
+      ],
+      "products": [
+        "maven:org.apache.struts:struts2-core",
+        "maven:org.apache.struts:struts2-core"
+      ],
+      "published": "2026-11-30T12:30:29Z",
+      "url": "https://github.com/advisories/GHSA-6c5p-fc94-w7q4",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-core",
+            "vulnerable": ">= 7.0.0, < 7.5.0",
+            "patched": "7.5.0"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-core",
+            "vulnerable": ">= 2.5.12, < 6.13.0",
+            "patched": "6.13.0"
+          }
+        ],
+        "cwes": [
+          "CWE-405"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-133641",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-12-01"
+        }
+      },
+      "summary": {
+        "title_ja": "Apache Struts: BigDecimal と多言語メッセージによるDoS",
+        "summary_ja": "BigDecimal プロパティに束縛した値を number タグで表示するか、バリデータのエラーメッセージなど多言語メッセージの引数に渡すと、サーバー側で非常に大きな文字列が生成されます。クライアントに送られなくても生成されるため、認証なしのリモート攻撃者が CPU とメモリを枯渇させられます。CVSS は 7.5 です。",
+        "affected_ja": "Apache Struts 2.5.12〜2.5.33、6.0.0〜6.12.0、7.0.0〜7.4.0（BigDecimal を束縛して該当する使い方をする場合）。",
+        "action_ja": "6.13.0 または 7.5.0 へ更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-133641"
     },
     {
       "id": "JVNDB-2026-045385",
@@ -1154,6 +2313,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-119969",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-10"
+        },
         "epss": {
           "cve": "CVE-2026-119969",
           "score": 0.00819,
@@ -1162,10 +2331,10 @@
         }
       },
       "summary": {
-        "title_ja": "Windows：グラフィックフォントのヒープオーバーフロー",
-        "summary_ja": "Windows のグラフィックフォント処理にヒープベースのバッファオーバーフローがあります。権限のない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.8 で、悪用にはユーザー操作が必要です。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows: グラフィックフォントのヒープオーバーフロー",
+        "summary_ja": "Windows のグラフィックフォント処理にヒープベースのバッファオーバーフローがあり、権限のない攻撃者がネットワーク経由でコードを実行できる可能性があります。攻撃にはユーザー操作が必要です（CVSS 8.8）。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1200,6 +2369,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-119925",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-10"
+        },
         "epss": {
           "cve": "CVE-2026-119925",
           "score": 0.00333,
@@ -1208,10 +2387,10 @@
         }
       },
       "summary": {
-        "title_ja": "Windows テキストサービスフレームワークの境界外読み取り",
-        "summary_ja": "Windows のテキストサービスフレームワークに境界外読み取りの脆弱性があります。認証された攻撃者がローカルで権限を昇格できます。CVSS は 8.8 です。",
-        "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows テキストサービス: 境界外読み取りで権限昇格",
+        "summary_ja": "Windows のテキストサービスフレームワークに境界外読み取りがあり、ローカルの認証済み攻撃者が権限を昇格できます（CVSS 8.8）。",
+        "affected_ja": "Windows 10（1809〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1248,6 +2427,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-119967",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-10"
+        },
         "epss": {
           "cve": "CVE-2026-119967",
           "score": 0.00707,
@@ -1256,10 +2445,10 @@
         }
       },
       "summary": {
-        "title_ja": "Windows MSMQ キューマネージャの解放後メモリ使用",
-        "summary_ja": "Windows メッセージキューイング（MSMQ）のキューマネージャに use-after-free があります。認証なしの攻撃者がネットワーク経由でコードを実行する可能性があります。CVSS は 8.1 で、攻撃の複雑さは高いとされています。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。MSMQ を使用していない場合は無効化も検討してください。",
+        "title_ja": "Windows メッセージキューイング: UAFでコード実行",
+        "summary_ja": "Windows メッセージキューイングのキューマネージャに use-after-free があり、認証のない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作は不要ですが、攻撃条件が複雑なため CVSS は 8.1 です。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。不要な場合は Message Queuing サービスの無効化も検討してください。",
         "priority": "高",
         "generated": true
       },
@@ -1296,6 +2485,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-119964",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-10"
+        },
         "epss": {
           "cve": "CVE-2026-119964",
           "score": 0.00707,
@@ -1304,10 +2503,10 @@
         }
       },
       "summary": {
-        "title_ja": "Windows MSMQ の二重解放によるコード実行",
-        "summary_ja": "Windows メッセージキューイング（MSMQ）に二重解放の脆弱性があります。認証なしの攻撃者がネットワーク経由でコードを実行する可能性があります。CVSS は 8.1 で、攻撃の複雑さは高いとされています。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。MSMQ を使用していない場合は無効化も検討してください。",
+        "title_ja": "Windows メッセージキューイング: 二重解放でコード実行",
+        "summary_ja": "Windows メッセージキューイングの二重解放により、未承認の攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 8.1 です。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。不要な場合は Message Queuing サービスの無効化も検討してください。",
         "priority": "高",
         "generated": true
       },
@@ -1344,6 +2543,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-119963",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-10"
+        },
         "epss": {
           "cve": "CVE-2026-119963",
           "score": 0.00707,
@@ -1352,10 +2561,10 @@
         }
       },
       "summary": {
-        "title_ja": "Windows MSMQ の二重解放によるコード実行（別 CVE）",
-        "summary_ja": "Windows メッセージキューイング（MSMQ）に二重解放の脆弱性があります。認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.1 で、攻撃の複雑さは高いとされています。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。MSMQ を使用していない場合は無効化も検討してください。",
+        "title_ja": "Windows メッセージキューイング: 二重解放でコード実行",
+        "summary_ja": "Windows メッセージキューイングにも二重解放の脆弱性があり、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 8.1 です。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。不要な場合は Message Queuing サービスの無効化も検討してください。",
         "priority": "高",
         "generated": true
       },
@@ -1392,6 +2601,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-119962",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-10"
+        },
         "epss": {
           "cve": "CVE-2026-119962",
           "score": 0.00707,
@@ -1400,10 +2619,10 @@
         }
       },
       "summary": {
-        "title_ja": "Windows Cred SSP の二重解放によるコード実行",
-        "summary_ja": "Windows の Cred SSP プロバイダーのプロトコルに二重解放（ダブルフリー）の脆弱性があります。認証なしの攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。CVSS は 8.1 で、攻撃の複雑さは高いとされています。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows Cred SSP: 二重解放でリモートコード実行",
+        "summary_ja": "Windows Cred SSP プロバイダーのプロトコルに二重解放があり、認可されていない攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 8.1 です。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1440,6 +2659,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-119961",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-10"
+        },
         "epss": {
           "cve": "CVE-2026-119961",
           "score": 0.00542,
@@ -1448,51 +2677,15 @@
         }
       },
       "summary": {
-        "title_ja": "Windows IIS の競合状態によるコード実行",
-        "summary_ja": "Windows の Internet Information Services (IIS) に、共有リソースの同期不備（競合状態）があります。認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.1 で、攻撃の複雑さは高いとされています。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。IIS を公開している環境では優先して対応してください。",
+        "title_ja": "Windows IIS: 競合状態でリモートコード実行",
+        "summary_ja": "Windows Internet Information Services で、同期が不適切な共有リソースの同時実行（競合状態）により、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 8.1 です。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。IIS を公開している環境は優先して対応してください。",
         "priority": "高",
         "generated": true
       },
       "priority": "高",
       "_entry": "CVE-2026-119961"
-    },
-    {
-      "id": "JVNDB-2026-045374",
-      "source": "jvn",
-      "title": "FFmpegにおける境界外書き込みに関する脆弱性",
-      "description": "FFmpeg 3.0から8.1.3未満のバージョンには、libavfilter/vf_boxblur.c内にヒープバッファオーバーフローの脆弱性が存在します。この脆弱性は、query_formats()が16ビットを超えるピクセルフォーマットを受け入れる一方で、ぼかしの一時バッファがピクセルあたりわずか2バイトしか保持しないことにより発生します。攻撃者はPFMやOpenEXRイメージなどの細工された32ビットフロートメディアを提供でき、これがboxblurフィルターによって処理されると、一時バッファがオーバーフローし、アプリケーションのクラッシュやコードの実行を引き起こす可能性があります。",
-      "severity": "high",
-      "cvss": 7.8,
-      "cves": [
-        "CVE-2026-137907"
-      ],
-      "products": [
-        "FFmpeg FFmpeg"
-      ],
-      "published": "2026-11-30T10:00:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045374.html",
-      "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-        "jpcert": false,
-        "epss": {
-          "cve": "CVE-2026-137907",
-          "score": 0.00408,
-          "percentile": 0.26703,
-          "date": "2026-11-29"
-        }
-      },
-      "summary": {
-        "title_ja": "FFmpeg：boxblur フィルターのヒープオーバーフロー",
-        "summary_ja": "FFmpeg の libavfilter/vf_boxblur.c にヒープバッファオーバーフローがあります。細工された 32 ビット浮動小数点メディア（PFM や OpenEXR 画像など）を boxblur フィルターで処理すると、一時バッファがあふれます。その結果、アプリケーションのクラッシュやコード実行につながる可能性があります。CVSS は 7.8 です。",
-        "affected_ja": "FFmpeg 3.0 以上 8.1.3 未満",
-        "action_ja": "FFmpeg 8.1.3 以降へ更新してください。更新できない間は、信頼できないメディアに boxblur フィルターを適用しないでください。",
-        "priority": "高",
-        "generated": true
-      },
-      "priority": "高",
-      "_entry": "CVE-2026-137907"
     },
     {
       "id": "JVNDB-2026-045365",
@@ -1528,6 +2721,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-95953",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-11"
+        },
         "epss": {
           "cve": "CVE-2026-95953",
           "score": 0.00333,
@@ -1536,10 +2739,10 @@
         }
       },
       "summary": {
-        "title_ja": "Windows グラフィックスカーネルの境界外読み取り（権限昇格）",
-        "summary_ja": "Windows のグラフィックスカーネルに境界外読み取りの脆弱性があります。認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
-        "affected_ja": "Microsoft 365 Copilot、Office 2021 LTSC、Office 2024 LTSC、Office 365、Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows グラフィックスカーネル: 境界外読み取りで権限昇格",
+        "summary_ja": "Windows グラフィックスカーネルに境界外読み取りがあり、ローカルの認可された攻撃者が権限を昇格できます（CVSS 7.8）。",
+        "affected_ja": "Microsoft 365 Copilot、Office 2021/2024 LTSC、Office 365、Windows 10、Windows 11、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1580,6 +2783,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-95942",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-11"
+        },
         "epss": {
           "cve": "CVE-2026-95942",
           "score": 0.00333,
@@ -1588,10 +2801,10 @@
         }
       },
       "summary": {
-        "title_ja": "Windows グラフィックスカーネルの境界外読み取り（別 CVE）",
-        "summary_ja": "Windows のグラフィックスカーネルに境界外読み取りの脆弱性があります。認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
-        "affected_ja": "Microsoft 365 Copilot、Office 2021 LTSC、Office 2024 LTSC、Office 365、Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows グラフィックスカーネル: 境界外読み取りで権限昇格",
+        "summary_ja": "Windows Graphics Kernel に境界外読み取りがあり、ローカルの認可された攻撃者が特権を昇格できます（CVSS 7.8）。CVE-2026-95953 と同じ種類の脆弱性で、対象製品も同じです。",
+        "affected_ja": "Microsoft 365 Copilot、Office 2021/2024 LTSC、Office 365、Windows 10、Windows 11、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1628,6 +2841,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-119929",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-10"
+        },
         "epss": {
           "cve": "CVE-2026-119929",
           "score": 0.00333,
@@ -1636,10 +2859,10 @@
         }
       },
       "summary": {
-        "title_ja": "Windows インストーラーの解放後メモリ使用（権限昇格）",
-        "summary_ja": "Windows インストーラーに use-after-free の脆弱性があります。認証された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
-        "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（23H2、24H2、25H2、26H1、26H2）、Windows Server 2016/2019/2022/2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows インストーラー: UAFで権限昇格",
+        "summary_ja": "Windows インストーラーに use-after-free があり、ローカルの認証済み攻撃者が特権を昇格できます（CVSS 7.8）。",
+        "affected_ja": "Windows 10（1607〜22H2）、Windows 11（23H2〜26H2）、Windows Server 2016/2019/2022/2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1668,6 +2891,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-119966",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-10"
+        },
         "epss": {
           "cve": "CVE-2026-119966",
           "score": 0.00276,
@@ -1676,10 +2909,10 @@
         }
       },
       "summary": {
-        "title_ja": "Windows グラフィックスカーネルの整数オーバーフロー",
-        "summary_ja": "Windows のグラフィックスカーネルに整数オーバーフロー（ラップアラウンド）があります。認証済みの攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 7.5 で、攻撃の複雑さは高く、高い権限が必要です。",
-        "affected_ja": "Windows 11（23H2、24H2、25H2、26H2）、Windows Server 2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows グラフィックスカーネル: 整数オーバーフローで権限昇格",
+        "summary_ja": "Windows グラフィックスカーネルに整数オーバーフロー（ラップアラウンド）があり、ローカルの認証済み攻撃者が権限を昇格できる可能性があります。攻撃条件が複雑で高い権限が必要なため、CVSS は 7.5 です。",
+        "affected_ja": "Windows 11（23H2〜26H2）、Windows Server 2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1708,6 +2941,16 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-119960",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-10"
+        },
         "epss": {
           "cve": "CVE-2026-119960",
           "score": 0.00276,
@@ -1716,10 +2959,10 @@
         }
       },
       "summary": {
-        "title_ja": "Windows Hyper-V の未初期化リソース使用（権限昇格）",
-        "summary_ja": "Windows の Hyper-V に、未初期化リソースを使用する脆弱性があります。認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.5 で、攻撃の複雑さは高く、高い権限が必要です。",
-        "affected_ja": "Windows 11（24H2、25H2、26H1、26H2）、Windows Server 2025",
-        "action_ja": "Microsoft が公開した最新のセキュリティ更新プログラムを適用してください。",
+        "title_ja": "Windows Hyper-V: 未初期化リソースで権限昇格",
+        "summary_ja": "Windows Hyper-V で未初期化のリソースが使われ、ローカルの認可された攻撃者が特権を昇格できる可能性があります。攻撃条件が複雑で高い権限が必要なため、CVSS は 7.5 です。",
+        "affected_ja": "Windows 11（24H2〜26H2）、Windows Server 2025。",
+        "action_ja": "マイクロソフトの 11 月のセキュリティ更新プログラムを適用してください。",
         "priority": "高",
         "generated": true
       },
@@ -1727,76 +2970,104 @@
       "_entry": "CVE-2026-119960"
     },
     {
-      "id": "JVNDB-2026-045368",
-      "source": "jvn",
-      "title": "IDRIXのVeraCryptにおけるOS コマンドインジェクションの脆弱性",
-      "description": "Linux上のVeraCrypt 1.26.30未満のバージョンには、CoreUnix::CheckFilesystemにコマンドインジェクションの脆弱性が存在します。この脆弱性により、同一UIDアクセス権を持ち、かつ昇格されたCoreServiceセッションがアクティブなローカル攻撃者は、サニタイズされていないVirtualDevice値をシェルコマンド文字列に注入して任意のコマンドを実行できます。攻撃者は/proc/＜pid＞/fd/＜n＞を通じてリクエストパイプを再オープンし、/dev/null; ＜command＞のような細工されたVirtualDevice値を供給することで、root権限で任意のコマンドを実行することが可能です。",
+      "id": "GHSA-2www-j5fx-7287",
+      "source": "ghsa",
+      "title": "Apache Struts: Remote Code Execution via Bean Validation Plugin error messages",
+      "description": "Improper neutralization of special elements used in an expression language statement ('Expression Language Injection') vulnerability in Apache Struts. If the application uses the Bean Validation plugin, a validation message that places the submitted value into its text could be evaluated as an expression rather than shown as text, which may lead to remote code execution. This can happen with validation constraints whose standard message already includes the value being validated. Struts 7 is affected only when the OGNL allowlist is disabled; it is enabled by default. Applications that do not use the Bean Validation plugin are not affected. This issue affects Apache Struts: from 2.5.0 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0. Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.",
       "severity": "high",
-      "cvss": 7.0,
+      "cvss": 8.8,
       "cves": [
-        "CVE-2026-61512"
+        "CVE-2026-133637"
       ],
       "products": [
-        "IDRIX VeraCrypt"
+        "maven:org.apache.struts:struts2-bean-validation-plugin",
+        "maven:org.apache.struts:struts2-bean-validation-plugin"
       ],
-      "published": "2026-11-30T10:00:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045368.html",
+      "published": "2026-11-30T12:30:29Z",
+      "url": "https://github.com/advisories/GHSA-2www-j5fx-7287",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "jpcert": false,
-        "epss": {
-          "cve": "CVE-2026-61512",
-          "score": 0.0149,
-          "percentile": 0.74396,
-          "date": "2026-11-29"
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-bean-validation-plugin",
+            "vulnerable": ">= 7.0.0, < 7.5.0",
+            "patched": "7.5.0"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.struts:struts2-bean-validation-plugin",
+            "vulnerable": ">= 2.5.0, < 6.13.0",
+            "patched": "6.13.0"
+          }
+        ],
+        "cwes": [
+          "CWE-917"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-133637",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-30"
         }
       },
       "summary": {
-        "title_ja": "VeraCrypt（Linux）：OS コマンドインジェクション",
-        "summary_ja": "Linux 版 VeraCrypt の CoreUnix::CheckFilesystem にコマンドインジェクションがあります。同一 UID で、昇格済みの CoreService セッションがアクティブなローカル攻撃者が、サニタイズされていない VirtualDevice 値をシェルコマンドに注入できます。その結果、root 権限で任意のコマンドを実行できます。CVSS は 7.0 です。",
-        "affected_ja": "Linux 版 VeraCrypt 1.26.30 未満",
-        "action_ja": "VeraCrypt を 1.26.30 以降に更新してください。",
+        "title_ja": "Apache Struts Bean Validation: 式言語インジェクションでRCE",
+        "summary_ja": "Bean Validation プラグインを使う場合、検証メッセージに入力値が含まれると、それが文字列ではなく式として評価され、リモートコード実行につながる可能性があります。標準メッセージに検証対象の値を含む制約で起こり得ます。攻撃には低権限の認証が必要で、CVSS は 8.8 です。Struts 7 は OGNL 許可リストを無効にした場合のみ影響を受けます（既定は有効）。",
+        "affected_ja": "struts2-bean-validation-plugin（Apache Struts 2.5.0〜2.5.33、6.0.0〜6.12.0、7.0.0〜7.4.0）。",
+        "action_ja": "6.13.0 または 7.5.0 へ更新してください。",
         "priority": "高",
         "generated": true
       },
       "priority": "高",
-      "_entry": "CVE-2026-61512"
+      "_entry": "CVE-2026-133637"
     },
     {
-      "id": "JVNDB-2026-045367",
+      "id": "JVNDB-2026-045374",
       "source": "jvn",
-      "title": "IDRIXのVeraCryptにおけるファイル名やパス名の外部制御に関する脆弱性",
-      "description": "Linux上のVeraCryptバージョン1.26.31までには、昇格されたCoreServiceにおいて不適切なパス制限の脆弱性が存在します。これは、SetFileOwnerRequestからのパスと所有者UIDをLinuxのCoreUnix::SetFileOwner内でターゲット検証を行わずに直接chown()に渡しているためです。昇格されたCoreServiceセッションがアクティブで、同一UIDのアクセス権を持つ攻撃者は、/proc/＜pid＞/fd/＜n＞を介してリクエストパイプを再度開くことにより、/etc/passwdや/etc/shadowなどの任意のシステムファイルの所有権を奪取し、完全なroot権限を乗っ取ることが可能です。",
+      "title": "FFmpegにおける境界外書き込みに関する脆弱性",
+      "description": "FFmpeg 3.0から8.1.3未満のバージョンには、libavfilter/vf_boxblur.c内にヒープバッファオーバーフローの脆弱性が存在します。この脆弱性は、query_formats()が16ビットを超えるピクセルフォーマットを受け入れる一方で、ぼかしの一時バッファがピクセルあたりわずか2バイトしか保持しないことにより発生します。攻撃者はPFMやOpenEXRイメージなどの細工された32ビットフロートメディアを提供でき、これがboxblurフィルターによって処理されると、一時バッファがオーバーフローし、アプリケーションのクラッシュやコードの実行を引き起こす可能性があります。",
       "severity": "high",
-      "cvss": 7.0,
+      "cvss": 7.8,
       "cves": [
-        "CVE-2026-61513"
+        "CVE-2026-137907"
       ],
       "products": [
-        "IDRIX VeraCrypt"
+        "FFmpeg FFmpeg"
       ],
       "published": "2026-11-30T10:00:00+09:00",
-      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045367.html",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-045374.html",
       "extra": {
-        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "FFmpeg"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-137907",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-03"
+        },
         "epss": {
-          "cve": "CVE-2026-61513",
-          "score": 0.00288,
-          "percentile": 0.13969,
+          "cve": "CVE-2026-137907",
+          "score": 0.00408,
+          "percentile": 0.26703,
           "date": "2026-11-29"
         }
       },
       "summary": {
-        "title_ja": "VeraCrypt（Linux）：任意ファイルの所有権奪取",
-        "summary_ja": "Linux 版 VeraCrypt の昇格済み CoreService で、SetFileOwnerRequest のパスと所有者 UID が検証されないまま chown() に渡されます。同一 UID で、昇格済みセッションがアクティブな攻撃者は、/etc/passwd や /etc/shadow などの所有権を奪い、root 権限を乗っ取れます。CVSS は 7.0 です。",
-        "affected_ja": "Linux 版 VeraCrypt 1.26.31 まで",
-        "action_ja": "VeraCrypt の修正版へ更新してください。修正バージョンは情報源に明記されておらず不明のため、開発元の情報を確認してください。",
+        "title_ja": "FFmpeg boxblur: ヒープバッファオーバーフロー",
+        "summary_ja": "FFmpeg の libavfilter/vf_boxblur.c で、16 ビットを超えるピクセルフォーマットを受け入れる一方、一時バッファが 1 ピクセルあたり 2 バイトしかないため、ヒープバッファオーバーフローが起きます。細工した 32 ビット浮動小数点のメディア（PFM、OpenEXR など）を boxblur フィルターで処理すると、クラッシュやコード実行につながる可能性があります。悪用は確認されておらず、CVSS は 7.8 です。",
+        "affected_ja": "FFmpeg 3.0 以降 8.1.3 未満。",
+        "action_ja": "FFmpeg 8.1.3 以降へ更新してください。更新できない場合は、信頼できないメディアに boxblur フィルターを使わないでください。",
         "priority": "高",
         "generated": true
       },
       "priority": "高",
-      "_entry": "CVE-2026-61513"
+      "_entry": "CVE-2026-137907"
     },
     {
       "id": "JVNDB-2026-045377",
@@ -1816,11 +3087,26 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "Drupal"
+        ],
         "kev": {
           "cve": "CVE-2026-136716",
           "date_added": "2026-11-27",
           "due_date": "2026-11-30",
-          "ransomware": "Unknown"
+          "ransomware": "Unknown",
+          "references": [
+            "https://www.drupal.org/sa-core-2026-019",
+            "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+            "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+          ]
+        },
+        "ssvc": {
+          "cve": "CVE-2026-136716",
+          "exploitation": "active",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-11-27"
         },
         "epss": {
           "cve": "CVE-2026-136716",
@@ -1835,7 +3121,7 @@
       },
       "priority": "緊急",
       "_followup": {
-        "date": "2026-11-27",
+        "date": "2026-11-26",
         "key": "CVE-2026-136716",
         "cve": "CVE-2026-136716"
       }
@@ -1858,11 +3144,26 @@
       "extra": {
         "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "jpcert": false,
+        "vendors": [
+          "Drupal"
+        ],
         "kev": {
           "cve": "CVE-2026-132165",
           "date_added": "2026-11-24",
           "due_date": "2026-11-27",
-          "ransomware": "Unknown"
+          "ransomware": "Unknown",
+          "references": [
+            "https://www.drupal.org/sa-core-2026-017",
+            "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+            "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+          ]
+        },
+        "ssvc": {
+          "cve": "CVE-2026-132165",
+          "exploitation": "active",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-27"
         },
         "epss": {
           "cve": "CVE-2026-132165",

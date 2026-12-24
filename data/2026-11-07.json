@@ -1,8 +1,80 @@
 {
   "version": 2,
   "date": "2026-11-07",
-  "overview": "今回は KEV 掲載（悪用確認済み）の脆弱性はなく、EPSS が 0.1 以上のものもありません。ただし、Go 製のコンテナ／VM 管理基盤 LXD（Incus 由来）に CVSS 9.9 の Critical が5件（プロジェクト制限の回避、バックアップ圧縮の引数インジェクション、悪意あるイメージ経由のホスト上の任意ファイル読み書きなど）まとまって公開されており、ホスト上での任意コマンド実行につながるため最も注意が必要です。LXD にはほかに High が2件（プロジェクト越しのコピーによる認可回避）、クライアント側の任意ファイル書き込みもあります。そのほか、GeoNode の OS コマンドインジェクション（CVSS 8.8、5.1.0 で修正）と、OSAC operator の kubeconfig exec プラグイン実行・SSRF（High、0.0.4 で修正）が公開されています。",
+  "overview": "最も注意すべきは Apache Axis 1.x の脆弱性（CVE-2026-90436）で、認証なしでリモートからコード実行が可能です。CISA KEV に掲載され悪用が確認済み（SSVC は active、攻撃の自動化も可能）ですが、Axis 1 は EOL のため公式の修正版は出ない見込みで、移行またはパッチ適用が必要です。LXD（Incus 由来）では、悪意あるイメージやプロジェクト制限の回避を通じてホスト上で任意のコマンド実行やファイル読み書きに至る CVSS 9.9 の脆弱性が8件まとめて公開されており、LXD を運用している場合は修正済みバージョンへの更新が必要です。このほか GeoNode の OS コマンドインジェクション、Snowflake Connector for Python の SQL インジェクション、plist（npm）のサービス拒否、OSAC operator の任意プロセス実行が公開されています。",
   "entries": [
+    {
+      "key": "CVE-2026-90436",
+      "cves": [
+        "CVE-2026-90436"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-988f-c54m-f8jj",
+          "source": "ghsa",
+          "title": "Apache Axis 1.x: Unauthenticated SOAP faults can trigger remote code execution",
+          "description": "** UNSUPPORTED WHEN ASSIGNED ** Deserialization of an inbound SOAP fault in Apache Axis 1.x allows unauthenticated remote class instantiation. When a SOAP carries a element, Axis loads the named class and, if a String element is also present, instantiates it through its String constructor before checking that it is an AxisFault. Loading alone runs the class's static initializer. With a suitable class on the application's classpath this leads to remote code execution. The fault is parsed while the engine resolves the target service, before any per-service handler chain runs, so authentication handlers configured on a service do not protect against it. This affects all Apache Axis 1.x versions through 1.4. As Axis 1 has been EOL we recommend you migrate to a different SOAP engine, such as Apache Axis 2/Java. Alternatively you could use a build of Axis with the patch from https://github.com/apache/axis-axis1-java/commit/41f3b4e8d04e310ca81f86b92630ab2c11d608bd applied. The Apache Axis project does not expect to create an Axis 1.x release fixing this problem.",
+          "severity": "critical",
+          "cvss": 9.8,
+          "cves": [
+            "CVE-2026-90436"
+          ],
+          "products": [
+            "maven:org.apache.axis:axis",
+            "maven:axis:axis"
+          ],
+          "published": "2026-11-06T18:35:15Z",
+          "url": "https://github.com/advisories/GHSA-988f-c54m-f8jj",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "org.apache.axis:axis",
+                "vulnerable": ">= 1.0, <= 1.4",
+                "patched": null
+              },
+              {
+                "ecosystem": "maven",
+                "name": "axis:axis",
+                "vulnerable": ">= 1.0, <= 1.4",
+                "patched": null
+              }
+            ],
+            "cwes": [
+              "CWE-470"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "kev": {
+              "cve": "CVE-2026-90436",
+              "date_added": "2026-11-18",
+              "due_date": "2026-11-21",
+              "ransomware": "Unknown",
+              "references": [
+                "https://lists.apache.org/thread/8slf0j9gz35z56t0glt5h0ncwlbn4bdz",
+                "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+                "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+              ]
+            },
+            "ssvc": {
+              "cve": "CVE-2026-90436",
+              "exploitation": "active",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-11-18"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Apache Axis 1.x SOAP フォルトによるリモートコード実行",
+        "summary_ja": "Apache Axis 1.x は、受信した SOAP フォルトの処理でクラスのロードとインスタンス化を行い、認証なしの攻撃者が任意のクラスを読み込ませることができます。クラスパス上に適切なクラスがあるとリモートコード実行につながり、サービスごとの認証ハンドラでは防げません。CISA KEV に掲載され悪用が確認されており、SSVC でも悪用 active・攻撃の自動化可能と評価されています。",
+        "affected_ja": "Apache Axis 1.x（1.0〜1.4、Maven の org.apache.axis:axis および axis:axis）",
+        "action_ja": "Axis 1 は EOL で、プロジェクトは修正版をリリースしない見込みです。Apache Axis 2/Java など別の SOAP エンジンへ移行するか、アドバイザリで案内されているパッチを適用した Axis をビルドして使ってください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
     {
       "key": "GHSA-47w9-6r3f-938g",
       "cves": [],
@@ -31,19 +103,21 @@
             ],
             "cwes": [
               "CWE-862"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
           }
         }
       ],
       "summary": {
-        "title_ja": "LXD: スナップショット経由の制限回避と任意コマンド実行",
-        "summary_ja": "インスタンスのスナップショットが restricted.containers.lowlevel=block の設定を無視するため、raw.lxc や raw.qemu などの低レベルフックを悪用できます。ローカルで細工したインスタンスとスナップショットを制限付きプロジェクトへ移して復元すると、ホスト上で root 権限の任意コマンドを実行でき、プロジェクト制限も回避されます。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260630083100-c5184be310b1 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260630083100-c5184be310b1 以降へ更新してください。",
+        "title_ja": "LXD: スナップショット経由で制限プロジェクトを回避しコマンド実行",
+        "summary_ja": "インスタンスのスナップショットが restricted.containers.lowlevel=block の設定を無視するため、raw.lxc や raw.qemu などの低レベルフックを悪用できます。細工したインスタンスとスナップショットを制限付きプロジェクトに移して復元すると、ホスト上で root 権限の任意コマンド実行が可能になります。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
+        "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-ghsa-47w9-6r3f-938g"
     },
     {
       "key": "GHSA-pjff-c2wc-f6jm",
@@ -73,19 +147,21 @@
             ],
             "cwes": [
               "CWE-20"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
           }
         }
       ],
       "summary": {
-        "title_ja": "LXD: 不正なイメージハッシュによるクライアントの任意ファイル書き込み",
-        "summary_ja": "悪意あるイメージサーバーが細工した Incus-Image-Hash ヘッダーを返すと、Incus クライアント上で任意のファイルを書き込めます。入力値の検証が不十分なことが原因です。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260630083100-c5184be310b1 より前のバージョン（クライアント側）",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260630083100-c5184be310b1 以降へ更新してください。信頼できないイメージサーバーへの接続は避けてください。",
+        "title_ja": "LXD: イメージハッシュヘッダ経由の任意ファイル書き込み",
+        "summary_ja": "悪意あるイメージサーバーが細工した Incus-Image-Hash ヘッダを返すと、パストラバーサルにより任意の場所にファイルが書き込まれます。ハッシュの検証がファイル作成後に行われるため防げず、cron 定義などを書き込まれると root での任意コマンド実行につながります。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
+        "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-ghsa-47w9-6r3f-938g"
     },
     {
       "key": "GHSA-fmc8-p6q7-75cc",
@@ -115,19 +191,21 @@
             ],
             "cwes": [
               "CWE-20"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
           }
         }
       ],
       "summary": {
-        "title_ja": "LXD: バックアップ圧縮の引数インジェクションで任意ファイル書き込み",
-        "summary_ja": "バックアップの compression_algorithm は先頭のトークンしか許可リストと照合されず、後続の引数がそのまま圧縮コマンドに渡されます。そのためホスト上の任意の場所にファイルを書き込め、cron などを使った任意コマンド実行につながります。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260630083100-c5184be310b1 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260630083100-c5184be310b1 以降へ更新してください。",
+        "title_ja": "LXD: バックアップ圧縮設定の引数インジェクション",
+        "summary_ja": "backup の compression_algorithm は先頭のトークンしか許可リストで検査されず、追加の引数がそのまま圧縮コマンドに渡されます。zstd の出力先オプションなどを悪用して、ホスト上に任意のファイルを書き込め、任意コマンド実行につながる可能性があります。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
+        "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-ghsa-47w9-6r3f-938g"
     },
     {
       "key": "GHSA-vghh-5rfx-xhq8",
@@ -157,19 +235,21 @@
             ],
             "cwes": [
               "CWE-73"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
           }
         }
       ],
       "summary": {
-        "title_ja": "LXD: 悪意あるイメージの rootfs シンボリックリンクでホスト侵害",
-        "summary_ja": "重複した最上位の rootfs シンボリックリンクを含む細工イメージを使うと、コンテナのファイル API を通じてホストのファイルを root 権限で読み書きできます。任意コマンド実行につながる可能性があります。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260630083100-c5184be310b1 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260630083100-c5184be310b1 以降へ更新してください。出所の不明なイメージは取り込まないでください。",
+        "title_ja": "LXD: イメージの rootfs シンボリックリンクでホストのファイル読み書き",
+        "summary_ja": "重複した最上位の rootfs シンボリックリンクを含む細工イメージを取り込むと、停止中コンテナのファイル API がホストのルートを参照します。これによりホストの任意ファイルを root 権限で読み書きでき、任意コマンド実行につながる可能性があります。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
+        "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。信頼できないイメージの取り込みは避けてください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-ghsa-47w9-6r3f-938g"
     },
     {
       "key": "GHSA-jpf8-86f3-wp38",
@@ -199,19 +279,21 @@
             ],
             "cwes": [
               "CWE-73"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
           }
         }
       ],
       "summary": {
-        "title_ja": "LXD: イメージの templates シンボリックリンクでホスト上の任意ファイル操作",
-        "summary_ja": "コンテナイメージの展開時に最上位の templates シンボリックリンクが拒否されないため、細工したイメージでホスト上の任意ディレクトリのファイルを読み書きできます。例えば /etc/cron.d を指して root 権限のコマンドを実行させることが可能です。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260203144152-d1c8ba15d160 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260203144152-d1c8ba15d160 以降へ更新してください。出所の不明なイメージは取り込まないでください。",
+        "title_ja": "LXD: イメージの templates シンボリックリンクでホストのファイル読み書き",
+        "summary_ja": "コンテナイメージの展開時に最上位の templates シンボリックリンクが拒否されないため、ホスト上の任意のディレクトリを指せます。/etc/cron.d などを指定して任意ファイルを編集でき、root での任意コマンド実行が可能です。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260203144152-d1c8ba15d160 より前）",
+        "action_ja": "0.0.0-20260203144152-d1c8ba15d160 以降に更新してください。信頼できないイメージの取り込みは避けてください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-ghsa-47w9-6r3f-938g"
     },
     {
       "key": "GHSA-9j25-mm2h-2f76",
@@ -241,19 +323,109 @@
             ],
             "cwes": [
               "CWE-73"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
           }
         }
       ],
       "summary": {
-        "title_ja": "LXD: exec-output シンボリックリンクでホスト上の任意ファイル書き込み",
-        "summary_ja": "イメージ展開時に最上位のシンボリックリンクがそのまま残るため、exec-output を細工すると、exec の record-output が出力ファイルを任意の場所に書き込みます。/etc/cron.d などを指定することで、任意コマンド実行に悪用できます。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260626085134-124f90100640 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260626085134-124f90100640 以降へ更新してください。",
+        "title_ja": "LXD: exec-output シンボリックリンクでホストに任意ファイル書き込み",
+        "summary_ja": "イメージ展開時に最上位のシンボリックリンクがそのまま配置されるため、exec-output をリンクにしておくと、exec の record-output で出力ファイルが任意の場所に書き込まれます。.stdout ファイルの内容を操作できるので、cron などを通じて任意コマンド実行に悪用できます。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260626085134-124f90100640 より前）",
+        "action_ja": "0.0.0-20260626085134-124f90100640 以降に更新してください。信頼できないイメージの取り込みは避けてください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-ghsa-47w9-6r3f-938g"
+    },
+    {
+      "key": "GHSA-7mr3-28h5-m5vx",
+      "cves": [],
+      "sources": [
+        {
+          "id": "GHSA-7mr3-28h5-m5vx",
+          "source": "ghsa",
+          "title": "LXD has project restriction bypass for custom volume copy across projects ",
+          "description": "Reported from https://github.com/lxc/incus/security/advisories/GHSA-64f3-v33m-w89f ### Summary Missing authorization checks exist for custom volume copying where an attacker knowing the name of a project that they don't have access to and the name of a custom volume in that project can copy the custom volume to a new project. This issue could allow an attacker to access secrets in custom volumes they are not authorized to access. ### Details The storage volume creation handler authorizes creation in the target project, then passes `req.Source.Project` into the custom-volume copy path without checking that the caller can view the source volume. `req.Source.Project` is the attacker-controlled field. It is resolved to a storage volume project name and passed directly to `CreateCustomVolumeFromCopy`. No `allowPermission` or entitlement check (e.g. `CanView` on the source volume) is performed. From my understanding, the copy must occur on the same server. However, once the copy has been done, nothing prevents a malicious actor from moving the volume to another server. ### PoC #### Setup We assume the target server is remotely accessible and a user/certificate has been added. ``` # create a new project and instance incus project create secrets incus profile show default | incus --project secrets edit default incus --project secrets storage volume create default secret-vol # restrict an existing certificate to prevent access to the project incus config trust edit cert-fp #> set, for…",
+          "severity": "high",
+          "cvss": 7.7,
+          "cves": [],
+          "products": [
+            "go:github.com/canonical/lxd"
+          ],
+          "published": "2026-11-06T19:51:16Z",
+          "url": "https://github.com/advisories/GHSA-7mr3-28h5-m5vx",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "github.com/canonical/lxd",
+                "vulnerable": "< 0.0.0-20260630083100-c5184be310b1",
+                "patched": "0.0.0-20260630083100-c5184be310b1"
+              }
+            ],
+            "cwes": [
+              "CWE-284"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "LXD: カスタムボリュームのコピーでプロジェクト制限を回避",
+        "summary_ja": "カスタムボリュームのコピー時に、コピー元ボリュームの閲覧権限が検査されません。アクセス権のないプロジェクト名とボリューム名を知っている攻撃者が、ボリュームを別プロジェクトへコピーして、含まれる機密情報を読み取れます。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
+        "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-ghsa-47w9-6r3f-938g"
+    },
+    {
+      "key": "GHSA-qx75-2p3r-pwm5",
+      "cves": [],
+      "sources": [
+        {
+          "id": "GHSA-qx75-2p3r-pwm5",
+          "source": "ghsa",
+          "title": "LXD has project restriction bypass in instance copy across projects ",
+          "description": "Reported from https://github.com/lxc/incus/security/advisories/GHSA-c9f5-j9c3-mhrg ### Summary Missing authorization checks exist for instance copying where an attacker knowing the name of a project that they don't have access to and the name of an instance in that project can copy the instance to a new project. This issue could allow an attacker to access secrets in instances they are not authorized to access. ### Details `cmd/incusd/instances.go` authorizes `POST /1.0/instances` against the target project. In the copy path, `cmd/incusd/instances_post.go` then loads the source instance from `req.Source.Project` without checking whether the caller can view that source instance. From my understanding, the copy must occur on the same server. However, once the copy has been done, nothing prevents a malicious actor from moving the instance to another server. ### PoC #### Setup We assume the target server is remotely accessible and a user/certificate has been added. ``` # create a new project and instance incus project create secrets incus profile show default | incus --project secrets edit default incus --project secrets init images:debian/trixie secret # restrict an existing certificate to prevent access to the project incus config trust edit cert-fp #> set, for example restricted: true projects: - default # verification, with the restricted certificate incus ls remote: ``` #### Exploitation The below script was partly generated. To copy the `secret` instance to the `default` pr…",
+          "severity": "high",
+          "cvss": 7.7,
+          "cves": [],
+          "products": [
+            "go:github.com/canonical/lxd"
+          ],
+          "published": "2026-11-06T19:51:00Z",
+          "url": "https://github.com/advisories/GHSA-qx75-2p3r-pwm5",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "go",
+                "name": "github.com/canonical/lxd",
+                "vulnerable": "< 0.0.0-20260630083100-c5184be310b1",
+                "patched": "0.0.0-20260630083100-c5184be310b1"
+              }
+            ],
+            "cwes": [
+              "CWE-284"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "LXD: インスタンスのコピーでプロジェクト制限を回避",
+        "summary_ja": "インスタンスのコピー時に、コピー元インスタンスの閲覧権限が検査されません。アクセス権のないプロジェクトのインスタンス名を知っている攻撃者が、別プロジェクトへコピーして機密情報にアクセスできます。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
+        "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-ghsa-47w9-6r3f-938g"
     },
     {
       "key": "CVE-2026-33050",
@@ -287,99 +459,138 @@
             ],
             "cwes": [
               "CWE-78"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-33050",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-09"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "GeoNode: レイヤー名経由の OS コマンドインジェクション",
-        "summary_ja": "細工したレイヤー名を持つベクターファイルをアップロードすることで、GeoNode のサーバー上で任意の OS コマンドを実行できます。",
-        "affected_ja": "pip パッケージ GeoNode の 5.1.0 より前のバージョン",
-        "action_ja": "GeoNode を 5.1.0 以降へ更新してください。",
+        "title_ja": "GeoNode: レイヤ名経由の OS コマンドインジェクション",
+        "summary_ja": "細工したレイヤ名を持つベクタファイルをアップロードすると、GeoNode 上で任意の OS コマンドを実行できます。実行には低権限のアカウントが必要です。SSVC では悪用は確認されていない（none）、自動化は不可と評価されています。",
+        "affected_ja": "GeoNode（pip）5.1.0 より前",
+        "action_ja": "GeoNode 5.1.0 以降に更新してください。",
         "priority": "高",
         "generated": true
       },
       "previous": []
     },
     {
-      "key": "GHSA-7mr3-28h5-m5vx",
-      "cves": [],
+      "key": "CVE-2026-123859",
+      "cves": [
+        "CVE-2026-123859"
+      ],
       "sources": [
         {
-          "id": "GHSA-7mr3-28h5-m5vx",
+          "id": "GHSA-wfjf-896m-7r59",
           "source": "ghsa",
-          "title": "LXD has project restriction bypass for custom volume copy across projects ",
-          "description": "Reported from https://github.com/lxc/incus/security/advisories/GHSA-64f3-v33m-w89f ### Summary Missing authorization checks exist for custom volume copying where an attacker knowing the name of a project that they don't have access to and the name of a custom volume in that project can copy the custom volume to a new project. This issue could allow an attacker to access secrets in custom volumes they are not authorized to access. ### Details The storage volume creation handler authorizes creation in the target project, then passes `req.Source.Project` into the custom-volume copy path without checking that the caller can view the source volume. `req.Source.Project` is the attacker-controlled field. It is resolved to a storage volume project name and passed directly to `CreateCustomVolumeFromCopy`. No `allowPermission` or entitlement check (e.g. `CanView` on the source volume) is performed. From my understanding, the copy must occur on the same server. However, once the copy has been done, nothing prevents a malicious actor from moving the volume to another server. ### PoC #### Setup We assume the target server is remotely accessible and a user/certificate has been added. ``` # create a new project and instance incus project create secrets incus profile show default | incus --project secrets edit default incus --project secrets storage volume create default secret-vol # restrict an existing certificate to prevent access to the project incus config trust edit cert-fp #> set, for…",
+          "title": " Snowflake Connector for Python write_pandas SQL injection when identifier quoting is disabled",
+          "description": "When identifier escaping is disabled through a non-default configuration, the write_pandas() data-loading functionality in the Snowflake Connector for Python and the Snowflake Connector for Python (Universal Core) did not escape DataFrame column names before including them in generated SQL, which could allow SQL injection. In both products, a crafted column name could have been used to chain additional SQL statements onto the generated statement, potentially allowing an attacker to read, modify, or delete other data accessible to the application's Snowflake role. Exploitation required an application to pass attacker-controlled column names into this functionality. The fix is available in Snowflake Connector for Python version 4.8.1 and Snowflake Connector for Python (Universal Core) version 5.2.0. Users must upgrade manually.",
           "severity": "high",
-          "cvss": 7.7,
-          "cves": [],
-          "products": [
-            "go:github.com/canonical/lxd"
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-123859"
           ],
-          "published": "2026-11-06T19:51:16Z",
-          "url": "https://github.com/advisories/GHSA-7mr3-28h5-m5vx",
+          "products": [
+            "pip:snowflake-connector-python",
+            "pip:snowflake-connector-python"
+          ],
+          "published": "2026-11-06T18:35:24Z",
+          "url": "https://github.com/advisories/GHSA-wfjf-896m-7r59",
           "extra": {
             "packages": [
               {
-                "ecosystem": "go",
-                "name": "github.com/canonical/lxd",
-                "vulnerable": "< 0.0.0-20260630083100-c5184be310b1",
-                "patched": "0.0.0-20260630083100-c5184be310b1"
+                "ecosystem": "pip",
+                "name": "snowflake-connector-python",
+                "vulnerable": ">= 2.3.4, < 4.8.1",
+                "patched": "4.8.1"
+              },
+              {
+                "ecosystem": "pip",
+                "name": "snowflake-connector-python",
+                "vulnerable": ">= 5.0.0b1, < 5.2.0",
+                "patched": "5.2.0"
               }
             ],
             "cwes": [
-              "CWE-284"
-            ]
+              "CWE-89"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-123859",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-06"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "LXD: カスタムボリュームのコピーによるプロジェクト制限の回避",
-        "summary_ja": "カスタムボリュームのコピー時に、コピー元ボリュームへの閲覧権限が確認されません。アクセス権のないプロジェクトとボリューム名を知っている攻撃者が、ボリュームを自分のプロジェクトへコピーして機密情報を取得できます。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260630083100-c5184be310b1 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260630083100-c5184be310b1 以降へ更新してください。",
+        "title_ja": "Snowflake Connector for Python: write_pandas の SQL インジェクション",
+        "summary_ja": "識別子のエスケープを無効にする非デフォルト設定のとき、write_pandas() が DataFrame の列名をエスケープせずに SQL へ埋め込みます。攻撃者が制御できる列名を渡すアプリケーションでは、SQL 文を連結されて Snowflake ロールがアクセスできるデータの読み取り・改ざん・削除が可能です。SSVC では悪用は確認されていません。",
+        "affected_ja": "snowflake-connector-python（pip）2.3.4 以上 4.8.1 未満、および Universal Core 版 5.0.0b1 以上 5.2.0 未満",
+        "action_ja": "4.8.1（Universal Core 版は 5.2.0）以降に手動で更新してください。あわせて識別子のエスケープを無効にしていないか確認してください。",
         "priority": "高",
         "generated": true
       },
       "previous": []
     },
     {
-      "key": "GHSA-qx75-2p3r-pwm5",
-      "cves": [],
+      "key": "CVE-2026-124078",
+      "cves": [
+        "CVE-2026-124078"
+      ],
       "sources": [
         {
-          "id": "GHSA-qx75-2p3r-pwm5",
+          "id": "GHSA-rwwr-mcmf-whxp",
           "source": "ghsa",
-          "title": "LXD has project restriction bypass in instance copy across projects ",
-          "description": "Reported from https://github.com/lxc/incus/security/advisories/GHSA-c9f5-j9c3-mhrg ### Summary Missing authorization checks exist for instance copying where an attacker knowing the name of a project that they don't have access to and the name of an instance in that project can copy the instance to a new project. This issue could allow an attacker to access secrets in instances they are not authorized to access. ### Details `cmd/incusd/instances.go` authorizes `POST /1.0/instances` against the target project. In the copy path, `cmd/incusd/instances_post.go` then loads the source instance from `req.Source.Project` without checking whether the caller can view that source instance. From my understanding, the copy must occur on the same server. However, once the copy has been done, nothing prevents a malicious actor from moving the instance to another server. ### PoC #### Setup We assume the target server is remotely accessible and a user/certificate has been added. ``` # create a new project and instance incus project create secrets incus profile show default | incus --project secrets edit default incus --project secrets init images:debian/trixie secret # restrict an existing certificate to prevent access to the project incus config trust edit cert-fp #> set, for example restricted: true projects: - default # verification, with the restricted certificate incus ls remote: ``` #### Exploitation The below script was partly generated. To copy the `secret` instance to the `default` pr…",
+          "title": "plist has uncontrolled recursion in its binary property-list parser",
+          "description": "plist.js (npm package 'plist') before 5.0.1 contains an uncontrolled resource consumption vulnerability in the binary property-list parser (parseBinary) that allows unauthenticated attackers to crash a Node.js process by exploiting unmemoized recursive resolution of shared object references for arrays and dictionaries. Attackers can craft a small binary plist (under 200 bytes) containing chained self-referencing object indices to trigger exponential (2^N) resolution calls and memory growth, causing an unrecoverable out-of-memory crash and denial of service.",
           "severity": "high",
-          "cvss": 7.7,
-          "cves": [],
-          "products": [
-            "go:github.com/canonical/lxd"
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-124078"
           ],
-          "published": "2026-11-06T19:51:00Z",
-          "url": "https://github.com/advisories/GHSA-qx75-2p3r-pwm5",
+          "products": [
+            "npm:plist"
+          ],
+          "published": "2026-11-06T21:31:32Z",
+          "url": "https://github.com/advisories/GHSA-rwwr-mcmf-whxp",
           "extra": {
             "packages": [
               {
-                "ecosystem": "go",
-                "name": "github.com/canonical/lxd",
-                "vulnerable": "< 0.0.0-20260630083100-c5184be310b1",
-                "patched": "0.0.0-20260630083100-c5184be310b1"
+                "ecosystem": "npm",
+                "name": "plist",
+                "vulnerable": ">= 5.0.0, < 5.0.1",
+                "patched": "5.0.1"
               }
             ],
             "cwes": [
-              "CWE-284"
-            ]
+              "CWE-674"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-124078",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-10"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "LXD: インスタンスのコピーによるプロジェクト制限の回避",
-        "summary_ja": "インスタンスのコピー時に、コピー元インスタンスへの閲覧権限が確認されません。アクセス権のないプロジェクトとインスタンス名を知っている攻撃者が、インスタンスを自分のプロジェクトへコピーして機密情報を取得できます。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260630083100-c5184be310b1 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260630083100-c5184be310b1 以降へ更新してください。",
+        "title_ja": "plist（npm）: バイナリ plist の再帰処理によるサービス拒否",
+        "summary_ja": "バイナリ plist パーサーが共有オブジェクト参照を再帰的に解決する際に結果を再利用しないため、200 バイト未満の細工ファイルで指数的な処理と메모리増大が起こり、Node.js プロセスがメモリ不足でクラッシュします。認証なしでネットワーク経由の攻撃が可能で、SSVC では攻撃の自動化が可能と評価されています。悪用は確認されていません。",
+        "affected_ja": "npm の plist 5.0.0 以上 5.0.1 未満",
+        "action_ja": "plist 5.0.1 以降に更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -418,6 +629,14 @@
             "cwes": [
               "CWE-94"
             ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+            "ssvc": {
+              "cve": "CVE-2026-62284",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-10-30"
+            },
             "epss": {
               "cve": "CVE-2026-62284",
               "score": 0.00505,
@@ -428,10 +647,10 @@
         }
       ],
       "summary": {
-        "title_ja": "OSAC operator: console proxy の kubeconfig 実行と SSRF",
-        "summary_ja": "console-proxy が Secret から読み込む kubeconfig の exec プラグイン設定を無害化しないため、該当ラベル付き Secret を作成・変更できる主体が、proxy の Pod 内で任意プロセスを実行できます。clusters[].server の細工による SSRF も可能です。remote／auto モード（既定）が対象で、local モードのみの構成は影響を受けません。EPSS は 0.005 と低いですが、公開直後のため危険度が低いとは言えません。",
-        "affected_ja": "Go モジュール github.com/osac-project/osac-operator の 0.0.4 より前のバージョン（remote／auto モードの構成）",
-        "action_ja": "0.0.4 以降へ更新してください。回避策として、console-proxy が読み取れる名前空間での Secret の作成権限を制限してください。",
+        "title_ja": "OSAC operator: console-proxy の kubeconfig 経由コード実行と SSRF",
+        "summary_ja": "console-proxy が Secret から読み込んだ kubeconfig の exec プラグイン指定を除去せずに使うため、対象 Secret を作成・変更できる主体が console-proxy の Pod 内で任意のプロセスを実行できます。clusters[].server を細工することによるサーバーサイドリクエストフォージェリも可能です。remote または auto モード（デフォルト）が対象で、local モードのみの構成は影響を受けません。CVSS スコアは未提供ですが、ベクタ上は高権限が必要です。EPSS は低く（0.5%）、SSVC では悪用は確認されていません。",
+        "affected_ja": "go:github.com/osac-project/osac-operator 0.0.4 より前（remote / auto モードの構成）",
+        "action_ja": "0.0.4 以降に更新してください。更新できない場合は、対象ラベルを持つ Secret を作成できる主体を制限してください。",
         "priority": "高",
         "generated": true
       },
@@ -440,6 +659,21 @@
   ],
   "followups": [],
   "overflow_entries": [],
+  "groups": {
+    "group-ghsa-47w9-6r3f-938g": {
+      "product_key": "go:github.com/canonical/lxd",
+      "kind": "product",
+      "product": "go:github.com/canonical/lxd",
+      "summary": {
+        "title_ja": "LXD（Incus 由来）のホスト侵害・権限回避",
+        "summary_ja": "LXD で、細工したイメージのシンボリックリンクや圧縮設定の引数インジェクションなどを通じ、ホスト上で任意ファイルの読み書きや root での任意コマンド実行に至る脆弱性が6件、プロジェクト制限の回避によって権限のないプロジェクトの情報を取得できる脆弱性が2件公開されました。特に CVSS 9.9 の6件はホストの完全な侵害につながるため危険です。いずれも悪用の確認は報告されていません。",
+        "action_ja": "修正済みの LXD（0.0.0-20260630083100-c5184be310b1 以降。templates シンボリックリンクの件は 0.0.0-20260203144152-d1c8ba15d160、exec-output の件は 0.0.0-20260626085134-124f90100640 以降）に更新してください。信頼できないイメージの取り込みと、不要な利用者への権限付与は控えてください。",
+        "generated": true
+      }
+    }
+  },
+  "alerts": [],
+  "news": [],
   "errors": [],
   "epss": {
     "model_version": "v2026.06.15",
@@ -447,6 +681,71 @@
   },
   "rebuilt": true,
   "items": [
+    {
+      "id": "GHSA-988f-c54m-f8jj",
+      "source": "ghsa",
+      "title": "Apache Axis 1.x: Unauthenticated SOAP faults can trigger remote code execution",
+      "description": "** UNSUPPORTED WHEN ASSIGNED ** Deserialization of an inbound SOAP fault in Apache Axis 1.x allows unauthenticated remote class instantiation. When a SOAP carries a element, Axis loads the named class and, if a String element is also present, instantiates it through its String constructor before checking that it is an AxisFault. Loading alone runs the class's static initializer. With a suitable class on the application's classpath this leads to remote code execution. The fault is parsed while the engine resolves the target service, before any per-service handler chain runs, so authentication handlers configured on a service do not protect against it. This affects all Apache Axis 1.x versions through 1.4. As Axis 1 has been EOL we recommend you migrate to a different SOAP engine, such as Apache Axis 2/Java. Alternatively you could use a build of Axis with the patch from https://github.com/apache/axis-axis1-java/commit/41f3b4e8d04e310ca81f86b92630ab2c11d608bd applied. The Apache Axis project does not expect to create an Axis 1.x release fixing this problem.",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-90436"
+      ],
+      "products": [
+        "maven:org.apache.axis:axis",
+        "maven:axis:axis"
+      ],
+      "published": "2026-11-06T18:35:15Z",
+      "url": "https://github.com/advisories/GHSA-988f-c54m-f8jj",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "org.apache.axis:axis",
+            "vulnerable": ">= 1.0, <= 1.4",
+            "patched": null
+          },
+          {
+            "ecosystem": "maven",
+            "name": "axis:axis",
+            "vulnerable": ">= 1.0, <= 1.4",
+            "patched": null
+          }
+        ],
+        "cwes": [
+          "CWE-470"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "kev": {
+          "cve": "CVE-2026-90436",
+          "date_added": "2026-11-18",
+          "due_date": "2026-11-21",
+          "ransomware": "Unknown",
+          "references": [
+            "https://lists.apache.org/thread/8slf0j9gz35z56t0glt5h0ncwlbn4bdz",
+            "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+            "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+          ]
+        },
+        "ssvc": {
+          "cve": "CVE-2026-90436",
+          "exploitation": "active",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-11-18"
+        }
+      },
+      "summary": {
+        "title_ja": "Apache Axis 1.x SOAP フォルトによるリモートコード実行",
+        "summary_ja": "Apache Axis 1.x は、受信した SOAP フォルトの処理でクラスのロードとインスタンス化を行い、認証なしの攻撃者が任意のクラスを読み込ませることができます。クラスパス上に適切なクラスがあるとリモートコード実行につながり、サービスごとの認証ハンドラでは防げません。CISA KEV に掲載され悪用が確認されており、SSVC でも悪用 active・攻撃の自動化可能と評価されています。",
+        "affected_ja": "Apache Axis 1.x（1.0〜1.4、Maven の org.apache.axis:axis および axis:axis）",
+        "action_ja": "Axis 1 は EOL で、プロジェクトは修正版をリリースしない見込みです。Apache Axis 2/Java など別の SOAP エンジンへ移行するか、アドバイザリで案内されているパッチを適用した Axis をビルドして使ってください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "priority": "緊急",
+      "_entry": "CVE-2026-90436"
+    },
     {
       "id": "GHSA-47w9-6r3f-938g",
       "source": "ghsa",
@@ -471,13 +770,14 @@
         ],
         "cwes": [
           "CWE-862"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
       },
       "summary": {
-        "title_ja": "LXD: スナップショット経由の制限回避と任意コマンド実行",
-        "summary_ja": "インスタンスのスナップショットが restricted.containers.lowlevel=block の設定を無視するため、raw.lxc や raw.qemu などの低レベルフックを悪用できます。ローカルで細工したインスタンスとスナップショットを制限付きプロジェクトへ移して復元すると、ホスト上で root 権限の任意コマンドを実行でき、プロジェクト制限も回避されます。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260630083100-c5184be310b1 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260630083100-c5184be310b1 以降へ更新してください。",
+        "title_ja": "LXD: スナップショット経由で制限プロジェクトを回避しコマンド実行",
+        "summary_ja": "インスタンスのスナップショットが restricted.containers.lowlevel=block の設定を無視するため、raw.lxc や raw.qemu などの低レベルフックを悪用できます。細工したインスタンスとスナップショットを制限付きプロジェクトに移して復元すると、ホスト上で root 権限の任意コマンド実行が可能になります。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
+        "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -508,13 +808,14 @@
         ],
         "cwes": [
           "CWE-20"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
       },
       "summary": {
-        "title_ja": "LXD: 不正なイメージハッシュによるクライアントの任意ファイル書き込み",
-        "summary_ja": "悪意あるイメージサーバーが細工した Incus-Image-Hash ヘッダーを返すと、Incus クライアント上で任意のファイルを書き込めます。入力値の検証が不十分なことが原因です。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260630083100-c5184be310b1 より前のバージョン（クライアント側）",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260630083100-c5184be310b1 以降へ更新してください。信頼できないイメージサーバーへの接続は避けてください。",
+        "title_ja": "LXD: イメージハッシュヘッダ経由の任意ファイル書き込み",
+        "summary_ja": "悪意あるイメージサーバーが細工した Incus-Image-Hash ヘッダを返すと、パストラバーサルにより任意の場所にファイルが書き込まれます。ハッシュの検証がファイル作成後に行われるため防げず、cron 定義などを書き込まれると root での任意コマンド実行につながります。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
+        "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -545,13 +846,14 @@
         ],
         "cwes": [
           "CWE-20"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
       },
       "summary": {
-        "title_ja": "LXD: バックアップ圧縮の引数インジェクションで任意ファイル書き込み",
-        "summary_ja": "バックアップの compression_algorithm は先頭のトークンしか許可リストと照合されず、後続の引数がそのまま圧縮コマンドに渡されます。そのためホスト上の任意の場所にファイルを書き込め、cron などを使った任意コマンド実行につながります。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260630083100-c5184be310b1 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260630083100-c5184be310b1 以降へ更新してください。",
+        "title_ja": "LXD: バックアップ圧縮設定の引数インジェクション",
+        "summary_ja": "backup の compression_algorithm は先頭のトークンしか許可リストで検査されず、追加の引数がそのまま圧縮コマンドに渡されます。zstd の出力先オプションなどを悪用して、ホスト上に任意のファイルを書き込め、任意コマンド実行につながる可能性があります。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
+        "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -582,13 +884,14 @@
         ],
         "cwes": [
           "CWE-73"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
       },
       "summary": {
-        "title_ja": "LXD: 悪意あるイメージの rootfs シンボリックリンクでホスト侵害",
-        "summary_ja": "重複した最上位の rootfs シンボリックリンクを含む細工イメージを使うと、コンテナのファイル API を通じてホストのファイルを root 権限で読み書きできます。任意コマンド実行につながる可能性があります。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260630083100-c5184be310b1 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260630083100-c5184be310b1 以降へ更新してください。出所の不明なイメージは取り込まないでください。",
+        "title_ja": "LXD: イメージの rootfs シンボリックリンクでホストのファイル読み書き",
+        "summary_ja": "重複した最上位の rootfs シンボリックリンクを含む細工イメージを取り込むと、停止中コンテナのファイル API がホストのルートを参照します。これによりホストの任意ファイルを root 権限で読み書きでき、任意コマンド実行につながる可能性があります。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
+        "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。信頼できないイメージの取り込みは避けてください。",
         "priority": "高",
         "generated": true
       },
@@ -619,13 +922,14 @@
         ],
         "cwes": [
           "CWE-73"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
       },
       "summary": {
-        "title_ja": "LXD: イメージの templates シンボリックリンクでホスト上の任意ファイル操作",
-        "summary_ja": "コンテナイメージの展開時に最上位の templates シンボリックリンクが拒否されないため、細工したイメージでホスト上の任意ディレクトリのファイルを読み書きできます。例えば /etc/cron.d を指して root 権限のコマンドを実行させることが可能です。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260203144152-d1c8ba15d160 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260203144152-d1c8ba15d160 以降へ更新してください。出所の不明なイメージは取り込まないでください。",
+        "title_ja": "LXD: イメージの templates シンボリックリンクでホストのファイル読み書き",
+        "summary_ja": "コンテナイメージの展開時に最上位の templates シンボリックリンクが拒否されないため、ホスト上の任意のディレクトリを指せます。/etc/cron.d などを指定して任意ファイルを編集でき、root での任意コマンド実行が可能です。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260203144152-d1c8ba15d160 より前）",
+        "action_ja": "0.0.0-20260203144152-d1c8ba15d160 以降に更新してください。信頼できないイメージの取り込みは避けてください。",
         "priority": "高",
         "generated": true
       },
@@ -656,57 +960,19 @@
         ],
         "cwes": [
           "CWE-73"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
       },
       "summary": {
-        "title_ja": "LXD: exec-output シンボリックリンクでホスト上の任意ファイル書き込み",
-        "summary_ja": "イメージ展開時に最上位のシンボリックリンクがそのまま残るため、exec-output を細工すると、exec の record-output が出力ファイルを任意の場所に書き込みます。/etc/cron.d などを指定することで、任意コマンド実行に悪用できます。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260626085134-124f90100640 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260626085134-124f90100640 以降へ更新してください。",
+        "title_ja": "LXD: exec-output シンボリックリンクでホストに任意ファイル書き込み",
+        "summary_ja": "イメージ展開時に最上位のシンボリックリンクがそのまま配置されるため、exec-output をリンクにしておくと、exec の record-output で出力ファイルが任意の場所に書き込まれます。.stdout ファイルの内容を操作できるので、cron などを通じて任意コマンド実行に悪用できます。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260626085134-124f90100640 より前）",
+        "action_ja": "0.0.0-20260626085134-124f90100640 以降に更新してください。信頼できないイメージの取り込みは避けてください。",
         "priority": "高",
         "generated": true
       },
       "priority": "高",
       "_entry": "GHSA-9j25-mm2h-2f76"
-    },
-    {
-      "id": "GHSA-9fpx-fr6j-2vh6",
-      "source": "ghsa",
-      "title": "GeoNode has OS command injection via uploaded file layer name",
-      "description": "Arbitrary OS commands can be executed on the GeoNode by uploading a vector file with a crafted layer name.",
-      "severity": "high",
-      "cvss": 8.8,
-      "cves": [
-        "CVE-2026-33050"
-      ],
-      "products": [
-        "pip:GeoNode"
-      ],
-      "published": "2026-11-06T19:39:38Z",
-      "url": "https://github.com/advisories/GHSA-9fpx-fr6j-2vh6",
-      "extra": {
-        "packages": [
-          {
-            "ecosystem": "pip",
-            "name": "GeoNode",
-            "vulnerable": "< 5.1.0",
-            "patched": "5.1.0"
-          }
-        ],
-        "cwes": [
-          "CWE-78"
-        ]
-      },
-      "summary": {
-        "title_ja": "GeoNode: レイヤー名経由の OS コマンドインジェクション",
-        "summary_ja": "細工したレイヤー名を持つベクターファイルをアップロードすることで、GeoNode のサーバー上で任意の OS コマンドを実行できます。",
-        "affected_ja": "pip パッケージ GeoNode の 5.1.0 より前のバージョン",
-        "action_ja": "GeoNode を 5.1.0 以降へ更新してください。",
-        "priority": "高",
-        "generated": true
-      },
-      "priority": "高",
-      "_entry": "CVE-2026-33050"
     },
     {
       "id": "GHSA-7mr3-28h5-m5vx",
@@ -732,13 +998,14 @@
         ],
         "cwes": [
           "CWE-284"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
       },
       "summary": {
-        "title_ja": "LXD: カスタムボリュームのコピーによるプロジェクト制限の回避",
-        "summary_ja": "カスタムボリュームのコピー時に、コピー元ボリュームへの閲覧権限が確認されません。アクセス権のないプロジェクトとボリューム名を知っている攻撃者が、ボリュームを自分のプロジェクトへコピーして機密情報を取得できます。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260630083100-c5184be310b1 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260630083100-c5184be310b1 以降へ更新してください。",
+        "title_ja": "LXD: カスタムボリュームのコピーでプロジェクト制限を回避",
+        "summary_ja": "カスタムボリュームのコピー時に、コピー元ボリュームの閲覧権限が検査されません。アクセス権のないプロジェクト名とボリューム名を知っている攻撃者が、ボリュームを別プロジェクトへコピーして、含まれる機密情報を読み取れます。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
+        "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -769,18 +1036,167 @@
         ],
         "cwes": [
           "CWE-284"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
       },
       "summary": {
-        "title_ja": "LXD: インスタンスのコピーによるプロジェクト制限の回避",
-        "summary_ja": "インスタンスのコピー時に、コピー元インスタンスへの閲覧権限が確認されません。アクセス権のないプロジェクトとインスタンス名を知っている攻撃者が、インスタンスを自分のプロジェクトへコピーして機密情報を取得できます。",
-        "affected_ja": "Go モジュール github.com/canonical/lxd のうち 0.0.0-20260630083100-c5184be310b1 より前のバージョン",
-        "action_ja": "github.com/canonical/lxd を 0.0.0-20260630083100-c5184be310b1 以降へ更新してください。",
+        "title_ja": "LXD: インスタンスのコピーでプロジェクト制限を回避",
+        "summary_ja": "インスタンスのコピー時に、コピー元インスタンスの閲覧権限が検査されません。アクセス権のないプロジェクトのインスタンス名を知っている攻撃者が、別プロジェクトへコピーして機密情報にアクセスできます。",
+        "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
+        "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
         "priority": "高",
         "generated": true
       },
       "priority": "高",
       "_entry": "GHSA-qx75-2p3r-pwm5"
+    },
+    {
+      "id": "GHSA-9fpx-fr6j-2vh6",
+      "source": "ghsa",
+      "title": "GeoNode has OS command injection via uploaded file layer name",
+      "description": "Arbitrary OS commands can be executed on the GeoNode by uploading a vector file with a crafted layer name.",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-33050"
+      ],
+      "products": [
+        "pip:GeoNode"
+      ],
+      "published": "2026-11-06T19:39:38Z",
+      "url": "https://github.com/advisories/GHSA-9fpx-fr6j-2vh6",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "GeoNode",
+            "vulnerable": "< 5.1.0",
+            "patched": "5.1.0"
+          }
+        ],
+        "cwes": [
+          "CWE-78"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-33050",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-09"
+        }
+      },
+      "summary": {
+        "title_ja": "GeoNode: レイヤ名経由の OS コマンドインジェクション",
+        "summary_ja": "細工したレイヤ名を持つベクタファイルをアップロードすると、GeoNode 上で任意の OS コマンドを実行できます。実行には低権限のアカウントが必要です。SSVC では悪用は確認されていない（none）、自動化は不可と評価されています。",
+        "affected_ja": "GeoNode（pip）5.1.0 より前",
+        "action_ja": "GeoNode 5.1.0 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-33050"
+    },
+    {
+      "id": "GHSA-wfjf-896m-7r59",
+      "source": "ghsa",
+      "title": " Snowflake Connector for Python write_pandas SQL injection when identifier quoting is disabled",
+      "description": "When identifier escaping is disabled through a non-default configuration, the write_pandas() data-loading functionality in the Snowflake Connector for Python and the Snowflake Connector for Python (Universal Core) did not escape DataFrame column names before including them in generated SQL, which could allow SQL injection. In both products, a crafted column name could have been used to chain additional SQL statements onto the generated statement, potentially allowing an attacker to read, modify, or delete other data accessible to the application's Snowflake role. Exploitation required an application to pass attacker-controlled column names into this functionality. The fix is available in Snowflake Connector for Python version 4.8.1 and Snowflake Connector for Python (Universal Core) version 5.2.0. Users must upgrade manually.",
+      "severity": "high",
+      "cvss": 8.1,
+      "cves": [
+        "CVE-2026-123859"
+      ],
+      "products": [
+        "pip:snowflake-connector-python",
+        "pip:snowflake-connector-python"
+      ],
+      "published": "2026-11-06T18:35:24Z",
+      "url": "https://github.com/advisories/GHSA-wfjf-896m-7r59",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "snowflake-connector-python",
+            "vulnerable": ">= 2.3.4, < 4.8.1",
+            "patched": "4.8.1"
+          },
+          {
+            "ecosystem": "pip",
+            "name": "snowflake-connector-python",
+            "vulnerable": ">= 5.0.0b1, < 5.2.0",
+            "patched": "5.2.0"
+          }
+        ],
+        "cwes": [
+          "CWE-89"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-123859",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-06"
+        }
+      },
+      "summary": {
+        "title_ja": "Snowflake Connector for Python: write_pandas の SQL インジェクション",
+        "summary_ja": "識別子のエスケープを無効にする非デフォルト設定のとき、write_pandas() が DataFrame の列名をエスケープせずに SQL へ埋め込みます。攻撃者が制御できる列名を渡すアプリケーションでは、SQL 文を連結されて Snowflake ロールがアクセスできるデータの読み取り・改ざん・削除が可能です。SSVC では悪用は確認されていません。",
+        "affected_ja": "snowflake-connector-python（pip）2.3.4 以上 4.8.1 未満、および Universal Core 版 5.0.0b1 以上 5.2.0 未満",
+        "action_ja": "4.8.1（Universal Core 版は 5.2.0）以降に手動で更新してください。あわせて識別子のエスケープを無効にしていないか確認してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-123859"
+    },
+    {
+      "id": "GHSA-rwwr-mcmf-whxp",
+      "source": "ghsa",
+      "title": "plist has uncontrolled recursion in its binary property-list parser",
+      "description": "plist.js (npm package 'plist') before 5.0.1 contains an uncontrolled resource consumption vulnerability in the binary property-list parser (parseBinary) that allows unauthenticated attackers to crash a Node.js process by exploiting unmemoized recursive resolution of shared object references for arrays and dictionaries. Attackers can craft a small binary plist (under 200 bytes) containing chained self-referencing object indices to trigger exponential (2^N) resolution calls and memory growth, causing an unrecoverable out-of-memory crash and denial of service.",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-124078"
+      ],
+      "products": [
+        "npm:plist"
+      ],
+      "published": "2026-11-06T21:31:32Z",
+      "url": "https://github.com/advisories/GHSA-rwwr-mcmf-whxp",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "plist",
+            "vulnerable": ">= 5.0.0, < 5.0.1",
+            "patched": "5.0.1"
+          }
+        ],
+        "cwes": [
+          "CWE-674"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-124078",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-10"
+        }
+      },
+      "summary": {
+        "title_ja": "plist（npm）: バイナリ plist の再帰処理によるサービス拒否",
+        "summary_ja": "バイナリ plist パーサーが共有オブジェクト参照を再帰的に解決する際に結果を再利用しないため、200 バイト未満の細工ファイルで指数的な処理と메모리増大が起こり、Node.js プロセスがメモリ不足でクラッシュします。認証なしでネットワーク経由の攻撃が可能で、SSVC では攻撃の自動化が可能と評価されています。悪用は確認されていません。",
+        "affected_ja": "npm の plist 5.0.0 以上 5.0.1 未満",
+        "action_ja": "plist 5.0.1 以降に更新してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-124078"
     },
     {
       "id": "GHSA-5w5g-j6hw-6p8f",
@@ -809,6 +1225,14 @@
         "cwes": [
           "CWE-94"
         ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+        "ssvc": {
+          "cve": "CVE-2026-62284",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-10-30"
+        },
         "epss": {
           "cve": "CVE-2026-62284",
           "score": 0.00505,
@@ -817,10 +1241,10 @@
         }
       },
       "summary": {
-        "title_ja": "OSAC operator: console proxy の kubeconfig 実行と SSRF",
-        "summary_ja": "console-proxy が Secret から読み込む kubeconfig の exec プラグイン設定を無害化しないため、該当ラベル付き Secret を作成・変更できる主体が、proxy の Pod 内で任意プロセスを実行できます。clusters[].server の細工による SSRF も可能です。remote／auto モード（既定）が対象で、local モードのみの構成は影響を受けません。EPSS は 0.005 と低いですが、公開直後のため危険度が低いとは言えません。",
-        "affected_ja": "Go モジュール github.com/osac-project/osac-operator の 0.0.4 より前のバージョン（remote／auto モードの構成）",
-        "action_ja": "0.0.4 以降へ更新してください。回避策として、console-proxy が読み取れる名前空間での Secret の作成権限を制限してください。",
+        "title_ja": "OSAC operator: console-proxy の kubeconfig 経由コード実行と SSRF",
+        "summary_ja": "console-proxy が Secret から読み込んだ kubeconfig の exec プラグイン指定を除去せずに使うため、対象 Secret を作成・変更できる主体が console-proxy の Pod 内で任意のプロセスを実行できます。clusters[].server を細工することによるサーバーサイドリクエストフォージェリも可能です。remote または auto モード（デフォルト）が対象で、local モードのみの構成は影響を受けません。CVSS スコアは未提供ですが、ベクタ上は高権限が必要です。EPSS は低く（0.5%）、SSVC では悪用は確認されていません。",
+        "affected_ja": "go:github.com/osac-project/osac-operator 0.0.4 より前（remote / auto モードの構成）",
+        "action_ja": "0.0.4 以降に更新してください。更新できない場合は、対象ラベルを持つ Secret を作成できる主体を制限してください。",
         "priority": "高",
         "generated": true
       },

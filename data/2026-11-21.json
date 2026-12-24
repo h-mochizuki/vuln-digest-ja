@@ -1,7 +1,7 @@
 {
   "version": 2,
   "date": "2026-11-21",
-  "overview": "今日新たに検知した6件はすべて GitHub Advisory Database 由来で、CISA KEV への掲載（悪用確認）や EPSS 0.1 以上のものはありません。ただし EPSS がないことは危険度が低いことを意味しません。特に注意すべきは、認証なしで任意の Python コードを実行できる AIT-GUI (CVE-2026-77309、CVSS 8.8) と、認証なしでグローバル管理者を作成できる Budibase (CVE-2026-122247、CVSS 8.2) です。Budibase は同日にもう1件 (CVE-2026-122244) が公開されており、いずれも修正版が未提供です。Contao の権限昇格、Aedes と svglib の DoS も、該当する環境ではアップデートを推奨します。",
+  "overview": "2026-11-21 は GitHub Advisory 由来の OSS 脆弱性 6 件で、KEV 掲載や国内向け注意喚起はなく、すべて「高」です。特に Budibase の CVE-2026-122247 は認証・ユーザー操作なしでネットワークから悪用でき（CVSS 8.2）、攻撃の自動化も可能とされますが、修正バージョンは未提供です。同じ Budibase の CVE-2026-122244（ストアド XSS）も修正版がありません。AIT-GUI（CVE-2026-77309）、svglib（CVE-2026-132275）、Aedes（CVE-2026-63341）は PoC が公開されており、AIT-GUI は 2.5.1、svglib は 2.3.1、Aedes は 1.1.1 への更新が必要です。EPSS が示されているのは Aedes のみで低い値ですが、公開直後のため危険度が低いとは言えません。",
   "entries": [
     {
       "key": "CVE-2026-77309",
@@ -36,64 +36,23 @@
             "cwes": [
               "CWE-22",
               "CWE-459"
-            ]
-          }
-        }
-      ],
-      "summary": {
-        "title_ja": "AIT-GUI: 認証なしで任意の Python コードを実行される脆弱性",
-        "summary_ja": "AIT-GUI のサーバーで、認証されていない攻撃者が任意の Python スクリプトを実行させられる問題です。/tlm/query で書き込ませたファイルを、パスの制限がない /script/run で実行する流れで悪用されます。ネットワーク経由で到達できる攻撃者は、サーバープロセスの権限で任意のコードを実行できます。",
-        "affected_ja": "pip パッケージ ait-gui 1.0.0 以上 2.5.0 以下",
-        "action_ja": "2.5.1 にアップデートしてください。アップデートまでは、AIT-GUI へのネットワークアクセスを信頼できる範囲に制限してください。",
-        "priority": "高",
-        "generated": true
-      },
-      "previous": []
-    },
-    {
-      "key": "CVE-2026-122247",
-      "cves": [
-        "CVE-2026-122247"
-      ],
-      "sources": [
-        {
-          "id": "GHSA-25qc-m4pw-2w8r",
-          "source": "ghsa",
-          "title": "Budibase: Unauthenticated global-admin & database creation via tenant-confusion bypass of the one-time init guard (`POST /api/global/users/init`)",
-          "description": "## Description ### Summary On a self-hosted, single-tenant Budibase instance (`multiTenancy:false`), the public bootstrap endpoint `POST /api/global/users/init` remains fully exploitable **after** the instance has been provisioned. Its \"already initialised\" guard (`checkAnyUserExists()`) is evaluated inside a **tenant-scoped** database context derived from an **attacker-controlled `tenantId`** in the request body. Because the tenancy layer never constrains that `tenantId` to the only legitimate tenant (`default`) on a single-tenant deployment, an unauthenticated attacker simply supplies any unused tenant name to make the guard see an empty user list, and the endpoint then creates a brand-new CouchDB database (` _global-db`) and a **global-admin** user document (`admin.global = true`, `builder.global = true`) inside it - with no authentication and no CSRF token. This is (a) a bypass of the security control meant to permanently close first-run setup, and (b) an unauthenticated, persistent write primitive that lets an anonymous attacker create an unbounded number of databases and admin-user documents - a resource-exhaustion / denial-of-service vector against the CouchDB datastore, plus creation of latent rogue admin accounts. ### Details Root cause chain (source, tag v3.44.0): 1. `packages/worker/src/api/index.ts:41` - `POST /api/global/users/init` is in `PUBLIC_ENDPOINTS`, so `auth.buildAuthMiddleware(PUBLIC_ENDPOINTS)` marks it `publicEndpoint` and the \"no public access to wor…",
-          "severity": "high",
-          "cvss": 8.2,
-          "cves": [
-            "CVE-2026-122247"
-          ],
-          "products": [
-            "npm:@budibase/server"
-          ],
-          "published": "2026-11-20T23:50:01Z",
-          "url": "https://github.com/advisories/GHSA-25qc-m4pw-2w8r",
-          "extra": {
-            "packages": [
-              {
-                "ecosystem": "npm",
-                "name": "@budibase/server",
-                "vulnerable": "<= 3.38.1",
-                "patched": null
-              }
             ],
-            "cwes": [
-              "CWE-284",
-              "CWE-306",
-              "CWE-770",
-              "CWE-863"
-            ]
+            "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-77309",
+              "exploitation": "poc",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-20"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Budibase: 初期化エンドポイントの回避で管理者を作成される",
-        "summary_ja": "自己ホスト型でシングルテナントの Budibase では、初期設定用の POST /api/global/users/init が導入後も悪用できます。攻撃者が未使用の tenantId を指定すると「初期化済み」の確認を回避でき、認証なしでグローバル管理者ユーザーと新規データベースを作成できます。大量のデータベース作成による CouchDB のリソース枯渇（DoS）も起こりえます。",
-        "affected_ja": "npm パッケージ @budibase/server 3.38.1 以下の自己ホスト型シングルテナント環境 (multiTenancy:false)",
-        "action_ja": "修正バージョンはまだ公開されていません。公式の情報を確認し、それまでは /api/global/users/init へのアクセスをリバースプロキシなどで遮断してください。",
+        "title_ja": "AIT-GUI: 認証なしで任意の Python を実行可能",
+        "summary_ja": "AIT-GUI のサーバーで、認証なしの攻撃者が任意の Python スクリプトを実行できます。/tlm/query で書き込ませたファイルを、/script/run がスクリプトディレクトリの制限を回避して Python として実行するためです。攻撃されると、サーバープロセスの権限でコードが実行されます。PoC が公開されています。",
+        "affected_ja": "pip の ait-gui 1.0.0 以上 2.5.0 以下",
+        "action_ja": "ait-gui 2.5.1 に更新してください。CVSS ベクタ上は隣接ネットワークからの攻撃（AV:A）なので、更新までは信頼できないネットワークに公開しないでください。",
         "priority": "高",
         "generated": true
       },
@@ -133,19 +92,86 @@
               "CWE-79",
               "CWE-116",
               "CWE-1021"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N",
+            "ssvc": {
+              "cve": "CVE-2026-122244",
+              "exploitation": "poc",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-11-20"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Budibase: Builder 画面での権限をまたぐ格納型 XSS",
-        "summary_ja": "jsonFormatter.format() のエスケープ処理が機能しておらず、行データに格納された HTML や JavaScript が Builder 上でそのまま描画されます。低権限のエンドユーザー（公開フォームでは未認証の訪問者）が仕込んだスクリプトが、ビルダーや管理者の画面で実行されます。Builder には CSP がないため、管理者セッションを使ったワークスペースの乗っ取りにつながります。",
-        "affected_ja": "npm パッケージ @budibase/server 3.38.1 以下",
-        "action_ja": "修正バージョンはまだ公開されていません。公式の情報を確認してください。それまでは、Builder でテーブルの内容や Formula のプレビューを開くことを控え、公開フォームを制限してください。",
+        "title_ja": "Budibase: Builder に格納型 XSS（権限昇格）",
+        "summary_ja": "Budibase Builder で、JSON 整形処理のエスケープが機能しておらず、行データに仕込まれた HTML/JavaScript がそのまま描画されます。低権限のエンドユーザー（公開フォームなら未認証の訪問者）が仕込んだスクリプトを、ビルダーや管理者が数式列エディタなどで開いたときに、Builder のオリジンで実行されます。Builder には CSP がなく、管理者セッションが乗っ取られるおそれがあります。PoC が公開されています。",
+        "affected_ja": "npm の @budibase/server 3.38.1 以下",
+        "action_ja": "修正バージョンはまだ示されていません。ベンダーの情報を確認し、公開された修正版が出たら更新してください。それまでは、信頼できないユーザーによるデータ入力の制限を検討してください。",
         "priority": "高",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "group": "group-cve-2026-122244"
+    },
+    {
+      "key": "CVE-2026-122247",
+      "cves": [
+        "CVE-2026-122247"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-25qc-m4pw-2w8r",
+          "source": "ghsa",
+          "title": "Budibase: Unauthenticated global-admin & database creation via tenant-confusion bypass of the one-time init guard (`POST /api/global/users/init`)",
+          "description": "## Description ### Summary On a self-hosted, single-tenant Budibase instance (`multiTenancy:false`), the public bootstrap endpoint `POST /api/global/users/init` remains fully exploitable **after** the instance has been provisioned. Its \"already initialised\" guard (`checkAnyUserExists()`) is evaluated inside a **tenant-scoped** database context derived from an **attacker-controlled `tenantId`** in the request body. Because the tenancy layer never constrains that `tenantId` to the only legitimate tenant (`default`) on a single-tenant deployment, an unauthenticated attacker simply supplies any unused tenant name to make the guard see an empty user list, and the endpoint then creates a brand-new CouchDB database (` _global-db`) and a **global-admin** user document (`admin.global = true`, `builder.global = true`) inside it - with no authentication and no CSRF token. This is (a) a bypass of the security control meant to permanently close first-run setup, and (b) an unauthenticated, persistent write primitive that lets an anonymous attacker create an unbounded number of databases and admin-user documents - a resource-exhaustion / denial-of-service vector against the CouchDB datastore, plus creation of latent rogue admin accounts. ### Details Root cause chain (source, tag v3.44.0): 1. `packages/worker/src/api/index.ts:41` - `POST /api/global/users/init` is in `PUBLIC_ENDPOINTS`, so `auth.buildAuthMiddleware(PUBLIC_ENDPOINTS)` marks it `publicEndpoint` and the \"no public access to wor…",
+          "severity": "high",
+          "cvss": 8.2,
+          "cves": [
+            "CVE-2026-122247"
+          ],
+          "products": [
+            "npm:@budibase/server"
+          ],
+          "published": "2026-11-20T23:50:01Z",
+          "url": "https://github.com/advisories/GHSA-25qc-m4pw-2w8r",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "@budibase/server",
+                "vulnerable": "<= 3.38.1",
+                "patched": null
+              }
+            ],
+            "cwes": [
+              "CWE-284",
+              "CWE-306",
+              "CWE-770",
+              "CWE-863"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-122247",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-23"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Budibase: 認証なしで管理者作成が可能",
+        "summary_ja": "セルフホストの単一テナント構成の Budibase で、初期化用の公開エンドポイント POST /api/global/users/init が、構築後も悪用できます。攻撃者が未使用のテナント名を指定すると「初期化済み」の確認をすり抜け、認証も CSRF トークンもなしで新しいデータベースとグローバル管理者ユーザーを作成できます。大量のデータベース作成によるリソース枯渇（DoS）も可能で、攻撃の自動化も可能とされています。",
+        "affected_ja": "npm の @budibase/server 3.38.1 以下（セルフホストの単一テナント構成: multiTenancy:false）",
+        "action_ja": "修正バージョンはまだ示されていません。ベンダーの情報を確認して更新してください。それまでは、このエンドポイントへ外部からアクセスできないよう制限することを検討してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-122244"
     },
     {
       "key": "CVE-2026-63341",
@@ -181,6 +207,14 @@
               "CWE-248",
               "CWE-400"
             ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-63341",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-05"
+            },
             "epss": {
               "cve": "CVE-2026-63341",
               "score": 0.00365,
@@ -191,10 +225,10 @@
         }
       ],
       "summary": {
-        "title_ja": "Aedes: 細工した MQTT トピックでブローカーが停止する",
-        "summary_ja": "Aedes MQTT ブローカーは、'/' が大量に含まれる深い階層のトピックを検証していません。PUBLISH、SUBSCRIBE、Will メッセージのいずれかでこのトピックを送ると、内部ライブラリが未処理の例外を投げ、ブローカーのプロセス全体が停止します。リモートの任意のクライアントから DoS を起こせます。EPSS は 0.004 と低いですが、公開直後のため低いことを理由に危険度を低く見るべきではありません。",
-        "affected_ja": "npm パッケージ aedes 1.1.1 未満",
-        "action_ja": "aedes 1.1.1 にアップデートしてください。",
+        "title_ja": "Aedes: 細工した MQTT トピックでブローカーが停止",
+        "summary_ja": "MQTT ブローカーの Aedes で、区切り文字 '/' を大量に含むトピックを PUBLISH・SUBSCRIBE・Will メッセージで送ると、内部ライブラリで例外が発生します。この例外が捕捉されないため、ブローカーのプロセス全体が停止します。認証・ユーザー操作なしでネットワークから攻撃でき、攻撃の自動化も可能とされています。PoC が公開されています。EPSS は 0.004 と低めですが、公開直後の値であり安全を意味しません。",
+        "affected_ja": "npm の aedes 1.1.1 未満",
+        "action_ja": "aedes 1.1.1 に更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -233,15 +267,23 @@
             "cwes": [
               "CWE-400",
               "CWE-776"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-132275",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-11-20"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "svglib: ネストした <use> 参照による資源枯渇 (DoS)",
-        "summary_ja": "svg2rlg() は <use> 参照の展開回数に上限がなく、直接の循環参照しか検出しません。そのため、約1.4KB の SVG でも10万個以上のノードが複製・描画され、数十秒の CPU 時間と数百 MiB のメモリを消費します。信頼できない SVG を処理するアプリケーションが DoS を受けるおそれがあります。",
-        "affected_ja": "pip パッケージ svglib 2.3.0 以下",
-        "action_ja": "svglib 2.3.1 にアップデートしてください。",
+        "title_ja": "svglib: 入れ子の <use> で CPU・メモリを枯渇",
+        "summary_ja": "svglib の svg2rlg() は <use> 参照の展開回数に上限がなく、循環参照しか拒否しません。そのため、約 1.4KB の SVG で 10 万以上のノードが複製・描画され、数十秒の CPU 時間と数百 MiB のメモリを消費します（いわゆる「billion laughs」型の攻撃）。細工した SVG を処理するアプリケーションが DoS になります。認証なしでネットワークから攻撃でき、攻撃の自動化も可能とされ、PoC が公開されています。",
+        "affected_ja": "pip の svglib 2.3.0 以下",
+        "action_ja": "svglib 2.3.1 に更新してください。更新までは、信頼できない SVG を処理しないようにしてください。",
         "priority": "高",
         "generated": true
       },
@@ -287,15 +329,23 @@
             "cwes": [
               "CWE-94",
               "CWE-266"
-            ]
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-104883",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-10"
+            }
           }
         }
       ],
       "summary": {
-        "title_ja": "Contao core-bundle: 非管理者が自身に権限を付与し PHP 実行可能",
-        "summary_ja": "Contao では、5.7.3 でテンプレートエディタ (tpl_editor) の自己付与を防ぐ対策が入りましたが、同様に PHP を実行できる theme_import 権限（themes フィールド）は対象外でした。ユーザーやグループを管理できる非管理者が、自分のアカウントに theme_import を追加することで、サーバー上で任意の PHP を実行できます。",
-        "affected_ja": "composer パッケージ contao/core-bundle 5.0.0 以上 5.3.50 未満、および 5.4.0-RC1 以上 5.7.12 未満",
-        "action_ja": "5.3.50（5.3 系）または 5.7.12（5.4 以降）にアップデートしてください。",
+        "title_ja": "Contao: 非管理者が権限を自己付与し PHP を実行",
+        "summary_ja": "Contao の core-bundle で、5.7.3 のテンプレートエディタ対策が themes フィールドの theme_import 権限を対象にしていませんでした。そのため、ユーザーやグループを管理できる非管理者が、自身のアカウントに theme_import を付与できます。その結果、サーバー上で任意の PHP を実行され、システム全体が侵害されるおそれがあります。攻撃には高い権限（PR:H）が必要です。",
+        "affected_ja": "composer の contao/core-bundle 5.0.0 以上 5.3.50 未満、および 5.4.0-RC1 以上 5.7.12 未満",
+        "action_ja": "5.3 系は 5.3.50、5.4 以降は 5.7.12 に更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -304,6 +354,21 @@
   ],
   "followups": [],
   "overflow_entries": [],
+  "groups": {
+    "group-cve-2026-122244": {
+      "product_key": "npm:@budibase/server",
+      "kind": "product",
+      "product": "npm:@budibase/server",
+      "summary": {
+        "title_ja": "Budibase の XSS と管理者作成の脆弱性",
+        "summary_ja": "Budibase（@budibase/server）の高リスクの脆弱性 2 件です。1 件は Builder に格納型 XSS が起きて管理者セッションが乗っ取られるもの、もう 1 件は認証なしでグローバル管理者とデータベースを作成できるものです。後者は認証・ユーザー操作なしでネットワークから悪用できるため、特に危険です。",
+        "action_ja": "どちらも 3.38.1 以下が対象で、修正バージョンはまだ示されていません。ベンダーの情報を確認し、修正版が出たら更新してください。それまでは、管理系のエンドポイントや Builder へのアクセス制限を検討してください。",
+        "generated": true
+      }
+    }
+  },
+  "alerts": [],
+  "news": [],
   "errors": [],
   "epss": {
     "model_version": "v2026.06.15",
@@ -338,18 +403,75 @@
         "cwes": [
           "CWE-22",
           "CWE-459"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-77309",
+          "exploitation": "poc",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-20"
+        }
       },
       "summary": {
-        "title_ja": "AIT-GUI: 認証なしで任意の Python コードを実行される脆弱性",
-        "summary_ja": "AIT-GUI のサーバーで、認証されていない攻撃者が任意の Python スクリプトを実行させられる問題です。/tlm/query で書き込ませたファイルを、パスの制限がない /script/run で実行する流れで悪用されます。ネットワーク経由で到達できる攻撃者は、サーバープロセスの権限で任意のコードを実行できます。",
-        "affected_ja": "pip パッケージ ait-gui 1.0.0 以上 2.5.0 以下",
-        "action_ja": "2.5.1 にアップデートしてください。アップデートまでは、AIT-GUI へのネットワークアクセスを信頼できる範囲に制限してください。",
+        "title_ja": "AIT-GUI: 認証なしで任意の Python を実行可能",
+        "summary_ja": "AIT-GUI のサーバーで、認証なしの攻撃者が任意の Python スクリプトを実行できます。/tlm/query で書き込ませたファイルを、/script/run がスクリプトディレクトリの制限を回避して Python として実行するためです。攻撃されると、サーバープロセスの権限でコードが実行されます。PoC が公開されています。",
+        "affected_ja": "pip の ait-gui 1.0.0 以上 2.5.0 以下",
+        "action_ja": "ait-gui 2.5.1 に更新してください。CVSS ベクタ上は隣接ネットワークからの攻撃（AV:A）なので、更新までは信頼できないネットワークに公開しないでください。",
         "priority": "高",
         "generated": true
       },
       "priority": "高",
       "_entry": "CVE-2026-77309"
+    },
+    {
+      "id": "GHSA-r2q3-7m4h-63qg",
+      "source": "ghsa",
+      "title": "Budibase: Cross-privilege Stored XSS in the Budibase Builder via broken HTML-escaping in `jsonFormatter.format()` rendered through `{@html}` in the CSP-less Builder origin",
+      "description": "## Description ### Summary A **low-privileged application end-user** (role `BASIC` - **not** a builder or admin, and on a public data-collection form, an unauthenticated visitor) can store an HTML/JavaScript payload in ordinary row data. When a **builder or admin** later opens that table in the Budibase Builder and evaluates any Handlebars binding whose Preview surfaces the value (the Data-section **Formula** column editor, or any binding drawer), the stored value is rendered as **raw HTML** and the attacker's JavaScript executes in the Builder's origin. The Builder SPA is served by nginx with **no Content-Security-Policy** (the CSP middleware only decorates the server-rendered *published-app* document, not `/builder/`). The injected script therefore runs unrestricted in the highest-trust surface of the product - the admin/builder session that can create datasources, run server-side JavaScript via automations, read and modify every table, and manage users. This is a **cross-privilege stored XSS** (app end-user → builder/admin), i.e. full workspace takeover, not self-XSS. ### Details **Root cause 1 - the escaper is a no-op.** `packages/frontend-core/src/utils/jsonFormatter.ts` (`format()`): ```js jsonString = jsonString .replace(/&/g, \"&\") // no-op: replaces \"&\" with \"&\" (should be \"&\") .replace(/ /g, \">\") // no-op (should be \">\") return jsonString.replace( /(\"(\\\\u[a-zA-Z0-9]{4}|\\\\[^u]|[^\\\\\"])*\"(\\s*:)?|\\b(true|false|null)\\b|-?\\d+...)/g, (match) => { if (/^\"/.test(match)) { if …",
+      "severity": "high",
+      "cvss": 7.7,
+      "cves": [
+        "CVE-2026-122244"
+      ],
+      "products": [
+        "npm:@budibase/server"
+      ],
+      "published": "2026-11-20T23:49:47Z",
+      "url": "https://github.com/advisories/GHSA-r2q3-7m4h-63qg",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "@budibase/server",
+            "vulnerable": "<= 3.38.1",
+            "patched": null
+          }
+        ],
+        "cwes": [
+          "CWE-79",
+          "CWE-116",
+          "CWE-1021"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N",
+        "ssvc": {
+          "cve": "CVE-2026-122244",
+          "exploitation": "poc",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-11-20"
+        }
+      },
+      "summary": {
+        "title_ja": "Budibase: Builder に格納型 XSS（権限昇格）",
+        "summary_ja": "Budibase Builder で、JSON 整形処理のエスケープが機能しておらず、行データに仕込まれた HTML/JavaScript がそのまま描画されます。低権限のエンドユーザー（公開フォームなら未認証の訪問者）が仕込んだスクリプトを、ビルダーや管理者が数式列エディタなどで開いたときに、Builder のオリジンで実行されます。Builder には CSP がなく、管理者セッションが乗っ取られるおそれがあります。PoC が公開されています。",
+        "affected_ja": "npm の @budibase/server 3.38.1 以下",
+        "action_ja": "修正バージョンはまだ示されていません。ベンダーの情報を確認し、公開された修正版が出たら更新してください。それまでは、信頼できないユーザーによるデータ入力の制限を検討してください。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-122244"
     },
     {
       "id": "GHSA-25qc-m4pw-2w8r",
@@ -380,59 +502,26 @@
           "CWE-306",
           "CWE-770",
           "CWE-863"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-122247",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-23"
+        }
       },
       "summary": {
-        "title_ja": "Budibase: 初期化エンドポイントの回避で管理者を作成される",
-        "summary_ja": "自己ホスト型でシングルテナントの Budibase では、初期設定用の POST /api/global/users/init が導入後も悪用できます。攻撃者が未使用の tenantId を指定すると「初期化済み」の確認を回避でき、認証なしでグローバル管理者ユーザーと新規データベースを作成できます。大量のデータベース作成による CouchDB のリソース枯渇（DoS）も起こりえます。",
-        "affected_ja": "npm パッケージ @budibase/server 3.38.1 以下の自己ホスト型シングルテナント環境 (multiTenancy:false)",
-        "action_ja": "修正バージョンはまだ公開されていません。公式の情報を確認し、それまでは /api/global/users/init へのアクセスをリバースプロキシなどで遮断してください。",
+        "title_ja": "Budibase: 認証なしで管理者作成が可能",
+        "summary_ja": "セルフホストの単一テナント構成の Budibase で、初期化用の公開エンドポイント POST /api/global/users/init が、構築後も悪用できます。攻撃者が未使用のテナント名を指定すると「初期化済み」の確認をすり抜け、認証も CSRF トークンもなしで新しいデータベースとグローバル管理者ユーザーを作成できます。大量のデータベース作成によるリソース枯渇（DoS）も可能で、攻撃の自動化も可能とされています。",
+        "affected_ja": "npm の @budibase/server 3.38.1 以下（セルフホストの単一テナント構成: multiTenancy:false）",
+        "action_ja": "修正バージョンはまだ示されていません。ベンダーの情報を確認して更新してください。それまでは、このエンドポイントへ外部からアクセスできないよう制限することを検討してください。",
         "priority": "高",
         "generated": true
       },
       "priority": "高",
       "_entry": "CVE-2026-122247"
-    },
-    {
-      "id": "GHSA-r2q3-7m4h-63qg",
-      "source": "ghsa",
-      "title": "Budibase: Cross-privilege Stored XSS in the Budibase Builder via broken HTML-escaping in `jsonFormatter.format()` rendered through `{@html}` in the CSP-less Builder origin",
-      "description": "## Description ### Summary A **low-privileged application end-user** (role `BASIC` - **not** a builder or admin, and on a public data-collection form, an unauthenticated visitor) can store an HTML/JavaScript payload in ordinary row data. When a **builder or admin** later opens that table in the Budibase Builder and evaluates any Handlebars binding whose Preview surfaces the value (the Data-section **Formula** column editor, or any binding drawer), the stored value is rendered as **raw HTML** and the attacker's JavaScript executes in the Builder's origin. The Builder SPA is served by nginx with **no Content-Security-Policy** (the CSP middleware only decorates the server-rendered *published-app* document, not `/builder/`). The injected script therefore runs unrestricted in the highest-trust surface of the product - the admin/builder session that can create datasources, run server-side JavaScript via automations, read and modify every table, and manage users. This is a **cross-privilege stored XSS** (app end-user → builder/admin), i.e. full workspace takeover, not self-XSS. ### Details **Root cause 1 - the escaper is a no-op.** `packages/frontend-core/src/utils/jsonFormatter.ts` (`format()`): ```js jsonString = jsonString .replace(/&/g, \"&\") // no-op: replaces \"&\" with \"&\" (should be \"&\") .replace(/ /g, \">\") // no-op (should be \">\") return jsonString.replace( /(\"(\\\\u[a-zA-Z0-9]{4}|\\\\[^u]|[^\\\\\"])*\"(\\s*:)?|\\b(true|false|null)\\b|-?\\d+...)/g, (match) => { if (/^\"/.test(match)) { if …",
-      "severity": "high",
-      "cvss": 7.7,
-      "cves": [
-        "CVE-2026-122244"
-      ],
-      "products": [
-        "npm:@budibase/server"
-      ],
-      "published": "2026-11-20T23:49:47Z",
-      "url": "https://github.com/advisories/GHSA-r2q3-7m4h-63qg",
-      "extra": {
-        "packages": [
-          {
-            "ecosystem": "npm",
-            "name": "@budibase/server",
-            "vulnerable": "<= 3.38.1",
-            "patched": null
-          }
-        ],
-        "cwes": [
-          "CWE-79",
-          "CWE-116",
-          "CWE-1021"
-        ]
-      },
-      "summary": {
-        "title_ja": "Budibase: Builder 画面での権限をまたぐ格納型 XSS",
-        "summary_ja": "jsonFormatter.format() のエスケープ処理が機能しておらず、行データに格納された HTML や JavaScript が Builder 上でそのまま描画されます。低権限のエンドユーザー（公開フォームでは未認証の訪問者）が仕込んだスクリプトが、ビルダーや管理者の画面で実行されます。Builder には CSP がないため、管理者セッションを使ったワークスペースの乗っ取りにつながります。",
-        "affected_ja": "npm パッケージ @budibase/server 3.38.1 以下",
-        "action_ja": "修正バージョンはまだ公開されていません。公式の情報を確認してください。それまでは、Builder でテーブルの内容や Formula のプレビューを開くことを控え、公開フォームを制限してください。",
-        "priority": "高",
-        "generated": true
-      },
-      "priority": "高",
-      "_entry": "CVE-2026-122244"
     },
     {
       "id": "GHSA-xxqp-5qx8-gj5q",
@@ -462,6 +551,14 @@
           "CWE-248",
           "CWE-400"
         ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-63341",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-05"
+        },
         "epss": {
           "cve": "CVE-2026-63341",
           "score": 0.00365,
@@ -470,10 +567,10 @@
         }
       },
       "summary": {
-        "title_ja": "Aedes: 細工した MQTT トピックでブローカーが停止する",
-        "summary_ja": "Aedes MQTT ブローカーは、'/' が大量に含まれる深い階層のトピックを検証していません。PUBLISH、SUBSCRIBE、Will メッセージのいずれかでこのトピックを送ると、内部ライブラリが未処理の例外を投げ、ブローカーのプロセス全体が停止します。リモートの任意のクライアントから DoS を起こせます。EPSS は 0.004 と低いですが、公開直後のため低いことを理由に危険度を低く見るべきではありません。",
-        "affected_ja": "npm パッケージ aedes 1.1.1 未満",
-        "action_ja": "aedes 1.1.1 にアップデートしてください。",
+        "title_ja": "Aedes: 細工した MQTT トピックでブローカーが停止",
+        "summary_ja": "MQTT ブローカーの Aedes で、区切り文字 '/' を大量に含むトピックを PUBLISH・SUBSCRIBE・Will メッセージで送ると、内部ライブラリで例外が発生します。この例外が捕捉されないため、ブローカーのプロセス全体が停止します。認証・ユーザー操作なしでネットワークから攻撃でき、攻撃の自動化も可能とされています。PoC が公開されています。EPSS は 0.004 と低めですが、公開直後の値であり安全を意味しません。",
+        "affected_ja": "npm の aedes 1.1.1 未満",
+        "action_ja": "aedes 1.1.1 に更新してください。",
         "priority": "高",
         "generated": true
       },
@@ -507,13 +604,21 @@
         "cwes": [
           "CWE-400",
           "CWE-776"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-132275",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-11-20"
+        }
       },
       "summary": {
-        "title_ja": "svglib: ネストした <use> 参照による資源枯渇 (DoS)",
-        "summary_ja": "svg2rlg() は <use> 参照の展開回数に上限がなく、直接の循環参照しか検出しません。そのため、約1.4KB の SVG でも10万個以上のノードが複製・描画され、数十秒の CPU 時間と数百 MiB のメモリを消費します。信頼できない SVG を処理するアプリケーションが DoS を受けるおそれがあります。",
-        "affected_ja": "pip パッケージ svglib 2.3.0 以下",
-        "action_ja": "svglib 2.3.1 にアップデートしてください。",
+        "title_ja": "svglib: 入れ子の <use> で CPU・メモリを枯渇",
+        "summary_ja": "svglib の svg2rlg() は <use> 参照の展開回数に上限がなく、循環参照しか拒否しません。そのため、約 1.4KB の SVG で 10 万以上のノードが複製・描画され、数十秒の CPU 時間と数百 MiB のメモリを消費します（いわゆる「billion laughs」型の攻撃）。細工した SVG を処理するアプリケーションが DoS になります。認証なしでネットワークから攻撃でき、攻撃の自動化も可能とされ、PoC が公開されています。",
+        "affected_ja": "pip の svglib 2.3.0 以下",
+        "action_ja": "svglib 2.3.1 に更新してください。更新までは、信頼できない SVG を処理しないようにしてください。",
         "priority": "高",
         "generated": true
       },
@@ -554,13 +659,21 @@
         "cwes": [
           "CWE-94",
           "CWE-266"
-        ]
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-104883",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-10"
+        }
       },
       "summary": {
-        "title_ja": "Contao core-bundle: 非管理者が自身に権限を付与し PHP 実行可能",
-        "summary_ja": "Contao では、5.7.3 でテンプレートエディタ (tpl_editor) の自己付与を防ぐ対策が入りましたが、同様に PHP を実行できる theme_import 権限（themes フィールド）は対象外でした。ユーザーやグループを管理できる非管理者が、自分のアカウントに theme_import を追加することで、サーバー上で任意の PHP を実行できます。",
-        "affected_ja": "composer パッケージ contao/core-bundle 5.0.0 以上 5.3.50 未満、および 5.4.0-RC1 以上 5.7.12 未満",
-        "action_ja": "5.3.50（5.3 系）または 5.7.12（5.4 以降）にアップデートしてください。",
+        "title_ja": "Contao: 非管理者が権限を自己付与し PHP を実行",
+        "summary_ja": "Contao の core-bundle で、5.7.3 のテンプレートエディタ対策が themes フィールドの theme_import 権限を対象にしていませんでした。そのため、ユーザーやグループを管理できる非管理者が、自身のアカウントに theme_import を付与できます。その結果、サーバー上で任意の PHP を実行され、システム全体が侵害されるおそれがあります。攻撃には高い権限（PR:H）が必要です。",
+        "affected_ja": "composer の contao/core-bundle 5.0.0 以上 5.3.50 未満、および 5.4.0-RC1 以上 5.7.12 未満",
+        "action_ja": "5.3 系は 5.3.50、5.4 以降は 5.7.12 に更新してください。",
         "priority": "高",
         "generated": true
       },
