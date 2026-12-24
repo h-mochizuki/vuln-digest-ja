@@ -1,4 +1,5 @@
 """ページの作り方のうち、外部の文章をそのまま埋め込まないための処理。"""
+import re
 import unittest
 
 from helpers import entry, item
@@ -73,6 +74,59 @@ class RenderNewsTest(unittest.TestCase):
                                                   "priority": "高", "items": [k]}, arts)
         self.assertEqual((rec["k"], rec["c"], rec["p"], rec["s"], rec["n"]), (k, [], "高", ["news"], 1))
         self.assertIn("見出し1", rec["x"])
+
+
+def followup(source, cve):
+    f = item(cve, source)
+    if source == "epss":
+        f["extra"] = {"epss": {"cve": cve, "score": 0.2, "percentile": 0.9}, "level": 1,
+                      "priority_from": "中", "priority_to": "高"}
+    return {"item": f, "original": {"date": "2026-12-01", "key": cve, "cve": cve}}
+
+
+class ReportLayoutTest(unittest.TestCase):
+    def report(self, **kw):
+        def e(ident, **x):
+            src = item(ident, **x)
+            if "ssvc" in src["extra"]:
+                src["extra"]["ssvc"].update({"cve": ident, "date": "2026-12-09"})
+            return entry(src, summary={"title_ja": f"{ident} 題", "summary_ja": "要約", "affected_ja": "",
+                                                    "action_ja": "", "priority": "高", "generated": True})
+        doc = news_doc(topics=[])
+        doc.update({"overview": "要点", "errors": ["jvn: timeout"],
+                    "entries": [e("CVE-KEV", kev=True), e("CVE-ACTIVE", ssvc="active"), e("CVE-POC", ssvc="poc")],
+                    "followups": [followup(s, f"CVE-F-{s}") for s in ("kev", "epss", "jvn")],
+                    "overflow_entries": [entry(item("CVE-OVER"))],
+                    "alerts": [{"source": "ipa", "title": "注意", "url": "https://ipa.example/", "date": "2026-12-10"}]})
+        doc["news_topics"] = None
+        doc.update(kw)
+        return R.render_report(doc)
+
+    def test_table_order_matches_sections(self):
+        md = self.report()
+        order = ["exploited", "alerts", "news", "list", "followups", "overflow"]
+        table = md[md.index("| 区分 |"):md.index('<h2 id="exploited">')]
+        self.assertEqual(re.findall(r"\]\(#([a-z]+)\)", table), order)
+        self.assertEqual(re.findall(r'<h2 id="([a-z]+)">', md), order)
+        self.assertLess(md.index("jvn: timeout"), md.index("## 今日のポイント"))
+        self.assertLess(md.index("## 今日のポイント"), md.index("| 区分 |"))
+
+    def test_exploited_includes_new_and_followups_without_repeating(self):
+        md = self.report()
+        box = md[md.index('<h2 id="exploited">'):md.index('<h2 id="alerts">')]
+        for cve in ("CVE-KEV", "CVE-ACTIVE", "CVE-F-kev", "CVE-F-epss"):
+            self.assertIn(cve, box)
+        self.assertNotIn("CVE-POC", box)
+        self.assertIn("（新規 2・以前に掲載 2） | 4 |", md)
+        rest = md[md.index('<h2 id="followups">'):md.index('<h2 id="overflow">')]
+        self.assertIn("CVE-F-jvn", rest)
+        self.assertNotIn("CVE-F-kev", rest)
+        self.assertNotIn("CVE-F-epss", rest)
+
+    def test_empty_sections_are_omitted(self):
+        md = self.report(entries=[], followups=[], alerts=[], overflow_entries=[])
+        self.assertEqual(re.findall(r'<h2 id="([a-z]+)">', md), ["news"])
+        self.assertEqual(re.findall(r"\]\(#([a-z]+)\)", md[md.index("| 区分 |"):md.index("<h2")]), ["news"])
 
 
 if __name__ == "__main__":
