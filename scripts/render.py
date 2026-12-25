@@ -487,6 +487,21 @@ def render_group(gid: str, g: dict, entries: list[dict]) -> list[str]:
     return lines
 
 
+def critical_warning(e: dict) -> str | None:
+    """CVSS 9.0 以上なのに、要約に警戒を促す文がない項目（書かせる前の日や、要約できなかったもの）に足す1行。"""
+    if e["summary"].get("warned") or not any(E.is_critical(s) for s in e["sources"]):
+        return None
+    updates = updates_of(e)
+    rank = max(E.ssvc_rank(x) for x in [entry_ssvc(e), *(u.get("ssvc") for u in updates)])
+    if is_exploited(e) or rank == 2 or any(u["kind"] == "kev" for u in updates):
+        text = "すでに悪用が確認されています。使っている製品なら、直ちに確認・対応してください"
+    elif rank == 1:
+        text = "PoC（実証コード）が公開されており、攻撃に転用されやすい状態です。使っている製品なら、早めに対応してください"
+    else:
+        text = "悪用の情報がなくても、攻撃が始まる場合に備えて警戒してください"
+    return f"- **⚠️ CVSS 9.0 以上**: 深刻度が最も高い区分です。{text}"
+
+
 def render_entry(e: dict, level: int = 3) -> list[str]:
     s = e["summary"]
     lines = [
@@ -497,6 +512,9 @@ def render_entry(e: dict, level: int = 3) -> list[str]:
         f'- **影響範囲**: {esc(s["affected_ja"])}',
         f'- **対応**: {esc(s["action_ja"])}',
     ]
+    warning = critical_warning(e)
+    if warning:
+        lines.insert(lines.index(f'- **概要**: {esc(s["summary_ja"])}') + 1, warning)
     ac = E.attack_conditions(e)
     if ac:
         mark = f"{REMOTE_MARK} " if ac["remote_unauth"] else ""

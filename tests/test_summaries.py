@@ -52,6 +52,15 @@ class ApplySummariesTest(unittest.TestCase):
             E.apply_summaries([e], {"entries": {"CVE-1": {"title_ja": "t", "priority": prio}}})
             self.assertEqual(e["summary"]["priority"], "緊急")
 
+    def test_warned_only_when_critical_summary_is_written(self):
+        full, partial = {"title_ja": "t", "summary_ja": "s"}, {"title_ja": "t"}
+        for severity, written, want in (("critical", full, True), ("high", full, False),
+                                        ("critical", partial, False), ("critical", None, False)):
+            with self.subTest(severity=severity, written=written):
+                e = entry(item("A", cves=["CVE-1"], severity=severity))
+                E.apply_summaries([e], {"entries": {"CVE-1": written} if written else {}})
+                self.assertEqual(e["summary"].get("warned", False), want)
+
     def test_missing_summary_uses_original_text(self):
         e = entry(item("A", cves=["CVE-1"]))
         self.assertEqual(E.apply_summaries([e], None), ["CVE-1"])

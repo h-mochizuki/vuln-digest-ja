@@ -4,7 +4,7 @@
 
 | キー | 内容 |
 |---|---|
-| `entries` | 新規の項目（CVE ごと）。`key`・`cves`・`sources`（各情報源の元の情報。EPSS は `extra.epss`）・`summary`（日本語の要約と優先度）・`previous`（一部が以前に載っている場合の参照）・`updates`（後日の続報。`kind`（`kev` / `ssvc` / `epss`）・`date`・`cve`・`priority_from`・`priority_to` と、EPSS なら `score` など、SSVC なら `ssvc`） |
+| `entries` | 新規の項目（CVE ごと）。`key`・`cves`・`sources`（各情報源の元の情報。EPSS は `extra.epss`）・`summary`（日本語の要約と優先度。CVSS 9.0 以上で、警戒を促す文を要約に書かせたものは `warned: true`）・`previous`（一部が以前に載っている場合の参照）・`updates`（後日の続報。`kind`（`kev` / `ssvc` / `epss`）・`date`・`cve`・`priority_from`・`priority_to` と、EPSS なら `score` など、SSVC なら `ssvc`） |
 | `followups` | 続報。`item`（新しく出た情報源の情報。EPSS の続報は `source: "epss"` で、`extra` に新しい EPSS と優先度の変化。SSVC の続報は `source: "ssvc"` で、`extra` に新しい `ssvc` と優先度の変化）と `original`（最初に載せた日と項目） |
 | `overflow_entries` | 上限を超えた項目（要約なし） |
 | `groups` | 同じ製品の項目のまとめ。キーはグループの id（`group-<最初の CVE>`）で、`product_key`・`kind`（`product` か、ベンダー単位の `vendor`）・`product`（表示用の製品名）・`summary`（`title_ja`・`summary_ja`・`action_ja`）を持つ。属する項目には `entries[].group` にこの id が入る |
