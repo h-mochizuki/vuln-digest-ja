@@ -59,5 +59,6 @@
     }
   ],
   "items": [],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

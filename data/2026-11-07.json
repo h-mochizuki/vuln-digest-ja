@@ -73,7 +73,16 @@
         "priority": "緊急",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "updates": [
+        {
+          "date": "2026-11-18",
+          "kind": "kev",
+          "cve": "CVE-2026-90436",
+          "priority_from": "緊急",
+          "priority_to": "緊急"
+        }
+      ]
     },
     {
       "key": "GHSA-47w9-6r3f-938g",
@@ -113,7 +122,7 @@
         "summary_ja": "インスタンスのスナップショットが restricted.containers.lowlevel=block の設定を無視するため、raw.lxc や raw.qemu などの低レベルフックを悪用できます。細工したインスタンスとスナップショットを制限付きプロジェクトに移して復元すると、ホスト上で root 権限の任意コマンド実行が可能になります。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
         "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -157,7 +166,7 @@
         "summary_ja": "悪意あるイメージサーバーが細工した Incus-Image-Hash ヘッダを返すと、パストラバーサルにより任意の場所にファイルが書き込まれます。ハッシュの検証がファイル作成後に行われるため防げず、cron 定義などを書き込まれると root での任意コマンド実行につながります。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
         "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -201,7 +210,7 @@
         "summary_ja": "backup の compression_algorithm は先頭のトークンしか許可リストで検査されず、追加の引数がそのまま圧縮コマンドに渡されます。zstd の出力先オプションなどを悪用して、ホスト上に任意のファイルを書き込め、任意コマンド実行につながる可能性があります。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
         "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -245,7 +254,7 @@
         "summary_ja": "重複した最上位の rootfs シンボリックリンクを含む細工イメージを取り込むと、停止中コンテナのファイル API がホストのルートを参照します。これによりホストの任意ファイルを root 権限で読み書きでき、任意コマンド実行につながる可能性があります。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
         "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。信頼できないイメージの取り込みは避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -289,7 +298,7 @@
         "summary_ja": "コンテナイメージの展開時に最上位の templates シンボリックリンクが拒否されないため、ホスト上の任意のディレクトリを指せます。/etc/cron.d などを指定して任意ファイルを編集でき、root での任意コマンド実行が可能です。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260203144152-d1c8ba15d160 より前）",
         "action_ja": "0.0.0-20260203144152-d1c8ba15d160 以降に更新してください。信頼できないイメージの取り込みは避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -333,7 +342,7 @@
         "summary_ja": "イメージ展開時に最上位のシンボリックリンクがそのまま配置されるため、exec-output をリンクにしておくと、exec の record-output で出力ファイルが任意の場所に書き込まれます。.stdout ファイルの内容を操作できるので、cron などを通じて任意コマンド実行に悪用できます。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260626085134-124f90100640 より前）",
         "action_ja": "0.0.0-20260626085134-124f90100640 以降に更新してください。信頼できないイメージの取り込みは避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -377,7 +386,7 @@
         "summary_ja": "カスタムボリュームのコピー時に、コピー元ボリュームの閲覧権限が検査されません。アクセス権のないプロジェクト名とボリューム名を知っている攻撃者が、ボリュームを別プロジェクトへコピーして、含まれる機密情報を読み取れます。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
         "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -421,7 +430,7 @@
         "summary_ja": "インスタンスのコピー時に、コピー元インスタンスの閲覧権限が検査されません。アクセス権のないプロジェクトのインスタンス名を知っている攻撃者が、別プロジェクトへコピーして機密情報にアクセスできます。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
         "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -476,7 +485,7 @@
         "summary_ja": "細工したレイヤ名を持つベクタファイルをアップロードすると、GeoNode 上で任意の OS コマンドを実行できます。実行には低権限のアカウントが必要です。SSVC では悪用は確認されていない（none）、自動化は不可と評価されています。",
         "affected_ja": "GeoNode（pip）5.1.0 より前",
         "action_ja": "GeoNode 5.1.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -537,7 +546,7 @@
         "summary_ja": "識別子のエスケープを無効にする非デフォルト設定のとき、write_pandas() が DataFrame の列名をエスケープせずに SQL へ埋め込みます。攻撃者が制御できる列名を渡すアプリケーションでは、SQL 文を連結されて Snowflake ロールがアクセスできるデータの読み取り・改ざん・削除が可能です。SSVC では悪用は確認されていません。",
         "affected_ja": "snowflake-connector-python（pip）2.3.4 以上 4.8.1 未満、および Universal Core 版 5.0.0b1 以上 5.2.0 未満",
         "action_ja": "4.8.1（Universal Core 版は 5.2.0）以降に手動で更新してください。あわせて識別子のエスケープを無効にしていないか確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -591,7 +600,7 @@
         "summary_ja": "バイナリ plist パーサーが共有オブジェクト参照を再帰的に解決する際に結果を再利用しないため、200 バイト未満の細工ファイルで指数的な処理と메모리増大が起こり、Node.js プロセスがメモリ不足でクラッシュします。認証なしでネットワーク経由の攻撃が可能で、SSVC では攻撃の自動化が可能と評価されています。悪用は確認されていません。",
         "affected_ja": "npm の plist 5.0.0 以上 5.0.1 未満",
         "action_ja": "plist 5.0.1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -651,7 +660,7 @@
         "summary_ja": "console-proxy が Secret から読み込んだ kubeconfig の exec プラグイン指定を除去せずに使うため、対象 Secret を作成・変更できる主体が console-proxy の Pod 内で任意のプロセスを実行できます。clusters[].server を細工することによるサーバーサイドリクエストフォージェリも可能です。remote または auto モード（デフォルト）が対象で、local モードのみの構成は影響を受けません。CVSS スコアは未提供ですが、ベクタ上は高権限が必要です。EPSS は低く（0.5%）、SSVC では悪用は確認されていません。",
         "affected_ja": "go:github.com/osac-project/osac-operator 0.0.4 より前（remote / auto モードの構成）",
         "action_ja": "0.0.4 以降に更新してください。更新できない場合は、対象ラベルを持つ Secret を作成できる主体を制限してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -778,10 +787,10 @@
         "summary_ja": "インスタンスのスナップショットが restricted.containers.lowlevel=block の設定を無視するため、raw.lxc や raw.qemu などの低レベルフックを悪用できます。細工したインスタンスとスナップショットを制限付きプロジェクトに移して復元すると、ホスト上で root 権限の任意コマンド実行が可能になります。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
         "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-47w9-6r3f-938g"
     },
     {
@@ -816,10 +825,10 @@
         "summary_ja": "悪意あるイメージサーバーが細工した Incus-Image-Hash ヘッダを返すと、パストラバーサルにより任意の場所にファイルが書き込まれます。ハッシュの検証がファイル作成後に行われるため防げず、cron 定義などを書き込まれると root での任意コマンド実行につながります。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
         "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-pjff-c2wc-f6jm"
     },
     {
@@ -854,10 +863,10 @@
         "summary_ja": "backup の compression_algorithm は先頭のトークンしか許可リストで検査されず、追加の引数がそのまま圧縮コマンドに渡されます。zstd の出力先オプションなどを悪用して、ホスト上に任意のファイルを書き込め、任意コマンド実行につながる可能性があります。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
         "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-fmc8-p6q7-75cc"
     },
     {
@@ -892,10 +901,10 @@
         "summary_ja": "重複した最上位の rootfs シンボリックリンクを含む細工イメージを取り込むと、停止中コンテナのファイル API がホストのルートを参照します。これによりホストの任意ファイルを root 権限で読み書きでき、任意コマンド実行につながる可能性があります。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
         "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。信頼できないイメージの取り込みは避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-vghh-5rfx-xhq8"
     },
     {
@@ -930,10 +939,10 @@
         "summary_ja": "コンテナイメージの展開時に最上位の templates シンボリックリンクが拒否されないため、ホスト上の任意のディレクトリを指せます。/etc/cron.d などを指定して任意ファイルを編集でき、root での任意コマンド実行が可能です。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260203144152-d1c8ba15d160 より前）",
         "action_ja": "0.0.0-20260203144152-d1c8ba15d160 以降に更新してください。信頼できないイメージの取り込みは避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-jpf8-86f3-wp38"
     },
     {
@@ -968,10 +977,10 @@
         "summary_ja": "イメージ展開時に最上位のシンボリックリンクがそのまま配置されるため、exec-output をリンクにしておくと、exec の record-output で出力ファイルが任意の場所に書き込まれます。.stdout ファイルの内容を操作できるので、cron などを通じて任意コマンド実行に悪用できます。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260626085134-124f90100640 より前）",
         "action_ja": "0.0.0-20260626085134-124f90100640 以降に更新してください。信頼できないイメージの取り込みは避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-9j25-mm2h-2f76"
     },
     {
@@ -1006,10 +1015,10 @@
         "summary_ja": "カスタムボリュームのコピー時に、コピー元ボリュームの閲覧権限が検査されません。アクセス権のないプロジェクト名とボリューム名を知っている攻撃者が、ボリュームを別プロジェクトへコピーして、含まれる機密情報を読み取れます。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
         "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-7mr3-28h5-m5vx"
     },
     {
@@ -1044,10 +1053,10 @@
         "summary_ja": "インスタンスのコピー時に、コピー元インスタンスの閲覧権限が検査されません。アクセス権のないプロジェクトのインスタンス名を知っている攻撃者が、別プロジェクトへコピーして機密情報にアクセスできます。",
         "affected_ja": "go:github.com/canonical/lxd（0.0.0-20260630083100-c5184be310b1 より前）",
         "action_ja": "0.0.0-20260630083100-c5184be310b1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-qx75-2p3r-pwm5"
     },
     {
@@ -1091,10 +1100,10 @@
         "summary_ja": "細工したレイヤ名を持つベクタファイルをアップロードすると、GeoNode 上で任意の OS コマンドを実行できます。実行には低権限のアカウントが必要です。SSVC では悪用は確認されていない（none）、自動化は不可と評価されています。",
         "affected_ja": "GeoNode（pip）5.1.0 より前",
         "action_ja": "GeoNode 5.1.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-33050"
     },
     {
@@ -1145,10 +1154,10 @@
         "summary_ja": "識別子のエスケープを無効にする非デフォルト設定のとき、write_pandas() が DataFrame の列名をエスケープせずに SQL へ埋め込みます。攻撃者が制御できる列名を渡すアプリケーションでは、SQL 文を連結されて Snowflake ロールがアクセスできるデータの読み取り・改ざん・削除が可能です。SSVC では悪用は確認されていません。",
         "affected_ja": "snowflake-connector-python（pip）2.3.4 以上 4.8.1 未満、および Universal Core 版 5.0.0b1 以上 5.2.0 未満",
         "action_ja": "4.8.1（Universal Core 版は 5.2.0）以降に手動で更新してください。あわせて識別子のエスケープを無効にしていないか確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123859"
     },
     {
@@ -1192,10 +1201,10 @@
         "summary_ja": "バイナリ plist パーサーが共有オブジェクト参照を再帰的に解決する際に結果を再利用しないため、200 バイト未満の細工ファイルで指数的な処理と메모리増大が起こり、Node.js プロセスがメモリ不足でクラッシュします。認証なしでネットワーク経由の攻撃が可能で、SSVC では攻撃の自動化が可能と評価されています。悪用は確認されていません。",
         "affected_ja": "npm の plist 5.0.0 以上 5.0.1 未満",
         "action_ja": "plist 5.0.1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124078"
     },
     {
@@ -1245,12 +1254,13 @@
         "summary_ja": "console-proxy が Secret から読み込んだ kubeconfig の exec プラグイン指定を除去せずに使うため、対象 Secret を作成・変更できる主体が console-proxy の Pod 内で任意のプロセスを実行できます。clusters[].server を細工することによるサーバーサイドリクエストフォージェリも可能です。remote または auto モード（デフォルト）が対象で、local モードのみの構成は影響を受けません。CVSS スコアは未提供ですが、ベクタ上は高権限が必要です。EPSS は低く（0.5%）、SSVC では悪用は確認されていません。",
         "affected_ja": "go:github.com/osac-project/osac-operator 0.0.4 より前（remote / auto モードの構成）",
         "action_ja": "0.0.4 以降に更新してください。更新できない場合は、対象ラベルを持つ Secret を作成できる主体を制限してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-62284"
     }
   ],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

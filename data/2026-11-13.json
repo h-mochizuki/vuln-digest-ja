@@ -60,7 +60,7 @@
         "summary_ja": "UnrealIRCdで区切り文字の無害化が不適切なため、2台以上のサーバーが連携するネットワーク上の任意のユーザーが、サーバー間コマンドを注入できます。注入したコマンドはサーバー権限で実行されます。CISA KEVに掲載されており、悪用が確認されています。SSVCでは悪用が active、攻撃の自動化が可能（automatable: yes）と評価されています。",
         "affected_ja": "UnrealIRCd（複数サーバーを連携させている環境。影響バージョンは不明）",
         "action_ja": "ベンダーの案内（フォーラム告知）に従って対策を適用してください。CISAのKEV期限は2026-11-16です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": []
@@ -193,7 +193,7 @@
         "summary_ja": "RucioはSSHチャレンジトークンを通常の認証トークンとして受け入れます。認証なしの攻撃者が、任意のアカウント（rootなど）名義のトークンを取得して、他のAPIの認証に使えます。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できます。SSVCではPoCが公開済みとされています。",
         "affected_ja": "pip: rucio（1.14.0.post1以上35.9.1未満、36.0.0rc1以上38.6.1未満、39.0.0rc1以上40.4.2未満、41.0.0rc1以上41.1.1未満）",
         "action_ja": "35.9.1、38.6.1、40.4.2、41.1.1のうち、使用中の系列に対応する修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -246,7 +246,7 @@
         "summary_ja": "JetBrainsのYouTrackにクロスサイトスクリプティングの脆弱性があります。利用者のブラウザ上で攻撃者のスクリプトが実行される可能性があります。JPCERT/CCが開発者と調整して公開した情報です。",
         "affected_ja": "JetBrains YouTrack（影響バージョンは不明）",
         "action_ja": "JetBrainsの案内に従い、修正版へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
       "previous": []
@@ -299,7 +299,7 @@
         "summary_ja": "Linux KernelのSCTPで、DEL-IP処理時にASCONF自身のトランスポートが解放されない問題があり、解放済みメモリの使用につながります。CVSSは9.8で、ネットワーク経由・認証不要・操作不要です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。SCTPを使わない環境では無効化も検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -346,7 +346,7 @@
         "summary_ja": "Linux Kernelに、解放済みメモリの使用に関する脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -359,7 +359,7 @@
           "score": 0.8213,
           "percentile": 0.99664,
           "level": 2,
-          "priority_from": "緊急",
+          "priority_from": "高",
           "priority_to": "緊急"
         }
       ]
@@ -412,7 +412,7 @@
         "summary_ja": "Linux Kernelに、解放済みメモリの使用に関する脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -466,7 +466,7 @@
         "summary_ja": "Linux Kernelの複数の脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -520,7 +520,7 @@
         "summary_ja": "Linux Kernelに、競合状態に関する脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -567,7 +567,7 @@
         "summary_ja": "Linux Kernelに、境界外書き込みに関する脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -621,7 +621,7 @@
         "summary_ja": "Linux Kernelに、解放済みメモリの使用に関する脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -668,7 +668,7 @@
         "summary_ja": "Linux Kernelに、初期化されていないリソースの使用に関する脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -722,7 +722,7 @@
         "summary_ja": "Linux Kernelに、競合する識別子を使用した複数のリソースの使用に関する脆弱性が修正されました。CVSSは8.8で、隣接ネットワークから認証なしで悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -776,7 +776,7 @@
         "summary_ja": "Linux Kernelに、整数オーバーフローの脆弱性が修正されました。CVSSは8.8で、ネットワーク経由・認証不要ですが、ユーザー操作が必要な評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -830,7 +830,7 @@
         "summary_ja": "Linux Kernelに、リソースの枯渇に関する脆弱性が修正されました。CVSSは8.8で、隣接ネットワークから認証なしで悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -877,7 +877,7 @@
         "summary_ja": "Linux Kernelに、整数アンダーフローの脆弱性が修正されました。CVSSは8.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -931,7 +931,7 @@
         "summary_ja": "Linux Kernelに、解放済みメモリの使用に関する脆弱性が修正されました。CVSSは8.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -985,7 +985,7 @@
         "summary_ja": "Linux Kernelに、境界外読み取りに関する脆弱性が修正されました。CVSSは8.4で、ローカルから認証なしで悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1039,7 +1039,7 @@
         "summary_ja": "Linux Kernelに、境界外書き込みに関する脆弱性が修正されました。CVSSは8.3で、隣接ネットワークから認証なしで悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1093,7 +1093,7 @@
         "summary_ja": "Linux Kernelに、整数オーバーフローの脆弱性が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1147,7 +1147,7 @@
         "summary_ja": "Linux Kernelに、アクティブ状態のデバッグコードに関する脆弱性が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1201,7 +1201,7 @@
         "summary_ja": "Linux KernelのBluetooth btusbで、コントローラー登録に失敗した場合に兄弟インターフェースの解放が不十分で、解放済みメモリの使用が起こる問題が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（btusbドライバー。影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1255,7 +1255,7 @@
         "summary_ja": "Linux KernelのBluetooth btusbで、Marvellのプローブ失敗時に送信済みのTX URBが後続の処理で残り、解放済みメモリの使用が起こる問題が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（btusbドライバー。影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1309,7 +1309,7 @@
         "summary_ja": "Linux KernelのUSBドライバーchaoskeyで、chaoskey_release()内にスラブの解放後使用の問題があり、修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（chaoskeyドライバー。影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1363,7 +1363,7 @@
         "summary_ja": "Linux Kernelに、二重解放に関する脆弱性が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1417,7 +1417,7 @@
         "summary_ja": "Linux Kernelに、解放済みメモリの使用に関する脆弱性が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1464,7 +1464,7 @@
         "summary_ja": "Linux Kernelに、二重解放に関する脆弱性が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1532,7 +1532,7 @@
         "summary_ja": "Rails Active Storageの画像解析処理で、任意のファイルの書き込みと読み取りが可能になる問題があります。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できます。",
         "affected_ja": "activestorage（8.1.0.beta1以上8.1.4.1未満、8.0.5.2未満）",
         "action_ja": "8.1.4.1または8.0.5.2へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -1585,7 +1585,7 @@
         "summary_ja": "Google Chromeに不正な認証に関する脆弱性があります。CVSSは9.6で、ネットワーク経由で認証不要ですが、ユーザー操作が必要で、影響範囲が変わる評価です。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1639,7 +1639,7 @@
         "summary_ja": "Google Chromeにリンク解釈に関する脆弱性があります。CVSSは9.6で、ネットワーク経由で認証不要ですが、ユーザー操作が必要で、影響範囲が変わる評価です。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1693,7 +1693,7 @@
         "summary_ja": "Google Chromeに型の取り違えに関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1747,7 +1747,7 @@
         "summary_ja": "Google Chromeに境界外書き込みの脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1801,7 +1801,7 @@
         "summary_ja": "Google Chromeに型の取り違えに関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1855,7 +1855,7 @@
         "summary_ja": "Google Chromeに初期化に関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1909,7 +1909,7 @@
         "summary_ja": "Google Chromeに解放済みメモリの使用に関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1963,7 +1963,7 @@
         "summary_ja": "Google Chromeに型の取り違えに関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2017,7 +2017,7 @@
         "summary_ja": "Google Chromeに型の取り違えに関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2071,7 +2071,7 @@
         "summary_ja": "Google Chromeに解放済みメモリの使用に関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2125,7 +2125,7 @@
         "summary_ja": "Google Chromeに境界外書き込みの脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2179,7 +2179,7 @@
         "summary_ja": "Google ChromeのFileSystemで認可が誤っており、ソーシャルエンジニアリングを併用すると、細工したHTMLページ経由でサンドボックス外の任意コード実行につながる可能性があります。",
         "affected_ja": "Google Chrome 157.0.8103.78より前",
         "action_ja": "157.0.8103.78以降の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2233,7 +2233,7 @@
         "summary_ja": "Google Chromeのコンポジティングにヒープベースのバッファオーバーフローがあります。レンダラープロセスが侵害され、細工したHTMLページ経由でサンドボックス外のコード実行につながる可能性があります。",
         "affected_ja": "Google Chrome 157.0.8103.50未満",
         "action_ja": "157.0.8103.50以降の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2287,7 +2287,7 @@
         "summary_ja": "Google ChromeのPermissionsで認可が不適切で、レンダラープロセスが侵害された場合に、細工したHTMLページ経由でシステムのアクセス制限を回避される可能性があります。",
         "affected_ja": "Google Chrome 157.0.8103.38より前",
         "action_ja": "157.0.8103.38以降の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2341,7 +2341,7 @@
         "summary_ja": "Windows版Google ChromeのCoreに、解放済みメモリの使用の脆弱性があります。レンダラープロセスが侵害された場合に、細工したHTMLページ経由でサンドボックス外の任意コード実行につながる可能性があります。",
         "affected_ja": "Windows版Google Chrome 157.0.8103.78より前",
         "action_ja": "157.0.8103.78以降の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2395,7 +2395,7 @@
         "summary_ja": "Google ChromeのDawnに、解放済みメモリの使用の脆弱性があります。細工したHTMLページ経由でレンダラープロセスが乗っ取られ、サンドボックス外のコード実行につながる可能性があります。",
         "affected_ja": "Google Chrome 157.0.8103.78より前",
         "action_ja": "157.0.8103.78以降の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2449,7 +2449,7 @@
         "summary_ja": "Google ChromeのSkiaで未初期化のリソースが使われ、レンダラープロセスが侵害されると、細工したHTMLページ経由でサンドボックス外のメモリを読み取られる可能性があります。",
         "affected_ja": "Google Chrome 157.0.8103.38より前",
         "action_ja": "157.0.8103.38以降の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2503,7 +2503,7 @@
         "summary_ja": "IBM API Connectにサーバーサイドリクエストフォージェリの脆弱性があります。アウトバウンドリクエストの制限が回避され、リモートの攻撃者が機密情報を取得できる可能性があります。CVSSは9.3で、ネットワーク経由・認証不要・操作不要です。",
         "affected_ja": "IBM API Connect 12.1.0.0から12.1.1.2",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2557,7 +2557,7 @@
         "summary_ja": "IBM API Connectで動的に決定されるオブジェクト属性の制御が不適切で、認証済みのリモート攻撃者が任意のコードを実行できる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0から10.0.8.12、12.1.0.0から12.1.1.2",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2611,7 +2611,7 @@
         "summary_ja": "IBM API ConnectでSQLコマンドに使う特殊文字の無害化が不適切で、認証済みのリモート攻撃者が任意のSQLコマンドを実行できる可能性があります。",
         "affected_ja": "IBM API Connect 12.1.0.0から12.1.1.2",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2665,7 +2665,7 @@
         "summary_ja": "IBM API ConnectにSQLインジェクションの脆弱性があり、認証済みのリモート攻撃者が任意のSQLコマンドを実行できる可能性があります。",
         "affected_ja": "IBM API Connect 12.1.0.0から12.1.1.2",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2719,7 +2719,7 @@
         "summary_ja": "IBM API Connectで、認証済みのリモート攻撃者が機密情報を含むエラーメッセージを発生させ、情報取得やサービス拒否を引き起こせる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0から10.0.8.12、12.1.0.0から12.1.1.2",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2773,7 +2773,7 @@
         "summary_ja": "IBM API Connectで、ユーザー制御の鍵による認証回避（不適切な直接オブジェクト参照）が可能で、認証済みのリモート攻撃者が機密情報の取得やサービス拒否を起こせる可能性があります。",
         "affected_ja": "IBM API Connect 12.1.0.0から12.1.1.2",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2876,7 +2876,7 @@
         "summary_ja": "Aspire Dashboardの認証なしのNotFoundルートから、テレメトリの削除が可能になるおそれがあります。CVSSは9.1で、ネットワーク経由・認証不要・操作不要で悪用できます。",
         "affected_ja": "Aspire.Dashboard.Sdkの各プラットフォーム版（linux-x64、linux-arm64、linux-musl-x64、osx-x64、osx-arm64、win-x64、win-arm64）13.6.5未満",
         "action_ja": "Aspire.Dashboard.Sdkを13.6.5へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -2929,7 +2929,7 @@
         "summary_ja": "JetBrains Dataloreで、JVMオプションを注入され、データベースタスクのコンテナ内でコマンドを実行できる問題があります。CVSSは8.8で、ネットワーク経由・低権限で悪用できる評価です。",
         "affected_ja": "JetBrains Datalore（2026年3月以前）",
         "action_ja": "JetBrainsの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2983,7 +2983,7 @@
         "summary_ja": "JetBrains Dataloreで、ワークスペースの共同作業者がGitバックアップを通じて、所有者のSSH秘密鍵を取得できる可能性があります。",
         "affected_ja": "JetBrains Datalore（2026年4月より前）",
         "action_ja": "JetBrainsの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3037,7 +3037,7 @@
         "summary_ja": "JetBrains Dataloreでスコープの検証が不適切なため、データベースタスクから別のワークスペースのサービスアカウントを使えてしまいます。",
         "affected_ja": "JetBrains Datalore（2026年4月以前）",
         "action_ja": "JetBrainsの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3091,7 +3091,7 @@
         "summary_ja": "JetBrains Dataloreで、公開されたインタラクティブレポートを通じ、認証なしでプライベートなノートブックファイルをダウンロードできます。CVSSは7.5で、ネットワーク経由・認証不要です。",
         "affected_ja": "JetBrains Datalore 2026.4より前",
         "action_ja": "2026.4以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3145,7 +3145,7 @@
         "summary_ja": "Dell PowerProtect Data Domainのオペレーティングシステムに、スタックベースのバッファオーバーフローがあります。CVSSは8.8で、ネットワーク経由・低権限で悪用できる評価です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0から8.8、LTS2024 7.13.1.0から7.13.1.80、LTS2025 8.3.1.0から8.3.1.40、LTS2026 8.6.1.0から8.6.1.20",
         "action_ja": "Dellの案内に従い、修正済みのリリースへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3198,7 +3198,7 @@
         "summary_ja": "IBM MQで、認証済みの攻撃者がObjectMessageのペイロードを安全でない形でデシリアライズさせ、コンシューマー側で悪用できる可能性があります。CVSSは8.8です。",
         "affected_ja": "IBM MQ 9.2.0.0から9.2.0.44 LTS、9.3.0.0から9.3.0.42 LTS、9.4.0.0から9.4.0.26 LTS、9.4.0.0から9.4.5.1 CD、10.0.0.0から10.0.0.5 LTS/CD",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3252,7 +3252,7 @@
         "summary_ja": "IBM MQで、認証済みの攻撃者が不正なバッファサイズ値を含むサブスクリプション要求を送ると、整数オーバーフローを起こせます。CVSSは8.8です。",
         "affected_ja": "IBM MQ 9.2.0.0から9.2.0.44 LTS、9.3.0.0から9.3.0.42 LTS、9.4.0.0から9.4.0.26 LTS、9.4.0.0から9.4.5.1 CD、10.0.0.0から10.0.0.5 LTS/CD",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3306,7 +3306,7 @@
         "summary_ja": "IBM MQで、スクリプト実行時に使うメタデータの検証が不適切で、認証済みの攻撃者が悪用できる可能性があります。CVSSは8.8です。",
         "affected_ja": "IBM MQ 9.2.0.0から9.2.0.44 LTS、9.3.0.0から9.3.0.42 LTS、9.4.0.0から9.4.0.26 LTS、9.4.0.0から9.4.5.1 CD、10.0.0.0から10.0.0.5 LTS/CD",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3360,7 +3360,7 @@
         "summary_ja": "Tanium Threat Responseに、不正なコード実行につながるOSコマンドインジェクションの脆弱性があります。CVSSは8.8で、ネットワーク経由・低権限で悪用できる評価です。",
         "affected_ja": "Tanium Threat Response（影響バージョンは不明）",
         "action_ja": "Taniumの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3414,7 +3414,7 @@
         "summary_ja": "Tanium Threat Responseに、不正なコード実行につながるOSコマンドインジェクションの脆弱性があります。CVSSは8.8で、ネットワーク経由・低権限で悪用できる評価です。",
         "affected_ja": "Tanium Threat Response（影響バージョンは不明）",
         "action_ja": "Taniumの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3468,7 +3468,7 @@
         "summary_ja": "Oracle E-Business SuiteのOracle Capacity（内部操作コンポーネント）に脆弱性があります。HTTPでアクセスできる低権限の攻撃者が悪用できます。CVSSは8.8です。",
         "affected_ja": "Oracle E-Business Suite Oracle Capacity 12.2.3から12.2.15",
         "action_ja": "Oracleのセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3522,7 +3522,7 @@
         "summary_ja": "Oracle E-Business SuiteのOracle Capacityに、情報漏えいの脆弱性があります。HTTPでアクセスできる低権限の攻撃者が悪用できます。CVSSは7.7です。",
         "affected_ja": "Oracle E-Business Suite Oracle Capacity 12.2.3から12.2.15",
         "action_ja": "Oracleのセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3576,7 +3576,7 @@
         "summary_ja": "Oracle E-Business SuiteのOracle Capacityに、情報漏えいの脆弱性があります。HTTPでアクセスできる低権限の攻撃者が悪用できます。CVSSは7.7です。",
         "affected_ja": "Oracle E-Business Suite Oracle Capacity 12.2.3から12.2.15",
         "action_ja": "Oracleのセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3630,7 +3630,7 @@
         "summary_ja": "Oracle E-Business SuiteのOracle Capacityに、アクセス制御の脆弱性があります。低権限の攻撃者がHTTP経由で悪用できますが、攻撃の難易度は高めです。CVSSは7.5です。",
         "affected_ja": "Oracle E-Business Suite Oracle Capacity 12.2.3から12.2.15",
         "action_ja": "Oracleのセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3684,7 +3684,7 @@
         "summary_ja": "IntelliJ IDEAのIJent gRPCサーバーにTLSと認証がなく、リモート開発ホスト上でローカルコードを実行できる状態でした。CVSSは8.4です。",
         "affected_ja": "JetBrains IntelliJ IDEA 2026.2.2より前",
         "action_ja": "2026.2.2以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3738,7 +3738,7 @@
         "summary_ja": "IntelliJ IDEAで、Dev Containerのビルド前にプロジェクトの信頼確認が行われず、ホストレベルでコードが実行される可能性があります。CVSSは7.8で、ユーザー操作が必要です。",
         "affected_ja": "JetBrains IntelliJ IDEA 2026.2.2より前",
         "action_ja": "2026.2.2以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3793,7 +3793,7 @@
         "summary_ja": "MediaTekのMT6993ファームウェアなどで、GPUのPDMAに権限チェックの欠如があり、ローカルの権限昇格が可能です。追加の実行権限は不要で、ユーザー操作も必要ありません。CVSSは8.4です。",
         "affected_ja": "MediaTek MT6993 Firmwareなど複数製品（詳細なバージョンは不明）",
         "action_ja": "端末メーカーが提供するセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3846,7 +3846,7 @@
         "summary_ja": "Sonatype Nexus Repository 3 Proは、SAMLまたはOAuth2/OpenID Connect経由のサインイン時に、ローカルアカウントの状態を確認しません。管理者が無効化したアカウントでもログインできる可能性があります。CVSSは8.1です。",
         "affected_ja": "Sonatype Nexus Repository 3 Pro（影響バージョンは不明）",
         "action_ja": "Sonatypeの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3900,7 +3900,7 @@
         "summary_ja": "promzardのテンプレート読み込み機能で、コンテキストオブジェクトのプロパティ名を制御できる攻撃者が、Node.jsプロセスの権限で任意のコードを実行できます。CVSSは8.1です。",
         "affected_ja": "npm: promzard 4.0.0以下（修正バージョンなし）",
         "action_ja": "修正版は未公開です。信頼できない入力をコンテキストに渡さないようにし、公開状況を確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3961,7 +3961,7 @@
         "summary_ja": "pgEdge Control Planeが生成するpg_hba.confの先頭に、UNIXソケットとループバック接続向けのtrust認証設定が固定で入っています。データベースホスト上のOSアカウントなら、パスワードなしで任意のDBユーザーとして認証できます。CVSSは7.8です。",
         "affected_ja": "github.com/pgEdge/control-plane 0.10.1以下",
         "action_ja": "0.11.0へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4028,7 +4028,7 @@
         "summary_ja": "Action Packの Parameters#each_key がブロック付きで呼ばれると、内部のハッシュを返し、permitted? に応答しないため、Strong Parametersのチェックを回避できる可能性があります。CVSSは7.5で、ネットワーク経由・認証不要です。",
         "affected_ja": "actionpack 8.1.0.beta1以上8.1.4.1未満、8.0.5.2未満",
         "action_ja": "8.1.4.1または8.0.5.2へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4089,7 +4089,7 @@
         "summary_ja": "pgEdge RAG Serverで、認証なしの呼び出し元が安価な通常リクエストを送るだけでデータベースとサーバーのリソースを使い切れます。キーワード検索が毎回コーパス全体を読み込み、BM25インデックスを再構築するためです。CVSSは7.5です。",
         "affected_ja": "github.com/pgEdge/pgedge-rag-server 1.0.1-0.20260729020411-a09d4872356b未満",
         "action_ja": "1.0.1-0.20260729020411-a09d4872356b以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4142,7 +4142,7 @@
         "summary_ja": "Telerik Document Processing LibrariesのRadPdfProcessingとAI機能で、制御されていない再帰や無限ループなどによるサービス拒否が起こります。CVSSは7.5で、ネットワーク経由・認証不要です。",
         "affected_ja": "Progress Telerik Document Processing Libraries 2026.3.1027より前",
         "action_ja": "2026.3.1027以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4196,7 +4196,7 @@
         "summary_ja": "Telerik Document Processing LibrariesのRadWordsProcessingで、制御されていない再帰や無限ループなどにより、認証なしの攻撃者が細工したDOCXなどでサービス拒否を起こせます。CVSSは7.5です。",
         "affected_ja": "Progress Telerik Document Processing Libraries 2026.3.1027以前",
         "action_ja": "2026.3.1027より新しいバージョンへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4250,7 +4250,7 @@
         "summary_ja": "Telerik Document Processing LibrariesのRadSpreadProcessingなどで、制御されていない再帰や無限ループ、非効率な正規表現によるサービス拒否が起こります。CVSSは7.5で、ネットワーク経由・認証不要です。",
         "affected_ja": "Progress Telerik Document Processing Libraries 2026.3.1027より前",
         "action_ja": "2026.3.1027以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4304,7 +4304,7 @@
         "summary_ja": "Telerik Document Processing LibrariesのSVG画像処理にXML外部エンティティ参照の脆弱性があり、認証なしの攻撃者が細工したSVGで情報を取得できる可能性があります。CVSSは7.5です。",
         "affected_ja": "Progress Telerik Document Processing Libraries 2026.3.1027より前",
         "action_ja": "2026.3.1027以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4358,7 +4358,7 @@
         "summary_ja": "Telerik Document Processing LibrariesのConvertおよびMerge AIエージェントツールにパストラバーサルがあります。ツールの引数を指定できる認証済みの低権限攻撃者が悪用できます。CVSSは7.1です。",
         "affected_ja": "Progress Telerik Document Processing Libraries 2026.3.1027以前",
         "action_ja": "2026.3.1027より新しいバージョンへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4445,7 +4445,7 @@
         "summary_ja": "MediaTekのモデムで境界チェックが欠如しており、攻撃者が制御する不正な基地局にUEが接続した場合、追加の実行権限なしでリモートから権限昇格が起こりえます。CVSSは7.5です。",
         "affected_ja": "MediaTek MT2716 Firmwareなど複数製品（詳細なバージョンは不明）",
         "action_ja": "端末メーカーが提供するセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4499,7 +4499,7 @@
         "summary_ja": "Soup Sieveで子孫コンビネータ（a b）を使うセレクターの処理時間が、文書の入れ子が深いほど多項式的に増え、サービス拒否につながります。CVSSは7.5で、ネットワーク経由・認証不要です。",
         "affected_ja": "pip: soupsieve 4.0.0未満",
         "action_ja": "4.0.0へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4554,7 +4554,7 @@
         "summary_ja": "JRuby向けのmsgpackのデコーダーが、メッセージヘッダーの要素数をそのままコンテナのサイズに使うため、5バイトのメッセージでも数GiBのメモリ不足を起こせます。CVSSは7.5で、ネットワーク経由・認証不要です。",
         "affected_ja": "msgpack（Ruby gem、javaプラットフォーム）1.8.6以下",
         "action_ja": "1.8.7へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4608,7 +4608,7 @@
         "summary_ja": "PapaParseで、区切り文字のない引用符付きCSVを解析すると処理時間が二次的に増え、認証なしのリモート攻撃者がサービス拒否を起こせます。CVSSは7.5です。",
         "affected_ja": "npm: papaparse 5.7.1未満",
         "action_ja": "5.7.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4662,7 +4662,7 @@
         "summary_ja": "PillowでlibtiffによるTIFF保存時に、タグが画像サイズを上書きすると、ヒープバッファオーバーフローが起こります。CVSS 4.0のベクタではネットワーク経由・認証不要・操作不要ですが、スコアは未提供です。",
         "affected_ja": "pip: Pillow 12.3.0以下",
         "action_ja": "13.0.0へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5739,10 +5739,10 @@
         "summary_ja": "UnrealIRCdで区切り文字の無害化が不適切なため、2台以上のサーバーが連携するネットワーク上の任意のユーザーが、サーバー間コマンドを注入できます。注入したコマンドはサーバー権限で実行されます。CISA KEVに掲載されており、悪用が確認されています。SSVCでは悪用が active、攻撃の自動化が可能（automatable: yes）と評価されています。",
         "affected_ja": "UnrealIRCd（複数サーバーを連携させている環境。影響バージョンは不明）",
         "action_ja": "ベンダーの案内（フォーラム告知）に従って対策を適用してください。CISAのKEV期限は2026-11-16です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-114713"
     },
     {
@@ -5858,10 +5858,10 @@
         "summary_ja": "RucioはSSHチャレンジトークンを通常の認証トークンとして受け入れます。認証なしの攻撃者が、任意のアカウント（rootなど）名義のトークンを取得して、他のAPIの認証に使えます。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できます。SSVCではPoCが公開済みとされています。",
         "affected_ja": "pip: rucio（1.14.0.post1以上35.9.1未満、36.0.0rc1以上38.6.1未満、39.0.0rc1以上40.4.2未満、41.0.0rc1以上41.1.1未満）",
         "action_ja": "35.9.1、38.6.1、40.4.2、41.1.1のうち、使用中の系列に対応する修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-100397"
     },
     {
@@ -5904,10 +5904,10 @@
         "summary_ja": "JetBrainsのYouTrackにクロスサイトスクリプティングの脆弱性があります。利用者のブラウザ上で攻撃者のスクリプトが実行される可能性があります。JPCERT/CCが開発者と調整して公開した情報です。",
         "affected_ja": "JetBrains YouTrack（影響バージョンは不明）",
         "action_ja": "JetBrainsの案内に従い、修正版へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
-      "priority": "中",
+      "priority": "低",
       "_entry": "CVE-2026-75048"
     },
     {
@@ -5950,10 +5950,10 @@
         "summary_ja": "Linux KernelのSCTPで、DEL-IP処理時にASCONF自身のトランスポートが解放されない問題があり、解放済みメモリの使用につながります。CVSSは9.8で、ネットワーク経由・認証不要・操作不要です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。SCTPを使わない環境では無効化も検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-64564"
     },
     {
@@ -5989,10 +5989,11 @@
         "summary_ja": "Linux Kernelに、解放済みメモリの使用に関する脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "priority": "緊急",
+      "epss_raised": true,
       "_entry": "CVE-2026-98432"
     },
     {
@@ -6035,10 +6036,10 @@
         "summary_ja": "Linux Kernelに、解放済みメモリの使用に関する脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-63979"
     },
     {
@@ -6081,10 +6082,10 @@
         "summary_ja": "Linux Kernelの複数の脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-63984"
     },
     {
@@ -6127,10 +6128,10 @@
         "summary_ja": "Linux Kernelに、競合状態に関する脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-63978"
     },
     {
@@ -6166,10 +6167,10 @@
         "summary_ja": "Linux Kernelに、境界外書き込みに関する脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-63825"
     },
     {
@@ -6212,10 +6213,10 @@
         "summary_ja": "Linux Kernelに、解放済みメモリの使用に関する脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-64523"
     },
     {
@@ -6251,10 +6252,10 @@
         "summary_ja": "Linux Kernelに、初期化されていないリソースの使用に関する脆弱性が修正されました。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-63857"
     },
     {
@@ -6297,10 +6298,10 @@
         "summary_ja": "Linux Kernelに、競合する識別子を使用した複数のリソースの使用に関する脆弱性が修正されました。CVSSは8.8で、隣接ネットワークから認証なしで悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63976"
     },
     {
@@ -6343,10 +6344,10 @@
         "summary_ja": "Linux Kernelに、整数オーバーフローの脆弱性が修正されました。CVSSは8.8で、ネットワーク経由・認証不要ですが、ユーザー操作が必要な評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64522"
     },
     {
@@ -6389,10 +6390,10 @@
         "summary_ja": "Linux Kernelに、リソースの枯渇に関する脆弱性が修正されました。CVSSは8.8で、隣接ネットワークから認証なしで悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63974"
     },
     {
@@ -6428,10 +6429,10 @@
         "summary_ja": "Linux Kernelに、整数アンダーフローの脆弱性が修正されました。CVSSは8.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64467"
     },
     {
@@ -6474,10 +6475,10 @@
         "summary_ja": "Linux Kernelに、解放済みメモリの使用に関する脆弱性が修正されました。CVSSは8.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64475"
     },
     {
@@ -6520,10 +6521,10 @@
         "summary_ja": "Linux Kernelに、境界外読み取りに関する脆弱性が修正されました。CVSSは8.4で、ローカルから認証なしで悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64490"
     },
     {
@@ -6566,10 +6567,10 @@
         "summary_ja": "Linux Kernelに、境界外書き込みに関する脆弱性が修正されました。CVSSは8.3で、隣接ネットワークから認証なしで悪用できる評価です。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64515"
     },
     {
@@ -6612,10 +6613,10 @@
         "summary_ja": "Linux Kernelに、整数オーバーフローの脆弱性が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64531"
     },
     {
@@ -6658,10 +6659,10 @@
         "summary_ja": "Linux Kernelに、アクティブ状態のデバッグコードに関する脆弱性が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64529"
     },
     {
@@ -6704,10 +6705,10 @@
         "summary_ja": "Linux KernelのBluetooth btusbで、コントローラー登録に失敗した場合に兄弟インターフェースの解放が不十分で、解放済みメモリの使用が起こる問題が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（btusbドライバー。影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64471"
     },
     {
@@ -6750,10 +6751,10 @@
         "summary_ja": "Linux KernelのBluetooth btusbで、Marvellのプローブ失敗時に送信済みのTX URBが後続の処理で残り、解放済みメモリの使用が起こる問題が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（btusbドライバー。影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64470"
     },
     {
@@ -6796,10 +6797,10 @@
         "summary_ja": "Linux KernelのUSBドライバーchaoskeyで、chaoskey_release()内にスラブの解放後使用の問題があり、修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（chaoskeyドライバー。影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64455"
     },
     {
@@ -6842,10 +6843,10 @@
         "summary_ja": "Linux Kernelに、二重解放に関する脆弱性が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64570"
     },
     {
@@ -6888,10 +6889,10 @@
         "summary_ja": "Linux Kernelに、解放済みメモリの使用に関する脆弱性が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64481"
     },
     {
@@ -6927,10 +6928,10 @@
         "summary_ja": "Linux Kernelに、二重解放に関する脆弱性が修正されました。CVSSは7.8で、ローカルの低権限ユーザーによる悪用が想定されています。",
         "affected_ja": "Linux Kernel（影響バージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63822"
     },
     {
@@ -6987,10 +6988,10 @@
         "summary_ja": "Rails Active Storageの画像解析処理で、任意のファイルの書き込みと読み取りが可能になる問題があります。CVSSは9.8で、ネットワーク経由・認証不要・操作不要で悪用できます。",
         "affected_ja": "activestorage（8.1.0.beta1以上8.1.4.1未満、8.0.5.2未満）",
         "action_ja": "8.1.4.1または8.0.5.2へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-122006"
     },
     {
@@ -7033,10 +7034,10 @@
         "summary_ja": "Google Chromeに不正な認証に関する脆弱性があります。CVSSは9.6で、ネットワーク経由で認証不要ですが、ユーザー操作が必要で、影響範囲が変わる評価です。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125347"
     },
     {
@@ -7079,10 +7080,10 @@
         "summary_ja": "Google Chromeにリンク解釈に関する脆弱性があります。CVSSは9.6で、ネットワーク経由で認証不要ですが、ユーザー操作が必要で、影響範囲が変わる評価です。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126859"
     },
     {
@@ -7125,10 +7126,10 @@
         "summary_ja": "Google Chromeに型の取り違えに関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125344"
     },
     {
@@ -7171,10 +7172,10 @@
         "summary_ja": "Google Chromeに境界外書き込みの脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125348"
     },
     {
@@ -7217,10 +7218,10 @@
         "summary_ja": "Google Chromeに型の取り違えに関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126880"
     },
     {
@@ -7263,10 +7264,10 @@
         "summary_ja": "Google Chromeに初期化に関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126881"
     },
     {
@@ -7309,10 +7310,10 @@
         "summary_ja": "Google Chromeに解放済みメモリの使用に関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126879"
     },
     {
@@ -7355,10 +7356,10 @@
         "summary_ja": "Google Chromeに型の取り違えに関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126847"
     },
     {
@@ -7401,10 +7402,10 @@
         "summary_ja": "Google Chromeに型の取り違えに関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126849"
     },
     {
@@ -7447,10 +7448,10 @@
         "summary_ja": "Google Chromeに解放済みメモリの使用に関する脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126861"
     },
     {
@@ -7493,10 +7494,10 @@
         "summary_ja": "Google Chromeに境界外書き込みの脆弱性があります。細工したページを開かせることで、攻撃者が意図しない処理を実行できる可能性があります。",
         "affected_ja": "Google Chrome（影響バージョンは不明）",
         "action_ja": "Chromeを最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126840"
     },
     {
@@ -7539,10 +7540,10 @@
         "summary_ja": "Google ChromeのFileSystemで認可が誤っており、ソーシャルエンジニアリングを併用すると、細工したHTMLページ経由でサンドボックス外の任意コード実行につながる可能性があります。",
         "affected_ja": "Google Chrome 157.0.8103.78より前",
         "action_ja": "157.0.8103.78以降の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126860"
     },
     {
@@ -7585,10 +7586,10 @@
         "summary_ja": "Google Chromeのコンポジティングにヒープベースのバッファオーバーフローがあります。レンダラープロセスが侵害され、細工したHTMLページ経由でサンドボックス外のコード実行につながる可能性があります。",
         "affected_ja": "Google Chrome 157.0.8103.50未満",
         "action_ja": "157.0.8103.50以降の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125343"
     },
     {
@@ -7631,10 +7632,10 @@
         "summary_ja": "Google ChromeのPermissionsで認可が不適切で、レンダラープロセスが侵害された場合に、細工したHTMLページ経由でシステムのアクセス制限を回避される可能性があります。",
         "affected_ja": "Google Chrome 157.0.8103.38より前",
         "action_ja": "157.0.8103.38以降の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121167"
     },
     {
@@ -7677,10 +7678,10 @@
         "summary_ja": "Windows版Google ChromeのCoreに、解放済みメモリの使用の脆弱性があります。レンダラープロセスが侵害された場合に、細工したHTMLページ経由でサンドボックス外の任意コード実行につながる可能性があります。",
         "affected_ja": "Windows版Google Chrome 157.0.8103.78より前",
         "action_ja": "157.0.8103.78以降の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126883"
     },
     {
@@ -7723,10 +7724,10 @@
         "summary_ja": "Google ChromeのDawnに、解放済みメモリの使用の脆弱性があります。細工したHTMLページ経由でレンダラープロセスが乗っ取られ、サンドボックス外のコード実行につながる可能性があります。",
         "affected_ja": "Google Chrome 157.0.8103.78より前",
         "action_ja": "157.0.8103.78以降の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126877"
     },
     {
@@ -7769,10 +7770,10 @@
         "summary_ja": "Google ChromeのSkiaで未初期化のリソースが使われ、レンダラープロセスが侵害されると、細工したHTMLページ経由でサンドボックス外のメモリを読み取られる可能性があります。",
         "affected_ja": "Google Chrome 157.0.8103.38より前",
         "action_ja": "157.0.8103.38以降の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121227"
     },
     {
@@ -7815,10 +7816,10 @@
         "summary_ja": "IBM API Connectにサーバーサイドリクエストフォージェリの脆弱性があります。アウトバウンドリクエストの制限が回避され、リモートの攻撃者が機密情報を取得できる可能性があります。CVSSは9.3で、ネットワーク経由・認証不要・操作不要です。",
         "affected_ja": "IBM API Connect 12.1.0.0から12.1.1.2",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-17131"
     },
     {
@@ -7861,10 +7862,10 @@
         "summary_ja": "IBM API Connectで動的に決定されるオブジェクト属性の制御が不適切で、認証済みのリモート攻撃者が任意のコードを実行できる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0から10.0.8.12、12.1.0.0から12.1.1.2",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17117"
     },
     {
@@ -7907,10 +7908,10 @@
         "summary_ja": "IBM API ConnectでSQLコマンドに使う特殊文字の無害化が不適切で、認証済みのリモート攻撃者が任意のSQLコマンドを実行できる可能性があります。",
         "affected_ja": "IBM API Connect 12.1.0.0から12.1.1.2",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17132"
     },
     {
@@ -7953,10 +7954,10 @@
         "summary_ja": "IBM API ConnectにSQLインジェクションの脆弱性があり、認証済みのリモート攻撃者が任意のSQLコマンドを実行できる可能性があります。",
         "affected_ja": "IBM API Connect 12.1.0.0から12.1.1.2",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17134"
     },
     {
@@ -7999,10 +8000,10 @@
         "summary_ja": "IBM API Connectで、認証済みのリモート攻撃者が機密情報を含むエラーメッセージを発生させ、情報取得やサービス拒否を引き起こせる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0から10.0.8.12、12.1.0.0から12.1.1.2",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17114"
     },
     {
@@ -8045,10 +8046,10 @@
         "summary_ja": "IBM API Connectで、ユーザー制御の鍵による認証回避（不適切な直接オブジェクト参照）が可能で、認証済みのリモート攻撃者が機密情報の取得やサービス拒否を起こせる可能性があります。",
         "affected_ja": "IBM API Connect 12.1.0.0から12.1.1.2",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17129"
     },
     {
@@ -8140,10 +8141,10 @@
         "summary_ja": "Aspire Dashboardの認証なしのNotFoundルートから、テレメトリの削除が可能になるおそれがあります。CVSSは9.1で、ネットワーク経由・認証不要・操作不要で悪用できます。",
         "affected_ja": "Aspire.Dashboard.Sdkの各プラットフォーム版（linux-x64、linux-arm64、linux-musl-x64、osx-x64、osx-arm64、win-x64、win-arm64）13.6.5未満",
         "action_ja": "Aspire.Dashboard.Sdkを13.6.5へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-118740"
     },
     {
@@ -8186,10 +8187,10 @@
         "summary_ja": "JetBrains Dataloreで、JVMオプションを注入され、データベースタスクのコンテナ内でコマンドを実行できる問題があります。CVSSは8.8で、ネットワーク経由・低権限で悪用できる評価です。",
         "affected_ja": "JetBrains Datalore（2026年3月以前）",
         "action_ja": "JetBrainsの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123285"
     },
     {
@@ -8232,10 +8233,10 @@
         "summary_ja": "JetBrains Dataloreで、ワークスペースの共同作業者がGitバックアップを通じて、所有者のSSH秘密鍵を取得できる可能性があります。",
         "affected_ja": "JetBrains Datalore（2026年4月より前）",
         "action_ja": "JetBrainsの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123836"
     },
     {
@@ -8278,10 +8279,10 @@
         "summary_ja": "JetBrains Dataloreでスコープの検証が不適切なため、データベースタスクから別のワークスペースのサービスアカウントを使えてしまいます。",
         "affected_ja": "JetBrains Datalore（2026年4月以前）",
         "action_ja": "JetBrainsの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123834"
     },
     {
@@ -8324,10 +8325,10 @@
         "summary_ja": "JetBrains Dataloreで、公開されたインタラクティブレポートを通じ、認証なしでプライベートなノートブックファイルをダウンロードできます。CVSSは7.5で、ネットワーク経由・認証不要です。",
         "affected_ja": "JetBrains Datalore 2026.4より前",
         "action_ja": "2026.4以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123287"
     },
     {
@@ -8370,10 +8371,10 @@
         "summary_ja": "Dell PowerProtect Data Domainのオペレーティングシステムに、スタックベースのバッファオーバーフローがあります。CVSSは8.8で、ネットワーク経由・低権限で悪用できる評価です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0から8.8、LTS2024 7.13.1.0から7.13.1.80、LTS2025 8.3.1.0から8.3.1.40、LTS2026 8.6.1.0から8.6.1.20",
         "action_ja": "Dellの案内に従い、修正済みのリリースへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86378"
     },
     {
@@ -8416,10 +8417,10 @@
         "summary_ja": "IBM MQで、認証済みの攻撃者がObjectMessageのペイロードを安全でない形でデシリアライズさせ、コンシューマー側で悪用できる可能性があります。CVSSは8.8です。",
         "affected_ja": "IBM MQ 9.2.0.0から9.2.0.44 LTS、9.3.0.0から9.3.0.42 LTS、9.4.0.0から9.4.0.26 LTS、9.4.0.0から9.4.5.1 CD、10.0.0.0から10.0.0.5 LTS/CD",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-10859"
     },
     {
@@ -8462,10 +8463,10 @@
         "summary_ja": "IBM MQで、認証済みの攻撃者が不正なバッファサイズ値を含むサブスクリプション要求を送ると、整数オーバーフローを起こせます。CVSSは8.8です。",
         "affected_ja": "IBM MQ 9.2.0.0から9.2.0.44 LTS、9.3.0.0から9.3.0.42 LTS、9.4.0.0から9.4.0.26 LTS、9.4.0.0から9.4.5.1 CD、10.0.0.0から10.0.0.5 LTS/CD",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-11376"
     },
     {
@@ -8508,10 +8509,10 @@
         "summary_ja": "IBM MQで、スクリプト実行時に使うメタデータの検証が不適切で、認証済みの攻撃者が悪用できる可能性があります。CVSSは8.8です。",
         "affected_ja": "IBM MQ 9.2.0.0から9.2.0.44 LTS、9.3.0.0から9.3.0.42 LTS、9.4.0.0から9.4.0.26 LTS、9.4.0.0から9.4.5.1 CD、10.0.0.0から10.0.0.5 LTS/CD",
         "action_ja": "IBMの案内に従い、修正版またはフィックスを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-11724"
     },
     {
@@ -8554,10 +8555,10 @@
         "summary_ja": "Tanium Threat Responseに、不正なコード実行につながるOSコマンドインジェクションの脆弱性があります。CVSSは8.8で、ネットワーク経由・低権限で悪用できる評価です。",
         "affected_ja": "Tanium Threat Response（影響バージョンは不明）",
         "action_ja": "Taniumの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116651"
     },
     {
@@ -8600,10 +8601,10 @@
         "summary_ja": "Tanium Threat Responseに、不正なコード実行につながるOSコマンドインジェクションの脆弱性があります。CVSSは8.8で、ネットワーク経由・低権限で悪用できる評価です。",
         "affected_ja": "Tanium Threat Response（影響バージョンは不明）",
         "action_ja": "Taniumの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116650"
     },
     {
@@ -8646,10 +8647,10 @@
         "summary_ja": "Oracle E-Business SuiteのOracle Capacity（内部操作コンポーネント）に脆弱性があります。HTTPでアクセスできる低権限の攻撃者が悪用できます。CVSSは8.8です。",
         "affected_ja": "Oracle E-Business Suite Oracle Capacity 12.2.3から12.2.15",
         "action_ja": "Oracleのセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101542"
     },
     {
@@ -8692,10 +8693,10 @@
         "summary_ja": "Oracle E-Business SuiteのOracle Capacityに、情報漏えいの脆弱性があります。HTTPでアクセスできる低権限の攻撃者が悪用できます。CVSSは7.7です。",
         "affected_ja": "Oracle E-Business Suite Oracle Capacity 12.2.3から12.2.15",
         "action_ja": "Oracleのセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101541"
     },
     {
@@ -8738,10 +8739,10 @@
         "summary_ja": "Oracle E-Business SuiteのOracle Capacityに、情報漏えいの脆弱性があります。HTTPでアクセスできる低権限の攻撃者が悪用できます。CVSSは7.7です。",
         "affected_ja": "Oracle E-Business Suite Oracle Capacity 12.2.3から12.2.15",
         "action_ja": "Oracleのセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101540"
     },
     {
@@ -8784,10 +8785,10 @@
         "summary_ja": "Oracle E-Business SuiteのOracle Capacityに、アクセス制御の脆弱性があります。低権限の攻撃者がHTTP経由で悪用できますが、攻撃の難易度は高めです。CVSSは7.5です。",
         "affected_ja": "Oracle E-Business Suite Oracle Capacity 12.2.3から12.2.15",
         "action_ja": "Oracleのセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101543"
     },
     {
@@ -8830,10 +8831,10 @@
         "summary_ja": "IntelliJ IDEAのIJent gRPCサーバーにTLSと認証がなく、リモート開発ホスト上でローカルコードを実行できる状態でした。CVSSは8.4です。",
         "affected_ja": "JetBrains IntelliJ IDEA 2026.2.2より前",
         "action_ja": "2026.2.2以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86502"
     },
     {
@@ -8876,10 +8877,10 @@
         "summary_ja": "IntelliJ IDEAで、Dev Containerのビルド前にプロジェクトの信頼確認が行われず、ホストレベルでコードが実行される可能性があります。CVSSは7.8で、ユーザー操作が必要です。",
         "affected_ja": "JetBrains IntelliJ IDEA 2026.2.2より前",
         "action_ja": "2026.2.2以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86504"
     },
     {
@@ -8923,10 +8924,10 @@
         "summary_ja": "MediaTekのMT6993ファームウェアなどで、GPUのPDMAに権限チェックの欠如があり、ローカルの権限昇格が可能です。追加の実行権限は不要で、ユーザー操作も必要ありません。CVSSは8.4です。",
         "affected_ja": "MediaTek MT6993 Firmwareなど複数製品（詳細なバージョンは不明）",
         "action_ja": "端末メーカーが提供するセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20591"
     },
     {
@@ -8969,10 +8970,10 @@
         "summary_ja": "Sonatype Nexus Repository 3 Proは、SAMLまたはOAuth2/OpenID Connect経由のサインイン時に、ローカルアカウントの状態を確認しません。管理者が無効化したアカウントでもログインできる可能性があります。CVSSは8.1です。",
         "affected_ja": "Sonatype Nexus Repository 3 Pro（影響バージョンは不明）",
         "action_ja": "Sonatypeの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113373"
     },
     {
@@ -9016,10 +9017,10 @@
         "summary_ja": "promzardのテンプレート読み込み機能で、コンテキストオブジェクトのプロパティ名を制御できる攻撃者が、Node.jsプロセスの権限で任意のコードを実行できます。CVSSは8.1です。",
         "affected_ja": "npm: promzard 4.0.0以下（修正バージョンなし）",
         "action_ja": "修正版は未公開です。信頼できない入力をコンテキストに渡さないようにし、公開状況を確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127109"
     },
     {
@@ -9070,10 +9071,10 @@
         "summary_ja": "pgEdge Control Planeが生成するpg_hba.confの先頭に、UNIXソケットとループバック接続向けのtrust認証設定が固定で入っています。データベースホスト上のOSアカウントなら、パスワードなしで任意のDBユーザーとして認証できます。CVSSは7.8です。",
         "affected_ja": "github.com/pgEdge/control-plane 0.10.1以下",
         "action_ja": "0.11.0へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125323"
     },
     {
@@ -9130,10 +9131,10 @@
         "summary_ja": "Action Packの Parameters#each_key がブロック付きで呼ばれると、内部のハッシュを返し、permitted? に応答しないため、Strong Parametersのチェックを回避できる可能性があります。CVSSは7.5で、ネットワーク経由・認証不要です。",
         "affected_ja": "actionpack 8.1.0.beta1以上8.1.4.1未満、8.0.5.2未満",
         "action_ja": "8.1.4.1または8.0.5.2へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126081"
     },
     {
@@ -9184,10 +9185,10 @@
         "summary_ja": "pgEdge RAG Serverで、認証なしの呼び出し元が安価な通常リクエストを送るだけでデータベースとサーバーのリソースを使い切れます。キーワード検索が毎回コーパス全体を読み込み、BM25インデックスを再構築するためです。CVSSは7.5です。",
         "affected_ja": "github.com/pgEdge/pgedge-rag-server 1.0.1-0.20260729020411-a09d4872356b未満",
         "action_ja": "1.0.1-0.20260729020411-a09d4872356b以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125327"
     },
     {
@@ -9230,10 +9231,10 @@
         "summary_ja": "Telerik Document Processing LibrariesのRadPdfProcessingとAI機能で、制御されていない再帰や無限ループなどによるサービス拒否が起こります。CVSSは7.5で、ネットワーク経由・認証不要です。",
         "affected_ja": "Progress Telerik Document Processing Libraries 2026.3.1027より前",
         "action_ja": "2026.3.1027以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118036"
     },
     {
@@ -9276,10 +9277,10 @@
         "summary_ja": "Telerik Document Processing LibrariesのRadWordsProcessingで、制御されていない再帰や無限ループなどにより、認証なしの攻撃者が細工したDOCXなどでサービス拒否を起こせます。CVSSは7.5です。",
         "affected_ja": "Progress Telerik Document Processing Libraries 2026.3.1027以前",
         "action_ja": "2026.3.1027より新しいバージョンへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118035"
     },
     {
@@ -9322,10 +9323,10 @@
         "summary_ja": "Telerik Document Processing LibrariesのRadSpreadProcessingなどで、制御されていない再帰や無限ループ、非効率な正規表現によるサービス拒否が起こります。CVSSは7.5で、ネットワーク経由・認証不要です。",
         "affected_ja": "Progress Telerik Document Processing Libraries 2026.3.1027より前",
         "action_ja": "2026.3.1027以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118037"
     },
     {
@@ -9368,10 +9369,10 @@
         "summary_ja": "Telerik Document Processing LibrariesのSVG画像処理にXML外部エンティティ参照の脆弱性があり、認証なしの攻撃者が細工したSVGで情報を取得できる可能性があります。CVSSは7.5です。",
         "affected_ja": "Progress Telerik Document Processing Libraries 2026.3.1027より前",
         "action_ja": "2026.3.1027以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118039"
     },
     {
@@ -9414,10 +9415,10 @@
         "summary_ja": "Telerik Document Processing LibrariesのConvertおよびMerge AIエージェントツールにパストラバーサルがあります。ツールの引数を指定できる認証済みの低権限攻撃者が悪用できます。CVSSは7.1です。",
         "affected_ja": "Progress Telerik Document Processing Libraries 2026.3.1027以前",
         "action_ja": "2026.3.1027より新しいバージョンへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118038"
     },
     {
@@ -9493,10 +9494,10 @@
         "summary_ja": "MediaTekのモデムで境界チェックが欠如しており、攻撃者が制御する不正な基地局にUEが接続した場合、追加の実行権限なしでリモートから権限昇格が起こりえます。CVSSは7.5です。",
         "affected_ja": "MediaTek MT2716 Firmwareなど複数製品（詳細なバージョンは不明）",
         "action_ja": "端末メーカーが提供するセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20585"
     },
     {
@@ -9540,10 +9541,10 @@
         "summary_ja": "Soup Sieveで子孫コンビネータ（a b）を使うセレクターの処理時間が、文書の入れ子が深いほど多項式的に増え、サービス拒否につながります。CVSSは7.5で、ネットワーク経由・認証不要です。",
         "affected_ja": "pip: soupsieve 4.0.0未満",
         "action_ja": "4.0.0へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126190"
     },
     {
@@ -9588,10 +9589,10 @@
         "summary_ja": "JRuby向けのmsgpackのデコーダーが、メッセージヘッダーの要素数をそのままコンテナのサイズに使うため、5バイトのメッセージでも数GiBのメモリ不足を起こせます。CVSSは7.5で、ネットワーク経由・認証不要です。",
         "affected_ja": "msgpack（Ruby gem、javaプラットフォーム）1.8.6以下",
         "action_ja": "1.8.7へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126366"
     },
     {
@@ -9635,10 +9636,10 @@
         "summary_ja": "PapaParseで、区切り文字のない引用符付きCSVを解析すると処理時間が二次的に増え、認証なしのリモート攻撃者がサービス拒否を起こせます。CVSSは7.5です。",
         "affected_ja": "npm: papaparse 5.7.1未満",
         "action_ja": "5.7.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127056"
     },
     {
@@ -9682,10 +9683,10 @@
         "summary_ja": "PillowでlibtiffによるTIFF保存時に、タグが画像サイズを上書きすると、ヒープバッファオーバーフローが起こります。CVSS 4.0のベクタではネットワーク経由・認証不要・操作不要ですが、スコアは未提供です。",
         "affected_ja": "pip: Pillow 12.3.0以下",
         "action_ja": "13.0.0へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128067"
     },
     {
@@ -9806,10 +9807,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "緊急",
         "title_ja": "バラクーダネットワークスのemail security gateway 300 ファームウェア等の複数製品におけるOS コマンドインジェクションの脆弱性"
       },
-      "priority": "高",
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-10",
         "key": "CVE-2026-111560",
@@ -9853,7 +9854,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64485"
     },
     {
@@ -9891,7 +9892,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63826"
     },
     {
@@ -9922,7 +9923,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-98107"
     },
     {
@@ -9960,7 +9961,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64463"
     },
     {
@@ -9998,7 +9999,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64532"
     },
     {
@@ -10036,7 +10037,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63977"
     },
     {
@@ -10074,7 +10075,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64567"
     },
     {
@@ -10105,7 +10106,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63827"
     },
     {
@@ -10143,7 +10144,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64456"
     },
     {
@@ -10181,7 +10182,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64524"
     },
     {
@@ -10219,7 +10220,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63980"
     },
     {
@@ -10250,7 +10251,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-98108"
     },
     {
@@ -10281,7 +10282,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63883"
     },
     {
@@ -10312,7 +10313,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63838"
     },
     {
@@ -10350,7 +10351,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64487"
     },
     {
@@ -10381,7 +10382,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64477"
     },
     {
@@ -10419,7 +10420,7 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64496"
     },
     {
@@ -10457,8 +10458,9 @@
           "date": "2026-11-12"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64460"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

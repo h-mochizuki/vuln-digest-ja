@@ -117,7 +117,7 @@
         "summary_ja": "N-able MailAssure（SpamExperts）の LDAP 同期の接続確認機能に SSRF の脆弱性があります。認証済みの API ユーザーが任意の内部ホストやポートへ接続して到達可否を調べ、内部サービスへ細工したデータを送れます。CISA KEV に掲載されて実際に悪用が確認されており、SSVC でも悪用は active、技術的影響は total と評価されています。",
         "affected_ja": "N-able MailAssure（SpamExperts）（影響を受けるバージョンは不明）",
         "action_ja": "N-able のセキュリティアドバイザリに従って緩和策や修正を適用してください。CISA の対応期限は 2026-11-26 です。API ユーザーの権限や内部ネットワークへの到達範囲も見直してください。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": []
@@ -288,10 +288,10 @@
         "summary_ja": "N-able MailAssure（SpamExperts）の LDAP 同期の接続確認機能に SSRF の脆弱性があります。認証済みの API ユーザーが任意の内部ホストやポートへ接続して到達可否を調べ、内部サービスへ細工したデータを送れます。CISA KEV に掲載されて実際に悪用が確認されており、SSVC でも悪用は active、技術的影響は total と評価されています。",
         "affected_ja": "N-able MailAssure（SpamExperts）（影響を受けるバージョンは不明）",
         "action_ja": "N-able のセキュリティアドバイザリに従って緩和策や修正を適用してください。CISA の対応期限は 2026-11-26 です。API ユーザーの権限や内部ネットワークへの到達範囲も見直してください。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-134624"
     },
     {
@@ -342,5 +342,6 @@
       "_entry": "CVE-2026-134825"
     }
   ],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

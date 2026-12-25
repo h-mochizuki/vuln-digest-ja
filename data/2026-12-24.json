@@ -38,7 +38,7 @@
         "summary_ja": "クリーニング店向けスマートフォンアプリ「ASTEMPO SMART plus」に、認証情報の保護が不十分な脆弱性（CWE-522）があります。CVSSベクタ上は物理的な接触が必要な攻撃で、認証情報が漏えいするおそれがあります。JPCERT/CCが開発者と調整して公開した情報です。",
         "affected_ja": "株式会社デジジャパン「ASTEMPO SMART plus」（対象バージョンは不明）",
         "action_ja": "開発元の案内に従い、修正版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
       "previous": []
@@ -102,7 +102,7 @@
         "summary_ja": "Windows Internet Information Servicesの境界外読み取りにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。認証・ユーザー操作とも不要で、CVSSは9.8です。悪用は確認されていません（SSVC: none）。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。IISを公開している環境は優先して対応してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -167,7 +167,7 @@
         "summary_ja": "Windows Internet Information Servicesのヒープバッファオーバーフローにより、認証なしでネットワーク経由のコード実行が可能になるおそれがあります。CVSSは9.8で、現時点で悪用は確認されていません。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。IISを公開している環境は優先して対応してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -221,7 +221,7 @@
         "summary_ja": "Microsoft Teams SDKでデジタル署名の検証が不適切なため、認証なしでネットワーク経由のなりすましが可能になります。ユーザー操作は不要で、SSVCでは攻撃の自動化が可能とされています。悪用は確認されていません。",
         "affected_ja": "Microsoft Teams SDK（対象バージョンは不明）",
         "action_ja": "マイクロソフトの更新情報に従い、修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -275,7 +275,7 @@
         "summary_ja": "Windows Admin Centerの相対パストラバーサルにより、認可された攻撃者がネットワーク経由で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Windows Admin Center",
         "action_ja": "マイクロソフトの修正版・更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -333,7 +333,7 @@
         "summary_ja": "SQL Serverのヒープバッファオーバーフローにより、認証された攻撃者がネットワーク経由で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "SQL Server 2017、2019 ほか計5製品",
         "action_ja": "マイクロソフトのセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -387,7 +387,7 @@
         "summary_ja": "SQL Server 2025のヒープバッファオーバーフローにより、認証された攻撃者がネットワーク経由で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "SQL Server 2025",
         "action_ja": "マイクロソフトのセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -444,7 +444,7 @@
         "summary_ja": "SQL Serverで特殊要素の無害化が不十分なため、認証済みの攻撃者がネットワーク経由で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "SQL Server 2017、2019 ほか計4製品",
         "action_ja": "マイクロソフトのセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -509,7 +509,7 @@
         "summary_ja": "Windowsリモートデスクトップサービスの型混乱により、認可された攻撃者がネットワーク経由で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -564,7 +564,7 @@
         "summary_ja": "SQL Serverのヒープバッファオーバーフローにより、認証された攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.8です。",
         "affected_ja": "SQL Server 2022、2025",
         "action_ja": "マイクロソフトのセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -629,7 +629,7 @@
         "summary_ja": "Microsoft Graphics Componentのヒープバッファオーバーフローにより、認証不要の攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。CVSSは8.8です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -694,7 +694,7 @@
         "summary_ja": "Windows SMBクライアントのヒープバッファオーバーフローにより、認証不要の攻撃者がネットワーク経由で権限を昇格できる可能性があります。ユーザー操作が必要です。CVSSは8.8です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -759,7 +759,7 @@
         "summary_ja": "Windows Storage Spaces Controllerのヒープバッファオーバーフローにより、認証不要の攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。CVSSは8.8です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -817,7 +817,7 @@
         "summary_ja": "コンソールウィンドウホストのヒープバッファオーバーフローにより、認証された攻撃者がローカルで権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Windows 11 24h2 ほか計5製品",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -880,7 +880,7 @@
         "summary_ja": "CNGキーアイソレーションサービスで信頼されないポインタが参照され、権限を持つ攻撃者がローカルで権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Windows 10 1809 ほか計10製品",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -938,7 +938,7 @@
         "summary_ja": "Windows Hyper-Vのスタックバッファオーバーフローにより、高い権限を持つ認証済み攻撃者がローカルで権限を昇格できます。CVSSは8.2です。",
         "affected_ja": "Windows 11 24h2 ほか計5製品",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1003,7 +1003,7 @@
         "summary_ja": "Windows Hyper-Vのuse after freeにより、認証された攻撃者がローカルでコードを実行できます。CVSSは8.2です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1068,7 +1068,7 @@
         "summary_ja": "Windows Hyper-Vのuse after freeにより、認可された攻撃者がローカルで権限を昇格できます。CVSSは8.2です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1133,7 +1133,7 @@
         "summary_ja": "Line Printer Daemon Service（LPD）のヒープバッファオーバーフローにより、認証不要の攻撃者がネットワーク経由でコードを実行できる可能性があります。攻撃条件は複雑です。CVSSは8.1です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。LPDを使っていなければ無効化も検討してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1193,7 +1193,7 @@
         "summary_ja": "メモリの初期化不備による問題で、CVSSは9.8（認証・ユーザー操作不要でネットワーク経由）、タイトル上は情報漏えいです。SSVCでは攻撃の自動化が可能とされていますが、悪用は確認されていません。",
         "affected_ja": "HomeView Software 27.3、iOS/iPadOS 27.3、macOS 27.3、tvOS、visionOS ほか計7製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1249,7 +1249,7 @@
         "summary_ja": "入力検証不足による境界外書き込みで、CVSSは9.8（ネットワーク経由・認証不要）です。SSVCでは攻撃の自動化が可能とされていますが、悪用は確認されていません。",
         "affected_ja": "iOS、iPadOS、macOS ほか計3製品（17.2、16.7.2系などで修正）",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1304,7 +1304,7 @@
         "summary_ja": "認可の不備により、アプリがユーザーのフィンガープリントを取得できる可能性があります。CVSSは9.8ですが、説明上の影響はアプリによる情報取得です。",
         "affected_ja": "iOS・iPadOS 27.2 未満、iPadOS 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1358,7 +1358,7 @@
         "summary_ja": "認可の不備により、悪意あるアプリがサンドボックスを突破できる可能性があります。CVSSは9.6で、ユーザー操作が必要です。",
         "affected_ja": "macOS 27.2 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1418,7 +1418,7 @@
         "summary_ja": "二重解放の問題で、CVSSは9.1（ネットワーク経由・認証不要）、改ざんや可用性への影響が想定されます。SSVCでは攻撃の自動化が可能とされ、悪用は確認されていません。",
         "affected_ja": "HomeView Software 27.3、iOS/iPadOS 27.3、macOS、tvOS、visionOS ほか計7製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1474,7 +1474,7 @@
         "summary_ja": "整数アンダーフローの問題で、CVSSは9.1（ネットワーク経由・認証不要）です。SSVCでは攻撃の自動化が可能とされ、悪用は確認されていません。",
         "affected_ja": "iOS・iPadOS 27.3 未満、iPadOS 26.7.4 未満、macOS ほか計3製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1528,7 +1528,7 @@
         "summary_ja": "設定の問題により、認証情報が別オリジンのサーバーへ送信される可能性があります。CVSSは9.1で、SSVCでは攻撃の自動化が可能とされています。悪用は確認されていません。",
         "affected_ja": "macOS 27.3 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1587,7 +1587,7 @@
         "summary_ja": "境界チェック不足による境界外書き込みで、細工されたデータの処理により任意コード実行などにつながるおそれがあります。CVSSは8.8でユーザー操作が必要です。",
         "affected_ja": "iOS・iPadOS 27.2 未満、iPadOS 26.7.4 未満、macOS ほか計6製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1646,7 +1646,7 @@
         "summary_ja": "メモリ処理の不備によるバッファエラーです。CVSSは8.8で、ユーザー操作が必要です。",
         "affected_ja": "iOS・iPadOS 27.2 未満、iPadOS 26.7.4 未満、macOS ほか計6製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1703,7 +1703,7 @@
         "summary_ja": "境界チェックの不備による問題です。CVSSは8.4でローカルから悪用され、機密性・完全性・可用性に影響します。",
         "affected_ja": "iOS・iPadOS 27.2 未満、iPadOS 26.7.4 未満、macOS ほか計4製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1757,7 +1757,7 @@
         "summary_ja": "アプリが予期しないシステム終了を起こしたり、カーネルメモリへ書き込んだりできる可能性があります。CVSSは8.4です。",
         "affected_ja": "macOS 27.2 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1811,7 +1811,7 @@
         "summary_ja": "パス処理の不備により、悪意あるアプリがサンドボックスから抜け出せる可能性があります。CVSSは8.2です。",
         "affected_ja": "macOS 27.2 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1868,7 +1868,7 @@
         "summary_ja": "境界チェック不足による境界外書き込みです。CVSSは8.2で、ローカルでの低権限とユーザー操作が前提です。",
         "affected_ja": "iOS・iPadOS 27.3 未満、iPadOS 26.7.4 未満、macOS ほか計4製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1922,7 +1922,7 @@
         "summary_ja": "サンドボックス制限の不備により、アプリがサンドボックスから抜け出せる可能性があります。CVSSは8.2です。",
         "affected_ja": "macOS 27.2 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1976,7 +1976,7 @@
         "summary_ja": "権限の問題により、アプリがroot権限を取得できる可能性がありました。CVSSは7.8です。",
         "affected_ja": "macOS 27.2 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2030,7 +2030,7 @@
         "summary_ja": "細工されたディスクイメージをマウントすると、予期しないシステム終了やカーネルメモリの破損が起きる可能性があります。CVSSは7.8です。",
         "affected_ja": "macOS 27.3 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2084,7 +2084,7 @@
         "summary_ja": "メモリ処理の不備により、アプリが予期しないシステム終了を引き起こせる可能性があります。CVSSは7.8です。",
         "affected_ja": "macOS 27.3 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2138,7 +2138,7 @@
         "summary_ja": "認可の問題により、アプリが管理者権限を取得できる可能性がありました。CVSSは7.8です。",
         "affected_ja": "macOS 27.2 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2192,7 +2192,7 @@
         "summary_ja": "チェック不足により、アプリがroot権限を取得できる可能性がありました。CVSSは7.8です。",
         "affected_ja": "macOS 27.2 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2246,7 +2246,7 @@
         "summary_ja": "権限の問題により、アプリがroot権限を取得できる可能性があります。CVSSは7.8です。",
         "affected_ja": "macOS 27.3 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2300,7 +2300,7 @@
         "summary_ja": "権限チェック不足により、アプリがroot権限を取得できる可能性があります。CVSSは7.8です。",
         "affected_ja": "macOS 27.3 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2354,7 +2354,7 @@
         "summary_ja": "メモリ管理の不備によるuse after freeで、アプリケーションに影響する可能性があります。CVSSは7.7です。",
         "affected_ja": "macOS 27.3 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2402,7 +2402,7 @@
         "summary_ja": "WsgiDAVのFilesystemProviderで、途中のシンボリックリンクを経由するとルートディレクトリの制限を回避できます。CVSSは7.4で、認証不要でネットワーク経由の攻撃が可能です（攻撃条件は複雑）。",
         "affected_ja": "pip: wsgidav 4.3.5 未満",
         "action_ja": "wsgidav 4.3.5 以上へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -6873,10 +6873,10 @@
         "summary_ja": "クリーニング店向けスマートフォンアプリ「ASTEMPO SMART plus」に、認証情報の保護が不十分な脆弱性（CWE-522）があります。CVSSベクタ上は物理的な接触が必要な攻撃で、認証情報が漏えいするおそれがあります。JPCERT/CCが開発者と調整して公開した情報です。",
         "affected_ja": "株式会社デジジャパン「ASTEMPO SMART plus」（対象バージョンは不明）",
         "action_ja": "開発元の案内に従い、修正版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
-      "priority": "中",
+      "priority": "低",
       "_entry": "CVE-2026-149253"
     },
     {
@@ -6930,10 +6930,10 @@
         "summary_ja": "Windows Internet Information Servicesの境界外読み取りにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。認証・ユーザー操作とも不要で、CVSSは9.8です。悪用は確認されていません（SSVC: none）。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。IISを公開している環境は優先して対応してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-128008"
     },
     {
@@ -6987,10 +6987,10 @@
         "summary_ja": "Windows Internet Information Servicesのヒープバッファオーバーフローにより、認証なしでネットワーク経由のコード実行が可能になるおそれがあります。CVSSは9.8で、現時点で悪用は確認されていません。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。IISを公開している環境は優先して対応してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-128142"
     },
     {
@@ -7033,10 +7033,10 @@
         "summary_ja": "Microsoft Teams SDKでデジタル署名の検証が不適切なため、認証なしでネットワーク経由のなりすましが可能になります。ユーザー操作は不要で、SSVCでは攻撃の自動化が可能とされています。悪用は確認されていません。",
         "affected_ja": "Microsoft Teams SDK（対象バージョンは不明）",
         "action_ja": "マイクロソフトの更新情報に従い、修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-139933"
     },
     {
@@ -7079,10 +7079,10 @@
         "summary_ja": "Windows Admin Centerの相対パストラバーサルにより、認可された攻撃者がネットワーク経由で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Windows Admin Center",
         "action_ja": "マイクロソフトの修正版・更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145711"
     },
     {
@@ -7129,10 +7129,10 @@
         "summary_ja": "SQL Serverのヒープバッファオーバーフローにより、認証された攻撃者がネットワーク経由で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "SQL Server 2017、2019 ほか計5製品",
         "action_ja": "マイクロソフトのセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134102"
     },
     {
@@ -7175,10 +7175,10 @@
         "summary_ja": "SQL Server 2025のヒープバッファオーバーフローにより、認証された攻撃者がネットワーク経由で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "SQL Server 2025",
         "action_ja": "マイクロソフトのセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134096"
     },
     {
@@ -7224,10 +7224,10 @@
         "summary_ja": "SQL Serverで特殊要素の無害化が不十分なため、認証済みの攻撃者がネットワーク経由で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "SQL Server 2017、2019 ほか計4製品",
         "action_ja": "マイクロソフトのセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134081"
     },
     {
@@ -7281,10 +7281,10 @@
         "summary_ja": "Windowsリモートデスクトップサービスの型混乱により、認可された攻撃者がネットワーク経由で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127984"
     },
     {
@@ -7328,10 +7328,10 @@
         "summary_ja": "SQL Serverのヒープバッファオーバーフローにより、認証された攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは8.8です。",
         "affected_ja": "SQL Server 2022、2025",
         "action_ja": "マイクロソフトのセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134100"
     },
     {
@@ -7385,10 +7385,10 @@
         "summary_ja": "Microsoft Graphics Componentのヒープバッファオーバーフローにより、認証不要の攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。CVSSは8.8です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126516"
     },
     {
@@ -7442,10 +7442,10 @@
         "summary_ja": "Windows SMBクライアントのヒープバッファオーバーフローにより、認証不要の攻撃者がネットワーク経由で権限を昇格できる可能性があります。ユーザー操作が必要です。CVSSは8.8です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127961"
     },
     {
@@ -7499,10 +7499,10 @@
         "summary_ja": "Windows Storage Spaces Controllerのヒープバッファオーバーフローにより、認証不要の攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。CVSSは8.8です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128149"
     },
     {
@@ -7549,10 +7549,10 @@
         "summary_ja": "コンソールウィンドウホストのヒープバッファオーバーフローにより、認証された攻撃者がローカルで権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Windows 11 24h2 ほか計5製品",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129193"
     },
     {
@@ -7604,10 +7604,10 @@
         "summary_ja": "CNGキーアイソレーションサービスで信頼されないポインタが参照され、権限を持つ攻撃者がローカルで権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Windows 10 1809 ほか計10製品",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129200"
     },
     {
@@ -7654,10 +7654,10 @@
         "summary_ja": "Windows Hyper-Vのスタックバッファオーバーフローにより、高い権限を持つ認証済み攻撃者がローカルで権限を昇格できます。CVSSは8.2です。",
         "affected_ja": "Windows 11 24h2 ほか計5製品",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-103566"
     },
     {
@@ -7711,10 +7711,10 @@
         "summary_ja": "Windows Hyper-Vのuse after freeにより、認証された攻撃者がローカルでコードを実行できます。CVSSは8.2です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116711"
     },
     {
@@ -7768,10 +7768,10 @@
         "summary_ja": "Windows Hyper-Vのuse after freeにより、認可された攻撃者がローカルで権限を昇格できます。CVSSは8.2です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145330"
     },
     {
@@ -7825,10 +7825,10 @@
         "summary_ja": "Line Printer Daemon Service（LPD）のヒープバッファオーバーフローにより、認証不要の攻撃者がネットワーク経由でコードを実行できる可能性があります。攻撃条件は複雑です。CVSSは8.1です。",
         "affected_ja": "Windows 10・11、Windows Server の複数バージョン",
         "action_ja": "マイクロソフトの月例更新プログラムを適用してください。LPDを使っていなければ無効化も検討してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129192"
     },
     {
@@ -7877,10 +7877,10 @@
         "summary_ja": "メモリの初期化不備による問題で、CVSSは9.8（認証・ユーザー操作不要でネットワーク経由）、タイトル上は情報漏えいです。SSVCでは攻撃の自動化が可能とされていますが、悪用は確認されていません。",
         "affected_ja": "HomeView Software 27.3、iOS/iPadOS 27.3、macOS 27.3、tvOS、visionOS ほか計7製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-112411"
     },
     {
@@ -7925,10 +7925,10 @@
         "summary_ja": "入力検証不足による境界外書き込みで、CVSSは9.8（ネットワーク経由・認証不要）です。SSVCでは攻撃の自動化が可能とされていますが、悪用は確認されていません。",
         "affected_ja": "iOS、iPadOS、macOS ほか計3製品（17.2、16.7.2系などで修正）",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-112422"
     },
     {
@@ -7972,10 +7972,10 @@
         "summary_ja": "認可の不備により、アプリがユーザーのフィンガープリントを取得できる可能性があります。CVSSは9.8ですが、説明上の影響はアプリによる情報取得です。",
         "affected_ja": "iOS・iPadOS 27.2 未満、iPadOS 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-112564"
     },
     {
@@ -8018,10 +8018,10 @@
         "summary_ja": "認可の不備により、悪意あるアプリがサンドボックスを突破できる可能性があります。CVSSは9.6で、ユーザー操作が必要です。",
         "affected_ja": "macOS 27.2 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-112574"
     },
     {
@@ -8070,10 +8070,10 @@
         "summary_ja": "二重解放の問題で、CVSSは9.1（ネットワーク経由・認証不要）、改ざんや可用性への影響が想定されます。SSVCでは攻撃の自動化が可能とされ、悪用は確認されていません。",
         "affected_ja": "HomeView Software 27.3、iOS/iPadOS 27.3、macOS、tvOS、visionOS ほか計7製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-132463"
     },
     {
@@ -8118,10 +8118,10 @@
         "summary_ja": "整数アンダーフローの問題で、CVSSは9.1（ネットワーク経由・認証不要）です。SSVCでは攻撃の自動化が可能とされ、悪用は確認されていません。",
         "affected_ja": "iOS・iPadOS 27.3 未満、iPadOS 26.7.4 未満、macOS ほか計3製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-132460"
     },
     {
@@ -8164,10 +8164,10 @@
         "summary_ja": "設定の問題により、認証情報が別オリジンのサーバーへ送信される可能性があります。CVSSは9.1で、SSVCでは攻撃の自動化が可能とされています。悪用は確認されていません。",
         "affected_ja": "macOS 27.3 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-132474"
     },
     {
@@ -8215,10 +8215,10 @@
         "summary_ja": "境界チェック不足による境界外書き込みで、細工されたデータの処理により任意コード実行などにつながるおそれがあります。CVSSは8.8でユーザー操作が必要です。",
         "affected_ja": "iOS・iPadOS 27.2 未満、iPadOS 26.7.4 未満、macOS ほか計6製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112450"
     },
     {
@@ -8266,10 +8266,10 @@
         "summary_ja": "メモリ処理の不備によるバッファエラーです。CVSSは8.8で、ユーザー操作が必要です。",
         "affected_ja": "iOS・iPadOS 27.2 未満、iPadOS 26.7.4 未満、macOS ほか計6製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112463"
     },
     {
@@ -8315,10 +8315,10 @@
         "summary_ja": "境界チェックの不備による問題です。CVSSは8.4でローカルから悪用され、機密性・完全性・可用性に影響します。",
         "affected_ja": "iOS・iPadOS 27.2 未満、iPadOS 26.7.4 未満、macOS ほか計4製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112549"
     },
     {
@@ -8361,10 +8361,10 @@
         "summary_ja": "アプリが予期しないシステム終了を起こしたり、カーネルメモリへ書き込んだりできる可能性があります。CVSSは8.4です。",
         "affected_ja": "macOS 27.2 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113911"
     },
     {
@@ -8407,10 +8407,10 @@
         "summary_ja": "パス処理の不備により、悪意あるアプリがサンドボックスから抜け出せる可能性があります。CVSSは8.2です。",
         "affected_ja": "macOS 27.2 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112458"
     },
     {
@@ -8456,10 +8456,10 @@
         "summary_ja": "境界チェック不足による境界外書き込みです。CVSSは8.2で、ローカルでの低権限とユーザー操作が前提です。",
         "affected_ja": "iOS・iPadOS 27.3 未満、iPadOS 26.7.4 未満、macOS ほか計4製品",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132466"
     },
     {
@@ -8502,10 +8502,10 @@
         "summary_ja": "サンドボックス制限の不備により、アプリがサンドボックスから抜け出せる可能性があります。CVSSは8.2です。",
         "affected_ja": "macOS 27.2 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112436"
     },
     {
@@ -8548,10 +8548,10 @@
         "summary_ja": "権限の問題により、アプリがroot権限を取得できる可能性がありました。CVSSは7.8です。",
         "affected_ja": "macOS 27.2 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112445"
     },
     {
@@ -8594,10 +8594,10 @@
         "summary_ja": "細工されたディスクイメージをマウントすると、予期しないシステム終了やカーネルメモリの破損が起きる可能性があります。CVSSは7.8です。",
         "affected_ja": "macOS 27.3 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132454"
     },
     {
@@ -8640,10 +8640,10 @@
         "summary_ja": "メモリ処理の不備により、アプリが予期しないシステム終了を引き起こせる可能性があります。CVSSは7.8です。",
         "affected_ja": "macOS 27.3 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112583"
     },
     {
@@ -8686,10 +8686,10 @@
         "summary_ja": "認可の問題により、アプリが管理者権限を取得できる可能性がありました。CVSSは7.8です。",
         "affected_ja": "macOS 27.2 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112431"
     },
     {
@@ -8732,10 +8732,10 @@
         "summary_ja": "チェック不足により、アプリがroot権限を取得できる可能性がありました。CVSSは7.8です。",
         "affected_ja": "macOS 27.2 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112439"
     },
     {
@@ -8778,10 +8778,10 @@
         "summary_ja": "権限の問題により、アプリがroot権限を取得できる可能性があります。CVSSは7.8です。",
         "affected_ja": "macOS 27.3 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112578"
     },
     {
@@ -8824,10 +8824,10 @@
         "summary_ja": "権限チェック不足により、アプリがroot権限を取得できる可能性があります。CVSSは7.8です。",
         "affected_ja": "macOS 27.3 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132464"
     },
     {
@@ -8870,10 +8870,10 @@
         "summary_ja": "メモリ管理の不備によるuse after freeで、アプリケーションに影響する可能性があります。CVSSは7.7です。",
         "affected_ja": "macOS 27.3 未満、Sequoia 15.8.4 未満、Tahoe 26.7.4 未満",
         "action_ja": "該当OSの修正版（iOS/iPadOS 27.2・27.3、macOS 27.2・27.3、macOS Sequoia 15.8.4、macOS Tahoe 26.7.4 など、記載のバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112581"
     },
     {
@@ -8910,10 +8910,10 @@
         "summary_ja": "WsgiDAVのFilesystemProviderで、途中のシンボリックリンクを経由するとルートディレクトリの制限を回避できます。CVSSは7.4で、認証不要でネットワーク経由の攻撃が可能です（攻撃条件は複雑）。",
         "affected_ja": "pip: wsgidav 4.3.5 未満",
         "action_ja": "wsgidav 4.3.5 以上へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-55560"
     },
     {
@@ -9022,10 +9022,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "緊急",
         "title_ja": "クアンタムのCatDV ServerにおけるSQL インジェクションの脆弱性"
       },
-      "priority": "高",
+      "priority": "緊急",
       "_followup": {
         "date": "2026-12-23",
         "key": "CVE-2026-156442",
@@ -9070,7 +9070,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144362"
     },
     {
@@ -9119,7 +9119,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125464"
     },
     {
@@ -9158,7 +9158,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144359"
     },
     {
@@ -9207,7 +9207,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145712"
     },
     {
@@ -9256,7 +9256,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127954"
     },
     {
@@ -9303,7 +9303,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127936"
     },
     {
@@ -9352,7 +9352,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126530"
     },
     {
@@ -9401,7 +9401,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131679"
     },
     {
@@ -9450,7 +9450,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125547"
     },
     {
@@ -9499,7 +9499,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127949"
     },
     {
@@ -9548,7 +9548,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127953"
     },
     {
@@ -9597,7 +9597,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127956"
     },
     {
@@ -9646,7 +9646,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127986"
     },
     {
@@ -9695,7 +9695,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128185"
     },
     {
@@ -9744,7 +9744,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135308"
     },
     {
@@ -9791,7 +9791,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127951"
     },
     {
@@ -9840,7 +9840,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131683"
     },
     {
@@ -9887,7 +9887,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125539"
     },
     {
@@ -9936,7 +9936,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127993"
     },
     {
@@ -9985,7 +9985,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145326"
     },
     {
@@ -10034,7 +10034,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130298"
     },
     {
@@ -10075,7 +10075,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134093"
     },
     {
@@ -10124,7 +10124,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135309"
     },
     {
@@ -10173,7 +10173,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145327"
     },
     {
@@ -10222,7 +10222,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128183"
     },
     {
@@ -10271,7 +10271,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118284"
     },
     {
@@ -10320,7 +10320,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144367"
     },
     {
@@ -10367,7 +10367,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116709"
     },
     {
@@ -10408,7 +10408,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126520"
     },
     {
@@ -10457,7 +10457,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125610"
     },
     {
@@ -10506,7 +10506,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126517"
     },
     {
@@ -10555,7 +10555,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129197"
     },
     {
@@ -10597,7 +10597,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129198"
     },
     {
@@ -10646,7 +10646,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129199"
     },
     {
@@ -10695,7 +10695,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130297"
     },
     {
@@ -10740,7 +10740,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131670"
     },
     {
@@ -10785,7 +10785,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126507"
     },
     {
@@ -10834,7 +10834,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127963"
     },
     {
@@ -10883,7 +10883,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127964"
     },
     {
@@ -10922,7 +10922,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134095"
     },
     {
@@ -10963,7 +10963,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134080"
     },
     {
@@ -11004,7 +11004,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134091"
     },
     {
@@ -11045,7 +11045,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144361"
     },
     {
@@ -11094,7 +11094,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144363"
     },
     {
@@ -11136,7 +11136,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128319"
     },
     {
@@ -11176,7 +11176,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131672"
     },
     {
@@ -11225,7 +11225,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131681"
     },
     {
@@ -11274,7 +11274,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132563"
     },
     {
@@ -11323,7 +11323,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125611"
     },
     {
@@ -11372,7 +11372,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126511"
     },
     {
@@ -11421,7 +11421,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126532"
     },
     {
@@ -11463,7 +11463,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127939"
     },
     {
@@ -11505,7 +11505,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127990"
     },
     {
@@ -11547,7 +11547,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127991"
     },
     {
@@ -11596,7 +11596,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127992"
     },
     {
@@ -11641,7 +11641,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129194"
     },
     {
@@ -11683,7 +11683,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127962"
     },
     {
@@ -11732,7 +11732,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131673"
     },
     {
@@ -11773,7 +11773,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127931"
     },
     {
@@ -11822,7 +11822,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128163"
     },
     {
@@ -11860,7 +11860,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132448"
     },
     {
@@ -11898,7 +11898,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112580"
     },
     {
@@ -11936,7 +11936,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132453"
     },
     {
@@ -11977,7 +11977,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112573"
     },
     {
@@ -12018,7 +12018,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132450"
     },
     {
@@ -12056,7 +12056,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112579"
     },
     {
@@ -12099,7 +12099,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132557"
     },
     {
@@ -12140,7 +12140,7 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112527"
     },
     {
@@ -12178,8 +12178,9 @@
           "date": "2026-12-23"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112489"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

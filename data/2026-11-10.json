@@ -249,7 +249,7 @@
         "summary_ja": "Openwave Messaging の Webtop Media Transcoder にリソース転送の不備があり、認証済みユーザーが Webmail を経由せずに操作すると、意図しない種類の文書を処理・変換できます。CISA KEV に掲載された悪用確認済みの脆弱性です。",
         "affected_ja": "Openwave Messaging Limited Webtop Media Transcoder（対象バージョンは不明）。",
         "action_ja": "ベンダーの案内（GISOpenwave の公開アドバイザリ、JVN VU#93403064）に従って緩和策・更新を適用してください。CISA の対応期限は 2026-11-24 です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": []
@@ -484,7 +484,7 @@
         "summary_ja": "マルチユーザーモードで、名前空間が空の共有パイプラインに対する認可チェックが書き込み・削除でも省略されており、認証済みユーザーがRBAC権限なしで共有パイプラインを変更・削除できます。変更されたパイプラインを実行した場合に攻撃者が意図した動作になる恐れがあります。",
         "affected_ja": "Go パッケージ github.com/kubeflow/pipelines の 0.0.0-20260420170029-186dd1f3b040 より前（アドバイザリでは 2.16.1 で修正と記載）。",
         "action_ja": "0.0.0-20260420170029-186dd1f3b040 以降（2.16.1 以降）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -962,7 +962,7 @@
         "summary_ja": "Dromara Jpom で、未認証の攻撃者が JPOM-USER-TOKEN ヘッダーにクエリ条件（「is not null」など）を注入すると、スーパー管理者権限を取得でき、さらにスクリプト機能を通じてコマンドを実行できます。CVSS 9.8 で、認証なし・ユーザー操作なしでリモートから攻撃でき、自動化可能とされています。EPSS は 0.022 です。",
         "affected_ja": "Dromara Jpom 2.10.0 から 2.11.12 まで。",
         "action_ja": "ベンダーの修正版（2.11.12 より新しいバージョン）へ更新してください。更新まではインターネットへの公開を避けてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1555,7 +1555,7 @@
         "summary_ja": "Oracle Fusion Middleware の Oracle Platform Security for Java（Centralized Thirdparty Jars）に脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用でき、同製品の制御を奪われる恐れがあります。スコープ変更を伴い、他の製品にも影響し得ます。CVSS 10.0 で、自動化可能とされています。",
         "affected_ja": "Oracle Platform Security for Java 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1609,7 +1609,7 @@
         "summary_ja": "Oracle Fusion Middleware の Service Delivery Platform（Messaging Enabler）に脆弱性があり、低権限の攻撃者が HTTP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。スコープ変更を伴い、他の製品にも影響し得ます。CVSS 9.9 です。",
         "affected_ja": "Oracle Service Delivery Platform 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1663,7 +1663,7 @@
         "summary_ja": "Oracle Fusion Middleware の Service Delivery Platform（Messaging Enabler）に脆弱性があり、低権限の攻撃者が T3・IIOP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。スコープ変更を伴い、他の製品にも影響し得ます。CVSS 9.9 です。",
         "affected_ja": "Oracle Service Delivery Platform 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1717,7 +1717,7 @@
         "summary_ja": "Oracle Fusion Middleware の Service Delivery Platform（Messaging Enabler）に脆弱性があり、低権限の攻撃者が T3・IIOP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。スコープ変更を伴い、他の製品にも影響し得ます。CVSS 9.9 です。",
         "affected_ja": "Oracle Service Delivery Platform 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1771,7 +1771,7 @@
         "summary_ja": "Oracle Fusion Middleware の Service Delivery Platform（Messaging Enabler）に脆弱性があり、認証なしの攻撃者が SOAP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Oracle Service Delivery Platform 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1825,7 +1825,7 @@
         "summary_ja": "Oracle Fusion Middleware の Service Delivery Platform（Messaging Enabler）に脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Oracle Service Delivery Platform 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1879,7 +1879,7 @@
         "summary_ja": "Oracle Fusion Middleware の Oracle Platform Security for Java（Centralized Thirdparty Jars）に脆弱性があり、認証なしの攻撃者が SOAP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Oracle Platform Security for Java 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1933,7 +1933,7 @@
         "summary_ja": "Oracle Fusion Middleware の Oracle Platform Security for Java（Centralized Thirdparty Jars）に脆弱性があり、認証なしの攻撃者が LDAP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Oracle Platform Security for Java 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1987,7 +1987,7 @@
         "summary_ja": "Oracle Fusion Middleware の Oracle JDeveloper（ADF Faces）に脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Oracle JDeveloper 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2041,7 +2041,7 @@
         "summary_ja": "Oracle Solaris の Image Packaging System に脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して、Solaris の完全な制御を奪える恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Oracle Solaris 11.3、11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2095,7 +2095,7 @@
         "summary_ja": "Oracle Solaris の Utility コンポーネントに脆弱性があり、低権限の攻撃者が HTTP 経由で容易に悪用して、Solaris の完全な制御を奪える恐れがあります。CVSS 8.8 です。",
         "affected_ja": "Oracle Solaris 11.3、11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2149,7 +2149,7 @@
         "summary_ja": "Oracle Siebel CRM の Siebel Apps - Life Sciences（eDetailing）に脆弱性があり、低権限の攻撃者がネットワーク経由で容易に悪用して同製品を乗っ取れる恐れがあります。CVSS 8.8 です。",
         "affected_ja": "Oracle Siebel CRM 17.0 から 26.9。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2203,7 +2203,7 @@
         "summary_ja": "Oracle Siebel CRM の Siebel Life Sciences（Web UI）に脆弱性があり、低権限の攻撃者が HTTP 経由で悪用すると、データの不正な作成・変更・削除や参照が可能になる恐れがあります。攻撃には他者の操作が必要で、スコープ変更を伴います。CVSS 8.7 です。",
         "affected_ja": "Oracle Siebel CRM 17.0 から 26.9。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2257,7 +2257,7 @@
         "summary_ja": "Oracle Solaris の Utility コンポーネントに権限管理の脆弱性があり、認証なしでローカルから基盤にログオンできる攻撃者が容易に悪用して、Solaris を乗っ取れる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Oracle Solaris 11.3、11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2311,7 +2311,7 @@
         "summary_ja": "Oracle Solaris のサービスコンポーネントに脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して、完全なサービス拒否（ハング・クラッシュの繰り返し）を起こし、一部のデータの読み取りもできる恐れがあります。CVSS 8.2 で、自動化可能とされています。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2365,7 +2365,7 @@
         "summary_ja": "Oracle Fusion Middleware の Oracle Platform Security for Java（Centralized Thirdparty Jars）に脆弱性があり、攻撃は困難ですが、認証なしの攻撃者が HTTP 経由で悪用すると、同製品を乗っ取れる恐れがあります。CVSS 8.1 です。",
         "affected_ja": "Oracle Platform Security for Java 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2419,7 +2419,7 @@
         "summary_ja": "Oracle Solaris のサービスコンポーネントに脆弱性があり、基盤にログオンできる低権限の攻撃者が容易に悪用して、Solaris の完全な制御を奪える恐れがあります。CVSS 7.8 です。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2473,7 +2473,7 @@
         "summary_ja": "Oracle Fusion Middleware の Oracle Platform Security for Java（Centralized Thirdparty Jars）に脆弱性があり、ログオン権限を持つ低権限の攻撃者が悪用すると、実行基盤を侵害し、同製品の制御を奪える恐れがあります。CVSS 7.8 です。",
         "affected_ja": "Oracle Platform Security for Java 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2527,7 +2527,7 @@
         "summary_ja": "Oracle Solaris のカーネルに権限管理の脆弱性があり、基盤にログオンできる低権限の攻撃者が容易に悪用して、Solaris の制御を奪える恐れがあります。CVSS 7.8 です。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2581,7 +2581,7 @@
         "summary_ja": "Oracle Solaris のカーネルに脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して、完全なサービス拒否（ハング・クラッシュの繰り返し）を起こせます。CVSS 7.5 で、自動化可能とされています。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2635,7 +2635,7 @@
         "summary_ja": "Oracle Solaris のカーネルに脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して、完全なサービス拒否（ハング・クラッシュの繰り返し）を起こせます。CVSS 7.5 で、自動化可能とされています。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2689,7 +2689,7 @@
         "summary_ja": "Oracle Solaris の Image Packaging System に脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して、Solaris がアクセスできる全データを読み取れる恐れがあります。CVSS 7.5 で、自動化可能とされています。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2743,7 +2743,7 @@
         "summary_ja": "Oracle Solaris の Plugins コンポーネントに脆弱性があり、高い権限でログオンできる攻撃者が、他者の操作を伴う攻撃で悪用すると、データの不正な作成・変更・削除や参照が可能になる恐れがあります。スコープ変更を伴います。CVSS 7.4 です。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2797,7 +2797,7 @@
         "summary_ja": "Oracle Solaris の Services コンポーネントに脆弱性があり、低権限の攻撃者が HTTP 経由で容易に悪用して、完全なサービス拒否を起こし、一部のデータも読み取れる恐れがあります。CVSS 7.1 です。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2851,7 +2851,7 @@
         "summary_ja": "Oracle Solaris の Image Packaging System に認可の脆弱性があり、認証なしの攻撃者が、他者の操作を伴う攻撃で悪用すると、重要データの参照や一部データの更新・削除が可能になる恐れがあります。CVSS 7.1 です。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2914,7 +2914,7 @@
         "summary_ja": "パスワードベース暗号化（PWRI）の CMS メッセージを復号するアプリケーションで、範囲外の読み取り・書き込みが発生する可能性があります。サービス拒否のほか、メモリ破損により任意コード実行に至る恐れがあります。OpenSSL 側は、悪用の可能性が低く PWRI はまれにしか使われないため、深刻度を中程度としています。JVN の CVSS は 9.8 です。",
         "affected_ja": "OpenSSL、Debian GNU/Linux、シーメンス製品（SIDIS Prime、SIMATIC S7-1500 関連ファームウェア、SINEC OS など）。FIPS モジュールは影響を受けません。具体的なバージョンは不明。",
         "action_ja": "OpenSSL の修正版、または各ベンダー（Debian・シーメンスなど）の更新を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -2967,7 +2967,7 @@
         "summary_ja": "サーバーモードの pgAdmin 4 で、Flask-Security 独自のビューや、ユーザー名の大文字小文字違いなどによりログイン失敗回数の制限が回避され、認証なしの攻撃者が管理者を含む任意の内部アカウントのパスワードを無制限に推測できます。異なる認証ソースでメールアドレスが共有されている場合のパスワードリセットの不備も含まれます。CVSS 9.8 で、デスクトップモードは影響を受けません。",
         "affected_ja": "pgAdmin 4 の 9.19 より前（サーバーモード）。",
         "action_ja": "pgAdmin 4 を 9.19 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3021,7 +3021,7 @@
         "summary_ja": "サーバーモードの pgAdmin 4 で、パスワードファイルや証明書、SSH鍵のパス解決に不備があり、「../別ユーザー/.pgpass」のような指定で他ユーザーの保存済み認証情報が使われます。また sslkeylogfile でストレージ外にファイルを作成・追記でき、細工したパラメータ名で接続パラメータを注入できます。CVSS 9.6 です。",
         "affected_ja": "pgAdmin 4 の 9.19 より前（サーバーモード）。",
         "action_ja": "pgAdmin 4 を 9.19 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3075,7 +3075,7 @@
         "summary_ja": "Android の pngset.c の png_set_tRNS 関数に解放後使用があり、追加の実行権限なし・ユーザー操作なしでリモートコード実行につながる恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "Google の Android セキュリティ情報に従い、端末のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3129,7 +3129,7 @@
         "summary_ja": "Android の base.c の複数の関数で競合状態による解放後使用が発生し、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3183,7 +3183,7 @@
         "summary_ja": "Android の fork.c の ksys_unshare に解放後使用があり、メモリ破損により、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3237,7 +3237,7 @@
         "summary_ja": "Android の複数の箇所で解放後使用によるメモリ安全性の問題があり、追加の実行権限・ユーザー操作なしで権限昇格につながる恐れがあります。説明では「リモート」と記載されていますが、CVSS ベクタはローカル攻撃（AV:L）です。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3291,7 +3291,7 @@
         "summary_ja": "Android の複数の箇所で競合状態による解放後使用が発生し、追加の実行権限・ユーザー操作なしで権限昇格につながる恐れがあります。説明では「リモート」と記載されていますが、CVSS ベクタはローカル攻撃（AV:L）です。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3345,7 +3345,7 @@
         "summary_ja": "Android の trace.c の __pkvm_load_tracing で境界チェックが不正なため範囲外書き込みが発生し、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3399,7 +3399,7 @@
         "summary_ja": "Android の memory.c の do_fault_around 関数でコードの論理エラーにより解放後使用が発生し、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3453,7 +3453,7 @@
         "summary_ja": "Android の WindowState.java の prepareWindowToDisplayDuringRelayout で、コードの論理エラーにより権限がバイパスされ、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3507,7 +3507,7 @@
         "summary_ja": "Android の backing.c の fuse_backing_mmap に解放後使用があり、メモリ破損により、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3561,7 +3561,7 @@
         "summary_ja": "Android の dma-buf.c の複数の関数で競合状態による解放後使用が発生し、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3615,7 +3615,7 @@
         "summary_ja": "Android の fork.c の複数の関数で、コードの論理エラーにより解放後使用が発生し、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3669,7 +3669,7 @@
         "summary_ja": "Android の GrantCredentialsPermissionActivity.java の onCreate で、誤解を招く、または不十分なUIにより、ユーザーを騙してアカウント資格情報の使用を許可させ、追加の実行権限なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3723,7 +3723,7 @@
         "summary_ja": "Android の NotificationManagerService.java の setNotificationListenerAccessGrantedForUserInternal で、入力検証が不適切なためポリシーが非同期になり、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3777,7 +3777,7 @@
         "summary_ja": "Android の UsbDialogHelper.java で、誤解を招く、または不十分なUIによりUIが混乱し、追加の実行権限なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3831,7 +3831,7 @@
         "summary_ja": "Android の AppTimeTracker.java の deliverResult で、confused deputy 問題によりバックグラウンドからアクティビティを起動でき、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3885,7 +3885,7 @@
         "summary_ja": "Android の複数の関数で confused deputy 問題により機密性の高い USSD コードが実行される恐れがあり、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる可能性があります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3939,7 +3939,7 @@
         "summary_ja": "Windows 版 Google Chrome の Views に解放後使用があり、ソーシャルエンジニアリングを併用した細工済みHTMLページにより、リモートの攻撃者がサンドボックス外で任意のコードを実行できる可能性がありました。CVSS 9.6 で、Chromium の深刻度は「高」です。",
         "affected_ja": "Windows 版 Google Chrome 157.0.8103.38 より前。",
         "action_ja": "Chrome を 157.0.8103.38 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3993,7 +3993,7 @@
         "summary_ja": "Google Chrome の Skia に境界外読み取りがあり、細工したHTMLページにより、リモートの攻撃者がサンドボックス外のメモリを読み取れる可能性がありました。CVSS 7.4 で、Chromium の深刻度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前。",
         "action_ja": "Chrome を 157.0.8103.38 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4047,7 +4047,7 @@
         "summary_ja": "Google Chrome の WebGL に未初期化リソースの問題があり、細工したHTMLページにより、リモートの攻撃者がサンドボックス外のメモリを読み取れる可能性がありました。CVSS 7.4 で、Chromium の深刻度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前。",
         "action_ja": "Chrome を 157.0.8103.38 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4101,7 +4101,7 @@
         "summary_ja": "Google Chrome の WebGL に未初期化リソースの問題があり、細工したHTMLページにより、リモートの攻撃者がサンドボックス外のメモリを読み取れる可能性がありました。CVSS 7.4 で、Chromium の深刻度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前。",
         "action_ja": "Chrome を最新版（157.0.8103.38 より新しいバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4157,7 +4157,7 @@
         "summary_ja": "Adobe Commerce（Magento を含む）に入力検証の不備があり、高い権限を持つ攻撃者が、ユーザー操作なしで現在のユーザーのコンテキストで任意のコードを実行できます。スコープ変更を伴い、CVSS は 9.1 です。",
         "affected_ja": "Adobe Commerce、Adobe Commerce B2B、Magento（対象バージョンは不明）。",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4213,7 +4213,7 @@
         "summary_ja": "Apple の iOS・iPadOS・macOS・visionOS にスタックオーバーフローがあり、ペアリング済みの Bluetooth デバイスを持つ攻撃者が任意のコードを実行できる恐れがあります。CVSS 8.8（隣接ネットワーク）です。",
         "affected_ja": "iOS 26.7 / iPadOS 26.7、iOS 27 / iPadOS 27、macOS Golden Gate 27、macOS Sequoia 15.8、macOS Tahoe 26.7、visionOS 27 より前のバージョン。",
         "action_ja": "記載の修正版（iOS/iPadOS 26.7 または 27、macOS 15.8・26.7・27、visionOS 27）以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4270,7 +4270,7 @@
         "summary_ja": "Apple の Safari・iOS・iPadOS・macOS・visionOS に型混同があり、悪意を持って細工されたWebコンテンツを処理すると、任意のコードが実行される恐れがあります。ユーザー操作が必要で、CVSS は 8.8 です。",
         "affected_ja": "Safari 27、iOS 27、iPadOS 27、macOS Golden Gate 27、visionOS 27 より前のバージョン。",
         "action_ja": "Safari 27、iOS/iPadOS 27、macOS Golden Gate 27、visionOS 27 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4331,7 +4331,7 @@
         "summary_ja": "DDEV の CVE-2026-32885 の修正が不完全で、絶対パスのシンボリックリンクが検査をすり抜けて作成されるため、悪意あるアーカイブの展開により、ホスト上の任意ファイルを作成・上書きされます（$HOME の rc ファイルの書換えによるコード実行など）。利用者の操作が必要で、CVSS は 8.8 です。",
         "affected_ja": "Go パッケージ github.com/ddev/ddev の 1.25.4 未満。",
         "action_ja": "1.25.4 へ更新してください。信頼できないアーカイブの展開は避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4384,7 +4384,7 @@
         "summary_ja": "Dell OpenManage Enterprise に重要な機能の認証欠如があり、隣接するネットワークにアクセスできる認証なしの攻撃者が、サーバーサイドリクエストフォージェリ（SSRF）を引き起こせます。CVSS 8.8 です。",
         "affected_ja": "Dell OpenManage Enterprise 4.8.0 より前。",
         "action_ja": "4.8.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4438,7 +4438,7 @@
         "summary_ja": "Dell OpenManage Enterprise に入力検証の不備があり、隣接するネットワークから低権限の攻撃者がコードを実行できる恐れがあります。CVSS 8.0 です。",
         "affected_ja": "Dell OpenManage Enterprise 4.8.0 より前。",
         "action_ja": "4.8.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4500,7 +4500,7 @@
         "summary_ja": "Telepresence の Traffic Manager の gRPC API（ポート 8081）に認証がなく、クラスタ内の任意のPodが他の名前空間のクライアントとして登録してサービスをインターセプトでき、対象Podの環境変数（シークレット、トークン、APIキーなど）を取得されます。Kubernetes の RBAC は適用されません。CVSS 8.5 です。",
         "affected_ja": "Go パッケージ github.com/telepresenceio/telepresence の 2.31.0 未満。",
         "action_ja": "2.31.0 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4560,7 +4560,7 @@
         "summary_ja": "Telepresence の Traffic Manager の Tunnel エンドポイントが、クライアントが送るセッションIDの所有を確認しないため、有効なセッションIDを知る攻撃者が、正規クライアントのセッションのトンネルを乗っ取り、そのネットワーク到達性を得られます。CVSS 8.2 です。",
         "affected_ja": "Go パッケージ github.com/telepresenceio/telepresence/v2 の 2.31.0 未満。",
         "action_ja": "2.31.0 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4613,7 +4613,7 @@
         "summary_ja": "virtualenv の生成する activate スクリプト（bash/zsh/fish）で、エスケープ済みの値がさらに引用符内に置かれるため、細工したパス名などでシェルのメタ文字がコマンドとして解釈され、スクリプトを source した利用者の権限でコードが実行される恐れがあります。ローカルでの攻撃で、利用者の操作が必要です。CVSS 7.8 です。",
         "affected_ja": "virtualenv 21.7.13 より前。",
         "action_ja": "21.7.13 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4666,7 +4666,7 @@
         "summary_ja": "Adobe Bridge に境界外書き込みがあり、悪意のあるファイルを開くと、現在のユーザーの権限で任意のコードが実行される恐れがあります。ユーザー操作が必要で、CVSS は 7.8 です。",
         "affected_ja": "Adobe Bridge（対象バージョンは不明）。",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4720,7 +4720,7 @@
         "summary_ja": "Adobe Bridge に境界外書き込みがあり、悪意のあるファイルを開くと、現在のユーザーの権限で任意のコードが実行される恐れがあります。ユーザー操作が必要で、CVSS は 7.8 です。",
         "affected_ja": "Adobe Bridge（対象バージョンは不明）。",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4774,7 +4774,7 @@
         "summary_ja": "ag-psd の readPsd() で、totalMemoryLimit オプションが層画像のバッファ確保に渡らない（プロパティ名の不一致）ため、制限が効かず、細工した小さな PSD ファイルで巨大なメモリ確保を起こせます。サーバー側で信頼できないPSDを解析していると、メモリ枯渇によるサービス拒否につながります。CVSS 7.5 です。",
         "affected_ja": "npm の ag-psd 31.0.0 以前。",
         "action_ja": "31.0.1 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4827,7 +4827,7 @@
         "summary_ja": "IBM Guardium Data Protection でハードコードされた暗号鍵が使われており、リモートの攻撃者が機密情報を取得できる可能性があります。認証なしでネットワーク経由で攻撃でき、CVSS は 7.5 です。",
         "affected_ja": "IBM Guardium Data Protection 12.1、12.2。",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4894,7 +4894,7 @@
         "summary_ja": "Moleculer の TCP トランスポーターのパケット解析が、符号付きで長さを読むため、長さが負になる約10バイトのパケット1つで無限ループに入り、イベントループがブロックされます。ハンドシェイク前の認証なしのリモートピアが、ノード上の全サービスを停止させられます。CVSS 7.5 で、自動化可能とされています。",
         "affected_ja": "npm の moleculer 0.14.36 未満、および 0.15.0-beta1 以上 0.15.2 未満。",
         "action_ja": "0.14.36 または 0.15.2 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4954,7 +4954,7 @@
         "summary_ja": "traQ（ストレージ種別が local の場合）のファイル取得 API /files/{fileId} が、ユーザーがアップロードしたSVG・HTMLをブラウザでそのまま表示させるため、細工したファイルのURLを開かせることで、被害者のブラウザ上で任意のJavaScriptを実行できます。CVSS 7.3 です。",
         "affected_ja": "Go パッケージ github.com/traPtitech/traQ の 1.0.0-rc.2.0.20260627142846-3db29e777166 より前（TRAQ_STORAGE_TYPE=local）。",
         "action_ja": "v3.28.3 以降（1.0.0-rc.2.0.20260627142846-3db29e777166 以降）へ更新してください。回避策は、local 以外のストレージ種別への変更、またはすべてのリクエストに dl=1 を付けることです。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5015,7 +5015,7 @@
         "summary_ja": "traQ の OAuth2 サイレント認可（prompt=none）で scope が空・省略の場合、クライアントに登録された全スコープが対象になるのに、同意確認は空のスコープに対して行われます。このため攻撃者が管理するOAuthクライアントが、ユーザーが同意していない広いスコープのトークンを取得できます。CVSS 7.3 です。",
         "affected_ja": "Go パッケージ github.com/traPtitech/traQ の 1.0.0-rc.2.0.20260629134940-5510fe8aa9bb より前。",
         "action_ja": "v3.28.3 以降（1.0.0-rc.2.0.20260629134940-5510fe8aa9bb 以降）へ更新し、影響を受けた可能性のある既存のOAuthトークンを失効させてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5077,7 +5077,7 @@
         "summary_ja": "Claude Code の Edit ツールが、パスやシンボリックリンクの検証を時点ごとにしか行わないため、macOS で Bash サンドボックス内のプロセスが、検証後に親ディレクトリをシンボリックリンクに差し替え、サンドボックス外のユーザーが書き込めるファイルを上書きできます。悪用には、悪意あるリポジトリや依存スクリプトなど、サンドボックス内で攻撃者のコードを実行できることが前提です。",
         "affected_ja": "npm の @anthropic-ai/claude-code 2.1.251 未満（macOS）。",
         "action_ja": "2.1.251 以降へ更新してください。自動更新を使っている場合は適用済みです。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -6245,10 +6245,10 @@
         "summary_ja": "Openwave Messaging の Webtop Media Transcoder にリソース転送の不備があり、認証済みユーザーが Webmail を経由せずに操作すると、意図しない種類の文書を処理・変換できます。CISA KEV に掲載された悪用確認済みの脆弱性です。",
         "affected_ja": "Openwave Messaging Limited Webtop Media Transcoder（対象バージョンは不明）。",
         "action_ja": "ベンダーの案内（GISOpenwave の公開アドバイザリ、JVN VU#93403064）に従って緩和策・更新を適用してください。CISA の対応期限は 2026-11-24 です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-111793"
     },
     {
@@ -6451,10 +6451,10 @@
         "summary_ja": "マルチユーザーモードで、名前空間が空の共有パイプラインに対する認可チェックが書き込み・削除でも省略されており、認証済みユーザーがRBAC権限なしで共有パイプラインを変更・削除できます。変更されたパイプラインを実行した場合に攻撃者が意図した動作になる恐れがあります。",
         "affected_ja": "Go パッケージ github.com/kubeflow/pipelines の 0.0.0-20260420170029-186dd1f3b040 より前（アドバイザリでは 2.16.1 で修正と記載）。",
         "action_ja": "0.0.0-20260420170029-186dd1f3b040 以降（2.16.1 以降）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88984"
     },
     {
@@ -6866,10 +6866,10 @@
         "summary_ja": "Dromara Jpom で、未認証の攻撃者が JPOM-USER-TOKEN ヘッダーにクエリ条件（「is not null」など）を注入すると、スーパー管理者権限を取得でき、さらにスクリプト機能を通じてコマンドを実行できます。CVSS 9.8 で、認証なし・ユーザー操作なしでリモートから攻撃でき、自動化可能とされています。EPSS は 0.022 です。",
         "affected_ja": "Dromara Jpom 2.10.0 から 2.11.12 まで。",
         "action_ja": "ベンダーの修正版（2.11.12 より新しいバージョン）へ更新してください。更新まではインターネットへの公開を避けてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-120201"
     },
     {
@@ -7384,10 +7384,10 @@
         "summary_ja": "Oracle Fusion Middleware の Oracle Platform Security for Java（Centralized Thirdparty Jars）に脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用でき、同製品の制御を奪われる恐れがあります。スコープ変更を伴い、他の製品にも影響し得ます。CVSS 10.0 で、自動化可能とされています。",
         "affected_ja": "Oracle Platform Security for Java 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-83020"
     },
     {
@@ -7430,10 +7430,10 @@
         "summary_ja": "Oracle Fusion Middleware の Service Delivery Platform（Messaging Enabler）に脆弱性があり、低権限の攻撃者が HTTP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。スコープ変更を伴い、他の製品にも影響し得ます。CVSS 9.9 です。",
         "affected_ja": "Oracle Service Delivery Platform 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-82999"
     },
     {
@@ -7476,10 +7476,10 @@
         "summary_ja": "Oracle Fusion Middleware の Service Delivery Platform（Messaging Enabler）に脆弱性があり、低権限の攻撃者が T3・IIOP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。スコープ変更を伴い、他の製品にも影響し得ます。CVSS 9.9 です。",
         "affected_ja": "Oracle Service Delivery Platform 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-82998"
     },
     {
@@ -7522,10 +7522,10 @@
         "summary_ja": "Oracle Fusion Middleware の Service Delivery Platform（Messaging Enabler）に脆弱性があり、低権限の攻撃者が T3・IIOP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。スコープ変更を伴い、他の製品にも影響し得ます。CVSS 9.9 です。",
         "affected_ja": "Oracle Service Delivery Platform 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-82997"
     },
     {
@@ -7568,10 +7568,10 @@
         "summary_ja": "Oracle Fusion Middleware の Service Delivery Platform（Messaging Enabler）に脆弱性があり、認証なしの攻撃者が SOAP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Oracle Service Delivery Platform 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-83151"
     },
     {
@@ -7614,10 +7614,10 @@
         "summary_ja": "Oracle Fusion Middleware の Service Delivery Platform（Messaging Enabler）に脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Oracle Service Delivery Platform 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-83000"
     },
     {
@@ -7660,10 +7660,10 @@
         "summary_ja": "Oracle Fusion Middleware の Oracle Platform Security for Java（Centralized Thirdparty Jars）に脆弱性があり、認証なしの攻撃者が SOAP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Oracle Platform Security for Java 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-82995"
     },
     {
@@ -7706,10 +7706,10 @@
         "summary_ja": "Oracle Fusion Middleware の Oracle Platform Security for Java（Centralized Thirdparty Jars）に脆弱性があり、認証なしの攻撃者が LDAP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Oracle Platform Security for Java 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-82994"
     },
     {
@@ -7752,10 +7752,10 @@
         "summary_ja": "Oracle Fusion Middleware の Oracle JDeveloper（ADF Faces）に脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して同製品を乗っ取れる恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Oracle JDeveloper 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-73961"
     },
     {
@@ -7798,10 +7798,10 @@
         "summary_ja": "Oracle Solaris の Image Packaging System に脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して、Solaris の完全な制御を奪える恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Oracle Solaris 11.3、11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-60432"
     },
     {
@@ -7844,10 +7844,10 @@
         "summary_ja": "Oracle Solaris の Utility コンポーネントに脆弱性があり、低権限の攻撃者が HTTP 経由で容易に悪用して、Solaris の完全な制御を奪える恐れがあります。CVSS 8.8 です。",
         "affected_ja": "Oracle Solaris 11.3、11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-47025"
     },
     {
@@ -7890,10 +7890,10 @@
         "summary_ja": "Oracle Siebel CRM の Siebel Apps - Life Sciences（eDetailing）に脆弱性があり、低権限の攻撃者がネットワーク経由で容易に悪用して同製品を乗っ取れる恐れがあります。CVSS 8.8 です。",
         "affected_ja": "Oracle Siebel CRM 17.0 から 26.9。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101457"
     },
     {
@@ -7936,10 +7936,10 @@
         "summary_ja": "Oracle Siebel CRM の Siebel Life Sciences（Web UI）に脆弱性があり、低権限の攻撃者が HTTP 経由で悪用すると、データの不正な作成・変更・削除や参照が可能になる恐れがあります。攻撃には他者の操作が必要で、スコープ変更を伴います。CVSS 8.7 です。",
         "affected_ja": "Oracle Siebel CRM 17.0 から 26.9。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101451"
     },
     {
@@ -7982,10 +7982,10 @@
         "summary_ja": "Oracle Solaris の Utility コンポーネントに権限管理の脆弱性があり、認証なしでローカルから基盤にログオンできる攻撃者が容易に悪用して、Solaris を乗っ取れる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Oracle Solaris 11.3、11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91348"
     },
     {
@@ -8028,10 +8028,10 @@
         "summary_ja": "Oracle Solaris のサービスコンポーネントに脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して、完全なサービス拒否（ハング・クラッシュの繰り返し）を起こし、一部のデータの読み取りもできる恐れがあります。CVSS 8.2 で、自動化可能とされています。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91252"
     },
     {
@@ -8074,10 +8074,10 @@
         "summary_ja": "Oracle Fusion Middleware の Oracle Platform Security for Java（Centralized Thirdparty Jars）に脆弱性があり、攻撃は困難ですが、認証なしの攻撃者が HTTP 経由で悪用すると、同製品を乗っ取れる恐れがあります。CVSS 8.1 です。",
         "affected_ja": "Oracle Platform Security for Java 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-83011"
     },
     {
@@ -8120,10 +8120,10 @@
         "summary_ja": "Oracle Solaris のサービスコンポーネントに脆弱性があり、基盤にログオンできる低権限の攻撃者が容易に悪用して、Solaris の完全な制御を奪える恐れがあります。CVSS 7.8 です。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-60662"
     },
     {
@@ -8166,10 +8166,10 @@
         "summary_ja": "Oracle Fusion Middleware の Oracle Platform Security for Java（Centralized Thirdparty Jars）に脆弱性があり、ログオン権限を持つ低権限の攻撃者が悪用すると、実行基盤を侵害し、同製品の制御を奪える恐れがあります。CVSS 7.8 です。",
         "affected_ja": "Oracle Platform Security for Java 12.2.1.4.0、14.1.2.0.0。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-82996"
     },
     {
@@ -8212,10 +8212,10 @@
         "summary_ja": "Oracle Solaris のカーネルに権限管理の脆弱性があり、基盤にログオンできる低権限の攻撃者が容易に悪用して、Solaris の制御を奪える恐れがあります。CVSS 7.8 です。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91253"
     },
     {
@@ -8258,10 +8258,10 @@
         "summary_ja": "Oracle Solaris のカーネルに脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して、完全なサービス拒否（ハング・クラッシュの繰り返し）を起こせます。CVSS 7.5 で、自動化可能とされています。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91255"
     },
     {
@@ -8304,10 +8304,10 @@
         "summary_ja": "Oracle Solaris のカーネルに脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して、完全なサービス拒否（ハング・クラッシュの繰り返し）を起こせます。CVSS 7.5 で、自動化可能とされています。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91254"
     },
     {
@@ -8350,10 +8350,10 @@
         "summary_ja": "Oracle Solaris の Image Packaging System に脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用して、Solaris がアクセスできる全データを読み取れる恐れがあります。CVSS 7.5 で、自動化可能とされています。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87417"
     },
     {
@@ -8396,10 +8396,10 @@
         "summary_ja": "Oracle Solaris の Plugins コンポーネントに脆弱性があり、高い権限でログオンできる攻撃者が、他者の操作を伴う攻撃で悪用すると、データの不正な作成・変更・削除や参照が可能になる恐れがあります。スコープ変更を伴います。CVSS 7.4 です。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91242"
     },
     {
@@ -8442,10 +8442,10 @@
         "summary_ja": "Oracle Solaris の Services コンポーネントに脆弱性があり、低権限の攻撃者が HTTP 経由で容易に悪用して、完全なサービス拒否を起こし、一部のデータも読み取れる恐れがあります。CVSS 7.1 です。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91256"
     },
     {
@@ -8488,10 +8488,10 @@
         "summary_ja": "Oracle Solaris の Image Packaging System に認可の脆弱性があり、認証なしの攻撃者が、他者の操作を伴う攻撃で悪用すると、重要データの参照や一部データの更新・削除が可能になる恐れがあります。CVSS 7.1 です。",
         "affected_ja": "Oracle Solaris 11.4。",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87421"
     },
     {
@@ -8543,10 +8543,10 @@
         "summary_ja": "パスワードベース暗号化（PWRI）の CMS メッセージを復号するアプリケーションで、範囲外の読み取り・書き込みが発生する可能性があります。サービス拒否のほか、メモリ破損により任意コード実行に至る恐れがあります。OpenSSL 側は、悪用の可能性が低く PWRI はまれにしか使われないため、深刻度を中程度としています。JVN の CVSS は 9.8 です。",
         "affected_ja": "OpenSSL、Debian GNU/Linux、シーメンス製品（SIDIS Prime、SIMATIC S7-1500 関連ファームウェア、SINEC OS など）。FIPS モジュールは影響を受けません。具体的なバージョンは不明。",
         "action_ja": "OpenSSL の修正版、または各ベンダー（Debian・シーメンスなど）の更新を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-9230"
     },
     {
@@ -8589,10 +8589,10 @@
         "summary_ja": "サーバーモードの pgAdmin 4 で、Flask-Security 独自のビューや、ユーザー名の大文字小文字違いなどによりログイン失敗回数の制限が回避され、認証なしの攻撃者が管理者を含む任意の内部アカウントのパスワードを無制限に推測できます。異なる認証ソースでメールアドレスが共有されている場合のパスワードリセットの不備も含まれます。CVSS 9.8 で、デスクトップモードは影響を受けません。",
         "affected_ja": "pgAdmin 4 の 9.19 より前（サーバーモード）。",
         "action_ja": "pgAdmin 4 を 9.19 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-116238"
     },
     {
@@ -8635,10 +8635,10 @@
         "summary_ja": "サーバーモードの pgAdmin 4 で、パスワードファイルや証明書、SSH鍵のパス解決に不備があり、「../別ユーザー/.pgpass」のような指定で他ユーザーの保存済み認証情報が使われます。また sslkeylogfile でストレージ外にファイルを作成・追記でき、細工したパラメータ名で接続パラメータを注入できます。CVSS 9.6 です。",
         "affected_ja": "pgAdmin 4 の 9.19 より前（サーバーモード）。",
         "action_ja": "pgAdmin 4 を 9.19 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116249"
     },
     {
@@ -8681,10 +8681,10 @@
         "summary_ja": "Android の pngset.c の png_set_tRNS 関数に解放後使用があり、追加の実行権限なし・ユーザー操作なしでリモートコード実行につながる恐れがあります。CVSS 9.8 で、自動化可能とされています。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "Google の Android セキュリティ情報に従い、端末のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-58936"
     },
     {
@@ -8727,10 +8727,10 @@
         "summary_ja": "Android の base.c の複数の関数で競合状態による解放後使用が発生し、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58828"
     },
     {
@@ -8773,10 +8773,10 @@
         "summary_ja": "Android の fork.c の ksys_unshare に解放後使用があり、メモリ破損により、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58826"
     },
     {
@@ -8819,10 +8819,10 @@
         "summary_ja": "Android の複数の箇所で解放後使用によるメモリ安全性の問題があり、追加の実行権限・ユーザー操作なしで権限昇格につながる恐れがあります。説明では「リモート」と記載されていますが、CVSS ベクタはローカル攻撃（AV:L）です。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-55283"
     },
     {
@@ -8865,10 +8865,10 @@
         "summary_ja": "Android の複数の箇所で競合状態による解放後使用が発生し、追加の実行権限・ユーザー操作なしで権限昇格につながる恐れがあります。説明では「リモート」と記載されていますが、CVSS ベクタはローカル攻撃（AV:L）です。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-55275"
     },
     {
@@ -8911,10 +8911,10 @@
         "summary_ja": "Android の trace.c の __pkvm_load_tracing で境界チェックが不正なため範囲外書き込みが発生し、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58824"
     },
     {
@@ -8957,10 +8957,10 @@
         "summary_ja": "Android の memory.c の do_fault_around 関数でコードの論理エラーにより解放後使用が発生し、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58942"
     },
     {
@@ -9003,10 +9003,10 @@
         "summary_ja": "Android の WindowState.java の prepareWindowToDisplayDuringRelayout で、コードの論理エラーにより権限がバイパスされ、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58934"
     },
     {
@@ -9049,10 +9049,10 @@
         "summary_ja": "Android の backing.c の fuse_backing_mmap に解放後使用があり、メモリ破損により、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58829"
     },
     {
@@ -9095,10 +9095,10 @@
         "summary_ja": "Android の dma-buf.c の複数の関数で競合状態による解放後使用が発生し、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58827"
     },
     {
@@ -9141,10 +9141,10 @@
         "summary_ja": "Android の fork.c の複数の関数で、コードの論理エラーにより解放後使用が発生し、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58825"
     },
     {
@@ -9187,10 +9187,10 @@
         "summary_ja": "Android の GrantCredentialsPermissionActivity.java の onCreate で、誤解を招く、または不十分なUIにより、ユーザーを騙してアカウント資格情報の使用を許可させ、追加の実行権限なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-55287"
     },
     {
@@ -9233,10 +9233,10 @@
         "summary_ja": "Android の NotificationManagerService.java の setNotificationListenerAccessGrantedForUserInternal で、入力検証が不適切なためポリシーが非同期になり、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-55262"
     },
     {
@@ -9279,10 +9279,10 @@
         "summary_ja": "Android の UsbDialogHelper.java で、誤解を招く、または不十分なUIによりUIが混乱し、追加の実行権限なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-55257"
     },
     {
@@ -9325,10 +9325,10 @@
         "summary_ja": "Android の AppTimeTracker.java の deliverResult で、confused deputy 問題によりバックグラウンドからアクティビティを起動でき、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる恐れがあります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58970"
     },
     {
@@ -9371,10 +9371,10 @@
         "summary_ja": "Android の複数の関数で confused deputy 問題により機密性の高い USSD コードが実行される恐れがあり、追加の実行権限・ユーザー操作なしでローカルの権限昇格につながる可能性があります。CVSS 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）。",
         "action_ja": "端末のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-55289"
     },
     {
@@ -9417,10 +9417,10 @@
         "summary_ja": "Windows 版 Google Chrome の Views に解放後使用があり、ソーシャルエンジニアリングを併用した細工済みHTMLページにより、リモートの攻撃者がサンドボックス外で任意のコードを実行できる可能性がありました。CVSS 9.6 で、Chromium の深刻度は「高」です。",
         "affected_ja": "Windows 版 Google Chrome 157.0.8103.38 より前。",
         "action_ja": "Chrome を 157.0.8103.38 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121034"
     },
     {
@@ -9463,10 +9463,10 @@
         "summary_ja": "Google Chrome の Skia に境界外読み取りがあり、細工したHTMLページにより、リモートの攻撃者がサンドボックス外のメモリを読み取れる可能性がありました。CVSS 7.4 で、Chromium の深刻度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前。",
         "action_ja": "Chrome を 157.0.8103.38 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121160"
     },
     {
@@ -9509,10 +9509,10 @@
         "summary_ja": "Google Chrome の WebGL に未初期化リソースの問題があり、細工したHTMLページにより、リモートの攻撃者がサンドボックス外のメモリを読み取れる可能性がありました。CVSS 7.4 で、Chromium の深刻度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前。",
         "action_ja": "Chrome を 157.0.8103.38 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121173"
     },
     {
@@ -9555,10 +9555,10 @@
         "summary_ja": "Google Chrome の WebGL に未初期化リソースの問題があり、細工したHTMLページにより、リモートの攻撃者がサンドボックス外のメモリを読み取れる可能性がありました。CVSS 7.4 で、Chromium の深刻度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前。",
         "action_ja": "Chrome を最新版（157.0.8103.38 より新しいバージョン）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121095"
     },
     {
@@ -9603,10 +9603,10 @@
         "summary_ja": "Adobe Commerce（Magento を含む）に入力検証の不備があり、高い権限を持つ攻撃者が、ユーザー操作なしで現在のユーザーのコンテキストで任意のコードを実行できます。スコープ変更を伴い、CVSS は 9.1 です。",
         "affected_ja": "Adobe Commerce、Adobe Commerce B2B、Magento（対象バージョンは不明）。",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-92464"
     },
     {
@@ -9652,10 +9652,10 @@
         "summary_ja": "Apple の iOS・iPadOS・macOS・visionOS にスタックオーバーフローがあり、ペアリング済みの Bluetooth デバイスを持つ攻撃者が任意のコードを実行できる恐れがあります。CVSS 8.8（隣接ネットワーク）です。",
         "affected_ja": "iOS 26.7 / iPadOS 26.7、iOS 27 / iPadOS 27、macOS Golden Gate 27、macOS Sequoia 15.8、macOS Tahoe 26.7、visionOS 27 より前のバージョン。",
         "action_ja": "記載の修正版（iOS/iPadOS 26.7 または 27、macOS 15.8・26.7・27、visionOS 27）以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86919"
     },
     {
@@ -9702,10 +9702,10 @@
         "summary_ja": "Apple の Safari・iOS・iPadOS・macOS・visionOS に型混同があり、悪意を持って細工されたWebコンテンツを処理すると、任意のコードが実行される恐れがあります。ユーザー操作が必要で、CVSS は 8.8 です。",
         "affected_ja": "Safari 27、iOS 27、iPadOS 27、macOS Golden Gate 27、visionOS 27 より前のバージョン。",
         "action_ja": "Safari 27、iOS/iPadOS 27、macOS Golden Gate 27、visionOS 27 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86922"
     },
     {
@@ -9756,10 +9756,10 @@
         "summary_ja": "DDEV の CVE-2026-32885 の修正が不完全で、絶対パスのシンボリックリンクが検査をすり抜けて作成されるため、悪意あるアーカイブの展開により、ホスト上の任意ファイルを作成・上書きされます（$HOME の rc ファイルの書換えによるコード実行など）。利用者の操作が必要で、CVSS は 8.8 です。",
         "affected_ja": "Go パッケージ github.com/ddev/ddev の 1.25.4 未満。",
         "action_ja": "1.25.4 へ更新してください。信頼できないアーカイブの展開は避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-108262"
     },
     {
@@ -9802,10 +9802,10 @@
         "summary_ja": "Dell OpenManage Enterprise に重要な機能の認証欠如があり、隣接するネットワークにアクセスできる認証なしの攻撃者が、サーバーサイドリクエストフォージェリ（SSRF）を引き起こせます。CVSS 8.8 です。",
         "affected_ja": "Dell OpenManage Enterprise 4.8.0 より前。",
         "action_ja": "4.8.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111500"
     },
     {
@@ -9848,10 +9848,10 @@
         "summary_ja": "Dell OpenManage Enterprise に入力検証の不備があり、隣接するネットワークから低権限の攻撃者がコードを実行できる恐れがあります。CVSS 8.0 です。",
         "affected_ja": "Dell OpenManage Enterprise 4.8.0 より前。",
         "action_ja": "4.8.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91917"
     },
     {
@@ -9902,10 +9902,10 @@
         "summary_ja": "Telepresence の Traffic Manager の gRPC API（ポート 8081）に認証がなく、クラスタ内の任意のPodが他の名前空間のクライアントとして登録してサービスをインターセプトでき、対象Podの環境変数（シークレット、トークン、APIキーなど）を取得されます。Kubernetes の RBAC は適用されません。CVSS 8.5 です。",
         "affected_ja": "Go パッケージ github.com/telepresenceio/telepresence の 2.31.0 未満。",
         "action_ja": "2.31.0 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-102340"
     },
     {
@@ -9955,10 +9955,10 @@
         "summary_ja": "Telepresence の Traffic Manager の Tunnel エンドポイントが、クライアントが送るセッションIDの所有を確認しないため、有効なセッションIDを知る攻撃者が、正規クライアントのセッションのトンネルを乗っ取り、そのネットワーク到達性を得られます。CVSS 8.2 です。",
         "affected_ja": "Go パッケージ github.com/telepresenceio/telepresence/v2 の 2.31.0 未満。",
         "action_ja": "2.31.0 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-102339"
     },
     {
@@ -10001,10 +10001,10 @@
         "summary_ja": "virtualenv の生成する activate スクリプト（bash/zsh/fish）で、エスケープ済みの値がさらに引用符内に置かれるため、細工したパス名などでシェルのメタ文字がコマンドとして解釈され、スクリプトを source した利用者の権限でコードが実行される恐れがあります。ローカルでの攻撃で、利用者の操作が必要です。CVSS 7.8 です。",
         "affected_ja": "virtualenv 21.7.13 より前。",
         "action_ja": "21.7.13 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-102925"
     },
     {
@@ -10047,10 +10047,10 @@
         "summary_ja": "Adobe Bridge に境界外書き込みがあり、悪意のあるファイルを開くと、現在のユーザーの権限で任意のコードが実行される恐れがあります。ユーザー操作が必要で、CVSS は 7.8 です。",
         "affected_ja": "Adobe Bridge（対象バージョンは不明）。",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-100129"
     },
     {
@@ -10093,10 +10093,10 @@
         "summary_ja": "Adobe Bridge に境界外書き込みがあり、悪意のあるファイルを開くと、現在のユーザーの権限で任意のコードが実行される恐れがあります。ユーザー操作が必要で、CVSS は 7.8 です。",
         "affected_ja": "Adobe Bridge（対象バージョンは不明）。",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-100128"
     },
     {
@@ -10139,10 +10139,10 @@
         "summary_ja": "ag-psd の readPsd() で、totalMemoryLimit オプションが層画像のバッファ確保に渡らない（プロパティ名の不一致）ため、制限が効かず、細工した小さな PSD ファイルで巨大なメモリ確保を起こせます。サーバー側で信頼できないPSDを解析していると、メモリ枯渇によるサービス拒否につながります。CVSS 7.5 です。",
         "affected_ja": "npm の ag-psd 31.0.0 以前。",
         "action_ja": "31.0.1 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63501"
     },
     {
@@ -10185,10 +10185,10 @@
         "summary_ja": "IBM Guardium Data Protection でハードコードされた暗号鍵が使われており、リモートの攻撃者が機密情報を取得できる可能性があります。認証なしでネットワーク経由で攻撃でき、CVSS は 7.5 です。",
         "affected_ja": "IBM Guardium Data Protection 12.1、12.2。",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-82891"
     },
     {
@@ -10245,10 +10245,10 @@
         "summary_ja": "Moleculer の TCP トランスポーターのパケット解析が、符号付きで長さを読むため、長さが負になる約10バイトのパケット1つで無限ループに入り、イベントループがブロックされます。ハンドシェイク前の認証なしのリモートピアが、ノード上の全サービスを停止させられます。CVSS 7.5 で、自動化可能とされています。",
         "affected_ja": "npm の moleculer 0.14.36 未満、および 0.15.0-beta1 以上 0.15.2 未満。",
         "action_ja": "0.14.36 または 0.15.2 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-97705"
     },
     {
@@ -10298,10 +10298,10 @@
         "summary_ja": "traQ（ストレージ種別が local の場合）のファイル取得 API /files/{fileId} が、ユーザーがアップロードしたSVG・HTMLをブラウザでそのまま表示させるため、細工したファイルのURLを開かせることで、被害者のブラウザ上で任意のJavaScriptを実行できます。CVSS 7.3 です。",
         "affected_ja": "Go パッケージ github.com/traPtitech/traQ の 1.0.0-rc.2.0.20260627142846-3db29e777166 より前（TRAQ_STORAGE_TYPE=local）。",
         "action_ja": "v3.28.3 以降（1.0.0-rc.2.0.20260627142846-3db29e777166 以降）へ更新してください。回避策は、local 以外のストレージ種別への変更、またはすべてのリクエストに dl=1 を付けることです。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63197"
     },
     {
@@ -10351,10 +10351,10 @@
         "summary_ja": "traQ の OAuth2 サイレント認可（prompt=none）で scope が空・省略の場合、クライアントに登録された全スコープが対象になるのに、同意確認は空のスコープに対して行われます。このため攻撃者が管理するOAuthクライアントが、ユーザーが同意していない広いスコープのトークンを取得できます。CVSS 7.3 です。",
         "affected_ja": "Go パッケージ github.com/traPtitech/traQ の 1.0.0-rc.2.0.20260629134940-5510fe8aa9bb より前。",
         "action_ja": "v3.28.3 以降（1.0.0-rc.2.0.20260629134940-5510fe8aa9bb 以降）へ更新し、影響を受けた可能性のある既存のOAuthトークンを失効させてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63198"
     },
     {
@@ -10405,10 +10405,10 @@
         "summary_ja": "Claude Code の Edit ツールが、パスやシンボリックリンクの検証を時点ごとにしか行わないため、macOS で Bash サンドボックス内のプロセスが、検証後に親ディレクトリをシンボリックリンクに差し替え、サンドボックス外のユーザーが書き込めるファイルを上書きできます。悪用には、悪意あるリポジトリや依存スクリプトなど、サンドボックス内で攻撃者のコードを実行できることが前提です。",
         "affected_ja": "npm の @anthropic-ai/claude-code 2.1.251 未満（macOS）。",
         "action_ja": "2.1.251 以降へ更新してください。自動更新を使っている場合は適用済みです。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88968"
     },
     {
@@ -10458,10 +10458,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "緊急",
         "title_ja": "SonicWALLのSonicOSにおける単一要素認証の使用に関する脆弱性"
       },
-      "priority": "高",
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-06",
         "key": "CVE-2026-19868",
@@ -10631,10 +10631,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "緊急",
         "title_ja": "OpenBSDのOpenSSHにおける予期せぬステータスコードまたは戻り値に関する脆弱性"
       },
-      "priority": "高",
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-09",
         "key": "CVE-2026-123158",
@@ -10744,7 +10744,7 @@
           "date": "2026-11-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-55271"
     },
     {
@@ -10782,7 +10782,7 @@
           "date": "2026-11-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58979"
     },
     {
@@ -10820,7 +10820,7 @@
           "date": "2026-11-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58974"
     },
     {
@@ -10858,7 +10858,7 @@
           "date": "2026-11-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58975"
     },
     {
@@ -10896,7 +10896,7 @@
           "date": "2026-11-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-55288"
     },
     {
@@ -10934,7 +10934,7 @@
           "date": "2026-11-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-55263"
     },
     {
@@ -10972,7 +10972,7 @@
           "date": "2026-11-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-55261"
     },
     {
@@ -11010,7 +11010,7 @@
           "date": "2026-11-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58836"
     },
     {
@@ -11048,7 +11048,7 @@
           "date": "2026-11-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58886"
     },
     {
@@ -11086,7 +11086,7 @@
           "date": "2026-11-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58882"
     },
     {
@@ -11124,8 +11124,9 @@
           "date": "2026-11-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58938"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

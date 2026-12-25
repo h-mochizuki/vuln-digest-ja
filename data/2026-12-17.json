@@ -242,7 +242,7 @@
         "summary_ja": "日本トータルシステムのGroupSessionにSQLインジェクション（CVE-2026-137157）と安全でないリフレクション（CVE-2026-148246）の脆弱性があります。認証済みの攻撃者がネットワーク経由で情報の窃取・改ざん・サービス停止を行える恐れがあります（CVSS 8.8）。JPCERT/CCが開発者と調整して公開した、国内製品の情報です。",
         "affected_ja": "日本トータルシステム株式会社 GroupSession。対象バージョンは不明。",
         "action_ja": "JVNおよび開発元の案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -294,7 +294,7 @@
         "summary_ja": "ヤマハの無線LANアクセスポイントにOSコマンドインジェクション、スタックバッファオーバーフロー、認証回避、デバッグ機能の残存の4件の脆弱性があります。同一ネットワーク上から認証・ユーザー操作なしで悪用され、機器の完全な制御を奪われる恐れがあります（CVSS 8.8）。JPCERT/CCが調整した国内製品の情報です。",
         "affected_ja": "ヤマハ WLX202、WLX212、WLX222、WLX313、WLX322、WLX323、WLX413。",
         "action_ja": "ヤマハの案内に従い、ファームウェアを修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -347,7 +347,7 @@
         "summary_ja": "認証なしのリモートの攻撃者が「taoimr」サービスのシステム権限でコードを実行し、モデルアプリケーションサーバーを完全に侵害できる恐れがあります（CVSS 10.0）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -401,7 +401,7 @@
         "summary_ja": "認証済みのOS標準ユーザーがTCLマクロスクリプトを改ざんしてシステム権限へ昇格し、サーバーを乗っ取れる恐れがあります（CVSS 8.8、ローカル）。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -455,7 +455,7 @@
         "summary_ja": "認証済みのOS標準ユーザーがサービスに任意のコードを読み込ませ、システム権限へ昇格できる恐れがあります（CVSS 8.8、ローカル）。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -509,7 +509,7 @@
         "summary_ja": "認証済みのOS標準ユーザーがプロジェクトファイルを改ざんしてコードを埋め込み、そのファイルを扱う他ユーザーの権限へ昇格できる恐れがあります（CVSS 8.2）。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -563,7 +563,7 @@
         "summary_ja": "認証済みユーザーがCaptive Historian内のクエリを改ざんし、SQL Serverの管理権限でコードを実行して乗っ取れる恐れがあります（CVSS 7.8、ローカル）。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -617,7 +617,7 @@
         "summary_ja": "認証済みのデザイナーユーザーがグラフィックスにOLEオブジェクトを埋め込み、それを開いた他ユーザーの権限を奪って昇格できる恐れがあります（CVSS 7.7）。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -671,7 +671,7 @@
         "summary_ja": "既定で暗号化されていない通信路を使うため、中間者攻撃や受動的な盗聴により乗っ取りやデータ漏えいが起こる恐れがあります（CVSS 7.1、隣接ネットワーク）。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -725,7 +725,7 @@
         "summary_ja": "認証・ユーザー操作なしでネットワーク経由のコード実行が可能です（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "Microsoft SharePoint Server。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -779,7 +779,7 @@
         "summary_ja": "認証・ユーザー操作なしでネットワーク経由のコード実行が可能です（CVSS 9.8）。",
         "affected_ja": "Microsoft SharePoint Online。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -833,7 +833,7 @@
         "summary_ja": "信頼できないデータのデシリアライズにより、認可された攻撃者がネットワーク経由でコードを実行できます（CVSS 8.8）。",
         "affected_ja": "Microsoft SharePoint Server。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -888,7 +888,7 @@
         "summary_ja": "攻撃者がネットワーク経由でコードを実行できる恐れがあります。ユーザー操作が必要です（CVSS 8.8）。",
         "affected_ja": "Visual Studio 2017/2019/2022/2026など。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -942,7 +942,7 @@
         "summary_ja": "攻撃者がネットワーク経由でコードを実行できる恐れがあります。ユーザー操作が必要です（CVSS 8.8）。",
         "affected_ja": "Visual Studio Code。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -999,7 +999,7 @@
         "summary_ja": "細工されたファイルを開くと、ネットワーク経由でコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1056,7 +1056,7 @@
         "summary_ja": "攻撃者がネットワーク経由でコードを実行できる恐れがあります。ユーザー操作が必要です（CVSS 8.8）。",
         "affected_ja": "Visual Studio 2017/2019/2026など。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1110,7 +1110,7 @@
         "summary_ja": "認証された攻撃者がネットワーク経由でコードを実行できます（CVSS 8.8）。",
         "affected_ja": "Microsoft SQL Server 2025。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1164,7 +1164,7 @@
         "summary_ja": "別経路・別チャネルによる認証回避で、認可された攻撃者が権限を昇格できます（CVSS 8.8）。",
         "affected_ja": "Microsoft SharePoint Server。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1221,7 +1221,7 @@
         "summary_ja": "細工されたファイルを開くと、ネットワーク経由でコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1277,7 +1277,7 @@
         "summary_ja": "認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1333,7 +1333,7 @@
         "summary_ja": "攻撃者がネットワーク経由でコードを実行できる恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1389,7 +1389,7 @@
         "summary_ja": "整数オーバーフローにより、攻撃者がネットワーク経由でコードを実行できる恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1445,7 +1445,7 @@
         "summary_ja": "認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1502,7 +1502,7 @@
         "summary_ja": "攻撃者がネットワーク経由でコードを実行できる恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1560,7 +1560,7 @@
         "summary_ja": "ヒープオーバーフローにより、認証済みの攻撃者がネットワーク経由で権限を昇格できます（CVSS 8.8）。",
         "affected_ja": "Windows Server 2016/2019/2022など、Windows App。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1614,7 +1614,7 @@
         "summary_ja": "認証された攻撃者がネットワーク経由でコードを実行できます（CVSS 8.8）。",
         "affected_ja": "Microsoft SQL Server 2025。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1683,7 +1683,7 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのXPSフォント解析にバッファオーバーフローがあり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1752,7 +1752,7 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのWSD印刷ジョブ処理にバッファオーバーフローがあり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1821,7 +1821,7 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのXPSファイルのXML処理にバッファオーバーフローがあり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1890,7 +1890,7 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのCPCAリスト処理にバッファオーバーフローがあり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1959,7 +1959,7 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのXPSフォントfpgmデータ処理にバッファオーバーフローがあり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2028,7 +2028,7 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのアドレス帳属性タグ処理にバッファオーバーフローがあり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2097,7 +2097,7 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのCPCAファイル削除処理に不正なfree（無効なポインタの解放）があり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2151,7 +2151,7 @@
         "summary_ja": "WebSocketエンドポイントが認証を強制せず、認証なしで接続できます。機密データへの不正アクセスや不正な操作につながる恐れがあります（CVSS 9.8）。",
         "affected_ja": "EVMAPA。対象バージョンは不明。",
         "action_ja": "ベンダーの案内に従い、修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2205,7 +2205,7 @@
         "summary_ja": "同じ充電ステーションIDでバックエンドへの複数同時接続が許されるため、不正アクセス、データの不整合、充電セッションの不正操作が起こる恐れがあります（CVSS 9.8、認証不要）。",
         "affected_ja": "EVMAPA。対象バージョンは不明。",
         "action_ja": "ベンダーの案内に従い、修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2259,7 +2259,7 @@
         "summary_ja": "認証試行に回数制限がなく、攻撃者が大量にリクエストを送って認証システムを過負荷にしサービス拒否を起こしたり、ブルートフォースを試みたりできます（CVSS 7.5）。",
         "affected_ja": "EVMAPA。対象バージョンは不明。",
         "action_ja": "ベンダーの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2338,7 +2338,7 @@
         "summary_ja": "Sharp Display Solutionsのプロジェクターの脆弱性です。攻撃者が任意のコマンドやプログラムを実行できる恐れがあります（CVSS 9.8、認証不要）。",
         "affected_ja": "シャープ NP-CR5450H、NP-CR5450HL、NP-CR5450Wなどのファームウェア。具体的なバージョンは不明。",
         "action_ja": "メーカーの案内に従い、ファームウェアを更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2417,7 +2417,7 @@
         "summary_ja": "Sharp Display Solutionsのプロジェクターの脆弱性です。攻撃者が任意のコマンドやプログラムを実行できる恐れがあります（CVSS 9.8、認証不要）。",
         "affected_ja": "シャープ NP-CR5450H、NP-CR5450HL、NP-CR5450Wなどのファームウェア。具体的なバージョンは不明。",
         "action_ja": "メーカーの案内に従い、ファームウェアを更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2496,7 +2496,7 @@
         "summary_ja": "Sharp Display Solutionsのプロジェクターの脆弱性です。整合性チェック値が検証されないため、攻撃者が不正なファームウェアを作成して実行できる恐れがあります（CVSS 9.8、認証不要）。",
         "affected_ja": "シャープ NP-CR5450H、NP-CR5450HL、NP-CR5450Wなどのファームウェア。具体的なバージョンは不明。",
         "action_ja": "メーカーの案内に従い、ファームウェアを更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2629,7 +2629,7 @@
         "summary_ja": "Google ChromeのInputに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2683,7 +2683,7 @@
         "summary_ja": "Google ChromeのContextual Tasksに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2737,7 +2737,7 @@
         "summary_ja": "Google ChromeのPermissionsに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2791,7 +2791,7 @@
         "summary_ja": "Google ChromeのFileSystemに「不適切な認可」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2845,7 +2845,7 @@
         "summary_ja": "Google ChromeのFileSystemに「不適切な認可」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2899,7 +2899,7 @@
         "summary_ja": "Google ChromeのANGLEに「ヒープバッファオーバーフロー」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2953,7 +2953,7 @@
         "summary_ja": "Google ChromeのDawnに「境界外書き込み」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3007,7 +3007,7 @@
         "summary_ja": "Google ChromeのSelection（Android）に「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3054,7 +3054,7 @@
         "summary_ja": "Google ChromeのBFCacheに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3101,7 +3101,7 @@
         "summary_ja": "Google ChromeのContextual Tasksに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3148,7 +3148,7 @@
         "summary_ja": "Google ChromeのViewsに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3195,7 +3195,7 @@
         "summary_ja": "Google ChromeのViewsに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3242,7 +3242,7 @@
         "summary_ja": "Google ChromeのWebAppInstallsに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3296,7 +3296,7 @@
         "summary_ja": "Google ChromeのSourcesに「型の取り違え」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3343,7 +3343,7 @@
         "summary_ja": "Google ChromeのBindingsに「不要な特権による実行（Web Origin Policyの回避）」の脆弱性があります。細工されたHTMLページを介してウェブオリジンポリシーを回避される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3390,7 +3390,7 @@
         "summary_ja": "Google ChromeのDOMに「解放済みメモリの使用」の脆弱性があります。細工されたChrome拡張機能を介して、サンドボックス内のメモリを読み取られる恐れがあります（CVSS 8.8）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3444,7 +3444,7 @@
         "summary_ja": "Google ChromeのWebGLに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3498,7 +3498,7 @@
         "summary_ja": "Google ChromeのTurbolevに「ヒープバッファオーバーフロー」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3552,7 +3552,7 @@
         "summary_ja": "Google ChromeのSVGに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3606,7 +3606,7 @@
         "summary_ja": "Google ChromeのCanvasに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3660,7 +3660,7 @@
         "summary_ja": "Google Chromeの編集機能に「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3714,7 +3714,7 @@
         "summary_ja": "Google ChromeのMediaに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3768,7 +3768,7 @@
         "summary_ja": "Google ChromeのDOMに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3822,7 +3822,7 @@
         "summary_ja": "Google ChromeのRubyに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3876,7 +3876,7 @@
         "summary_ja": "Google ChromeのIndexedDBに「ヒープバッファオーバーフロー」の脆弱性があります。レンダラープロセスが侵害された場合に、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 8.3、攻撃条件が複雑）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3930,7 +3930,7 @@
         "summary_ja": "Google ChromeのCrashReporting（Windows）に「スタックバッファオーバーフロー」の脆弱性があります。レンダラープロセスが侵害された場合に、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 8.3、攻撃条件が複雑）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3977,7 +3977,7 @@
         "summary_ja": "Google ChromeのUIに「解放済みメモリの使用」の脆弱性があります。レンダラープロセスが侵害された場合に、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 8.3、攻撃条件が複雑）。",
         "affected_ja": "Google Chrome 159.0.8154.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4031,7 +4031,7 @@
         "summary_ja": "Google ChromeのChromecastに「ヒープバッファオーバーフロー」の脆弱性があります。レンダラープロセスが侵害された場合に、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 8.3、攻撃条件が複雑）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4085,7 +4085,7 @@
         "summary_ja": "Archer MR600 v5の管理画面にコマンドインジェクションの脆弱性があり、認証済みの攻撃者がブラウザの開発者コンソールから細工した入力を送って、文字数制限付きでシステムコマンドを実行できます。サービス停止や機器の完全な侵害につながる恐れがあります（CVSS 8.8）。",
         "affected_ja": "TP-Link Archer MR600 v5ファームウェア。具体的なバージョンは不明。",
         "action_ja": "TP-Linkの案内に従い、最新のファームウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4138,7 +4138,7 @@
         "summary_ja": "ドキュメントエディターの画像キャプションパラメータがエンコードされないため、書き込み権限を持つ認証済みユーザーが他のユーザーのセッション内でスクリプトを実行できます（CVSS 8.7、ユーザー操作が必要）。",
         "affected_ja": "Devolutions Server 2026.3.14.0およびそれ以前。",
         "action_ja": "Devolutionsのアドバイザリに従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4192,7 +4192,7 @@
         "summary_ja": "RDMフォルダ複製エンドポイントで、ユーザーが制御できるキーによる認可回避が起こります。権限の低い認証済みの攻撃者が任意のボールトエントリを上書き・移動し、エントリ識別子を指定して履歴を読み取れます（CVSS 8.1）。",
         "affected_ja": "Devolutions Server 2026.3.14.0およびそれ以前。",
         "action_ja": "Devolutionsのアドバイザリに従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4246,7 +4246,7 @@
         "summary_ja": "インストーラーのライブラリファイルの検証が不十分で、ソフトウェアパッケージにアクセスできる攻撃者が任意のコードを実行できる恐れがあります（CVSS 8.6、ローカル・ユーザー操作が必要）。",
         "affected_ja": "Eaton UPS Companion。対象バージョンは不明。",
         "action_ja": "Eatonのダウンロードセンターにある最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4299,7 +4299,7 @@
         "summary_ja": "悪意のあるプロジェクトファイル（SSDファイル）をRhapsodyにインポートすると、Use After Freeによりコードを実行される恐れがあります（CVSS 7.8、ローカル・ユーザー操作が必要）。",
         "affected_ja": "Schneider Electric EcoStruxure Power Build - Rapsody。対象バージョンは不明。",
         "action_ja": "Schneider Electricの案内に従い、修正版へ更新してください。出所不明のプロジェクトファイルは開かないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4352,7 +4352,7 @@
         "summary_ja": "ArmorStart LTで、EtherNet/IPとCIPの文法テスト中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4406,7 +4406,7 @@
         "summary_ja": "ArmorStart LTで、Step Limit Stormテスト中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4460,7 +4460,7 @@
         "summary_ja": "ArmorStart LTで、Comprehensiveのステップリミットストームテスト中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4514,7 +4514,7 @@
         "summary_ja": "ArmorStart LTで、限定的なストームテスト中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4568,7 +4568,7 @@
         "summary_ja": "ArmorStart LTで、Step Limits Stormsテスト中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4622,7 +4622,7 @@
         "summary_ja": "ArmorStart LTで、Comprehensive文法テスト中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4676,7 +4676,7 @@
         "summary_ja": "ArmorStart LTで、Burp Suiteのアクティブスキャン後にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4730,7 +4730,7 @@
         "summary_ja": "ArmorStart LTで、Defensicsによるファジング中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4784,7 +4784,7 @@
         "summary_ja": "ArmorStart LTで、複数のCIPクラスのファジング中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4838,7 +4838,7 @@
         "summary_ja": "Garoon 5.0.0〜6.0.3で入力検証の問題があり、ポータル設定が不正に変更されて製品にアクセスできなくなる恐れがあります（CVSS 7.5、認証不要）。国内で広く使われる製品です。",
         "affected_ja": "サイボウズ ガルーン 5.0.0〜6.0.3。",
         "action_ja": "サイボウズの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4927,7 +4927,7 @@
         "summary_ja": "ハンドシェイクを完了した認証なしのクライアントが、フラグメントの無制限な蓄積や巨大なフレーム長の宣言でサーバーのメモリを使い切れます。WebSocketエンドポイントを公開しているサーバーでサービス拒否が起こります（CVSS 7.5）。回避策はありません。",
         "affected_ja": "http4s-ember-core（Maven）0.23.35未満、および1.0.0-M1以上1.0.0-M47未満。",
         "action_ja": "0.23.35または1.0.0-M47へ更新してください。修正版は単一フレーム・ストリームとも既定64 MiBに制限します。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4980,7 +4980,7 @@
         "summary_ja": "未使用のWebシェルがログイン試行回数を制限せず、特定のファイルとディレクトリに対するsudo権限を持っています。管理者権限のある攻撃者が限定的なシェルアクセスを得て、リバースシェルで永続化し、保存データを改ざん・削除できます（CVSS 7.2）。",
         "affected_ja": "Columbia Weather Systems Weather MicroServerファームウェア。対象バージョンは不明。",
         "action_ja": "メーカーの案内に従い、ファームウェアを更新してください。管理インターフェースへのアクセスを制限してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5027,7 +5027,7 @@
         "summary_ja": "vLLMのマルチモーダル画像ローダーが、画素数の上限を確認せずにデコードするため、巨大な寸法の画像でメモリを使い切ってAPIワーカーが停止します。ユーザーが送る画像を受け付ける環境が影響を受けます。",
         "affected_ja": "vllm（pip）0.25.0未満。",
         "action_ja": "0.25.0へ更新し、信頼できない画像を受け付ける環境ではVLLM_MAX_IMAGE_PIXELSを有限の値にしておいてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5214,8 +5214,8 @@
             "date": "2026-12-16"
           },
           "level": 1,
-          "priority_from": "緊急",
-          "priority_to": "緊急"
+          "priority_from": "高",
+          "priority_to": "高"
         }
       },
       "original": {
@@ -8455,10 +8455,10 @@
         "summary_ja": "日本トータルシステムのGroupSessionにSQLインジェクション（CVE-2026-137157）と安全でないリフレクション（CVE-2026-148246）の脆弱性があります。認証済みの攻撃者がネットワーク経由で情報の窃取・改ざん・サービス停止を行える恐れがあります（CVSS 8.8）。JPCERT/CCが開発者と調整して公開した、国内製品の情報です。",
         "affected_ja": "日本トータルシステム株式会社 GroupSession。対象バージョンは不明。",
         "action_ja": "JVNおよび開発元の案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-137157"
     },
     {
@@ -8497,10 +8497,10 @@
         "summary_ja": "ヤマハの無線LANアクセスポイントにOSコマンドインジェクション、スタックバッファオーバーフロー、認証回避、デバッグ機能の残存の4件の脆弱性があります。同一ネットワーク上から認証・ユーザー操作なしで悪用され、機器の完全な制御を奪われる恐れがあります（CVSS 8.8）。JPCERT/CCが調整した国内製品の情報です。",
         "affected_ja": "ヤマハ WLX202、WLX212、WLX222、WLX313、WLX322、WLX323、WLX413。",
         "action_ja": "ヤマハの案内に従い、ファームウェアを修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134913"
     },
     {
@@ -8543,10 +8543,10 @@
         "summary_ja": "認証なしのリモートの攻撃者が「taoimr」サービスのシステム権限でコードを実行し、モデルアプリケーションサーバーを完全に侵害できる恐れがあります（CVSS 10.0）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-61937"
     },
     {
@@ -8589,10 +8589,10 @@
         "summary_ja": "認証済みのOS標準ユーザーがTCLマクロスクリプトを改ざんしてシステム権限へ昇格し、サーバーを乗っ取れる恐れがあります（CVSS 8.8、ローカル）。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-64691"
     },
     {
@@ -8635,10 +8635,10 @@
         "summary_ja": "認証済みのOS標準ユーザーがサービスに任意のコードを読み込ませ、システム権限へ昇格できる恐れがあります（CVSS 8.8、ローカル）。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-65118"
     },
     {
@@ -8681,10 +8681,10 @@
         "summary_ja": "認証済みのOS標準ユーザーがプロジェクトファイルを改ざんしてコードを埋め込み、そのファイルを扱う他ユーザーの権限へ昇格できる恐れがあります（CVSS 8.2）。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-64729"
     },
     {
@@ -8727,10 +8727,10 @@
         "summary_ja": "認証済みユーザーがCaptive Historian内のクエリを改ざんし、SQL Serverの管理権限でコードを実行して乗っ取れる恐れがあります（CVSS 7.8、ローカル）。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-61943"
     },
     {
@@ -8773,10 +8773,10 @@
         "summary_ja": "認証済みのデザイナーユーザーがグラフィックスにOLEオブジェクトを埋め込み、それを開いた他ユーザーの権限を奪って昇格できる恐れがあります（CVSS 7.7）。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-65117"
     },
     {
@@ -8819,10 +8819,10 @@
         "summary_ja": "既定で暗号化されていない通信路を使うため、中間者攻撃や受動的な盗聴により乗っ取りやデータ漏えいが起こる恐れがあります（CVSS 7.1、隣接ネットワーク）。",
         "affected_ja": "AVEVA Process Optimization。対象バージョンは不明。",
         "action_ja": "AVEVAの案内に従い、修正版・緩和策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-64769"
     },
     {
@@ -8865,10 +8865,10 @@
         "summary_ja": "認証・ユーザー操作なしでネットワーク経由のコード実行が可能です（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "Microsoft SharePoint Server。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-136562"
     },
     {
@@ -8911,10 +8911,10 @@
         "summary_ja": "認証・ユーザー操作なしでネットワーク経由のコード実行が可能です（CVSS 9.8）。",
         "affected_ja": "Microsoft SharePoint Online。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-136561"
     },
     {
@@ -8957,10 +8957,10 @@
         "summary_ja": "信頼できないデータのデシリアライズにより、認可された攻撃者がネットワーク経由でコードを実行できます（CVSS 8.8）。",
         "affected_ja": "Microsoft SharePoint Server。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141571"
     },
     {
@@ -9004,10 +9004,10 @@
         "summary_ja": "攻撃者がネットワーク経由でコードを実行できる恐れがあります。ユーザー操作が必要です（CVSS 8.8）。",
         "affected_ja": "Visual Studio 2017/2019/2022/2026など。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-136576"
     },
     {
@@ -9050,10 +9050,10 @@
         "summary_ja": "攻撃者がネットワーク経由でコードを実行できる恐れがあります。ユーザー操作が必要です（CVSS 8.8）。",
         "affected_ja": "Visual Studio Code。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-139931"
     },
     {
@@ -9099,10 +9099,10 @@
         "summary_ja": "細工されたファイルを開くと、ネットワーク経由でコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135338"
     },
     {
@@ -9148,10 +9148,10 @@
         "summary_ja": "攻撃者がネットワーク経由でコードを実行できる恐れがあります。ユーザー操作が必要です（CVSS 8.8）。",
         "affected_ja": "Visual Studio 2017/2019/2026など。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-139925"
     },
     {
@@ -9194,10 +9194,10 @@
         "summary_ja": "認証された攻撃者がネットワーク経由でコードを実行できます（CVSS 8.8）。",
         "affected_ja": "Microsoft SQL Server 2025。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134077"
     },
     {
@@ -9240,10 +9240,10 @@
         "summary_ja": "別経路・別チャネルによる認証回避で、認可された攻撃者が権限を昇格できます（CVSS 8.8）。",
         "affected_ja": "Microsoft SharePoint Server。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141572"
     },
     {
@@ -9289,10 +9289,10 @@
         "summary_ja": "細工されたファイルを開くと、ネットワーク経由でコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130133"
     },
     {
@@ -9337,10 +9337,10 @@
         "summary_ja": "認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141650"
     },
     {
@@ -9385,10 +9385,10 @@
         "summary_ja": "攻撃者がネットワーク経由でコードを実行できる恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141652"
     },
     {
@@ -9433,10 +9433,10 @@
         "summary_ja": "整数オーバーフローにより、攻撃者がネットワーク経由でコードを実行できる恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141656"
     },
     {
@@ -9481,10 +9481,10 @@
         "summary_ja": "認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141657"
     },
     {
@@ -9530,10 +9530,10 @@
         "summary_ja": "攻撃者がネットワーク経由でコードを実行できる恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSCなど。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141662"
     },
     {
@@ -9580,10 +9580,10 @@
         "summary_ja": "ヒープオーバーフローにより、認証済みの攻撃者がネットワーク経由で権限を昇格できます（CVSS 8.8）。",
         "affected_ja": "Windows Server 2016/2019/2022など、Windows App。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122612"
     },
     {
@@ -9626,10 +9626,10 @@
         "summary_ja": "認証された攻撃者がネットワーク経由でコードを実行できます（CVSS 8.8）。",
         "affected_ja": "Microsoft SQL Server 2025。対象ビルドの詳細は不明。",
         "action_ja": "Microsoftの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134076"
     },
     {
@@ -9687,10 +9687,10 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのXPSフォント解析にバッファオーバーフローがあり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-14237"
     },
     {
@@ -9748,10 +9748,10 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのWSD印刷ジョブ処理にバッファオーバーフローがあり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-14231"
     },
     {
@@ -9809,10 +9809,10 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのXPSファイルのXML処理にバッファオーバーフローがあり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-14232"
     },
     {
@@ -9870,10 +9870,10 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのCPCAリスト処理にバッファオーバーフローがあり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-14234"
     },
     {
@@ -9931,10 +9931,10 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのXPSフォントfpgmデータ処理にバッファオーバーフローがあり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-14235"
     },
     {
@@ -9992,10 +9992,10 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのアドレス帳属性タグ処理にバッファオーバーフローがあり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-14236"
     },
     {
@@ -10053,10 +10053,10 @@
         "summary_ja": "キヤノンの小規模オフィス向け複合機・レーザープリンターのCPCAファイル削除処理に不正なfree（無効なポインタの解放）があり、ネットワーク上の攻撃者が認証なしで機器を応答不能にしたり、任意のコードを実行したりできる恐れがあります（CVSS 9.8）。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "キヤノン Satera LBP670C/MF750Cシリーズ（ファームウェアv06.02以前）、海外販売のColor imageCLASS LBP630C/MF650C、imageCLASS LBP230など。",
         "action_ja": "キヤノンの案内に従い、ファームウェアを更新してください。更新までは機器をインターネットや不要なネットワークに接続しないようにしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-14233"
     },
     {
@@ -10099,10 +10099,10 @@
         "summary_ja": "WebSocketエンドポイントが認証を強制せず、認証なしで接続できます。機密データへの不正アクセスや不正な操作につながる恐れがあります（CVSS 9.8）。",
         "affected_ja": "EVMAPA。対象バージョンは不明。",
         "action_ja": "ベンダーの案内に従い、修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-54816"
     },
     {
@@ -10145,10 +10145,10 @@
         "summary_ja": "同じ充電ステーションIDでバックエンドへの複数同時接続が許されるため、不正アクセス、データの不整合、充電セッションの不正操作が起こる恐れがあります（CVSS 9.8、認証不要）。",
         "affected_ja": "EVMAPA。対象バージョンは不明。",
         "action_ja": "ベンダーの案内に従い、修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-55705"
     },
     {
@@ -10191,10 +10191,10 @@
         "summary_ja": "認証試行に回数制限がなく、攻撃者が大量にリクエストを送って認証システムを過負荷にしサービス拒否を起こしたり、ブルートフォースを試みたりできます（CVSS 7.5）。",
         "affected_ja": "EVMAPA。対象バージョンは不明。",
         "action_ja": "ベンダーの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-53968"
     },
     {
@@ -10262,10 +10262,10 @@
         "summary_ja": "Sharp Display Solutionsのプロジェクターの脆弱性です。攻撃者が任意のコマンドやプログラムを実行できる恐れがあります（CVSS 9.8、認証不要）。",
         "affected_ja": "シャープ NP-CR5450H、NP-CR5450HL、NP-CR5450Wなどのファームウェア。具体的なバージョンは不明。",
         "action_ja": "メーカーの案内に従い、ファームウェアを更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-11541"
     },
     {
@@ -10333,10 +10333,10 @@
         "summary_ja": "Sharp Display Solutionsのプロジェクターの脆弱性です。攻撃者が任意のコマンドやプログラムを実行できる恐れがあります（CVSS 9.8、認証不要）。",
         "affected_ja": "シャープ NP-CR5450H、NP-CR5450HL、NP-CR5450Wなどのファームウェア。具体的なバージョンは不明。",
         "action_ja": "メーカーの案内に従い、ファームウェアを更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-11542"
     },
     {
@@ -10404,10 +10404,10 @@
         "summary_ja": "Sharp Display Solutionsのプロジェクターの脆弱性です。整合性チェック値が検証されないため、攻撃者が不正なファームウェアを作成して実行できる恐れがあります（CVSS 9.8、認証不要）。",
         "affected_ja": "シャープ NP-CR5450H、NP-CR5450HL、NP-CR5450Wなどのファームウェア。具体的なバージョンは不明。",
         "action_ja": "メーカーの案内に従い、ファームウェアを更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2025-11543"
     },
     {
@@ -10521,10 +10521,10 @@
         "summary_ja": "Google ChromeのInputに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-141685"
     },
     {
@@ -10567,10 +10567,10 @@
         "summary_ja": "Google ChromeのContextual Tasksに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-148114"
     },
     {
@@ -10613,10 +10613,10 @@
         "summary_ja": "Google ChromeのPermissionsに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-148121"
     },
     {
@@ -10659,10 +10659,10 @@
         "summary_ja": "Google ChromeのFileSystemに「不適切な認可」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-141800"
     },
     {
@@ -10705,10 +10705,10 @@
         "summary_ja": "Google ChromeのFileSystemに「不適切な認可」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-141806"
     },
     {
@@ -10751,10 +10751,10 @@
         "summary_ja": "Google ChromeのANGLEに「ヒープバッファオーバーフロー」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-148106"
     },
     {
@@ -10797,10 +10797,10 @@
         "summary_ja": "Google ChromeのDawnに「境界外書き込み」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-141803"
     },
     {
@@ -10843,10 +10843,10 @@
         "summary_ja": "Google ChromeのSelection（Android）に「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-141805"
     },
     {
@@ -10882,10 +10882,10 @@
         "summary_ja": "Google ChromeのBFCacheに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-153100"
     },
     {
@@ -10921,10 +10921,10 @@
         "summary_ja": "Google ChromeのContextual Tasksに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-153102"
     },
     {
@@ -10960,10 +10960,10 @@
         "summary_ja": "Google ChromeのViewsに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-153105"
     },
     {
@@ -10999,10 +10999,10 @@
         "summary_ja": "Google ChromeのViewsに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-153115"
     },
     {
@@ -11038,10 +11038,10 @@
         "summary_ja": "Google ChromeのWebAppInstallsに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを開くだけで、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 9.6、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-153117"
     },
     {
@@ -11084,10 +11084,10 @@
         "summary_ja": "Google ChromeのSourcesに「型の取り違え」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141682"
     },
     {
@@ -11123,10 +11123,10 @@
         "summary_ja": "Google ChromeのBindingsに「不要な特権による実行（Web Origin Policyの回避）」の脆弱性があります。細工されたHTMLページを介してウェブオリジンポリシーを回避される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141756"
     },
     {
@@ -11162,10 +11162,10 @@
         "summary_ja": "Google ChromeのDOMに「解放済みメモリの使用」の脆弱性があります。細工されたChrome拡張機能を介して、サンドボックス内のメモリを読み取られる恐れがあります（CVSS 8.8）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141684"
     },
     {
@@ -11208,10 +11208,10 @@
         "summary_ja": "Google ChromeのWebGLに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148105"
     },
     {
@@ -11254,10 +11254,10 @@
         "summary_ja": "Google ChromeのTurbolevに「ヒープバッファオーバーフロー」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148115"
     },
     {
@@ -11300,10 +11300,10 @@
         "summary_ja": "Google ChromeのSVGに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141687"
     },
     {
@@ -11346,10 +11346,10 @@
         "summary_ja": "Google ChromeのCanvasに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141683"
     },
     {
@@ -11392,10 +11392,10 @@
         "summary_ja": "Google Chromeの編集機能に「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141690"
     },
     {
@@ -11438,10 +11438,10 @@
         "summary_ja": "Google ChromeのMediaに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141801"
     },
     {
@@ -11484,10 +11484,10 @@
         "summary_ja": "Google ChromeのDOMに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148107"
     },
     {
@@ -11530,10 +11530,10 @@
         "summary_ja": "Google ChromeのRubyに「解放済みメモリの使用」の脆弱性があります。細工されたHTMLページを介して、サンドボックス内で任意のコードを実行される恐れがあります（CVSS 8.8、ユーザー操作が必要）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148117"
     },
     {
@@ -11576,10 +11576,10 @@
         "summary_ja": "Google ChromeのIndexedDBに「ヒープバッファオーバーフロー」の脆弱性があります。レンダラープロセスが侵害された場合に、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 8.3、攻撃条件が複雑）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141689"
     },
     {
@@ -11622,10 +11622,10 @@
         "summary_ja": "Google ChromeのCrashReporting（Windows）に「スタックバッファオーバーフロー」の脆弱性があります。レンダラープロセスが侵害された場合に、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 8.3、攻撃条件が複雑）。",
         "affected_ja": "Google Chrome 159.0.8154.58未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148100"
     },
     {
@@ -11661,10 +11661,10 @@
         "summary_ja": "Google ChromeのUIに「解放済みメモリの使用」の脆弱性があります。レンダラープロセスが侵害された場合に、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 8.3、攻撃条件が複雑）。",
         "affected_ja": "Google Chrome 159.0.8154.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-153097"
     },
     {
@@ -11707,10 +11707,10 @@
         "summary_ja": "Google ChromeのChromecastに「ヒープバッファオーバーフロー」の脆弱性があります。レンダラープロセスが侵害された場合に、サンドボックス外で任意のコードを実行される恐れがあります（CVSS 8.3、攻撃条件が複雑）。",
         "affected_ja": "Google Chrome 158.0.8127.107未満（JVNの記載では「以前」とする記述もあり）。",
         "action_ja": "Chromeを最新版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141686"
     },
     {
@@ -11753,10 +11753,10 @@
         "summary_ja": "Archer MR600 v5の管理画面にコマンドインジェクションの脆弱性があり、認証済みの攻撃者がブラウザの開発者コンソールから細工した入力を送って、文字数制限付きでシステムコマンドを実行できます。サービス停止や機器の完全な侵害につながる恐れがあります（CVSS 8.8）。",
         "affected_ja": "TP-Link Archer MR600 v5ファームウェア。具体的なバージョンは不明。",
         "action_ja": "TP-Linkの案内に従い、最新のファームウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-14756"
     },
     {
@@ -11799,10 +11799,10 @@
         "summary_ja": "ドキュメントエディターの画像キャプションパラメータがエンコードされないため、書き込み権限を持つ認証済みユーザーが他のユーザーのセッション内でスクリプトを実行できます（CVSS 8.7、ユーザー操作が必要）。",
         "affected_ja": "Devolutions Server 2026.3.14.0およびそれ以前。",
         "action_ja": "Devolutionsのアドバイザリに従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133231"
     },
     {
@@ -11845,10 +11845,10 @@
         "summary_ja": "RDMフォルダ複製エンドポイントで、ユーザーが制御できるキーによる認可回避が起こります。権限の低い認証済みの攻撃者が任意のボールトエントリを上書き・移動し、エントリ識別子を指定して履歴を読み取れます（CVSS 8.1）。",
         "affected_ja": "Devolutions Server 2026.3.14.0およびそれ以前。",
         "action_ja": "Devolutionsのアドバイザリに従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126761"
     },
     {
@@ -11891,10 +11891,10 @@
         "summary_ja": "インストーラーのライブラリファイルの検証が不十分で、ソフトウェアパッケージにアクセスできる攻撃者が任意のコードを実行できる恐れがあります（CVSS 8.6、ローカル・ユーザー操作が必要）。",
         "affected_ja": "Eaton UPS Companion。対象バージョンは不明。",
         "action_ja": "Eatonのダウンロードセンターにある最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-59887"
     },
     {
@@ -11937,10 +11937,10 @@
         "summary_ja": "悪意のあるプロジェクトファイル（SSDファイル）をRhapsodyにインポートすると、Use After Freeによりコードを実行される恐れがあります（CVSS 7.8、ローカル・ユーザー操作が必要）。",
         "affected_ja": "Schneider Electric EcoStruxure Power Build - Rapsody。対象バージョンは不明。",
         "action_ja": "Schneider Electricの案内に従い、修正版へ更新してください。出所不明のプロジェクトファイルは開かないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-13845"
     },
     {
@@ -11983,10 +11983,10 @@
         "summary_ja": "ArmorStart LTで、EtherNet/IPとCIPの文法テスト中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-9466"
     },
     {
@@ -12029,10 +12029,10 @@
         "summary_ja": "ArmorStart LTで、Step Limit Stormテスト中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-9279"
     },
     {
@@ -12075,10 +12075,10 @@
         "summary_ja": "ArmorStart LTで、Comprehensiveのステップリミットストームテスト中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-9281"
     },
     {
@@ -12121,10 +12121,10 @@
         "summary_ja": "ArmorStart LTで、限定的なストームテスト中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-9282"
     },
     {
@@ -12167,10 +12167,10 @@
         "summary_ja": "ArmorStart LTで、Step Limits Stormsテスト中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-9283"
     },
     {
@@ -12213,10 +12213,10 @@
         "summary_ja": "ArmorStart LTで、Comprehensive文法テスト中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-9465"
     },
     {
@@ -12259,10 +12259,10 @@
         "summary_ja": "ArmorStart LTで、Burp Suiteのアクティブスキャン後にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-9278"
     },
     {
@@ -12305,10 +12305,10 @@
         "summary_ja": "ArmorStart LTで、Defensicsによるファジング中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-9280"
     },
     {
@@ -12351,10 +12351,10 @@
         "summary_ja": "ArmorStart LTで、複数のCIPクラスのファジング中にデバイスが再起動したり応答しなくなったりします。認証なしでネットワーク経由のサービス拒否が起こる恐れがあります（CVSS 7.5）。",
         "affected_ja": "Rockwell Automation ArmorStart LTファームウェア。対象バージョンは不明。",
         "action_ja": "Rockwell Automationの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-9464"
     },
     {
@@ -12397,10 +12397,10 @@
         "summary_ja": "Garoon 5.0.0〜6.0.3で入力検証の問題があり、ポータル設定が不正に変更されて製品にアクセスできなくなる恐れがあります（CVSS 7.5、認証不要）。国内で広く使われる製品です。",
         "affected_ja": "サイボウズ ガルーン 5.0.0〜6.0.3。",
         "action_ja": "サイボウズの案内に従い、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-22888"
     },
     {
@@ -12479,10 +12479,10 @@
         "summary_ja": "ハンドシェイクを完了した認証なしのクライアントが、フラグメントの無制限な蓄積や巨大なフレーム長の宣言でサーバーのメモリを使い切れます。WebSocketエンドポイントを公開しているサーバーでサービス拒否が起こります（CVSS 7.5）。回避策はありません。",
         "affected_ja": "http4s-ember-core（Maven）0.23.35未満、および1.0.0-M1以上1.0.0-M47未満。",
         "action_ja": "0.23.35または1.0.0-M47へ更新してください。修正版は単一フレーム・ストリームとも既定64 MiBに制限します。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-69209"
     },
     {
@@ -12525,10 +12525,10 @@
         "summary_ja": "未使用のWebシェルがログイン試行回数を制限せず、特定のファイルとディレクトリに対するsudo権限を持っています。管理者権限のある攻撃者が限定的なシェルアクセスを得て、リバースシェルで永続化し、保存データを改ざん・削除できます（CVSS 7.2）。",
         "affected_ja": "Columbia Weather Systems Weather MicroServerファームウェア。対象バージョンは不明。",
         "action_ja": "メーカーの案内に従い、ファームウェアを更新してください。管理インターフェースへのアクセスを制限してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-66620"
     },
     {
@@ -12565,10 +12565,10 @@
         "summary_ja": "vLLMのマルチモーダル画像ローダーが、画素数の上限を確認せずにデコードするため、巨大な寸法の画像でメモリを使い切ってAPIワーカーが停止します。ユーザーが送る画像を受け付ける環境が影響を受けます。",
         "affected_ja": "vllm（pip）0.25.0未満。",
         "action_ja": "0.25.0へ更新し、信頼できない画像を受け付ける環境ではVLLM_MAX_IMAGE_PIXELSを有限の値にしておいてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-59719"
     },
     {
@@ -12756,14 +12756,14 @@
           "date": "2026-12-16"
         },
         "level": 1,
-        "priority_from": "緊急",
-        "priority_to": "緊急"
+        "priority_from": "高",
+        "priority_to": "高"
       },
       "summary": {
-        "priority": "緊急",
+        "priority": "高",
         "title_ja": "EPSS が 11.2%（上位 4%）に上昇（10% 以上）"
       },
-      "priority": "緊急",
+      "priority": "高",
       "_followup": {
         "date": "2026-11-02",
         "key": "CVE-2026-93680",
@@ -12809,7 +12809,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130228"
     },
     {
@@ -12858,7 +12858,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122597"
     },
     {
@@ -12907,7 +12907,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122600"
     },
     {
@@ -12948,7 +12948,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130109"
     },
     {
@@ -12990,7 +12990,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130281"
     },
     {
@@ -13032,7 +13032,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130284"
     },
     {
@@ -13074,7 +13074,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130285"
     },
     {
@@ -13116,7 +13116,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130287"
     },
     {
@@ -13158,7 +13158,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130289"
     },
     {
@@ -13198,7 +13198,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134078"
     },
     {
@@ -13238,7 +13238,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141581"
     },
     {
@@ -13278,7 +13278,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141653"
     },
     {
@@ -13319,7 +13319,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141659"
     },
     {
@@ -13360,7 +13360,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141665"
     },
     {
@@ -13409,7 +13409,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122630"
     },
     {
@@ -13449,7 +13449,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130237"
     },
     {
@@ -13487,7 +13487,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-139932"
     },
     {
@@ -13536,7 +13536,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122632"
     },
     {
@@ -13576,7 +13576,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130273"
     },
     {
@@ -13616,7 +13616,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141655"
     },
     {
@@ -13657,7 +13657,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130291"
     },
     {
@@ -13698,7 +13698,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135342"
     },
     {
@@ -13738,7 +13738,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141583"
     },
     {
@@ -13776,7 +13776,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-139929"
     },
     {
@@ -13814,7 +13814,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-139930"
     },
     {
@@ -13863,7 +13863,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122563"
     },
     {
@@ -13910,7 +13910,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122560"
     },
     {
@@ -13959,7 +13959,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122566"
     },
     {
@@ -14006,7 +14006,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122573"
     },
     {
@@ -14055,7 +14055,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122577"
     },
     {
@@ -14104,7 +14104,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122589"
     },
     {
@@ -14153,7 +14153,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125513"
     },
     {
@@ -14202,7 +14202,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125516"
     },
     {
@@ -14251,7 +14251,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145320"
     },
     {
@@ -14289,7 +14289,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133394"
     },
     {
@@ -14329,7 +14329,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141654"
     },
     {
@@ -14369,7 +14369,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130292"
     },
     {
@@ -14410,7 +14410,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130143"
     },
     {
@@ -14451,7 +14451,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130100"
     },
     {
@@ -14492,7 +14492,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105544"
     },
     {
@@ -14532,7 +14532,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-70190"
     },
     {
@@ -14573,7 +14573,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134075"
     },
     {
@@ -14613,7 +14613,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134079"
     },
     {
@@ -14654,7 +14654,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134073"
     },
     {
@@ -14695,7 +14695,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134074"
     },
     {
@@ -14744,7 +14744,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122555"
     },
     {
@@ -14785,7 +14785,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122585"
     },
     {
@@ -14826,7 +14826,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122588"
     },
     {
@@ -14875,7 +14875,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122590"
     },
     {
@@ -14924,7 +14924,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122591"
     },
     {
@@ -14973,7 +14973,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125505"
     },
     {
@@ -15022,7 +15022,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122572"
     },
     {
@@ -15060,7 +15060,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141712"
     },
     {
@@ -15098,7 +15098,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141804"
     },
     {
@@ -15136,7 +15136,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141680"
     },
     {
@@ -15174,7 +15174,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148098"
     },
     {
@@ -15205,8 +15205,9 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-153108"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

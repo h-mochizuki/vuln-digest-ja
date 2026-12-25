@@ -18,6 +18,7 @@ collect.py ──▶ prepare.py ──▶ Claude（日本語要約）──▶ r
 | `scripts/epss.py` | EPSS の取得と段階の判定 |
 | `scripts/net.py` | HTTP の取得。一時的な失敗（接続エラー・タイムアウト・5xx・429）は、5秒・15秒おいて最大3回まで試す |
 | `scripts/rebuild.py` | 過去のまとめを作り直す（手元で実行） |
+| `scripts/rerate.py` | 過去の日の優先度だけを、保存済みの情報で決め直す（手元で実行） |
 | `tests/` | 単体テスト（`python3 -m unittest discover -s tests`。PR では `Check` が実行する） |
 | `.github/workflows/daily-digest.yml` | 毎日の確定・手動の速報と Pages への公開 |
 
@@ -55,7 +56,7 @@ Claude が読む説明文は外部から取得したものなので、文中に�
 - CVSS だけでは「中」までにしかなりません。情報源を CVSS 7.0 以上（high 以上）に絞っているので、CVSS で「高」にすると、ほぼすべてが「高」になるためです。
 - 1つの項目に情報源が複数あるときは、すべての情報を合わせて判定します（CVSS ベクタは JVN、SSVC は別の情報源、でもよい）。
 - CVSS 9.0 以上（スコアがなければ critical）の項目には `critical: true` を付けて Claude に渡し、概要の最後に警戒を促す文を書かせます。
-- どの基準で決めたかを、その日のデータの `priority_rule` に残します。**基準を変えても、過去の日の優先度は変えません。** `priority_rule` がない日は、CVSS を中心にした以前の基準で決めたものです（`entries.legacy_priority`）。`rebuild.py` で作り直した日は、今の基準になります。
+- どの基準で決めたかを、その日のデータの `priority_rule` に残します。**基準を変えても、過去の日の優先度は自動では変わりません。** 過去の日も揃えるときは `rerate.py` を使います（→ [運用ガイド](operations.md#過去の日の優先度だけを決め直す)）。`priority_rule` がない日は、CVSS を中心にした以前の基準で決めたものとして扱います（`entries.legacy_priority`）。2026-12-24 までの分は、今の基準で決め直してあります。
 
 ## EPSS
 

@@ -26,7 +26,7 @@
             "date": "2026-11-21"
           },
           "level": 2,
-          "priority_from": "緊急",
+          "priority_from": "高",
           "priority_to": "緊急"
         }
       },
@@ -58,7 +58,7 @@
             "date": "2026-11-21"
           },
           "level": 1,
-          "priority_from": "高",
+          "priority_from": "中",
           "priority_to": "高"
         }
       },
@@ -101,7 +101,7 @@
           "date": "2026-11-21"
         },
         "level": 2,
-        "priority_from": "緊急",
+        "priority_from": "高",
         "priority_to": "緊急"
       },
       "summary": {
@@ -136,7 +136,7 @@
           "date": "2026-11-21"
         },
         "level": 1,
-        "priority_from": "高",
+        "priority_from": "中",
         "priority_to": "高"
       },
       "summary": {
@@ -151,5 +151,6 @@
       }
     }
   ],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

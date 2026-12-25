@@ -107,7 +107,7 @@
         "summary_ja": "FreeRDP クライアントの rdpgfx 動的仮想チャネルで、同名チャネルによるコールバックの上書きが原因の use-after-free が起きます。悪意のある RDP サーバーに接続すると、クライアントがクラッシュしたり、コードを実行されたりする可能性があります。認証不要でリモートから攻撃でき、CVSS は 9.8、PoC が公開され自動化も可能とされています。",
         "affected_ja": "FreeRDP 3.32.2 より前のバージョン（クライアント）",
         "action_ja": "FreeRDP 3.32.2 以降へ更新してください。信頼できない RDP サーバーへの接続は避けてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -161,7 +161,7 @@
         "summary_ja": "FreeRDP のプロキシで、ビットマップキャッシュ v2 のセル数が 5 未満のときに配列の範囲外へ書き込みが発生します。プロキシに接続するクライアントが細工した Confirm Active を送ると、ヒープ破損、バックエンドへのヒープデータの漏えい、クラッシュが起きる可能性があります。認証不要でリモートから攻撃でき、CVSS は 9.8、PoC が公開されています。",
         "affected_ja": "FreeRDP 3.32.2 より前のバージョン（プロキシ）",
         "action_ja": "FreeRDP 3.32.2 以降へ更新してください。更新までは FreeRDP プロキシを信頼できないクライアントに公開しないでください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -714,7 +714,7 @@
         "summary_ja": "macOS にバッファオーバーフローの脆弱性があります。リモートの攻撃者がアプリの予期しない終了を引き起こす可能性があります。認証不要でネットワーク経由で攻撃でき、CVSS は 9.8 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -768,7 +768,7 @@
         "summary_ja": "macOS のバッファオーバーフローにより、サンドボックス化されたプロセスがサンドボックスの制限を回避できる可能性があります。CVSS は 9.3 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -827,7 +827,7 @@
         "summary_ja": "Apple の複数の OS に use-after-free の脆弱性があります。攻撃者が予期しないシステム終了を起こしたり、カーネルメモリを破損させたりできる可能性があります。認証不要でネットワーク経由で攻撃でき、CVSS は 9.1 です。",
         "affected_ja": "iOS/iPadOS 26.7.2・27.2 より前、macOS Golden Gate 27.2・Sequoia 15.8.2・Tahoe 26.7.2 より前、tvOS・visionOS・watchOS 27.2 より前",
         "action_ja": "各 OS を、記載の修正バージョン（iOS/iPadOS 26.7.2 または 27.2、macOS Golden Gate 27.2・Sequoia 15.8.2・Tahoe 26.7.2、tvOS/visionOS/watchOS 27.2）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -881,7 +881,7 @@
         "summary_ja": "macOS のメモリ処理の不備により、アプリが予期しないシステム終了を起こしたり、プロセスメモリを破損させたりする可能性があります。認証不要でネットワーク経由で攻撃でき、CVSS は 9.1 です。",
         "affected_ja": "macOS Golden Gate 27.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2 または Tahoe 26.7.2 へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -935,7 +935,7 @@
         "summary_ja": "macOS の権限チェックの不備により、アプリがサンドボックスから抜け出せる可能性がありました。CVSS は 9.0 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -989,7 +989,7 @@
         "summary_ja": "macOS の境界外読み取りにより、リモートの攻撃者がサービス拒否を起こしたり、プロセスメモリを開示させたりできる可能性があります。認証不要でネットワーク経由で攻撃でき、CVSS は 8.2 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1048,7 +1048,7 @@
         "summary_ja": "悪意を持って細工された動画ファイルを処理すると、アプリが予期せず終了したり、プロセスメモリが破損したりする可能性があります。ユーザー操作なしでネットワーク経由の攻撃が可能な評価で、CVSS は 8.2 です。",
         "affected_ja": "iOS/iPadOS・macOS Golden Gate・tvOS・visionOS・watchOS の 27.2 より前",
         "action_ja": "各 OS を 27.2 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1102,7 +1102,7 @@
         "summary_ja": "macOS のアクセス制限の不備により、アプリがサンドボックスの制限を回避できる可能性があります。CVSS は 8.2 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1156,7 +1156,7 @@
         "summary_ja": "ディレクトリパスの処理の不備により、悪意のあるアプリがサンドボックスの外へ脱出できる可能性があります。CVSS は 8.2 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1210,7 +1210,7 @@
         "summary_ja": "macOS のサンドボックスの制限が不十分で、アプリが自身のサンドボックスから抜け出せる可能性がありました。CVSS は 8.2 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1264,7 +1264,7 @@
         "summary_ja": "macOS のメモリ処理の不備により、アプリが予期しないシステム終了やカーネルメモリの破損を引き起こす可能性があります。CVSS は 7.8 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1318,7 +1318,7 @@
         "summary_ja": "macOS の論理的な問題により、アプリがルート権限を取得できる可能性があります。CVSS は 7.8 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1374,7 +1374,7 @@
         "summary_ja": "悪意のある細工が施されたファイルを処理すると、ヒープが破損する可能性があります。CVSS は 7.8 です。",
         "affected_ja": "iOS/iPadOS（16.7.2、17.2 より前）、macOS（Golden Gate 17.2、Sequoia 15.8.2、Tahoe 16.7.2 より前）。記載のバージョン番号は JVN の記述のままです。",
         "action_ja": "記載の修正バージョン（iOS/iPadOS 16.7.2 または 17.2、macOS Sequoia 15.8.2 など）へ更新してください。バージョン表記が他の項目と異なるため、Apple の公式情報も確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1428,7 +1428,7 @@
         "summary_ja": "パス処理の検証の不備により、アプリがサンドボックスから抜け出せる可能性があります。CVSS は 7.7 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1487,7 +1487,7 @@
         "summary_ja": "Apple の複数の OS に use-after-free があり、アプリが予期しないシステム終了やカーネルメモリの破損を起こせる可能性がありました。CVSS は 7.7 です。",
         "affected_ja": "iOS/iPadOS（16.7.2、17.2 より前）、macOS（Golden Gate 17.2、Sequoia 15.8.2、Tahoe 16.7.2 より前）、tvOS・visionOS・watchOS 17.2 より前。記載のバージョン番号は JVN の記述のままです。",
         "action_ja": "記載の修正バージョンへ更新してください。バージョン表記が他の項目と異なるため、Apple の公式情報も確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1541,7 +1541,7 @@
         "summary_ja": "macOS の use-after-free により、アプリが予期しないシステム終了やカーネルメモリの破損を引き起こす可能性があります。CVSS は 7.7 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1600,7 +1600,7 @@
         "summary_ja": "境界チェックの不備により、攻撃者が予期しないシステム終了やカーネルメモリの読み取りを引き起こせる可能性があります。認証不要でネットワーク経由で攻撃でき、CVSS は 7.5 です。",
         "affected_ja": "iOS/iPadOS 26.7.2・27.2 より前、macOS Golden Gate 27.2・Sequoia 15.8.2・Tahoe 26.7.2 より前、tvOS・visionOS・watchOS 27.2 より前",
         "action_ja": "各 OS を、記載の修正バージョン（iOS/iPadOS 26.7.2 または 27.2、macOS 各版の修正版、tvOS/visionOS/watchOS 27.2）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1659,7 +1659,7 @@
         "summary_ja": "悪意のあるアプリケーションがプライバシー設定を回避できる可能性があります。認証不要でネットワーク経由で攻撃できる評価で、CVSS は 7.5 です。",
         "affected_ja": "iOS/iPadOS 27.2、macOS Golden Gate 27.2・Sequoia 15.8.2・Tahoe 26.7.2、tvOS・visionOS・watchOS 27.2 より前",
         "action_ja": "各 OS を、記載の修正バージョンへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1716,7 +1716,7 @@
         "summary_ja": "悪意を持って細工された 3D モデルを処理すると、メモリ破損が発生する可能性があります。認証不要でネットワーク経由で攻撃できる評価で、CVSS は 7.5 です。",
         "affected_ja": "iOS/iPadOS 26.7・27.2、macOS Golden Gate 27.2・Sequoia 15.8.2・Tahoe 26.7.2、visionOS 27.2 より前",
         "action_ja": "各 OS を、記載の修正バージョンへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1766,7 +1766,7 @@
         "summary_ja": "悪意を持って細工された 3D モデルを処理すると、メモリ破損が発生する可能性があります。認証不要でネットワーク経由で攻撃できる評価で、CVSS は 7.5 です。",
         "affected_ja": "iOS/iPadOS（16.7.2、17.2 より前）、macOS（Golden Gate 13.2、Sequoia 15.8.2、Tahoe 16.7.2 より前）、visionOS 17.2 より前。記載のバージョン番号は JVN の記述のままです。",
         "action_ja": "記載の修正バージョンへ更新してください。バージョン表記が他の項目と異なるため、Apple の公式情報も確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1820,7 +1820,7 @@
         "summary_ja": "HTTP 経由でネットワークアクセスできる認証されていない攻撃者が、容易に悪用して Oracle WebCenter Sites を侵害できる可能性があります。CVSS は 9.8 です。",
         "affected_ja": "Oracle WebCenter Sites 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1874,7 +1874,7 @@
         "summary_ja": "T3 および IIOP でネットワークアクセスできる認証されていない攻撃者が、容易に悪用して WebLogic Server を侵害できる可能性があります。CVSS は 9.8 です。",
         "affected_ja": "Oracle WebLogic Server 12.2.1.4.0、14.1.1.0.0、14.1.2.0.0、15.1.1.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。T3/IIOP のアクセス制限も検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1928,7 +1928,7 @@
         "summary_ja": "TCP 経由でネットワークアクセスできる未認証の攻撃者が、容易に悪用して Oracle Solaris の完全な制御を奪える可能性があります。CVSS は 9.8 です。",
         "affected_ja": "Oracle Solaris 11.4",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1982,7 +1982,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が容易に悪用して Oracle HTTP Server を侵害できます。攻撃は他の製品にも影響が及ぶ（スコープが変更される）とされ、CVSS は 9.6 です。",
         "affected_ja": "Oracle HTTP Server 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2036,7 +2036,7 @@
         "summary_ja": "HTTP 経由でネットワークアクセスできる認証されていない攻撃者が、容易に悪用して WebLogic Server を侵害できる可能性があります。CVSS は 9.1 です。",
         "affected_ja": "Oracle WebLogic Server 12.2.1.4.0、14.1.1.0.0、14.1.2.0.0、15.1.1.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2090,7 +2090,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、容易に悪用して Oracle Purchasing を乗っ取れる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Purchasing 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2144,7 +2144,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、容易に悪用して Oracle Service Bus を侵害できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Service Bus 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2198,7 +2198,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、容易に悪用して Oracle Applications Manager（Diagnostics）を侵害できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Applications Manager 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2252,7 +2252,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、容易に悪用して Oracle Service Bus を乗っ取り、完全な制御を奪える可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Service Bus 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2306,7 +2306,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる認証されていない攻撃者が、容易に悪用できるクロスサイトリクエストフォージェリの脆弱性です。成功には攻撃者以外の人物の操作が必要です。CVSS は 8.8 です。",
         "affected_ja": "Oracle Siebel CRM（Siebel Approval Manager）17.0 から 26.9",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2360,7 +2360,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる攻撃者により、サードパーティ Web サーバー向け WebLogic Server Proxy Plug-In が侵害される可能性があります。悪用は困難とされ、CVSS は 8.7 です。",
         "affected_ja": "Oracle WebLogic Server Proxy Plug-in 12.2.1.4.0、14.1.1.0.0、14.1.2.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2414,7 +2414,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、悪用が困難ながら Oracle Partner Management を侵害できる可能性があります。CVSS は 8.4 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Partner Management 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2468,7 +2468,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる認証されていない攻撃者が、容易に悪用して Siebel CRM エンドユーザーを侵害できます。重要なデータへの不正アクセスなどにつながる可能性があります。CVSS は 8.2 です。",
         "affected_ja": "Oracle Siebel CRM（コミュニケーションパネル／ダッシュボード）17.0 から 26.9",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2522,7 +2522,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、容易に悪用して Oracle Capacity を侵害できる可能性があります。重要なデータへの不正アクセスなどにつながります。CVSS は 7.6 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Capacity 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2576,7 +2576,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる認証されていない攻撃者が、容易に悪用して Siebel CRM 統合をハングさせたり、頻繁にクラッシュさせたりできます（完全な DoS）。CVSS は 7.5 です。",
         "affected_ja": "Oracle Siebel CRM（EAI）17.0 から 26.9",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2630,7 +2630,7 @@
         "summary_ja": "HTTP 経由でネットワークアクセスできる未認証の攻撃者が、容易に悪用して Oracle Service Bus をハングさせるなどの DoS を起こせる可能性があります。CVSS は 7.5 です。",
         "affected_ja": "Oracle Service Bus 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2684,7 +2684,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる認証されていない攻撃者が、容易に悪用して Siebel CRM エンドユーザーを侵害できます。重要なデータへの不正アクセスなどにつながる可能性があります。CVSS は 7.5 です。",
         "affected_ja": "Oracle Siebel CRM（UIF Open UI）17.0 から 26.9",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2738,7 +2738,7 @@
         "summary_ja": "ネットワーク経由で HTTP アクセスできる未認証の攻撃者が、容易に悪用して Oracle Applications Manager（Diagnostics Interfaces）を侵害できる可能性があります。CVSS は 7.5 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Applications Manager 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2792,7 +2792,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、悪用が困難ながら Oracle Payroll の制御を奪える可能性があります。CVSS は 7.5 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Payroll 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2846,7 +2846,7 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、悪用が困難ながら Oracle Payroll を乗っ取れる可能性があります。CVSS は 7.5 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Payroll 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2900,7 +2900,7 @@
         "summary_ja": "Windows 版 Chrome の ANGLE に境界外書き込みがあり、細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性がありました。Chromium の重大度は「高」で、CVSS は 9.6 です。",
         "affected_ja": "Windows 版 Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2954,7 +2954,7 @@
         "summary_ja": "Chrome の TabStrip に use-after-free があり、悪意のある拡張機能を介してサンドボックス外で任意のコードが実行される可能性がありました。Chromium の重大度は「中」で、CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新し、不要な拡張機能は導入しないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3008,7 +3008,7 @@
         "summary_ja": "Chrome の拡張機能に use-after-free があり、ソーシャルエンジニアリングで細工された拡張機能を導入させることで、サンドボックス外で任意のコードを実行される可能性がありました。Chromium の重大度は「高」で、CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新し、出所の不明な拡張機能は導入しないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3062,7 +3062,7 @@
         "summary_ja": "Chrome のネットワーク処理に use-after-free があり、細工されたネットワークトラフィックでサンドボックス外の任意コード実行が可能でした。Chromium の重大度は「低」ですが、CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3116,7 +3116,7 @@
         "summary_ja": "Chrome の PDFium にバッファオーバーフローがあり、細工された PDF ファイルを開くと、サンドボックス内で任意のコードを実行される可能性がありました。Chromium の重大度は「高」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3170,7 +3170,7 @@
         "summary_ja": "Chrome の Background Fetch で認可が欠けており、細工された HTML ページでウェブオリジンポリシー（同一オリジンポリシー）を回避される可能性がありました。Chromium の重大度は「高」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3224,7 +3224,7 @@
         "summary_ja": "Chrome の DevTools で不完全なクリーンアップがあり、細工された HTML ページでウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3278,7 +3278,7 @@
         "summary_ja": "Chrome の BackgroundFetch に情報漏えいの問題があり、細工された HTML ページでウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3332,7 +3332,7 @@
         "summary_ja": "Chrome の Core で認可が不適切で、細工された HTML ページによりウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3386,7 +3386,7 @@
         "summary_ja": "Chrome の V8 で認可が欠けており、細工された HTML ページでウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3440,7 +3440,7 @@
         "summary_ja": "Chrome のフォーム処理で認可が不適切で、細工された HTML ページによりウェブオリジンポリシーを回避される問題がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3494,7 +3494,7 @@
         "summary_ja": "Chrome の Core で認可が誤っており、細工された HTML ページによりウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「中」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3548,7 +3548,7 @@
         "summary_ja": "Chrome の CORS の認可が不適切で、ソーシャルエンジニアリングを併用した細工された HTML ページにより、ウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3602,7 +3602,7 @@
         "summary_ja": "Chrome の Background Fetch に混乱代理問題があり、細工された HTML ページでウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「中」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3656,7 +3656,7 @@
         "summary_ja": "Chrome の Background Fetch で認可が不適切で、細工された HTML ページでウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「高」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3710,7 +3710,7 @@
         "summary_ja": "Chrome の BackgroundFetch で認可が欠けており、細工された HTML ページでウェブオリジンポリシーを回避できる状態でした。Chromium の重大度は「中」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3764,7 +3764,7 @@
         "summary_ja": "Chrome の DevTools で認可が不適切で、ソーシャルエンジニアリングを併用した細工された HTML ページにより、ウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「中」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3818,7 +3818,7 @@
         "summary_ja": "Chrome のネットワーク処理で入力検証が不適切で、細工された HTML ページによりウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3872,7 +3872,7 @@
         "summary_ja": "Chrome のプラットフォーム部分にセキュリティ上の問題があり、細工された HTML ページによりウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「中」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 未満のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3934,7 +3934,7 @@
         "summary_ja": "kaniko は、攻撃者が管理する ACR に似せたホストのレジストリへ、Azure Resource Manager 向けの Microsoft Entra ID アクセストークンを送信することがあります。そのようなホストのイメージを FROM に指定した Dockerfile をビルドすると、トークンが漏えいする可能性があります。CVSS は 9.3 です。",
         "affected_ja": "Go パッケージ github.com/chainguard-dev/kaniko 1.25.20 より前のバージョン",
         "action_ja": "kaniko 1.25.20 へ更新してください。信頼できない Dockerfile のビルドは避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3987,7 +3987,7 @@
         "summary_ja": "OS コマンドで使う特殊文字の無害化が不適切で、リモートアクセスできる低権限の攻撃者がコマンドを実行できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Dell OpenManage Enterprise 4.8.0 以前",
         "action_ja": "Dell が提供する修正版へ更新してください（修正バージョンは記載がなく不明）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4041,7 +4041,7 @@
         "summary_ja": "なりすましによる認証バイパスの脆弱性があり、隣接ネットワークの認証されていない攻撃者がセッションを盗める可能性があります。CVSS は 7.1 です。",
         "affected_ja": "Dell OpenManage Enterprise 4.8.0 より前のバージョン",
         "action_ja": "Dell が提供する修正版（4.8.0 以降）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4095,7 +4095,7 @@
         "summary_ja": "Android の複数の箇所で例外が捕捉されず、権限バイパスが起きる可能性があります。追加の実行権限やユーザー操作なしに、ローカルで権限昇格される可能性があります。CVSS は 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4149,7 +4149,7 @@
         "summary_ja": "MmsProvider.java の insertInternal で権限チェックが欠けており、マルチユーザー分離に問題が生じます。追加の実行権限やユーザー操作なしに、ローカルで権限昇格される可能性があります。CVSS は 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4203,7 +4203,7 @@
         "summary_ja": "Android の複数の箇所でレースコンディションによりメモリが破損します。追加の実行権限やユーザー操作なしに、ローカルで権限昇格される可能性があります。CVSS は 7.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4257,7 +4257,7 @@
         "summary_ja": "Windows 版インストーラーに制御されていない検索パスの問題があり、すでに侵害されたシステム上で、外部コードを特権アクセス権で実行されてしまう可能性があります。CVSS は 7.8 です。",
         "affected_ja": "Apache OpenOffice 4.1.16 以前（Windows インストーラー）",
         "action_ja": "バージョン 4.1.17 へアップグレードしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4311,7 +4311,7 @@
         "summary_ja": "PDF インポートのコードで、チェックされていないメモリアクセスがあります。細工された PDF によって境界外書き込みが起き、クラッシュやメモリ破損につながる可能性があります。CVSS は 7.3 です。",
         "affected_ja": "Apache OpenOffice 4.1.16 まで",
         "action_ja": "バージョン 4.1.17 へアップグレードしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4365,7 +4365,7 @@
         "summary_ja": "PDF インポートのコードで、チェックされていないメモリアクセスがあります。細工された PDF によって境界外書き込みが起き、クラッシュやメモリ破損につながる可能性があります。CVSS は 7.3 です。",
         "affected_ja": "Apache OpenOffice 4.1.16 まで",
         "action_ja": "バージョン 4.1.17 へアップグレードしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4419,7 +4419,7 @@
         "summary_ja": "細工された Microsoft Word 文書により、境界外書き込みが起き、クラッシュや他のメモリ領域の破損につながる可能性があります。CVSS は 7.3 です。",
         "affected_ja": "Apache OpenOffice 4.1.16 まで",
         "action_ja": "バージョン 4.1.17 へアップグレードしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5997,10 +5997,10 @@
         "summary_ja": "FreeRDP クライアントの rdpgfx 動的仮想チャネルで、同名チャネルによるコールバックの上書きが原因の use-after-free が起きます。悪意のある RDP サーバーに接続すると、クライアントがクラッシュしたり、コードを実行されたりする可能性があります。認証不要でリモートから攻撃でき、CVSS は 9.8、PoC が公開され自動化も可能とされています。",
         "affected_ja": "FreeRDP 3.32.2 より前のバージョン（クライアント）",
         "action_ja": "FreeRDP 3.32.2 以降へ更新してください。信頼できない RDP サーバーへの接続は避けてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-121953"
     },
     {
@@ -6043,10 +6043,10 @@
         "summary_ja": "FreeRDP のプロキシで、ビットマップキャッシュ v2 のセル数が 5 未満のときに配列の範囲外へ書き込みが発生します。プロキシに接続するクライアントが細工した Confirm Active を送ると、ヒープ破損、バックエンドへのヒープデータの漏えい、クラッシュが起きる可能性があります。認証不要でリモートから攻撃でき、CVSS は 9.8、PoC が公開されています。",
         "affected_ja": "FreeRDP 3.32.2 より前のバージョン（プロキシ）",
         "action_ja": "FreeRDP 3.32.2 以降へ更新してください。更新までは FreeRDP プロキシを信頼できないクライアントに公開しないでください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-121952"
     },
     {
@@ -6519,10 +6519,10 @@
         "summary_ja": "macOS にバッファオーバーフローの脆弱性があります。リモートの攻撃者がアプリの予期しない終了を引き起こす可能性があります。認証不要でネットワーク経由で攻撃でき、CVSS は 9.8 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-112526"
     },
     {
@@ -6565,10 +6565,10 @@
         "summary_ja": "macOS のバッファオーバーフローにより、サンドボックス化されたプロセスがサンドボックスの制限を回避できる可能性があります。CVSS は 9.3 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112521"
     },
     {
@@ -6616,10 +6616,10 @@
         "summary_ja": "Apple の複数の OS に use-after-free の脆弱性があります。攻撃者が予期しないシステム終了を起こしたり、カーネルメモリを破損させたりできる可能性があります。認証不要でネットワーク経由で攻撃でき、CVSS は 9.1 です。",
         "affected_ja": "iOS/iPadOS 26.7.2・27.2 より前、macOS Golden Gate 27.2・Sequoia 15.8.2・Tahoe 26.7.2 より前、tvOS・visionOS・watchOS 27.2 より前",
         "action_ja": "各 OS を、記載の修正バージョン（iOS/iPadOS 26.7.2 または 27.2、macOS Golden Gate 27.2・Sequoia 15.8.2・Tahoe 26.7.2、tvOS/visionOS/watchOS 27.2）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-112514"
     },
     {
@@ -6662,10 +6662,10 @@
         "summary_ja": "macOS のメモリ処理の不備により、アプリが予期しないシステム終了を起こしたり、プロセスメモリを破損させたりする可能性があります。認証不要でネットワーク経由で攻撃でき、CVSS は 9.1 です。",
         "affected_ja": "macOS Golden Gate 27.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2 または Tahoe 26.7.2 へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-112443"
     },
     {
@@ -6708,10 +6708,10 @@
         "summary_ja": "macOS の権限チェックの不備により、アプリがサンドボックスから抜け出せる可能性がありました。CVSS は 9.0 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112497"
     },
     {
@@ -6754,10 +6754,10 @@
         "summary_ja": "macOS の境界外読み取りにより、リモートの攻撃者がサービス拒否を起こしたり、プロセスメモリを開示させたりできる可能性があります。認証不要でネットワーク経由で攻撃でき、CVSS は 8.2 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112451"
     },
     {
@@ -6805,10 +6805,10 @@
         "summary_ja": "悪意を持って細工された動画ファイルを処理すると、アプリが予期せず終了したり、プロセスメモリが破損したりする可能性があります。ユーザー操作なしでネットワーク経由の攻撃が可能な評価で、CVSS は 8.2 です。",
         "affected_ja": "iOS/iPadOS・macOS Golden Gate・tvOS・visionOS・watchOS の 27.2 より前",
         "action_ja": "各 OS を 27.2 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112454"
     },
     {
@@ -6851,10 +6851,10 @@
         "summary_ja": "macOS のアクセス制限の不備により、アプリがサンドボックスの制限を回避できる可能性があります。CVSS は 8.2 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112534"
     },
     {
@@ -6897,10 +6897,10 @@
         "summary_ja": "ディレクトリパスの処理の不備により、悪意のあるアプリがサンドボックスの外へ脱出できる可能性があります。CVSS は 8.2 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112562"
     },
     {
@@ -6943,10 +6943,10 @@
         "summary_ja": "macOS のサンドボックスの制限が不十分で、アプリが自身のサンドボックスから抜け出せる可能性がありました。CVSS は 8.2 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112498"
     },
     {
@@ -6989,10 +6989,10 @@
         "summary_ja": "macOS のメモリ処理の不備により、アプリが予期しないシステム終了やカーネルメモリの破損を引き起こす可能性があります。CVSS は 7.8 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112532"
     },
     {
@@ -7035,10 +7035,10 @@
         "summary_ja": "macOS の論理的な問題により、アプリがルート権限を取得できる可能性があります。CVSS は 7.8 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112530"
     },
     {
@@ -7083,10 +7083,10 @@
         "summary_ja": "悪意のある細工が施されたファイルを処理すると、ヒープが破損する可能性があります。CVSS は 7.8 です。",
         "affected_ja": "iOS/iPadOS（16.7.2、17.2 より前）、macOS（Golden Gate 17.2、Sequoia 15.8.2、Tahoe 16.7.2 より前）。記載のバージョン番号は JVN の記述のままです。",
         "action_ja": "記載の修正バージョン（iOS/iPadOS 16.7.2 または 17.2、macOS Sequoia 15.8.2 など）へ更新してください。バージョン表記が他の項目と異なるため、Apple の公式情報も確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112456"
     },
     {
@@ -7129,10 +7129,10 @@
         "summary_ja": "パス処理の検証の不備により、アプリがサンドボックスから抜け出せる可能性があります。CVSS は 7.7 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112453"
     },
     {
@@ -7180,10 +7180,10 @@
         "summary_ja": "Apple の複数の OS に use-after-free があり、アプリが予期しないシステム終了やカーネルメモリの破損を起こせる可能性がありました。CVSS は 7.7 です。",
         "affected_ja": "iOS/iPadOS（16.7.2、17.2 より前）、macOS（Golden Gate 17.2、Sequoia 15.8.2、Tahoe 16.7.2 より前）、tvOS・visionOS・watchOS 17.2 より前。記載のバージョン番号は JVN の記述のままです。",
         "action_ja": "記載の修正バージョンへ更新してください。バージョン表記が他の項目と異なるため、Apple の公式情報も確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112517"
     },
     {
@@ -7226,10 +7226,10 @@
         "summary_ja": "macOS の use-after-free により、アプリが予期しないシステム終了やカーネルメモリの破損を引き起こす可能性があります。CVSS は 7.7 です。",
         "affected_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前のバージョン",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当するものへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112524"
     },
     {
@@ -7277,10 +7277,10 @@
         "summary_ja": "境界チェックの不備により、攻撃者が予期しないシステム終了やカーネルメモリの読み取りを引き起こせる可能性があります。認証不要でネットワーク経由で攻撃でき、CVSS は 7.5 です。",
         "affected_ja": "iOS/iPadOS 26.7.2・27.2 より前、macOS Golden Gate 27.2・Sequoia 15.8.2・Tahoe 26.7.2 より前、tvOS・visionOS・watchOS 27.2 より前",
         "action_ja": "各 OS を、記載の修正バージョン（iOS/iPadOS 26.7.2 または 27.2、macOS 各版の修正版、tvOS/visionOS/watchOS 27.2）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112515"
     },
     {
@@ -7328,10 +7328,10 @@
         "summary_ja": "悪意のあるアプリケーションがプライバシー設定を回避できる可能性があります。認証不要でネットワーク経由で攻撃できる評価で、CVSS は 7.5 です。",
         "affected_ja": "iOS/iPadOS 27.2、macOS Golden Gate 27.2・Sequoia 15.8.2・Tahoe 26.7.2、tvOS・visionOS・watchOS 27.2 より前",
         "action_ja": "各 OS を、記載の修正バージョンへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112567"
     },
     {
@@ -7377,10 +7377,10 @@
         "summary_ja": "悪意を持って細工された 3D モデルを処理すると、メモリ破損が発生する可能性があります。認証不要でネットワーク経由で攻撃できる評価で、CVSS は 7.5 です。",
         "affected_ja": "iOS/iPadOS 26.7・27.2、macOS Golden Gate 27.2・Sequoia 15.8.2・Tahoe 26.7.2、visionOS 27.2 より前",
         "action_ja": "各 OS を、記載の修正バージョンへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112565"
     },
     {
@@ -7419,10 +7419,10 @@
         "summary_ja": "悪意を持って細工された 3D モデルを処理すると、メモリ破損が発生する可能性があります。認証不要でネットワーク経由で攻撃できる評価で、CVSS は 7.5 です。",
         "affected_ja": "iOS/iPadOS（16.7.2、17.2 より前）、macOS（Golden Gate 13.2、Sequoia 15.8.2、Tahoe 16.7.2 より前）、visionOS 17.2 より前。記載のバージョン番号は JVN の記述のままです。",
         "action_ja": "記載の修正バージョンへ更新してください。バージョン表記が他の項目と異なるため、Apple の公式情報も確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112449"
     },
     {
@@ -7465,10 +7465,10 @@
         "summary_ja": "HTTP 経由でネットワークアクセスできる認証されていない攻撃者が、容易に悪用して Oracle WebCenter Sites を侵害できる可能性があります。CVSS は 9.8 です。",
         "affected_ja": "Oracle WebCenter Sites 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-101499"
     },
     {
@@ -7511,10 +7511,10 @@
         "summary_ja": "T3 および IIOP でネットワークアクセスできる認証されていない攻撃者が、容易に悪用して WebLogic Server を侵害できる可能性があります。CVSS は 9.8 です。",
         "affected_ja": "Oracle WebLogic Server 12.2.1.4.0、14.1.1.0.0、14.1.2.0.0、15.1.1.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。T3/IIOP のアクセス制限も検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-83399"
     },
     {
@@ -7557,10 +7557,10 @@
         "summary_ja": "TCP 経由でネットワークアクセスできる未認証の攻撃者が、容易に悪用して Oracle Solaris の完全な制御を奪える可能性があります。CVSS は 9.8 です。",
         "affected_ja": "Oracle Solaris 11.4",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-101537"
     },
     {
@@ -7603,10 +7603,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が容易に悪用して Oracle HTTP Server を侵害できます。攻撃は他の製品にも影響が及ぶ（スコープが変更される）とされ、CVSS は 9.6 です。",
         "affected_ja": "Oracle HTTP Server 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87347"
     },
     {
@@ -7649,10 +7649,10 @@
         "summary_ja": "HTTP 経由でネットワークアクセスできる認証されていない攻撃者が、容易に悪用して WebLogic Server を侵害できる可能性があります。CVSS は 9.1 です。",
         "affected_ja": "Oracle WebLogic Server 12.2.1.4.0、14.1.1.0.0、14.1.2.0.0、15.1.1.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-87302"
     },
     {
@@ -7695,10 +7695,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、容易に悪用して Oracle Purchasing を乗っ取れる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Purchasing 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101557"
     },
     {
@@ -7741,10 +7741,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、容易に悪用して Oracle Service Bus を侵害できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Service Bus 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87359"
     },
     {
@@ -7787,10 +7787,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、容易に悪用して Oracle Applications Manager（Diagnostics）を侵害できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Applications Manager 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101742"
     },
     {
@@ -7833,10 +7833,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、容易に悪用して Oracle Service Bus を乗っ取り、完全な制御を奪える可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Service Bus 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87364"
     },
     {
@@ -7879,10 +7879,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる認証されていない攻撃者が、容易に悪用できるクロスサイトリクエストフォージェリの脆弱性です。成功には攻撃者以外の人物の操作が必要です。CVSS は 8.8 です。",
         "affected_ja": "Oracle Siebel CRM（Siebel Approval Manager）17.0 から 26.9",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101495"
     },
     {
@@ -7925,10 +7925,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる攻撃者により、サードパーティ Web サーバー向け WebLogic Server Proxy Plug-In が侵害される可能性があります。悪用は困難とされ、CVSS は 8.7 です。",
         "affected_ja": "Oracle WebLogic Server Proxy Plug-in 12.2.1.4.0、14.1.1.0.0、14.1.2.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87300"
     },
     {
@@ -7971,10 +7971,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、悪用が困難ながら Oracle Partner Management を侵害できる可能性があります。CVSS は 8.4 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Partner Management 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101648"
     },
     {
@@ -8017,10 +8017,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる認証されていない攻撃者が、容易に悪用して Siebel CRM エンドユーザーを侵害できます。重要なデータへの不正アクセスなどにつながる可能性があります。CVSS は 8.2 です。",
         "affected_ja": "Oracle Siebel CRM（コミュニケーションパネル／ダッシュボード）17.0 から 26.9",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91445"
     },
     {
@@ -8063,10 +8063,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、容易に悪用して Oracle Capacity を侵害できる可能性があります。重要なデータへの不正アクセスなどにつながります。CVSS は 7.6 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Capacity 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101387"
     },
     {
@@ -8109,10 +8109,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる認証されていない攻撃者が、容易に悪用して Siebel CRM 統合をハングさせたり、頻繁にクラッシュさせたりできます（完全な DoS）。CVSS は 7.5 です。",
         "affected_ja": "Oracle Siebel CRM（EAI）17.0 から 26.9",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101508"
     },
     {
@@ -8155,10 +8155,10 @@
         "summary_ja": "HTTP 経由でネットワークアクセスできる未認証の攻撃者が、容易に悪用して Oracle Service Bus をハングさせるなどの DoS を起こせる可能性があります。CVSS は 7.5 です。",
         "affected_ja": "Oracle Service Bus 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87369"
     },
     {
@@ -8201,10 +8201,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる認証されていない攻撃者が、容易に悪用して Siebel CRM エンドユーザーを侵害できます。重要なデータへの不正アクセスなどにつながる可能性があります。CVSS は 7.5 です。",
         "affected_ja": "Oracle Siebel CRM（UIF Open UI）17.0 から 26.9",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101463"
     },
     {
@@ -8247,10 +8247,10 @@
         "summary_ja": "ネットワーク経由で HTTP アクセスできる未認証の攻撃者が、容易に悪用して Oracle Applications Manager（Diagnostics Interfaces）を侵害できる可能性があります。CVSS は 7.5 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Applications Manager 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101551"
     },
     {
@@ -8293,10 +8293,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、悪用が困難ながら Oracle Payroll の制御を奪える可能性があります。CVSS は 7.5 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Payroll 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101556"
     },
     {
@@ -8339,10 +8339,10 @@
         "summary_ja": "HTTP でネットワークアクセスできる低権限の攻撃者が、悪用が困難ながら Oracle Payroll を乗っ取れる可能性があります。CVSS は 7.5 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Payroll 12.2.3 から 12.2.15",
         "action_ja": "Oracle が公開した修正パッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101555"
     },
     {
@@ -8385,10 +8385,10 @@
         "summary_ja": "Windows 版 Chrome の ANGLE に境界外書き込みがあり、細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性がありました。Chromium の重大度は「高」で、CVSS は 9.6 です。",
         "affected_ja": "Windows 版 Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121037"
     },
     {
@@ -8431,10 +8431,10 @@
         "summary_ja": "Chrome の TabStrip に use-after-free があり、悪意のある拡張機能を介してサンドボックス外で任意のコードが実行される可能性がありました。Chromium の重大度は「中」で、CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新し、不要な拡張機能は導入しないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121257"
     },
     {
@@ -8477,10 +8477,10 @@
         "summary_ja": "Chrome の拡張機能に use-after-free があり、ソーシャルエンジニアリングで細工された拡張機能を導入させることで、サンドボックス外で任意のコードを実行される可能性がありました。Chromium の重大度は「高」で、CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新し、出所の不明な拡張機能は導入しないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121250"
     },
     {
@@ -8523,10 +8523,10 @@
         "summary_ja": "Chrome のネットワーク処理に use-after-free があり、細工されたネットワークトラフィックでサンドボックス外の任意コード実行が可能でした。Chromium の重大度は「低」ですが、CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新し、再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121073"
     },
     {
@@ -8569,10 +8569,10 @@
         "summary_ja": "Chrome の PDFium にバッファオーバーフローがあり、細工された PDF ファイルを開くと、サンドボックス内で任意のコードを実行される可能性がありました。Chromium の重大度は「高」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121113"
     },
     {
@@ -8615,10 +8615,10 @@
         "summary_ja": "Chrome の Background Fetch で認可が欠けており、細工された HTML ページでウェブオリジンポリシー（同一オリジンポリシー）を回避される可能性がありました。Chromium の重大度は「高」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121174"
     },
     {
@@ -8661,10 +8661,10 @@
         "summary_ja": "Chrome の DevTools で不完全なクリーンアップがあり、細工された HTML ページでウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121204"
     },
     {
@@ -8707,10 +8707,10 @@
         "summary_ja": "Chrome の BackgroundFetch に情報漏えいの問題があり、細工された HTML ページでウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121134"
     },
     {
@@ -8753,10 +8753,10 @@
         "summary_ja": "Chrome の Core で認可が不適切で、細工された HTML ページによりウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121252"
     },
     {
@@ -8799,10 +8799,10 @@
         "summary_ja": "Chrome の V8 で認可が欠けており、細工された HTML ページでウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121251"
     },
     {
@@ -8845,10 +8845,10 @@
         "summary_ja": "Chrome のフォーム処理で認可が不適切で、細工された HTML ページによりウェブオリジンポリシーを回避される問題がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121222"
     },
     {
@@ -8891,10 +8891,10 @@
         "summary_ja": "Chrome の Core で認可が誤っており、細工された HTML ページによりウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「中」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121212"
     },
     {
@@ -8937,10 +8937,10 @@
         "summary_ja": "Chrome の CORS の認可が不適切で、ソーシャルエンジニアリングを併用した細工された HTML ページにより、ウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121205"
     },
     {
@@ -8983,10 +8983,10 @@
         "summary_ja": "Chrome の Background Fetch に混乱代理問題があり、細工された HTML ページでウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「中」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121108"
     },
     {
@@ -9029,10 +9029,10 @@
         "summary_ja": "Chrome の Background Fetch で認可が不適切で、細工された HTML ページでウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「高」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121107"
     },
     {
@@ -9075,10 +9075,10 @@
         "summary_ja": "Chrome の BackgroundFetch で認可が欠けており、細工された HTML ページでウェブオリジンポリシーを回避できる状態でした。Chromium の重大度は「中」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121102"
     },
     {
@@ -9121,10 +9121,10 @@
         "summary_ja": "Chrome の DevTools で認可が不適切で、ソーシャルエンジニアリングを併用した細工された HTML ページにより、ウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「中」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121065"
     },
     {
@@ -9167,10 +9167,10 @@
         "summary_ja": "Chrome のネットワーク処理で入力検証が不適切で、細工された HTML ページによりウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「低」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121236"
     },
     {
@@ -9213,10 +9213,10 @@
         "summary_ja": "Chrome のプラットフォーム部分にセキュリティ上の問題があり、細工された HTML ページによりウェブオリジンポリシーを回避される可能性がありました。Chromium の重大度は「中」で、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 未満のバージョン",
         "action_ja": "Chrome を最新の安定版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121135"
     },
     {
@@ -9267,10 +9267,10 @@
         "summary_ja": "kaniko は、攻撃者が管理する ACR に似せたホストのレジストリへ、Azure Resource Manager 向けの Microsoft Entra ID アクセストークンを送信することがあります。そのようなホストのイメージを FROM に指定した Dockerfile をビルドすると、トークンが漏えいする可能性があります。CVSS は 9.3 です。",
         "affected_ja": "Go パッケージ github.com/chainguard-dev/kaniko 1.25.20 より前のバージョン",
         "action_ja": "kaniko 1.25.20 へ更新してください。信頼できない Dockerfile のビルドは避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105769"
     },
     {
@@ -9313,10 +9313,10 @@
         "summary_ja": "OS コマンドで使う特殊文字の無害化が不適切で、リモートアクセスできる低権限の攻撃者がコマンドを実行できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Dell OpenManage Enterprise 4.8.0 以前",
         "action_ja": "Dell が提供する修正版へ更新してください（修正バージョンは記載がなく不明）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91913"
     },
     {
@@ -9359,10 +9359,10 @@
         "summary_ja": "なりすましによる認証バイパスの脆弱性があり、隣接ネットワークの認証されていない攻撃者がセッションを盗める可能性があります。CVSS は 7.1 です。",
         "affected_ja": "Dell OpenManage Enterprise 4.8.0 より前のバージョン",
         "action_ja": "Dell が提供する修正版（4.8.0 以降）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91914"
     },
     {
@@ -9405,10 +9405,10 @@
         "summary_ja": "Android の複数の箇所で例外が捕捉されず、権限バイパスが起きる可能性があります。追加の実行権限やユーザー操作なしに、ローカルで権限昇格される可能性があります。CVSS は 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-59004"
     },
     {
@@ -9451,10 +9451,10 @@
         "summary_ja": "MmsProvider.java の insertInternal で権限チェックが欠けており、マルチユーザー分離に問題が生じます。追加の実行権限やユーザー操作なしに、ローカルで権限昇格される可能性があります。CVSS は 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-59005"
     },
     {
@@ -9497,10 +9497,10 @@
         "summary_ja": "Android の複数の箇所でレースコンディションによりメモリが破損します。追加の実行権限やユーザー操作なしに、ローカルで権限昇格される可能性があります。CVSS は 7.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-59045"
     },
     {
@@ -9543,10 +9543,10 @@
         "summary_ja": "Windows 版インストーラーに制御されていない検索パスの問題があり、すでに侵害されたシステム上で、外部コードを特権アクセス権で実行されてしまう可能性があります。CVSS は 7.8 です。",
         "affected_ja": "Apache OpenOffice 4.1.16 以前（Windows インストーラー）",
         "action_ja": "バージョン 4.1.17 へアップグレードしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-59264"
     },
     {
@@ -9589,10 +9589,10 @@
         "summary_ja": "PDF インポートのコードで、チェックされていないメモリアクセスがあります。細工された PDF によって境界外書き込みが起き、クラッシュやメモリ破損につながる可能性があります。CVSS は 7.3 です。",
         "affected_ja": "Apache OpenOffice 4.1.16 まで",
         "action_ja": "バージョン 4.1.17 へアップグレードしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-90626"
     },
     {
@@ -9635,10 +9635,10 @@
         "summary_ja": "PDF インポートのコードで、チェックされていないメモリアクセスがあります。細工された PDF によって境界外書き込みが起き、クラッシュやメモリ破損につながる可能性があります。CVSS は 7.3 です。",
         "affected_ja": "Apache OpenOffice 4.1.16 まで",
         "action_ja": "バージョン 4.1.17 へアップグレードしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-90624"
     },
     {
@@ -9681,10 +9681,10 @@
         "summary_ja": "細工された Microsoft Word 文書により、境界外書き込みが起き、クラッシュや他のメモリ領域の破損につながる可能性があります。CVSS は 7.3 です。",
         "affected_ja": "Apache OpenOffice 4.1.16 まで",
         "action_ja": "バージョン 4.1.17 へアップグレードしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-59268"
     }
   ],
@@ -9724,7 +9724,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112531"
     },
     {
@@ -9767,7 +9767,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86964"
     },
     {
@@ -9805,7 +9805,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112519"
     },
     {
@@ -9843,7 +9843,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86943"
     },
     {
@@ -9881,7 +9881,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112529"
     },
     {
@@ -9919,7 +9919,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112513"
     },
     {
@@ -9958,7 +9958,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112507"
     },
     {
@@ -9996,7 +9996,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112502"
     },
     {
@@ -10039,7 +10039,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112446"
     },
     {
@@ -10077,7 +10077,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86945"
     },
     {
@@ -10115,7 +10115,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112525"
     },
     {
@@ -10153,7 +10153,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112508"
     },
     {
@@ -10191,7 +10191,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112495"
     },
     {
@@ -10229,7 +10229,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101554"
     },
     {
@@ -10267,7 +10267,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101467"
     },
     {
@@ -10305,7 +10305,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101650"
     },
     {
@@ -10343,7 +10343,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101649"
     },
     {
@@ -10381,7 +10381,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91511"
     },
     {
@@ -10419,7 +10419,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121120"
     },
     {
@@ -10457,7 +10457,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121087"
     },
     {
@@ -10495,7 +10495,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121050"
     },
     {
@@ -10533,7 +10533,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121198"
     },
     {
@@ -10571,7 +10571,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121195"
     },
     {
@@ -10609,7 +10609,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121054"
     },
     {
@@ -10647,7 +10647,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121163"
     },
     {
@@ -10685,7 +10685,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121211"
     },
     {
@@ -10723,7 +10723,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121224"
     },
     {
@@ -10761,7 +10761,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121133"
     },
     {
@@ -10799,7 +10799,7 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121064"
     },
     {
@@ -10837,8 +10837,9 @@
           "date": "2026-11-05"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121217"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

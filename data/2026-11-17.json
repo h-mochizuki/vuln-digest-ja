@@ -276,7 +276,7 @@
         "summary_ja": "CcrTable::insertApprovedData() で、リクエストのパラメータ名がカラム名として使われるため SQL を注入できます。ACL と CSRF のチェックがない revandapprove ルートに細工した patient_data-*-sel を送ると、パスワードハッシュを患者フィールドにコピーしたりレコードを破損させたりできます。認証済みユーザーが対象です。",
         "affected_ja": "OpenEMR 8.5.0 未満",
         "action_ja": "OpenEMR を 8.5.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -511,7 +511,7 @@
         "summary_ja": "株式会社インプリムのプリザンターに、情報公開機能と項目アクセス制御の不適切な権限チェック、API のパストラバーサル、API の送信データへの機微情報の挿入の計4件の脆弱性があります（CVE-2026-117634・121811・125276・125411）。JPCERT/CC が開発者と調整して公開しました。認証済みの攻撃者による情報の閲覧などが想定され、国内の利用者に関係が深い情報です。",
         "affected_ja": "株式会社インプリム プリザンター（影響を受けるバージョンは不明）",
         "action_ja": "JVN の情報とベンダーの案内を確認し、修正版へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
       "previous": []
@@ -564,7 +564,7 @@
         "summary_ja": "引数区切り文字の無害化が不適切で、認証済みのリモート攻撃者が他のテナントのポータルデータにアクセス・変更できる可能性があります。CVSS は 9.9（Critical）です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正版・暫定修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -618,7 +618,7 @@
         "summary_ja": "絶対パストラバーサルの脆弱性により、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 9.9（Critical）です。",
         "affected_ja": "IBM DataStage on Cloud Pak for Data 5.4.0.0",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -672,7 +672,7 @@
         "summary_ja": "安全でないコマンド実行を許すコンポーネントがあり、悪用されるとホスト上で任意のシステムコマンドが実行される可能性があります。認証・ユーザー操作なしでリモートから攻撃でき、CVSS は 9.8 です。",
         "affected_ja": "IBM Concert 1.0〜3.0.1.1",
         "action_ja": "IBM の修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -726,7 +726,7 @@
         "summary_ja": "細工した入力が検証・無害化されずに OS コマンドに組み込まれ、リモートの攻撃者が影響を受けるサービスの権限で任意のコマンドを実行できます。認証・ユーザー操作は不要で、CVSS は 9.8 です。",
         "affected_ja": "IBM Concert 1.0〜3.0.1.1",
         "action_ja": "IBM の修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -780,7 +780,7 @@
         "summary_ja": "ハードコードされた認証情報が使われており、リモートの攻撃者が完全な管理権限を取得できる可能性があります。認証なしで攻撃でき、CVSS は 9.8 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -834,7 +834,7 @@
         "summary_ja": "リクエストで提供される ID 情報の検証が不十分で、他のユーザーになりすませます。リモートの攻撃者が機密情報を取得し、API 構成を変更できる可能性があります。認証不要で CVSS は 9.4 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -888,7 +888,7 @@
         "summary_ja": "認証なしでアクセスできるサービスが、意図しない宛先へリクエストを送るよう操作され、リモートの攻撃者が機密情報を取得する可能性があります。CVSS は 9.3 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -942,7 +942,7 @@
         "summary_ja": "エンドポイント URL の検証が不適切で、リモートの攻撃者がサーバーサイドリクエストフォージェリにより機密情報を取得する可能性があります。認証不要で CVSS は 9.3 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -996,7 +996,7 @@
         "summary_ja": "キーストアオブジェクトへのアクセスチェックで、要求ユーザーに読み取り権限があるかを確認しません。認証済みのリモート攻撃者が、キーストア情報などの機密情報を取得できる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1050,7 +1050,7 @@
         "summary_ja": "コマンドキューにアクセスできる認証済みユーザーが、Ant スクリプトコマンドに悪意のある引数を注入して任意のコードを実行できる可能性があります。",
         "affected_ja": "IBM MQ 9.2.0.0〜9.2.0.44 LTS、9.3.0.0〜9.3.0.42 LTS、9.4.0.0〜9.4.0.26 LTS、9.4.0.0〜9.4.5.1 CD、10.0.0.0〜10.0.0.5 LTS/CD",
         "action_ja": "IBM が提供する修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1104,7 +1104,7 @@
         "summary_ja": "ハードコードされた暗号鍵が使われており、ローカル攻撃者が機密情報を取得できる可能性があります。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1158,7 +1158,7 @@
         "summary_ja": "サインイン時に受け取った値が適切に無害化されないままデータベースクエリに使われ、リモートの認証済み攻撃者が任意の SQL コマンドを実行できる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1212,7 +1212,7 @@
         "summary_ja": "アドレスチェックが回避され、本来ブロックされるべき宛先にサーバーが到達できます。リモートの認証済み攻撃者が機密情報を取得できる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1266,7 +1266,7 @@
         "summary_ja": "サーバーサイドリクエストフォージェリにより、リモートの認証済み攻撃者が機密情報を取得できる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1320,7 +1320,7 @@
         "summary_ja": "重要な機能に対する認証がなく、リモートの攻撃者が機密設定データにアクセスし、不正な操作を行える可能性があります。認証は不要です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1374,7 +1374,7 @@
         "summary_ja": "テナントコンテキストが認証ユーザーに対して十分に検証されず、認証済みの攻撃者が他のテナントのリソースにアクセスできる可能性があります。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1428,7 +1428,7 @@
         "summary_ja": "不適切な認証により、リモートの認証済み攻撃者がセキュリティ上の制限をバイパスできる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1482,7 +1482,7 @@
         "summary_ja": "X-Upstream-Authorization ヘッダーが、OAuth・ベアラー・ベーシック認証のゲートウェイでゲートウェイ管理の上流資格情報を上書きできます。認証済みユーザーが異なる資格情報で上流リクエストを実行できる恐れがあります。",
         "affected_ja": "IBM ContextForge MCP Gateway 1.0.0〜1.1.0",
         "action_ja": "IBM が提供する修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1536,7 +1536,7 @@
         "summary_ja": "メッセージ選択パラメータの検証が不適切で、認証済みの攻撃者が機密情報を取得したりサービス拒否（DoS）を引き起こしたりできる可能性があります。",
         "affected_ja": "IBM MQ 9.2.0.0〜9.2.0.44 LTS、9.3.0.0〜9.3.0.42 LTS、9.4.0.0〜9.4.0.26 LTS、9.4.0.0〜9.4.5.1 CD、10.0.0.0〜10.0.0.5 LTS/CD",
         "action_ja": "IBM が提供する修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1590,7 +1590,7 @@
         "summary_ja": "メッセージヘッダー構造の長さフィールドの検証が不適切で、認証済みの攻撃者が機密情報を取得したり DoS を引き起こしたりできる可能性があります。",
         "affected_ja": "IBM MQ 9.4.0.0〜9.4.0.26、9.4.1.0〜9.4.5.3、10.0.0.1〜10.0.0.5",
         "action_ja": "IBM が提供する修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1644,7 +1644,7 @@
         "summary_ja": "コマンドキュー処理における XML 外部エンティティ参照の制限が不適切で、認証済みの攻撃者が機密情報を取得したり DoS を引き起こしたりできる可能性があります。",
         "affected_ja": "IBM MQ（Managed File Transfer）9.2.0.0〜9.2.0.44 LTS、9.3.0.0〜9.3.0.42 LTS、9.4.0.0〜9.4.0.26 LTS、9.4.0.0〜9.4.5.1 CD、10.0.0.0〜10.0.0.5 LTS/CD",
         "action_ja": "IBM が提供する修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1698,7 +1698,7 @@
         "summary_ja": "証明書の検証が不適切で、リモートの攻撃者が機密情報を取得し、構成を改ざんできる可能性があります。攻撃に隣接ネットワークからのアクセスが必要で、悪用の難易度は高めです。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1752,7 +1752,7 @@
         "summary_ja": "QFileSvr.400 ファイルシステムの境界チェック不備により、スタックバッファオーバーフローが発生します。ローカルの認証済み攻撃者がコマンドを送ることで、未定義の動作を引き起こす可能性があります。",
         "affected_ja": "IBM i 7.3、7.4、7.5、7.6",
         "action_ja": "IBM が提供する PTF などの修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1806,7 +1806,7 @@
         "summary_ja": "NVMe/TCP でデータダイジェストが有効な場合、R2T ベースの転送中に非最終 H2C_DATA PDU でダイジェスト不一致が起きると、エラー処理で解放済みメモリが参照される問題です。認証・ユーザー操作なしでネットワーク経由の攻撃が可能とされ、CVSS は 9.8 です。",
         "affected_ja": "Linux Kernel（nvmet-tcp を使用する環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。不要なら NVMe/TCP ターゲット機能の無効化も検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1860,7 +1860,7 @@
         "summary_ja": "nvmet-tcp のダイジェストエラー経路で、INIT_FAILED を確認せずに nvmet_req_uninit() が呼ばれる問題を修正したものです。ネットワーク経由で認証なしに悪用でき、CVSS は 9.8 です。",
         "affected_ja": "Linux Kernel（nvmet-tcp を使用する環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1907,7 +1907,7 @@
         "summary_ja": "MSG_FASTOPEN 付きの sendmsg()/sendto() は暗黙の connect を行いますが、apparmor_socket_sendmsg() が AA_MAY_SEND しか確認しません。送信のみ許可し接続を拒否するプロファイルを回避できます。",
         "affected_ja": "Linux Kernel（AppArmor 利用環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1961,7 +1961,7 @@
         "summary_ja": "staging の rtl8723bs ドライバの is_ap_in_tkip() で、IE ループが残りバイト数を確認せずにヘッダーやペイロードを参照します。隣接ネットワークの攻撃者による境界外読み取りが起こり得ます。",
         "affected_ja": "Linux Kernel（rtl8723bs ドライバ使用環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2008,7 +2008,7 @@
         "summary_ja": "usb gadget の f_fs で、完了したリクエストが解放された後も priv->req が解放済みメモリを指したままになります。続く DMABUF のキャンセル処理で解放済みメモリが使われ、ローカル攻撃者による権限昇格などにつながる恐れがあります。",
         "affected_ja": "Linux Kernel（usb gadget f_fs 使用環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2062,7 +2062,7 @@
         "summary_ja": "net の nexthop の重みが 8 ビットに収まらない構成に対応するため、重みを u16 に拡張した修正です。修正前はローカルの低権限ユーザーによる境界外書き込みが起こり得ます。",
         "affected_ja": "Linux Kernel（該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2116,7 +2116,7 @@
         "summary_ja": "ntfs3 の log_replay() が、DIR_PAGE_ENTRY_32 を変換する際にディスク上の lcns_follow を検証せず memmove の長さに使います。細工したファイルシステムをマウントさせると境界外書き込みが起こり得ます（ユーザー操作が必要）。",
         "affected_ja": "Linux Kernel（ntfs3 使用環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。信頼できない NTFS イメージのマウントは避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2163,7 +2163,7 @@
         "summary_ja": "batman-adv の tp_meter で未確認リスト（unacked_list）の項目数に上限がなく、細工したメッセージで受信側に多数の項目を確保させられます。メモリ不足や CPU の浪費による DoS につながります。",
         "affected_ja": "Linux Kernel（batman-adv 使用環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2210,7 +2210,7 @@
         "summary_ja": "thunderbolt の property で、entry->length が 4 未満の場合に dir_len の計算で2種類の境界外（バッファオーバーラン）が発生します。サイズのオーバーフローを防ぐため dir_len < 4 を拒否するよう修正されました。",
         "affected_ja": "Linux Kernel（thunderbolt 使用環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2264,7 +2264,7 @@
         "summary_ja": "Oracle E-Business Suite の Mobile Field Service（Internal Operations）の脆弱性で、認証なしの攻撃者が HTTP 経由で容易に悪用でき、製品が侵害される可能性があります。CVSS は 9.1 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2318,7 +2318,7 @@
         "summary_ja": "Internal Operations コンポーネントの脆弱性で、ネットワーク経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2372,7 +2372,7 @@
         "summary_ja": "Internal Operations コンポーネントの脆弱性で、HTTPS 経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2426,7 +2426,7 @@
         "summary_ja": "Internal Operations コンポーネントの脆弱性で、HTTP 経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2480,7 +2480,7 @@
         "summary_ja": "Internal Operations コンポーネントの脆弱性で、HTTPS 経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2534,7 +2534,7 @@
         "summary_ja": "Internal Operations コンポーネントの脆弱性で、HTTPS 経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2588,7 +2588,7 @@
         "summary_ja": "Internal Operations コンポーネントの脆弱性で、HTTP 経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2642,7 +2642,7 @@
         "summary_ja": "Admin UI コンポーネントの脆弱性で、HTTP 経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.1 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2696,7 +2696,7 @@
         "summary_ja": "Admin UI コンポーネントの脆弱性で、認証なしの攻撃者が HTTP 経由で容易に悪用でき、重要なデータへの不正アクセスなどが起こり得ます。CVSS は 7.5 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2750,7 +2750,7 @@
         "summary_ja": "Admin UI コンポーネントの脆弱性で、悪用は難しいものの、認証なしの攻撃者が HTTP 経由で製品を侵害できる可能性があります。CVSS は 7.4 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2804,7 +2804,7 @@
         "summary_ja": "Admin UI コンポーネントの脆弱性で、悪用は難しいものの、認証なしの攻撃者が HTTP 経由で製品を侵害できる可能性があります。CVSS は 7.4 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2858,7 +2858,7 @@
         "summary_ja": "Admin UI コンポーネントの脆弱性で、悪用は難しいものの、認証なしの攻撃者が HTTP 経由で製品を侵害できる可能性があります。CVSS は 7.4 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2912,7 +2912,7 @@
         "summary_ja": "Admin UI コンポーネントの脆弱性で、HTTP 経由で低権限の攻撃者が容易に悪用でき、重要なデータへのアクセスなどが起こり得ます。CVSS は 7.1 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2966,7 +2966,7 @@
         "summary_ja": "Oracle Fusion Middleware の Helidon（helidon-microprofile-security）に脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用でき、Helidon が侵害される可能性があります。重要なデータやアクセス可能なすべてのデータに影響し得ます。CVSS は 9.1 です。",
         "affected_ja": "Oracle Helidon 4.0.0〜4.5.5",
         "action_ja": "Oracle が提供する最新のセキュリティパッチ・修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3020,7 +3020,7 @@
         "summary_ja": "helidon-webclient-http2 の脆弱性で、HTTP/2 経由で認証なしの攻撃者が容易に悪用でき、Helidon をハングさせたり頻繁に再起動させたりする DoS が起こり得ます。CVSS は 7.5 です。",
         "affected_ja": "Oracle Helidon 4.0.0〜4.5.5、27.0.0",
         "action_ja": "Oracle が提供する最新のセキュリティパッチ・修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3074,7 +3074,7 @@
         "summary_ja": "SAML HTTP-Redirect バインディングで、サーバーはパーセントエンコードされたパラメーター名（例: %53AMLResponse）を処理しますが、署名検証はリテラルの名前しか確認しません。攻撃者が署名なしの SAML メッセージを正当なものとして処理させ、連携ユーザーのアカウントを乗っ取れる可能性があります。認証・ユーザー操作は不要で、CVSS は 9.1 です。",
         "affected_ja": "Red Hat build of Keycloak（該当バージョンは不明）",
         "action_ja": "Red Hat が提供する修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -3131,7 +3131,7 @@
         "summary_ja": "Excel の Use after free により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作（細工したファイルを開くなど）が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3189,7 +3189,7 @@
         "summary_ja": "Excel の Use after free により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3247,7 +3247,7 @@
         "summary_ja": "Excel のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3305,7 +3305,7 @@
         "summary_ja": "Excel のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3363,7 +3363,7 @@
         "summary_ja": "Excel の解放後使用により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3421,7 +3421,7 @@
         "summary_ja": "Excel の Use after free により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3479,7 +3479,7 @@
         "summary_ja": "Excel の Use after free により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3537,7 +3537,7 @@
         "summary_ja": "Excel のスタックベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3595,7 +3595,7 @@
         "summary_ja": "Excel のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3653,7 +3653,7 @@
         "summary_ja": "Excel の境界外読み取りにより、認証されていない攻撃者がネットワーク経由で権限を昇格できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3711,7 +3711,7 @@
         "summary_ja": "Excel の信頼できないポインタの逆参照により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3769,7 +3769,7 @@
         "summary_ja": "Excel のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3827,7 +3827,7 @@
         "summary_ja": "Excel のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3885,7 +3885,7 @@
         "summary_ja": "Excel のスタックベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3943,7 +3943,7 @@
         "summary_ja": "Excel のダブルフリーにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4000,7 +4000,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4057,7 +4057,7 @@
         "summary_ja": "Word の Use after free により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4114,7 +4114,7 @@
         "summary_ja": "Word の Use after free により、不正な攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4171,7 +4171,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4228,7 +4228,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4285,7 +4285,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、認可されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4342,7 +4342,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4399,7 +4399,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4456,7 +4456,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4513,7 +4513,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4570,7 +4570,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4627,7 +4627,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、権限のない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4684,7 +4684,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4741,7 +4741,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4798,7 +4798,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4854,7 +4854,7 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、未承認の攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4910,7 +4910,7 @@
         "summary_ja": "Excel のスタックベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4964,7 +4964,7 @@
         "summary_ja": "BrowserTag の Use after free により、リモートの攻撃者が細工した HTML ページを使い、サンドボックス内で任意のコードを実行できる可能性があります。ページを開くなどのユーザー操作が必要です。Chromium の深刻度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.78 より前",
         "action_ja": "Chrome を 157.0.8103.78 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5018,7 +5018,7 @@
         "summary_ja": "アクセシビリティ機能の Use after free により、リモートの攻撃者が細工した HTML ページを使い、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。Chromium の深刻度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.78 より前",
         "action_ja": "Chrome を 157.0.8103.78 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5073,7 +5073,7 @@
         "summary_ja": "i18nTextCollectorTask の writer オプションが検証なしで injector に渡されます。細工した dev task の URL で、攻撃者が制御するコンストラクタ引数を持つ任意のオブジェクトを作成でき、サーバー上でコードを実行されます。ユーザー操作が必要です。",
         "affected_ja": "silverstripe/framework 6.0.0 以上 6.2.13 未満",
         "action_ja": "6.2.13 に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5202,7 +5202,7 @@
         "summary_ja": "モデムの境界チェックが不適切で境界外書き込みが発生し、追加の実行権限なしでローカルの権限昇格が起こり得ます。悪用にユーザー操作は不要です。パッチ ID は MOLY01778991（Issue ID: MSV-8900）です。",
         "affected_ja": "MediaTek MT2716 Firmware ほか複数製品（詳細は不明）",
         "action_ja": "パッチ ID MOLY01778991 を含む、端末メーカー経由の更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5255,7 +5255,7 @@
         "summary_ja": "不適切な権限管理により、ローカルアクセス権を持つ低権限の攻撃者が権限を昇格できる可能性があります。",
         "affected_ja": "Dell OpenManage Enterprise 4.8.0 未満",
         "action_ja": "4.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5309,7 +5309,7 @@
         "summary_ja": "OS コマンドで使われる特殊文字が適切に無害化されません。高い権限を持つリモートの攻撃者が、コマンドを実行できる可能性があります。",
         "affected_ja": "Dell OpenManage Enterprise 4.8.0 未満",
         "action_ja": "4.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5363,7 +5363,7 @@
         "summary_ja": "不正なレスポンスのエラーメッセージを生成する際に、C 実装のレスポンスパーサーでヒープの境界外読み取りが起こり得ます。攻撃者が制御するサーバーや偶発的なレスポンスで、クライアントが DoS になる恐れがあります。",
         "affected_ja": "AIOHTTP 3.14.3 より前",
         "action_ja": "AIOHTTP を 3.14.3 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5417,7 +5417,7 @@
         "summary_ja": "マルチパートリクエストの処理で、無制限にファイルディスクリプタが保持されます。認証なしの攻撃者が、Request.post() を使うハンドラに細工したリクエストを送ってファイルディスクリプタを枯渇させ、DoS を引き起こせます。",
         "affected_ja": "AIOHTTP 2.0.0〜3.14.4",
         "action_ja": "AIOHTTP を 3.14.4 に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5471,7 +5471,7 @@
         "summary_ja": "リクエストの初期部分でキープアライブのタイムアウトが働かず、攻撃者がデータを送らないままアイドル接続を無期限に維持できます。サーバーの接続容量が消費され、DoS になります。",
         "affected_ja": "AIOHTTP 3.14.4 以前",
         "action_ja": "AIOHTTP を 3.14.4 に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5527,7 +5527,7 @@
         "summary_ja": "get_server_ipaddress() が、送信者が書いたブラケット付きアドレスと MTA が付与したアドレスを区別できず、送信元 IP を偽装できます。修正では、候補アドレスを出現パターンではなく位置で選ぶようになりました。認証不要でリモートから悪用できます。",
         "affected_ja": "pip: mail-parser 4.6.1 以下",
         "action_ja": "mail-parser を 4.6.2 に更新してください（pip install --upgrade mail-parser）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5582,7 +5582,7 @@
         "summary_ja": "メールヘッダーの解析に使う2つの正規表現が、攻撃者の入力に対して多項式的にバックトラックします。小さく整形式のメール1通でも、数分から数時間の CPU を消費し、信頼できないメールを解析するプロセスが DoS になります。",
         "affected_ja": "pip: mail-parser 4.2.0 以上 4.6.1 未満",
         "action_ja": "mail-parser を 4.6.1 以降（4.6.2 推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -8977,10 +8977,10 @@
         "summary_ja": "CcrTable::insertApprovedData() で、リクエストのパラメータ名がカラム名として使われるため SQL を注入できます。ACL と CSRF のチェックがない revandapprove ルートに細工した patient_data-*-sel を送ると、パスワードハッシュを患者フィールドにコピーしたりレコードを破損させたりできます。認証済みユーザーが対象です。",
         "affected_ja": "OpenEMR 8.5.0 未満",
         "action_ja": "OpenEMR を 8.5.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126480"
     },
     {
@@ -9180,10 +9180,10 @@
         "summary_ja": "株式会社インプリムのプリザンターに、情報公開機能と項目アクセス制御の不適切な権限チェック、API のパストラバーサル、API の送信データへの機微情報の挿入の計4件の脆弱性があります（CVE-2026-117634・121811・125276・125411）。JPCERT/CC が開発者と調整して公開しました。認証済みの攻撃者による情報の閲覧などが想定され、国内の利用者に関係が深い情報です。",
         "affected_ja": "株式会社インプリム プリザンター（影響を受けるバージョンは不明）",
         "action_ja": "JVN の情報とベンダーの案内を確認し、修正版へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
-      "priority": "中",
+      "priority": "低",
       "_entry": "CVE-2026-117634"
     },
     {
@@ -9226,10 +9226,10 @@
         "summary_ja": "引数区切り文字の無害化が不適切で、認証済みのリモート攻撃者が他のテナントのポータルデータにアクセス・変更できる可能性があります。CVSS は 9.9（Critical）です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正版・暫定修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17410"
     },
     {
@@ -9272,10 +9272,10 @@
         "summary_ja": "絶対パストラバーサルの脆弱性により、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 9.9（Critical）です。",
         "affected_ja": "IBM DataStage on Cloud Pak for Data 5.4.0.0",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-107331"
     },
     {
@@ -9318,10 +9318,10 @@
         "summary_ja": "安全でないコマンド実行を許すコンポーネントがあり、悪用されるとホスト上で任意のシステムコマンドが実行される可能性があります。認証・ユーザー操作なしでリモートから攻撃でき、CVSS は 9.8 です。",
         "affected_ja": "IBM Concert 1.0〜3.0.1.1",
         "action_ja": "IBM の修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-15266"
     },
     {
@@ -9364,10 +9364,10 @@
         "summary_ja": "細工した入力が検証・無害化されずに OS コマンドに組み込まれ、リモートの攻撃者が影響を受けるサービスの権限で任意のコマンドを実行できます。認証・ユーザー操作は不要で、CVSS は 9.8 です。",
         "affected_ja": "IBM Concert 1.0〜3.0.1.1",
         "action_ja": "IBM の修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-6715"
     },
     {
@@ -9410,10 +9410,10 @@
         "summary_ja": "ハードコードされた認証情報が使われており、リモートの攻撃者が完全な管理権限を取得できる可能性があります。認証なしで攻撃でき、CVSS は 9.8 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-17360"
     },
     {
@@ -9456,10 +9456,10 @@
         "summary_ja": "リクエストで提供される ID 情報の検証が不十分で、他のユーザーになりすませます。リモートの攻撃者が機密情報を取得し、API 構成を変更できる可能性があります。認証不要で CVSS は 9.4 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-18838"
     },
     {
@@ -9502,10 +9502,10 @@
         "summary_ja": "認証なしでアクセスできるサービスが、意図しない宛先へリクエストを送るよう操作され、リモートの攻撃者が機密情報を取得する可能性があります。CVSS は 9.3 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-17344"
     },
     {
@@ -9548,10 +9548,10 @@
         "summary_ja": "エンドポイント URL の検証が不適切で、リモートの攻撃者がサーバーサイドリクエストフォージェリにより機密情報を取得する可能性があります。認証不要で CVSS は 9.3 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-17329"
     },
     {
@@ -9594,10 +9594,10 @@
         "summary_ja": "キーストアオブジェクトへのアクセスチェックで、要求ユーザーに読み取り権限があるかを確認しません。認証済みのリモート攻撃者が、キーストア情報などの機密情報を取得できる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17405"
     },
     {
@@ -9640,10 +9640,10 @@
         "summary_ja": "コマンドキューにアクセスできる認証済みユーザーが、Ant スクリプトコマンドに悪意のある引数を注入して任意のコードを実行できる可能性があります。",
         "affected_ja": "IBM MQ 9.2.0.0〜9.2.0.44 LTS、9.3.0.0〜9.3.0.42 LTS、9.4.0.0〜9.4.0.26 LTS、9.4.0.0〜9.4.5.1 CD、10.0.0.0〜10.0.0.5 LTS/CD",
         "action_ja": "IBM が提供する修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-12356"
     },
     {
@@ -9686,10 +9686,10 @@
         "summary_ja": "ハードコードされた暗号鍵が使われており、ローカル攻撃者が機密情報を取得できる可能性があります。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17356"
     },
     {
@@ -9732,10 +9732,10 @@
         "summary_ja": "サインイン時に受け取った値が適切に無害化されないままデータベースクエリに使われ、リモートの認証済み攻撃者が任意の SQL コマンドを実行できる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17407"
     },
     {
@@ -9778,10 +9778,10 @@
         "summary_ja": "アドレスチェックが回避され、本来ブロックされるべき宛先にサーバーが到達できます。リモートの認証済み攻撃者が機密情報を取得できる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17406"
     },
     {
@@ -9824,10 +9824,10 @@
         "summary_ja": "サーバーサイドリクエストフォージェリにより、リモートの認証済み攻撃者が機密情報を取得できる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17397"
     },
     {
@@ -9870,10 +9870,10 @@
         "summary_ja": "重要な機能に対する認証がなく、リモートの攻撃者が機密設定データにアクセスし、不正な操作を行える可能性があります。認証は不要です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17324"
     },
     {
@@ -9916,10 +9916,10 @@
         "summary_ja": "テナントコンテキストが認証ユーザーに対して十分に検証されず、認証済みの攻撃者が他のテナントのリソースにアクセスできる可能性があります。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-19121"
     },
     {
@@ -9962,10 +9962,10 @@
         "summary_ja": "不適切な認証により、リモートの認証済み攻撃者がセキュリティ上の制限をバイパスできる可能性があります。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17326"
     },
     {
@@ -10008,10 +10008,10 @@
         "summary_ja": "X-Upstream-Authorization ヘッダーが、OAuth・ベアラー・ベーシック認証のゲートウェイでゲートウェイ管理の上流資格情報を上書きできます。認証済みユーザーが異なる資格情報で上流リクエストを実行できる恐れがあります。",
         "affected_ja": "IBM ContextForge MCP Gateway 1.0.0〜1.1.0",
         "action_ja": "IBM が提供する修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110279"
     },
     {
@@ -10054,10 +10054,10 @@
         "summary_ja": "メッセージ選択パラメータの検証が不適切で、認証済みの攻撃者が機密情報を取得したりサービス拒否（DoS）を引き起こしたりできる可能性があります。",
         "affected_ja": "IBM MQ 9.2.0.0〜9.2.0.44 LTS、9.3.0.0〜9.3.0.42 LTS、9.4.0.0〜9.4.0.26 LTS、9.4.0.0〜9.4.5.1 CD、10.0.0.0〜10.0.0.5 LTS/CD",
         "action_ja": "IBM が提供する修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-12550"
     },
     {
@@ -10100,10 +10100,10 @@
         "summary_ja": "メッセージヘッダー構造の長さフィールドの検証が不適切で、認証済みの攻撃者が機密情報を取得したり DoS を引き起こしたりできる可能性があります。",
         "affected_ja": "IBM MQ 9.4.0.0〜9.4.0.26、9.4.1.0〜9.4.5.3、10.0.0.1〜10.0.0.5",
         "action_ja": "IBM が提供する修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-12538"
     },
     {
@@ -10146,10 +10146,10 @@
         "summary_ja": "コマンドキュー処理における XML 外部エンティティ参照の制限が不適切で、認証済みの攻撃者が機密情報を取得したり DoS を引き起こしたりできる可能性があります。",
         "affected_ja": "IBM MQ（Managed File Transfer）9.2.0.0〜9.2.0.44 LTS、9.3.0.0〜9.3.0.42 LTS、9.4.0.0〜9.4.0.26 LTS、9.4.0.0〜9.4.5.1 CD、10.0.0.0〜10.0.0.5 LTS/CD",
         "action_ja": "IBM が提供する修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-13271"
     },
     {
@@ -10192,10 +10192,10 @@
         "summary_ja": "証明書の検証が不適切で、リモートの攻撃者が機密情報を取得し、構成を改ざんできる可能性があります。攻撃に隣接ネットワークからのアクセスが必要で、悪用の難易度は高めです。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM が提供する修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17309"
     },
     {
@@ -10238,10 +10238,10 @@
         "summary_ja": "QFileSvr.400 ファイルシステムの境界チェック不備により、スタックバッファオーバーフローが発生します。ローカルの認証済み攻撃者がコマンドを送ることで、未定義の動作を引き起こす可能性があります。",
         "affected_ja": "IBM i 7.3、7.4、7.5、7.6",
         "action_ja": "IBM が提供する PTF などの修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115501"
     },
     {
@@ -10284,10 +10284,10 @@
         "summary_ja": "NVMe/TCP でデータダイジェストが有効な場合、R2T ベースの転送中に非最終 H2C_DATA PDU でダイジェスト不一致が起きると、エラー処理で解放済みメモリが参照される問題です。認証・ユーザー操作なしでネットワーク経由の攻撃が可能とされ、CVSS は 9.8 です。",
         "affected_ja": "Linux Kernel（nvmet-tcp を使用する環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。不要なら NVMe/TCP ターゲット機能の無効化も検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-64535"
     },
     {
@@ -10330,10 +10330,10 @@
         "summary_ja": "nvmet-tcp のダイジェストエラー経路で、INIT_FAILED を確認せずに nvmet_req_uninit() が呼ばれる問題を修正したものです。ネットワーク経由で認証なしに悪用でき、CVSS は 9.8 です。",
         "affected_ja": "Linux Kernel（nvmet-tcp を使用する環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-64534"
     },
     {
@@ -10369,10 +10369,10 @@
         "summary_ja": "MSG_FASTOPEN 付きの sendmsg()/sendto() は暗黙の connect を行いますが、apparmor_socket_sendmsg() が AA_MAY_SEND しか確認しません。送信のみ許可し接続を拒否するプロファイルを回避できます。",
         "affected_ja": "Linux Kernel（AppArmor 利用環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63828"
     },
     {
@@ -10415,10 +10415,10 @@
         "summary_ja": "staging の rtl8723bs ドライバの is_ap_in_tkip() で、IE ループが残りバイト数を確認せずにヘッダーやペイロードを参照します。隣接ネットワークの攻撃者による境界外読み取りが起こり得ます。",
         "affected_ja": "Linux Kernel（rtl8723bs ドライバ使用環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64536"
     },
     {
@@ -10454,10 +10454,10 @@
         "summary_ja": "usb gadget の f_fs で、完了したリクエストが解放された後も priv->req が解放済みメモリを指したままになります。続く DMABUF のキャンセル処理で解放済みメモリが使われ、ローカル攻撃者による権限昇格などにつながる恐れがあります。",
         "affected_ja": "Linux Kernel（usb gadget f_fs 使用環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63894"
     },
     {
@@ -10500,10 +10500,10 @@
         "summary_ja": "net の nexthop の重みが 8 ビットに収まらない構成に対応するため、重みを u16 に拡張した修正です。修正前はローカルの低権限ユーザーによる境界外書き込みが起こり得ます。",
         "affected_ja": "Linux Kernel（該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2024-14040"
     },
     {
@@ -10546,10 +10546,10 @@
         "summary_ja": "ntfs3 の log_replay() が、DIR_PAGE_ENTRY_32 を変換する際にディスク上の lcns_follow を検証せず memmove の長さに使います。細工したファイルシステムをマウントさせると境界外書き込みが起こり得ます（ユーザー操作が必要）。",
         "affected_ja": "Linux Kernel（ntfs3 使用環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。信頼できない NTFS イメージのマウントは避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64533"
     },
     {
@@ -10585,10 +10585,10 @@
         "summary_ja": "batman-adv の tp_meter で未確認リスト（unacked_list）の項目数に上限がなく、細工したメッセージで受信側に多数の項目を確保させられます。メモリ不足や CPU の浪費による DoS につながります。",
         "affected_ja": "Linux Kernel（batman-adv 使用環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63834"
     },
     {
@@ -10624,10 +10624,10 @@
         "summary_ja": "thunderbolt の property で、entry->length が 4 未満の場合に dir_len の計算で2種類の境界外（バッファオーバーラン）が発生します。サイズのオーバーフローを防ぐため dir_len < 4 を拒否するよう修正されました。",
         "affected_ja": "Linux Kernel（thunderbolt 使用環境。該当バージョンは不明）",
         "action_ja": "修正が取り込まれたカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63892"
     },
     {
@@ -10670,10 +10670,10 @@
         "summary_ja": "Oracle E-Business Suite の Mobile Field Service（Internal Operations）の脆弱性で、認証なしの攻撃者が HTTP 経由で容易に悪用でき、製品が侵害される可能性があります。CVSS は 9.1 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-101634"
     },
     {
@@ -10716,10 +10716,10 @@
         "summary_ja": "Internal Operations コンポーネントの脆弱性で、ネットワーク経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101664"
     },
     {
@@ -10762,10 +10762,10 @@
         "summary_ja": "Internal Operations コンポーネントの脆弱性で、HTTPS 経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101656"
     },
     {
@@ -10808,10 +10808,10 @@
         "summary_ja": "Internal Operations コンポーネントの脆弱性で、HTTP 経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101655"
     },
     {
@@ -10854,10 +10854,10 @@
         "summary_ja": "Internal Operations コンポーネントの脆弱性で、HTTPS 経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101654"
     },
     {
@@ -10900,10 +10900,10 @@
         "summary_ja": "Internal Operations コンポーネントの脆弱性で、HTTPS 経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101653"
     },
     {
@@ -10946,10 +10946,10 @@
         "summary_ja": "Internal Operations コンポーネントの脆弱性で、HTTP 経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101635"
     },
     {
@@ -10992,10 +10992,10 @@
         "summary_ja": "Admin UI コンポーネントの脆弱性で、HTTP 経由で低権限の攻撃者が容易に悪用でき、製品が侵害される可能性があります。CVSS は 8.1 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101665"
     },
     {
@@ -11038,10 +11038,10 @@
         "summary_ja": "Admin UI コンポーネントの脆弱性で、認証なしの攻撃者が HTTP 経由で容易に悪用でき、重要なデータへの不正アクセスなどが起こり得ます。CVSS は 7.5 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101660"
     },
     {
@@ -11084,10 +11084,10 @@
         "summary_ja": "Admin UI コンポーネントの脆弱性で、悪用は難しいものの、認証なしの攻撃者が HTTP 経由で製品を侵害できる可能性があります。CVSS は 7.4 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101661"
     },
     {
@@ -11130,10 +11130,10 @@
         "summary_ja": "Admin UI コンポーネントの脆弱性で、悪用は難しいものの、認証なしの攻撃者が HTTP 経由で製品を侵害できる可能性があります。CVSS は 7.4 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101658"
     },
     {
@@ -11176,10 +11176,10 @@
         "summary_ja": "Admin UI コンポーネントの脆弱性で、悪用は難しいものの、認証なしの攻撃者が HTTP 経由で製品を侵害できる可能性があります。CVSS は 7.4 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101636"
     },
     {
@@ -11222,10 +11222,10 @@
         "summary_ja": "Admin UI コンポーネントの脆弱性で、HTTP 経由で低権限の攻撃者が容易に悪用でき、重要なデータへのアクセスなどが起こり得ます。CVSS は 7.1 です。",
         "affected_ja": "Oracle Mobile Field Service 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101662"
     },
     {
@@ -11268,10 +11268,10 @@
         "summary_ja": "Oracle Fusion Middleware の Helidon（helidon-microprofile-security）に脆弱性があり、認証なしの攻撃者が HTTP 経由で容易に悪用でき、Helidon が侵害される可能性があります。重要なデータやアクセス可能なすべてのデータに影響し得ます。CVSS は 9.1 です。",
         "affected_ja": "Oracle Helidon 4.0.0〜4.5.5",
         "action_ja": "Oracle が提供する最新のセキュリティパッチ・修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-101590"
     },
     {
@@ -11314,10 +11314,10 @@
         "summary_ja": "helidon-webclient-http2 の脆弱性で、HTTP/2 経由で認証なしの攻撃者が容易に悪用でき、Helidon をハングさせたり頻繁に再起動させたりする DoS が起こり得ます。CVSS は 7.5 です。",
         "affected_ja": "Oracle Helidon 4.0.0〜4.5.5、27.0.0",
         "action_ja": "Oracle が提供する最新のセキュリティパッチ・修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101572"
     },
     {
@@ -11360,10 +11360,10 @@
         "summary_ja": "SAML HTTP-Redirect バインディングで、サーバーはパーセントエンコードされたパラメーター名（例: %53AMLResponse）を処理しますが、署名検証はリテラルの名前しか確認しません。攻撃者が署名なしの SAML メッセージを正当なものとして処理させ、連携ユーザーのアカウントを乗っ取れる可能性があります。認証・ユーザー操作は不要で、CVSS は 9.1 です。",
         "affected_ja": "Red Hat build of Keycloak（該当バージョンは不明）",
         "action_ja": "Red Hat が提供する修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-117691"
     },
     {
@@ -11410,10 +11410,10 @@
         "summary_ja": "Excel の Use after free により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作（細工したファイルを開くなど）が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118730"
     },
     {
@@ -11460,10 +11460,10 @@
         "summary_ja": "Excel の Use after free により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118713"
     },
     {
@@ -11510,10 +11510,10 @@
         "summary_ja": "Excel のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120788"
     },
     {
@@ -11560,10 +11560,10 @@
         "summary_ja": "Excel のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120786"
     },
     {
@@ -11610,10 +11610,10 @@
         "summary_ja": "Excel の解放後使用により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118732"
     },
     {
@@ -11660,10 +11660,10 @@
         "summary_ja": "Excel の Use after free により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118729"
     },
     {
@@ -11710,10 +11710,10 @@
         "summary_ja": "Excel の Use after free により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118716"
     },
     {
@@ -11760,10 +11760,10 @@
         "summary_ja": "Excel のスタックベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118731"
     },
     {
@@ -11810,10 +11810,10 @@
         "summary_ja": "Excel のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118726"
     },
     {
@@ -11860,10 +11860,10 @@
         "summary_ja": "Excel の境界外読み取りにより、認証されていない攻撃者がネットワーク経由で権限を昇格できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118725"
     },
     {
@@ -11910,10 +11910,10 @@
         "summary_ja": "Excel の信頼できないポインタの逆参照により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118724"
     },
     {
@@ -11960,10 +11960,10 @@
         "summary_ja": "Excel のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118722"
     },
     {
@@ -12010,10 +12010,10 @@
         "summary_ja": "Excel のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118721"
     },
     {
@@ -12060,10 +12060,10 @@
         "summary_ja": "Excel のスタックベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118720"
     },
     {
@@ -12110,10 +12110,10 @@
         "summary_ja": "Excel のダブルフリーにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118719"
     },
     {
@@ -12159,10 +12159,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111285"
     },
     {
@@ -12208,10 +12208,10 @@
         "summary_ja": "Word の Use after free により、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110067"
     },
     {
@@ -12257,10 +12257,10 @@
         "summary_ja": "Word の Use after free により、不正な攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110047"
     },
     {
@@ -12306,10 +12306,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112716"
     },
     {
@@ -12355,10 +12355,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112715"
     },
     {
@@ -12404,10 +12404,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、認可されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112714"
     },
     {
@@ -12453,10 +12453,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111310"
     },
     {
@@ -12502,10 +12502,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111307"
     },
     {
@@ -12551,10 +12551,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111306"
     },
     {
@@ -12600,10 +12600,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111299"
     },
     {
@@ -12649,10 +12649,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111295"
     },
     {
@@ -12698,10 +12698,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、権限のない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111294"
     },
     {
@@ -12747,10 +12747,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110064"
     },
     {
@@ -12796,10 +12796,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110062"
     },
     {
@@ -12845,10 +12845,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110061"
     },
     {
@@ -12893,10 +12893,10 @@
         "summary_ja": "Word のヒープベースのバッファオーバーフローにより、未承認の攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Word を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111290"
     },
     {
@@ -12941,10 +12941,10 @@
         "summary_ja": "Excel のスタックベースのバッファオーバーフローにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps ほか Microsoft Office Excel を含む複数製品（詳細なバージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123385"
     },
     {
@@ -12987,10 +12987,10 @@
         "summary_ja": "BrowserTag の Use after free により、リモートの攻撃者が細工した HTML ページを使い、サンドボックス内で任意のコードを実行できる可能性があります。ページを開くなどのユーザー操作が必要です。Chromium の深刻度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.78 より前",
         "action_ja": "Chrome を 157.0.8103.78 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126919"
     },
     {
@@ -13033,10 +13033,10 @@
         "summary_ja": "アクセシビリティ機能の Use after free により、リモートの攻撃者が細工した HTML ページを使い、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。Chromium の深刻度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.78 より前",
         "action_ja": "Chrome を 157.0.8103.78 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126921"
     },
     {
@@ -13080,10 +13080,10 @@
         "summary_ja": "i18nTextCollectorTask の writer オプションが検証なしで injector に渡されます。細工した dev task の URL で、攻撃者が制御するコンストラクタ引数を持つ任意のオブジェクトを作成でき、サーバー上でコードを実行されます。ユーザー操作が必要です。",
         "affected_ja": "silverstripe/framework 6.0.0 以上 6.2.13 未満",
         "action_ja": "6.2.13 に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91115"
     },
     {
@@ -13202,10 +13202,10 @@
         "summary_ja": "モデムの境界チェックが不適切で境界外書き込みが発生し、追加の実行権限なしでローカルの権限昇格が起こり得ます。悪用にユーザー操作は不要です。パッチ ID は MOLY01778991（Issue ID: MSV-8900）です。",
         "affected_ja": "MediaTek MT2716 Firmware ほか複数製品（詳細は不明）",
         "action_ja": "パッチ ID MOLY01778991 を含む、端末メーカー経由の更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20565"
     },
     {
@@ -13248,10 +13248,10 @@
         "summary_ja": "不適切な権限管理により、ローカルアクセス権を持つ低権限の攻撃者が権限を昇格できる可能性があります。",
         "affected_ja": "Dell OpenManage Enterprise 4.8.0 未満",
         "action_ja": "4.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101213"
     },
     {
@@ -13294,10 +13294,10 @@
         "summary_ja": "OS コマンドで使われる特殊文字が適切に無害化されません。高い権限を持つリモートの攻撃者が、コマンドを実行できる可能性があります。",
         "affected_ja": "Dell OpenManage Enterprise 4.8.0 未満",
         "action_ja": "4.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101210"
     },
     {
@@ -13340,10 +13340,10 @@
         "summary_ja": "不正なレスポンスのエラーメッセージを生成する際に、C 実装のレスポンスパーサーでヒープの境界外読み取りが起こり得ます。攻撃者が制御するサーバーや偶発的なレスポンスで、クライアントが DoS になる恐れがあります。",
         "affected_ja": "AIOHTTP 3.14.3 より前",
         "action_ja": "AIOHTTP を 3.14.3 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-69244"
     },
     {
@@ -13386,10 +13386,10 @@
         "summary_ja": "マルチパートリクエストの処理で、無制限にファイルディスクリプタが保持されます。認証なしの攻撃者が、Request.post() を使うハンドラに細工したリクエストを送ってファイルディスクリプタを枯渇させ、DoS を引き起こせます。",
         "affected_ja": "AIOHTTP 2.0.0〜3.14.4",
         "action_ja": "AIOHTTP を 3.14.4 に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111066"
     },
     {
@@ -13432,10 +13432,10 @@
         "summary_ja": "リクエストの初期部分でキープアライブのタイムアウトが働かず、攻撃者がデータを送らないままアイドル接続を無期限に維持できます。サーバーの接続容量が消費され、DoS になります。",
         "affected_ja": "AIOHTTP 3.14.4 以前",
         "action_ja": "AIOHTTP を 3.14.4 に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111064"
     },
     {
@@ -13480,10 +13480,10 @@
         "summary_ja": "get_server_ipaddress() が、送信者が書いたブラケット付きアドレスと MTA が付与したアドレスを区別できず、送信元 IP を偽装できます。修正では、候補アドレスを出現パターンではなく位置で選ぶようになりました。認証不要でリモートから悪用できます。",
         "affected_ja": "pip: mail-parser 4.6.1 以下",
         "action_ja": "mail-parser を 4.6.2 に更新してください（pip install --upgrade mail-parser）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129297"
     },
     {
@@ -13527,10 +13527,10 @@
         "summary_ja": "メールヘッダーの解析に使う2つの正規表現が、攻撃者の入力に対して多項式的にバックトラックします。小さく整形式のメール1通でも、数分から数時間の CPU を消費し、信頼できないメールを解析するプロセスが DoS になります。",
         "affected_ja": "pip: mail-parser 4.2.0 以上 4.6.1 未満",
         "action_ja": "mail-parser を 4.6.1 以降（4.6.2 推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129295"
     },
     {
@@ -13580,10 +13580,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "緊急",
         "title_ja": "UnrealIRCdにおける区切り文字の不適切な無害化に関する脆弱性"
       },
-      "priority": "高",
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-13",
         "key": "CVE-2026-114713",
@@ -13639,10 +13639,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "緊急",
         "title_ja": "チェック・ポイント・ソフトウェア・テクノロジーズのGaia OS等の複数製品における複数の脆弱性"
       },
-      "priority": "高",
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-13",
         "key": "CVE-2026-123039",
@@ -13686,7 +13686,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17345"
     },
     {
@@ -13724,7 +13724,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17400"
     },
     {
@@ -13762,7 +13762,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17363"
     },
     {
@@ -13800,7 +13800,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17387"
     },
     {
@@ -13838,7 +13838,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17383"
     },
     {
@@ -13876,7 +13876,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17378"
     },
     {
@@ -13914,7 +13914,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17376"
     },
     {
@@ -13952,7 +13952,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17375"
     },
     {
@@ -13990,7 +13990,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17374"
     },
     {
@@ -14028,7 +14028,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17373"
     },
     {
@@ -14066,7 +14066,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17361"
     },
     {
@@ -14104,7 +14104,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-107330"
     },
     {
@@ -14142,7 +14142,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17411"
     },
     {
@@ -14180,7 +14180,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110278"
     },
     {
@@ -14218,7 +14218,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-75590"
     },
     {
@@ -14256,7 +14256,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17341"
     },
     {
@@ -14294,7 +14294,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17316"
     },
     {
@@ -14336,7 +14336,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118718"
     },
     {
@@ -14378,7 +14378,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118717"
     },
     {
@@ -14420,7 +14420,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118715"
     },
     {
@@ -14462,7 +14462,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118714"
     },
     {
@@ -14504,7 +14504,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118712"
     },
     {
@@ -14546,7 +14546,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120790"
     },
     {
@@ -14588,7 +14588,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119986"
     },
     {
@@ -14630,7 +14630,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120789"
     },
     {
@@ -14672,7 +14672,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124176"
     },
     {
@@ -14714,7 +14714,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124174"
     },
     {
@@ -14756,7 +14756,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120791"
     },
     {
@@ -14798,7 +14798,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120785"
     },
     {
@@ -14840,7 +14840,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118723"
     },
     {
@@ -14882,7 +14882,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124170"
     },
     {
@@ -14923,7 +14923,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110055"
     },
     {
@@ -14964,7 +14964,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110054"
     },
     {
@@ -15005,7 +15005,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110050"
     },
     {
@@ -15046,7 +15046,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110048"
     },
     {
@@ -15087,7 +15087,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109505"
     },
     {
@@ -15128,7 +15128,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111308"
     },
     {
@@ -15169,7 +15169,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111298"
     },
     {
@@ -15210,7 +15210,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109503"
     },
     {
@@ -15251,7 +15251,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109501"
     },
     {
@@ -15292,7 +15292,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116923"
     },
     {
@@ -15333,7 +15333,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116722"
     },
     {
@@ -15374,7 +15374,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116720"
     },
     {
@@ -15415,7 +15415,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124187"
     },
     {
@@ -15456,7 +15456,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111304"
     },
     {
@@ -15497,7 +15497,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116719"
     },
     {
@@ -15538,7 +15538,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109491"
     },
     {
@@ -15579,7 +15579,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116925"
     },
     {
@@ -15620,7 +15620,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111302"
     },
     {
@@ -15661,7 +15661,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110056"
     },
     {
@@ -15702,7 +15702,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110049"
     },
     {
@@ -15743,7 +15743,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111288"
     },
     {
@@ -15784,7 +15784,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109500"
     },
     {
@@ -15825,7 +15825,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111287"
     },
     {
@@ -15866,7 +15866,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110053"
     },
     {
@@ -15907,7 +15907,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110052"
     },
     {
@@ -15948,7 +15948,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116718"
     },
     {
@@ -15987,7 +15987,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129236"
     },
     {
@@ -16026,7 +16026,7 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86046"
     },
     {
@@ -16065,8 +16065,9 @@
           "date": "2026-11-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68934"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

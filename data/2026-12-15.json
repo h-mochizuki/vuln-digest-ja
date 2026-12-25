@@ -123,7 +123,7 @@
         "summary_ja": "Mono 上の Linux 環境で動く ONLYOFFICE Workspace の認証ページが ViewState の完全性を検証しないため、認証なしのリモート攻撃者が ONLYOFFICE サービスアカウントの権限で任意のコマンドを実行できます。CISA KEV に掲載され悪用が確認されています。SSVC では PoC が公開され、攻撃の自動化が可能とされています。",
         "affected_ja": "Mono 上の Linux で動作する ONLYOFFICE Workspace（対象バージョンは不明）",
         "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。CISA の期限は 2026-12-18 です。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": []
@@ -608,7 +608,7 @@
         "summary_ja": "security.update_user の検証が誤った真偽値チェック内にあるため、委任されたユーザー管理者が空のパスワードを送って予約ユーザーの保護を回避し、スーパーユーザーを乗っ取れます。空の認証情報で認証できてしまいます。",
         "affected_ja": "Wazuh 4.6.0 以上 4.14.8 未満",
         "action_ja": "Wazuh 4.14.8 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -716,7 +716,7 @@
         "summary_ja": "ggml RPC サーバーの境界外書き込みにより、認証なしの攻撃者が任意のヒープアドレスへ書き込み、クラッシュやコード実行を起こせます。CVSS 9.8 で、認証不要・ユーザー操作不要でネットワークから攻撃できます。",
         "affected_ja": "llama.cpp b11450 以上 b12658 未満",
         "action_ja": "b12658 以降へ更新してください。RPC サーバーを信頼できないネットワークへ公開しないでください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -770,7 +770,7 @@
         "summary_ja": "llama_decode_internal と llama_encode_internal で範囲外のトークン ID が検証されず、認証なしのリモート攻撃者が llama-server の /completion からメモリの境界外読取やクラッシュを起こせます。",
         "affected_ja": "llama.cpp b3701 以前",
         "action_ja": "b3701 より新しい版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -884,7 +884,7 @@
         "summary_ja": "コード生成の不適切な制御により、権限の低い攻撃者がユーザー操作なしで任意のコードを実行できます。CVSS 9.9 で影響範囲が変わる（スコープ変更）ため、他の資産にも波及し得ます。",
         "affected_ja": "Adobe Experience Manager（対象バージョンは不明）",
         "action_ja": "Adobe の公式アドバイザリに従って更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -937,7 +937,7 @@
         "summary_ja": "ANGLE の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（Android 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -991,7 +991,7 @@
         "summary_ja": "自動入力機能の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1045,7 +1045,7 @@
         "summary_ja": "印刷用下流コンポーネントでの特殊要素の不適切な無害化の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（Windows 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1099,7 +1099,7 @@
         "summary_ja": "Toolkit Theming の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前（Linux 版）",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1153,7 +1153,7 @@
         "summary_ja": "Media コンポーネントの use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1207,7 +1207,7 @@
         "summary_ja": "Google レンズの use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1261,7 +1261,7 @@
         "summary_ja": "Views の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（Windows 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1315,7 +1315,7 @@
         "summary_ja": "モバイル版の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（iOS 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1369,7 +1369,7 @@
         "summary_ja": "PageInfo の use after free（細工された拡張機能経由）の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1423,7 +1423,7 @@
         "summary_ja": "ANGLE のヒープバッファオーバーフローの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（Android 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1477,7 +1477,7 @@
         "summary_ja": "WebGL のバッファオーバーフローの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（Android 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1531,7 +1531,7 @@
         "summary_ja": "Tint の境界外書き込みの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1585,7 +1585,7 @@
         "summary_ja": "Blink AI の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1639,7 +1639,7 @@
         "summary_ja": "FedCM の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1693,7 +1693,7 @@
         "summary_ja": "Media コンポーネントのメモリ破損の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（Windows 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1747,7 +1747,7 @@
         "summary_ja": "Chromoting の use after free（細工されたネットワークトラフィック経由）の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1801,7 +1801,7 @@
         "summary_ja": "V8 の型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1855,7 +1855,7 @@
         "summary_ja": "V8 の型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1909,7 +1909,7 @@
         "summary_ja": "V8 の型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1963,7 +1963,7 @@
         "summary_ja": "V8 の型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2017,7 +2017,7 @@
         "summary_ja": "V8 の境界外読み取りの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2071,7 +2071,7 @@
         "summary_ja": "V8 の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2125,7 +2125,7 @@
         "summary_ja": "Blink の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2179,7 +2179,7 @@
         "summary_ja": "Blink の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2233,7 +2233,7 @@
         "summary_ja": "V8 の境界外読み取りの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2287,7 +2287,7 @@
         "summary_ja": "WebGPU の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2341,7 +2341,7 @@
         "summary_ja": "V8 のヒープバッファオーバーフローの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2395,7 +2395,7 @@
         "summary_ja": "バインディングの型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2449,7 +2449,7 @@
         "summary_ja": "V8 の型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2503,7 +2503,7 @@
         "summary_ja": "V8 の型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2557,7 +2557,7 @@
         "summary_ja": "V8 のメモリ破損の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2601,7 +2601,7 @@
         "summary_ja": "電話（SMS）サインインプロバイダを使うアプリで、アカウントを持たない攻撃者が他ユーザーとしてサインインし、アカウントを完全に乗っ取れます。認証・ユーザー操作は不要で、Convex クラウドには暫定的なサーバー側修正が適用済みですが、セルフホストとローカル環境は未適用です。",
         "affected_ja": "npm: @convex-dev/auth 0.0.99 未満（phone 型プロバイダ使用時）",
         "action_ja": "@convex-dev/auth 0.0.99 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2645,7 +2645,7 @@
         "summary_ja": "失敗サインインのレート制限が、パスワードを検証する全経路には適用されていません。メールアドレスを知る認証なしの攻撃者が制限なしにパスワードを推測でき、成功するとアカウント乗っ取りになります。弱いパスワードや使い回しのアカウントが特に危険です。",
         "affected_ja": "npm: @convex-dev/auth 0.0.98 以前（パスワード系プロバイダ使用時）",
         "action_ja": "@convex-dev/auth 0.0.99 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2689,7 +2689,7 @@
         "summary_ja": "呼び出し側が指定する ID により、認証なしの呼び出し元が任意のテーブルの文書を削除・変更できます。Convex の ID は推測しにくいものの、アプリが問い合わせで取得できる場合があります。",
         "affected_ja": "npm: @convex-dev/auth 0.0.96 未満",
         "action_ja": "@convex-dev/auth 0.0.96 以降へ更新してください（0.0.99 以降を推奨）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2743,7 +2743,7 @@
         "summary_ja": "認証済みの攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2797,7 +2797,7 @@
         "summary_ja": "認証済みの攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2851,7 +2851,7 @@
         "summary_ja": "信頼できないデータの逆シリアル化により、認可された攻撃者がネットワーク上で権限を昇格できます。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2905,7 +2905,7 @@
         "summary_ja": "認証済みの攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2959,7 +2959,7 @@
         "summary_ja": "認可された攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3025,7 +3025,7 @@
         "summary_ja": "ヒープバッファオーバーフローにより、未承認の攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Windows 10 / 11 および Windows Server（対象は多数、詳細は元情報を参照）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3088,7 +3088,7 @@
         "summary_ja": "認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Windows 10 / 11 および Windows Server（対象は多数、詳細は元情報を参照）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3153,7 +3153,7 @@
         "summary_ja": "ダブルフリーにより、権限のない攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Windows 10 / 11 および Windows Server（対象は多数、詳細は元情報を参照）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3207,7 +3207,7 @@
         "summary_ja": "誤った権限割り当てにより、認可された攻撃者がネットワーク上で権限を昇格できます。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3272,7 +3272,7 @@
         "summary_ja": "ダブルフリーにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Windows 10 / 11 および Windows Server（対象は多数、詳細は元情報を参照）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3330,7 +3330,7 @@
         "summary_ja": "ヒープバッファオーバーフローにより、認可された攻撃者がローカルで権限を昇格できます。",
         "affected_ja": "Windows 11 24H2 / 25H2 / 26H2 / 26H1、Windows Server 2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3384,7 +3384,7 @@
         "summary_ja": "ウェブページ生成時の入力が適切に無害化されず、認可された攻撃者がネットワーク上でなりすましを行えます。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3449,7 +3449,7 @@
         "summary_ja": "ヒープバッファオーバーフローにより、不正な攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "Windows 10 / 11 および Windows Server（対象は多数、詳細は元情報を参照）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3514,7 +3514,7 @@
         "summary_ja": "Use after free により、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Windows 10 / 11 および Windows Server（対象は多数、詳細は元情報を参照）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3571,7 +3571,7 @@
         "summary_ja": "ヒープバッファオーバーフローにより、不正な攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "Windows Server 2016 / 2019 / 2022 / 2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3625,7 +3625,7 @@
         "summary_ja": "ハードコードされた認証情報が使われており、認証なしのローカル攻撃者が不正アクセスを行える可能性があります。CVSS 8.6 で、ユーザー操作が必要です。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3679,7 +3679,7 @@
         "summary_ja": "禁止入力リストが不完全なため、低権限のリモート攻撃者がコマンドを実行できる恐れがあります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3733,7 +3733,7 @@
         "summary_ja": "C 拡張の BSON デコードの境界外読み取りにより、改ざんされた BSON を渡せる認証なしの第三者がアプリを終了させられます。設定によってはエラーメッセージに近隣のプロセスメモリが含まれ、限定的な情報漏えいが起こり得ます。",
         "affected_ja": "PyMongo（C 拡張を使用する版。対象バージョンは不明）",
         "action_ja": "MongoDB の公式アドバイザリに従って更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3787,7 +3787,7 @@
         "summary_ja": "オプションの TLS 失効チェックが不適切で、失効済みだが有効期間内の信頼済み証明書を持つ第三者のエンドポイントへの接続を受け入れてしまいます。アプリの認証情報やセッションデータが漏れる恐れがあります。",
         "affected_ja": "PyMongo（失効チェック機能を使う構成。対象バージョンは不明）",
         "action_ja": "MongoDB の公式アドバイザリに従って更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3849,7 +3849,7 @@
         "summary_ja": "a[100000000] のような大きな配列添字を持つフォーム項目 1 つで parseFormData が長時間イベントループを塞ぎ、サービス拒否を起こせます。認証不要でネットワークから攻撃できます。",
         "affected_ja": "npm: parse-nested-form-data 1.0.0 以上 1.1.0 未満",
         "action_ja": "1.1.0 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3902,7 +3902,7 @@
         "summary_ja": "コマンドインジェクションの脆弱性です。Broadcom は深刻度を Moderate（CVSSv3 最大 6.6）としていますが、JVN の CVSS は 7.2 で、高権限が必要です。",
         "affected_ja": "Avi Load Balancer 32.1.1〜32.1.3、31.1.1〜31.2.2、30.1.1〜30.2.7、22.1.1〜22.1.7",
         "action_ja": "32.1 系は 32.1.4、それ以外は 31.2.3 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3955,7 +3955,7 @@
         "summary_ja": "drawgraph / adrawgraph フィルターの filter_frame()（libavfilter/f_drawgraph.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4009,7 +4009,7 @@
         "summary_ja": "v360 フィルターのステレオ出力処理（libavfilter/vf_v360.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4063,7 +4063,7 @@
         "summary_ja": "stereo3d フィルターの filter_frame()（ストライドが増えるステレオ映像）（libavfilter/vf_stereo3d.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4117,7 +4117,7 @@
         "summary_ja": "showfreqs の plot_freq()（channels オプション）（libavfilter/avf_showfreqs.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4171,7 +4171,7 @@
         "summary_ja": "showvolume の drawtext()（4 文字以上のチャネルラベル）（libavfilter/avf_showvolume.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4225,7 +4225,7 @@
         "summary_ja": "load_mask() のエラー経路で、グレー変換が失敗しても gray_data[0] が解放され、未初期化のスタックポインタが使われます。スケーラーが拒否する形式のマスク画像を渡せる攻撃者が悪用できる可能性があります。",
         "affected_ja": "FFmpeg 9.1 までのバージョン",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4279,7 +4279,7 @@
         "summary_ja": "dctdnoiz の config_input()（ブロックより狭い映像）（libavfilter/vf_dctdnoiz.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4333,7 +4333,7 @@
         "summary_ja": "waveform フィルターの graticule_row()（短い動画）（libavfilter/vf_waveform.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4387,7 +4387,7 @@
         "summary_ja": "headphone フィルターの convert_coeffs()（約 130 チャンネル以上の HRIR）（libavfilter/af_headphone.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4441,7 +4441,7 @@
         "summary_ja": "dctdnoiz の filter_frame()（GBRP フレーム）（libavfilter/vf_dctdnoiz.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4485,7 +4485,7 @@
         "summary_ja": "Convex CLI がローカルデプロイを毎回同じハードコードされた秘密で起動するため、誰でも有効な管理キーを作れます。ローカルバックエンドは任意サイトからのクロスオリジン要求を受けるため、ローカルデプロイ稼働中に悪意あるページを開くと、開発者の PC 上でコードを実行される恐れがあります。",
         "affected_ja": "npm: convex 1.15.0 以上 1.41.0 未満（ローカルデプロイを使う場合のみ）",
         "action_ja": "convex 1.41.0 以降へ更新し、ローカルデプロイを使う前に npx convex dev を実行してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -8716,10 +8716,10 @@
         "summary_ja": "Mono 上の Linux 環境で動く ONLYOFFICE Workspace の認証ページが ViewState の完全性を検証しないため、認証なしのリモート攻撃者が ONLYOFFICE サービスアカウントの権限で任意のコマンドを実行できます。CISA KEV に掲載され悪用が確認されています。SSVC では PoC が公開され、攻撃の自動化が可能とされています。",
         "affected_ja": "Mono 上の Linux で動作する ONLYOFFICE Workspace（対象バージョンは不明）",
         "action_ja": "ベンダーの指示に従って緩和策・修正を適用してください。CISA の期限は 2026-12-18 です。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-142119"
     },
     {
@@ -9130,10 +9130,10 @@
         "summary_ja": "security.update_user の検証が誤った真偽値チェック内にあるため、委任されたユーザー管理者が空のパスワードを送って予約ユーザーの保護を回避し、スーパーユーザーを乗っ取れます。空の認証情報で認証できてしまいます。",
         "affected_ja": "Wazuh 4.6.0 以上 4.14.8 未満",
         "action_ja": "Wazuh 4.14.8 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-74035"
     },
     {
@@ -9222,10 +9222,10 @@
         "summary_ja": "ggml RPC サーバーの境界外書き込みにより、認証なしの攻撃者が任意のヒープアドレスへ書き込み、クラッシュやコード実行を起こせます。CVSS 9.8 で、認証不要・ユーザー操作不要でネットワークから攻撃できます。",
         "affected_ja": "llama.cpp b11450 以上 b12658 未満",
         "action_ja": "b12658 以降へ更新してください。RPC サーバーを信頼できないネットワークへ公開しないでください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-137567"
     },
     {
@@ -9268,10 +9268,10 @@
         "summary_ja": "llama_decode_internal と llama_encode_internal で範囲外のトークン ID が検証されず、認証なしのリモート攻撃者が llama-server の /completion からメモリの境界外読取やクラッシュを起こせます。",
         "affected_ja": "llama.cpp b3701 以前",
         "action_ja": "b3701 より新しい版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2024-58400"
     },
     {
@@ -9367,10 +9367,10 @@
         "summary_ja": "コード生成の不適切な制御により、権限の低い攻撃者がユーザー操作なしで任意のコードを実行できます。CVSS 9.9 で影響範囲が変わる（スコープ変更）ため、他の資産にも波及し得ます。",
         "affected_ja": "Adobe Experience Manager（対象バージョンは不明）",
         "action_ja": "Adobe の公式アドバイザリに従って更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123266"
     },
     {
@@ -9413,10 +9413,10 @@
         "summary_ja": "ANGLE の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（Android 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147913"
     },
     {
@@ -9459,10 +9459,10 @@
         "summary_ja": "自動入力機能の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141742"
     },
     {
@@ -9505,10 +9505,10 @@
         "summary_ja": "印刷用下流コンポーネントでの特殊要素の不適切な無害化の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（Windows 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147929"
     },
     {
@@ -9551,10 +9551,10 @@
         "summary_ja": "Toolkit Theming の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前（Linux 版）",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141700"
     },
     {
@@ -9597,10 +9597,10 @@
         "summary_ja": "Media コンポーネントの use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147896"
     },
     {
@@ -9643,10 +9643,10 @@
         "summary_ja": "Google レンズの use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147897"
     },
     {
@@ -9689,10 +9689,10 @@
         "summary_ja": "Views の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（Windows 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147905"
     },
     {
@@ -9735,10 +9735,10 @@
         "summary_ja": "モバイル版の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（iOS 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147998"
     },
     {
@@ -9781,10 +9781,10 @@
         "summary_ja": "PageInfo の use after free（細工された拡張機能経由）の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141702"
     },
     {
@@ -9827,10 +9827,10 @@
         "summary_ja": "ANGLE のヒープバッファオーバーフローの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（Android 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147933"
     },
     {
@@ -9873,10 +9873,10 @@
         "summary_ja": "WebGL のバッファオーバーフローの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（Android 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148023"
     },
     {
@@ -9919,10 +9919,10 @@
         "summary_ja": "Tint の境界外書き込みの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141741"
     },
     {
@@ -9965,10 +9965,10 @@
         "summary_ja": "Blink AI の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141707"
     },
     {
@@ -10011,10 +10011,10 @@
         "summary_ja": "FedCM の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141714"
     },
     {
@@ -10057,10 +10057,10 @@
         "summary_ja": "Media コンポーネントのメモリ破損の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前（Windows 版）",
         "action_ja": "Chrome を 159.0.8154.58 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147938"
     },
     {
@@ -10103,10 +10103,10 @@
         "summary_ja": "Chromoting の use after free（細工されたネットワークトラフィック経由）の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックスの外で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141701"
     },
     {
@@ -10149,10 +10149,10 @@
         "summary_ja": "V8 の型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141748"
     },
     {
@@ -10195,10 +10195,10 @@
         "summary_ja": "V8 の型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141697"
     },
     {
@@ -10241,10 +10241,10 @@
         "summary_ja": "V8 の型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141791"
     },
     {
@@ -10287,10 +10287,10 @@
         "summary_ja": "V8 の型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141793"
     },
     {
@@ -10333,10 +10333,10 @@
         "summary_ja": "V8 の境界外読み取りの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141695"
     },
     {
@@ -10379,10 +10379,10 @@
         "summary_ja": "V8 の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141703"
     },
     {
@@ -10425,10 +10425,10 @@
         "summary_ja": "Blink の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141757"
     },
     {
@@ -10471,10 +10471,10 @@
         "summary_ja": "Blink の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141758"
     },
     {
@@ -10517,10 +10517,10 @@
         "summary_ja": "V8 の境界外読み取りの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141792"
     },
     {
@@ -10563,10 +10563,10 @@
         "summary_ja": "WebGPU の use after freeの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141743"
     },
     {
@@ -10609,10 +10609,10 @@
         "summary_ja": "V8 のヒープバッファオーバーフローの脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141733"
     },
     {
@@ -10655,10 +10655,10 @@
         "summary_ja": "バインディングの型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141715"
     },
     {
@@ -10701,10 +10701,10 @@
         "summary_ja": "V8 の型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141749"
     },
     {
@@ -10747,10 +10747,10 @@
         "summary_ja": "V8 の型混同の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141754"
     },
     {
@@ -10793,10 +10793,10 @@
         "summary_ja": "V8 のメモリ破損の脆弱性です。リモートの攻撃者が細工したコンテンツ（ページや拡張機能など、詳細は元情報に依存）を通じて、サンドボックス内で任意のコードを実行できる可能性があります。ユーザー操作が必要です。悪用は確認されていません（KEV/SSVC に該当なし）。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141716"
     },
     {
@@ -10831,10 +10831,10 @@
         "summary_ja": "電話（SMS）サインインプロバイダを使うアプリで、アカウントを持たない攻撃者が他ユーザーとしてサインインし、アカウントを完全に乗っ取れます。認証・ユーザー操作は不要で、Convex クラウドには暫定的なサーバー側修正が適用済みですが、セルフホストとローカル環境は未適用です。",
         "affected_ja": "npm: @convex-dev/auth 0.0.99 未満（phone 型プロバイダ使用時）",
         "action_ja": "@convex-dev/auth 0.0.99 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "GHSA-v5f6-vr9p-5pr6"
     },
     {
@@ -10869,10 +10869,10 @@
         "summary_ja": "失敗サインインのレート制限が、パスワードを検証する全経路には適用されていません。メールアドレスを知る認証なしの攻撃者が制限なしにパスワードを推測でき、成功するとアカウント乗っ取りになります。弱いパスワードや使い回しのアカウントが特に危険です。",
         "affected_ja": "npm: @convex-dev/auth 0.0.98 以前（パスワード系プロバイダ使用時）",
         "action_ja": "@convex-dev/auth 0.0.99 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "GHSA-8294-qrgq-r2pw"
     },
     {
@@ -10907,10 +10907,10 @@
         "summary_ja": "呼び出し側が指定する ID により、認証なしの呼び出し元が任意のテーブルの文書を削除・変更できます。Convex の ID は推測しにくいものの、アプリが問い合わせで取得できる場合があります。",
         "affected_ja": "npm: @convex-dev/auth 0.0.96 未満",
         "action_ja": "@convex-dev/auth 0.0.96 以降へ更新してください（0.0.99 以降を推奨）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-579h-4cfp-fh53"
     },
     {
@@ -10953,10 +10953,10 @@
         "summary_ja": "認証済みの攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126528"
     },
     {
@@ -10999,10 +10999,10 @@
         "summary_ja": "認証済みの攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129203"
     },
     {
@@ -11045,10 +11045,10 @@
         "summary_ja": "信頼できないデータの逆シリアル化により、認可された攻撃者がネットワーク上で権限を昇格できます。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129204"
     },
     {
@@ -11091,10 +11091,10 @@
         "summary_ja": "認証済みの攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124101"
     },
     {
@@ -11137,10 +11137,10 @@
         "summary_ja": "認可された攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124232"
     },
     {
@@ -11195,10 +11195,10 @@
         "summary_ja": "ヒープバッファオーバーフローにより、未承認の攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Windows 10 / 11 および Windows Server（対象は多数、詳細は元情報を参照）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122171"
     },
     {
@@ -11250,10 +11250,10 @@
         "summary_ja": "認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Windows 10 / 11 および Windows Server（対象は多数、詳細は元情報を参照）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122481"
     },
     {
@@ -11307,10 +11307,10 @@
         "summary_ja": "ダブルフリーにより、権限のない攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Windows 10 / 11 および Windows Server（対象は多数、詳細は元情報を参照）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122505"
     },
     {
@@ -11353,10 +11353,10 @@
         "summary_ja": "誤った権限割り当てにより、認可された攻撃者がネットワーク上で権限を昇格できます。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130200"
     },
     {
@@ -11410,10 +11410,10 @@
         "summary_ja": "ダブルフリーにより、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Windows 10 / 11 および Windows Server（対象は多数、詳細は元情報を参照）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145312"
     },
     {
@@ -11460,10 +11460,10 @@
         "summary_ja": "ヒープバッファオーバーフローにより、認可された攻撃者がローカルで権限を昇格できます。",
         "affected_ja": "Windows 11 24H2 / 25H2 / 26H2 / 26H1、Windows Server 2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122539"
     },
     {
@@ -11506,10 +11506,10 @@
         "summary_ja": "ウェブページ生成時の入力が適切に無害化されず、認可された攻撃者がネットワーク上でなりすましを行えます。",
         "affected_ja": "Microsoft SharePoint Server（対象バージョンは不明）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130201"
     },
     {
@@ -11563,10 +11563,10 @@
         "summary_ja": "ヒープバッファオーバーフローにより、不正な攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "Windows 10 / 11 および Windows Server（対象は多数、詳細は元情報を参照）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122275"
     },
     {
@@ -11620,10 +11620,10 @@
         "summary_ja": "Use after free により、不正な攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Windows 10 / 11 および Windows Server（対象は多数、詳細は元情報を参照）",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122277"
     },
     {
@@ -11669,10 +11669,10 @@
         "summary_ja": "ヒープバッファオーバーフローにより、不正な攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "Windows Server 2016 / 2019 / 2022 / 2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122283"
     },
     {
@@ -11715,10 +11715,10 @@
         "summary_ja": "ハードコードされた認証情報が使われており、認証なしのローカル攻撃者が不正アクセスを行える可能性があります。CVSS 8.6 で、ユーザー操作が必要です。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81216"
     },
     {
@@ -11761,10 +11761,10 @@
         "summary_ja": "禁止入力リストが不完全なため、低権限のリモート攻撃者がコマンドを実行できる恐れがあります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81219"
     },
     {
@@ -11807,10 +11807,10 @@
         "summary_ja": "C 拡張の BSON デコードの境界外読み取りにより、改ざんされた BSON を渡せる認証なしの第三者がアプリを終了させられます。設定によってはエラーメッセージに近隣のプロセスメモリが含まれ、限定的な情報漏えいが起こり得ます。",
         "affected_ja": "PyMongo（C 拡張を使用する版。対象バージョンは不明）",
         "action_ja": "MongoDB の公式アドバイザリに従って更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135898"
     },
     {
@@ -11853,10 +11853,10 @@
         "summary_ja": "オプションの TLS 失効チェックが不適切で、失効済みだが有効期間内の信頼済み証明書を持つ第三者のエンドポイントへの接続を受け入れてしまいます。アプリの認証情報やセッションデータが漏れる恐れがあります。",
         "affected_ja": "PyMongo（失効チェック機能を使う構成。対象バージョンは不明）",
         "action_ja": "MongoDB の公式アドバイザリに従って更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135146"
     },
     {
@@ -11907,10 +11907,10 @@
         "summary_ja": "a[100000000] のような大きな配列添字を持つフォーム項目 1 つで parseFormData が長時間イベントループを塞ぎ、サービス拒否を起こせます。認証不要でネットワークから攻撃できます。",
         "affected_ja": "npm: parse-nested-form-data 1.0.0 以上 1.1.0 未満",
         "action_ja": "1.1.0 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-150447"
     },
     {
@@ -11953,10 +11953,10 @@
         "summary_ja": "コマンドインジェクションの脆弱性です。Broadcom は深刻度を Moderate（CVSSv3 最大 6.6）としていますが、JVN の CVSS は 7.2 で、高権限が必要です。",
         "affected_ja": "Avi Load Balancer 32.1.1〜32.1.3、31.1.1〜31.2.2、30.1.1〜30.2.7、22.1.1〜22.1.7",
         "action_ja": "32.1 系は 32.1.4、それ以外は 31.2.3 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123921"
     },
     {
@@ -11999,10 +11999,10 @@
         "summary_ja": "drawgraph / adrawgraph フィルターの filter_frame()（libavfilter/f_drawgraph.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-151019"
     },
     {
@@ -12045,10 +12045,10 @@
         "summary_ja": "v360 フィルターのステレオ出力処理（libavfilter/vf_v360.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-151021"
     },
     {
@@ -12091,10 +12091,10 @@
         "summary_ja": "stereo3d フィルターの filter_frame()（ストライドが増えるステレオ映像）（libavfilter/vf_stereo3d.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-151025"
     },
     {
@@ -12137,10 +12137,10 @@
         "summary_ja": "showfreqs の plot_freq()（channels オプション）（libavfilter/avf_showfreqs.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-151029"
     },
     {
@@ -12183,10 +12183,10 @@
         "summary_ja": "showvolume の drawtext()（4 文字以上のチャネルラベル）（libavfilter/avf_showvolume.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-151034"
     },
     {
@@ -12229,10 +12229,10 @@
         "summary_ja": "load_mask() のエラー経路で、グレー変換が失敗しても gray_data[0] が解放され、未初期化のスタックポインタが使われます。スケーラーが拒否する形式のマスク画像を渡せる攻撃者が悪用できる可能性があります。",
         "affected_ja": "FFmpeg 9.1 までのバージョン",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-151035"
     },
     {
@@ -12275,10 +12275,10 @@
         "summary_ja": "dctdnoiz の config_input()（ブロックより狭い映像）（libavfilter/vf_dctdnoiz.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-151041"
     },
     {
@@ -12321,10 +12321,10 @@
         "summary_ja": "waveform フィルターの graticule_row()（短い動画）（libavfilter/vf_waveform.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-151036"
     },
     {
@@ -12367,10 +12367,10 @@
         "summary_ja": "headphone フィルターの convert_coeffs()（約 130 チャンネル以上の HRIR）（libavfilter/af_headphone.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-151040"
     },
     {
@@ -12413,10 +12413,10 @@
         "summary_ja": "dctdnoiz の filter_frame()（GBRP フレーム）（libavfilter/vf_dctdnoiz.c）にヒープの境界外書き込みがあります。攻撃者が該当フィルターに細工した入力を処理させると、メモリ破損が起こる可能性があります。悪用は確認されていません。",
         "affected_ja": "FFmpeg 9.1 までのバージョン（該当フィルターを使う場合）",
         "action_ja": "修正済みバージョンは不明です。FFmpeg の最新版・パッチを確認し、信頼できない入力へのフィルター使用を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-151042"
     },
     {
@@ -12451,10 +12451,10 @@
         "summary_ja": "Convex CLI がローカルデプロイを毎回同じハードコードされた秘密で起動するため、誰でも有効な管理キーを作れます。ローカルバックエンドは任意サイトからのクロスオリジン要求を受けるため、ローカルデプロイ稼働中に悪意あるページを開くと、開発者の PC 上でコードを実行される恐れがあります。",
         "affected_ja": "npm: convex 1.15.0 以上 1.41.0 未満（ローカルデプロイを使う場合のみ）",
         "action_ja": "convex 1.41.0 以降へ更新し、ローカルデプロイを使う前に npx convex dev を実行してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-x7w9-v9f4-288p"
     },
     {
@@ -12553,7 +12553,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141752"
     },
     {
@@ -12591,7 +12591,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141698"
     },
     {
@@ -12629,7 +12629,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141705"
     },
     {
@@ -12667,7 +12667,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141746"
     },
     {
@@ -12705,7 +12705,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141747"
     },
     {
@@ -12743,7 +12743,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141750"
     },
     {
@@ -12781,7 +12781,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147895"
     },
     {
@@ -12819,7 +12819,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147920"
     },
     {
@@ -12857,7 +12857,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147909"
     },
     {
@@ -12895,7 +12895,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141790"
     },
     {
@@ -12933,7 +12933,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147914"
     },
     {
@@ -12971,7 +12971,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147927"
     },
     {
@@ -13009,7 +13009,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148012"
     },
     {
@@ -13047,7 +13047,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147906"
     },
     {
@@ -13085,7 +13085,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141730"
     },
     {
@@ -13123,7 +13123,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147902"
     },
     {
@@ -13161,7 +13161,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122988"
     },
     {
@@ -13210,7 +13210,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122280"
     },
     {
@@ -13251,7 +13251,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125144"
     },
     {
@@ -13300,7 +13300,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122284"
     },
     {
@@ -13343,7 +13343,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122511"
     },
     {
@@ -13392,7 +13392,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122517"
     },
     {
@@ -13441,7 +13441,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122530"
     },
     {
@@ -13490,7 +13490,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122535"
     },
     {
@@ -13539,7 +13539,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122541"
     },
     {
@@ -13588,7 +13588,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122711"
     },
     {
@@ -13631,7 +13631,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122714"
     },
     {
@@ -13680,7 +13680,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128243"
     },
     {
@@ -13729,7 +13729,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128256"
     },
     {
@@ -13771,7 +13771,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128268"
     },
     {
@@ -13820,7 +13820,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145304"
     },
     {
@@ -13869,7 +13869,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145298"
     },
     {
@@ -13918,7 +13918,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122514"
     },
     {
@@ -13963,7 +13963,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122677"
     },
     {
@@ -14012,7 +14012,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145286"
     },
     {
@@ -14061,7 +14061,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145305"
     },
     {
@@ -14110,7 +14110,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145309"
     },
     {
@@ -14159,7 +14159,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145284"
     },
     {
@@ -14204,7 +14204,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145296"
     },
     {
@@ -14242,7 +14242,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129202"
     },
     {
@@ -14280,7 +14280,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122617"
     },
     {
@@ -14318,7 +14318,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113823"
     },
     {
@@ -14356,7 +14356,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122981"
     },
     {
@@ -14405,7 +14405,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122519"
     },
     {
@@ -14443,7 +14443,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125133"
     },
     {
@@ -14492,7 +14492,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122622"
     },
     {
@@ -14541,7 +14541,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122492"
     },
     {
@@ -14590,7 +14590,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128254"
     },
     {
@@ -14628,7 +14628,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122905"
     },
     {
@@ -14677,7 +14677,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122713"
     },
     {
@@ -14726,7 +14726,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122704"
     },
     {
@@ -14775,7 +14775,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128248"
     },
     {
@@ -14824,7 +14824,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122478"
     },
     {
@@ -14867,7 +14867,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122497"
     },
     {
@@ -14916,7 +14916,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122294"
     },
     {
@@ -14961,7 +14961,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122499"
     },
     {
@@ -15008,7 +15008,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122506"
     },
     {
@@ -15057,7 +15057,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122516"
     },
     {
@@ -15106,7 +15106,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122520"
     },
     {
@@ -15155,7 +15155,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122538"
     },
     {
@@ -15200,7 +15200,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122717"
     },
     {
@@ -15249,7 +15249,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128247"
     },
     {
@@ -15298,7 +15298,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145281"
     },
     {
@@ -15345,7 +15345,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122479"
     },
     {
@@ -15394,7 +15394,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122487"
     },
     {
@@ -15441,7 +15441,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122510"
     },
     {
@@ -15490,7 +15490,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122528"
     },
     {
@@ -15539,7 +15539,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122537"
     },
     {
@@ -15584,7 +15584,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122716"
     },
     {
@@ -15633,7 +15633,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122626"
     },
     {
@@ -15682,7 +15682,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145283"
     },
     {
@@ -15731,7 +15731,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145285"
     },
     {
@@ -15780,7 +15780,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145303"
     },
     {
@@ -15829,7 +15829,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145308"
     },
     {
@@ -15878,8 +15878,9 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145311"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

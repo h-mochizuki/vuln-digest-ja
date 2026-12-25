@@ -52,7 +52,7 @@
         "summary_ja": "LDAP IAM バックエンドでアクセスキー ID が無害化されずに LDAP 検索フィルタへ組み込まれています。認証前のネットワーク攻撃者がブラインド手法で LDAP ユーザー（管理者を含む）の S3 シークレットキーを抜き出し、そのユーザーとして全権限でログインできます。PoC が公開済みで、攻撃の自動化が可能と評価されています。",
         "affected_ja": "github.com/versity/versitygw 1.7.0 未満（LDAP IAM バックエンド使用時）",
         "action_ja": "1.7.0 へアップデートしてください。LDAP 連携を使っている場合は、アップデート後にシークレットキーの再発行も検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -326,7 +326,7 @@
         "summary_ja": "middleware.Static がデコード済みのパスをもう一度デコードするため、二重エンコードされたパス区切りがファイルシステム解決の前に復元されます。静的ミドルウェアを全体に登録していると、保護されたルート配下のファイルに認証なしでアクセスされる恐れがあります。",
         "affected_ja": "labstack Echo v4 系は 4.15.3 より前、v5 系は 5.2.0 より前",
         "action_ja": "v4 は 4.15.3 以降、v5 は 5.2.0 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -558,7 +558,7 @@
         "summary_ja": "非同期展開で、シンボリックリンクやハードリンクの linkpath が深いと二次関数的に重い処理（getDirs）が走り、捕捉できない形で処理が止まります。悪意ある tar を展開させると、サービス拒否になります。CVSS のスコアは未提供で、ベクタ上はネットワーク経由・認証不要・ユーザー操作ありです。PoC が公開されています。",
         "affected_ja": "tar（npm）8.0.0 未満",
         "action_ja": "8.0.0 へアップデートしてください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -672,7 +672,7 @@
         "summary_ja": "入力値検証の不備（CWE-20）や、ユーザーが制御できる識別子による認可の回避（CWE-639）、無害化の不備（CWE-707）など複数の脆弱性があります。ネットワーク経由で低権限の攻撃者が、情報の漏えい・改ざんや業務停止に至る可能性があります。JPCERT/CC が開発者と調整して公開した国内の医療機関向け製品の情報です。",
         "affected_ja": "日本医師会 ORCA 管理機構 日医標準レセプトソフト WebORCA オンプレ版（対象バージョンは不明）",
         "action_ja": "JVN とベンダーの案内を確認し、修正版を適用してください。対象は医療機関の利用者です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -728,7 +728,7 @@
         "summary_ja": "整数アンダーフロー、境界外書き込み、Off-by-one、整数オーバーフローなど複数のメモリ安全性の問題があります。ネットワーク経由で、ユーザーの操作を伴って情報の一部改ざんや動作不全を起こされる可能性があります。JPCERT/CC が調整して公開した、国内で利用者の多い SSH/ターミナルソフトの情報です。",
         "affected_ja": "TeraTerm Project の Tera Term（TTProxy、TTSSH2 を含む。対象バージョンは不明）",
         "action_ja": "JVN と開発元の案内を確認し、修正版の Tera Term へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
       "previous": []
@@ -781,7 +781,7 @@
         "summary_ja": "AST フィルタを回避してインプロセスのサンドボックスから抜け出せるため、認証済みのリモート攻撃者が任意のコードを実行できます。スコープが変わる評価（S:C）で CVSS は 9.9 です。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -835,7 +835,7 @@
         "summary_ja": "コード生成の制御が不適切で、認証済みのリモート攻撃者が任意の Python モジュールのインポート中に任意のコードを実行できます。CVSS は 9.9 です。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -889,7 +889,7 @@
         "summary_ja": "コードで使う特殊要素が適切に無効化されておらず、認証済みのリモート攻撃者が任意のコードを実行できます。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -943,7 +943,7 @@
         "summary_ja": "式評価に使う特殊要素の無効化が不適切で、認証済みのリモート攻撃者が任意のコードを実行できます。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -997,7 +997,7 @@
         "summary_ja": "AST の拒否リストを回避して、コードをデータとして扱うパターンの検査をすり抜けられます。認証済みのリモート攻撃者が任意のコードを実行できます。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1051,7 +1051,7 @@
         "summary_ja": "ユーザー入力の検証が不適切で、認証済みのユーザーが権限を昇格し、システム上で任意のコマンドを実行できます。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1105,7 +1105,7 @@
         "summary_ja": "MCP のツール一覧を作る際、管理者権限の確認より前に保存済みコンポーネントをインスタンス化してしまいます。カスタムコンポーネントのコード実行を管理者限定にしていても、認証済みユーザーが制限を回避できる状態です。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0（MCP 機能）",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1159,7 +1159,7 @@
         "summary_ja": "MCP のツール呼び出しで、管理者限定のチェックが適用される前に保存済みフローを組み立ててカスタムコンポーネントのコードを実行してしまいます。認証済みクライアントが、管理者限定のはずのコード実行に到達できます。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0（MCP 機能）",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1213,7 +1213,7 @@
         "summary_ja": "認可制御が不適切で、ユーザーとフローストレージの間で名前空間が衝突します。認証済みのリモート攻撃者が、機密情報の取得やデータの改ざん、サービス拒否を起こせる可能性があります。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1267,7 +1267,7 @@
         "summary_ja": "agentic MCP エンドポイントが、リクエスターの Host ヘッダーから内部クライアントの送信先を決め、信頼するホスト名の制限もありません。認証済みの攻撃者が Host を自分の管理するホストにして、サーバーに任意の宛先へリクエストを送らせられます。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1321,7 +1321,7 @@
         "summary_ja": "公開フローのビルド機能に認可チェックがなく、認証されていない攻撃者がサーバー上で任意のコードを実行できる可能性があります。攻撃の複雑さが高いと評価され、CVSS は 8.1 です。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。公開フローを使っている場合は優先して対応してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1375,7 +1375,7 @@
         "summary_ja": "保存済みワークフロー定義に対して管理者専用のコード実行ポリシーが正しく適用されず、認可を回避できます。認証済みのリモート攻撃者が任意のコードを実行できる可能性があります。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1429,7 +1429,7 @@
         "summary_ja": "入力検証が不適切なため、認証不要でネットワーク経由の攻撃者が機密情報を取得できる可能性があります。自動化可能と評価されています。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1483,7 +1483,7 @@
         "summary_ja": "PLSQL パッケージの脆弱性で、Oracle Net 経由でアクセスできる低権限の攻撃者が容易に悪用でき、他の製品にも影響が及ぶ評価（CVSS 9.9）です。乗っ取りに至る可能性があります。",
         "affected_ja": "Oracle Trusted Answer Search 26.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1537,7 +1537,7 @@
         "summary_ja": "PLSQL パッケージの脆弱性で、Oracle Net 経由の低権限の攻撃者が容易に悪用でき、他の製品にも影響が及ぶ評価（CVSS 9.9）です。データの改ざんやサービス拒否につながる可能性があります。",
         "affected_ja": "Oracle Trusted Answer Search 26.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1591,7 +1591,7 @@
         "summary_ja": "HTTPS 経由で認証されていない攻撃者が容易に悪用でき、Oracle APEX の制御を奪われる恐れがあります。CVSS 9.8 で、認証不要・ユーザー操作不要で、自動化可能と評価されています。",
         "affected_ja": "Oracle APEX 24.1.0〜24.1.21、24.2.0〜24.2.20、26.1.0〜26.1.4",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用し、修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1648,7 +1648,7 @@
         "summary_ja": "JSSE コンポーネントの脆弱性で、ネットワーク経由で認証されていない攻撃者が悪用でき、重要なデータの読み取りや改ざんにつながる可能性があります。CVSS 9.1 で、認証・ユーザー操作不要、自動化可能と評価されています。Java は広く使われるため影響範囲が広い点にも注意が必要です。",
         "affected_ja": "Oracle Java SE（8u511、11.0.33、17.0.21、21.0.13、25.0.5、27.0.1 など）および Oracle GraalVM for JDK",
         "action_ja": "Oracle のセキュリティパッチ（CPU）で提供される最新の Java へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1702,7 +1702,7 @@
         "summary_ja": "Agent Next Gen コンポーネントの脆弱性で、HTTP 経由でアクセスできる低権限の攻撃者が容易に悪用でき、Enterprise Manager Base Platform の乗っ取りにつながる恐れがあります。",
         "affected_ja": "Oracle Enterprise Manager Base Platform 13.5、24.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1756,7 +1756,7 @@
         "summary_ja": "Application expert UI の脆弱性で、低権限の攻撃者が HTTP 経由で悪用できます。成功には攻撃者以外の人の操作が必要で、他の製品にも影響が及ぶ評価（CVSS 8.7）です。",
         "affected_ja": "Oracle Trusted Answer Search 26.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1810,7 +1810,7 @@
         "summary_ja": "認証エンジンの脆弱性で、HTTP 経由で認証されていない攻撃者が容易に悪用でき、重要なデータへの不正なアクセスや一部の改ざんにつながる可能性があります。認証不要・ユーザー操作不要で、自動化可能と評価されています。",
         "affected_ja": "Oracle Access Manager 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1864,7 +1864,7 @@
         "summary_ja": "PLSQL パッケージの SQL インジェクションで、Oracle Net 経由の認証されていない攻撃者が悪用でき、乗っ取りにつながる可能性があります。悪用の難易度は高い評価です。",
         "affected_ja": "Oracle Trusted Answer Search 26.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1918,7 +1918,7 @@
         "summary_ja": "認証エンジンの脆弱性で、SAML 経由でアクセスできる認証されていない攻撃者が悪用でき、Oracle Access Manager の乗っ取りにつながる可能性があります。悪用の難易度は高い評価です。",
         "affected_ja": "Oracle Access Manager 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1972,7 +1972,7 @@
         "summary_ja": "OpenScript の脆弱性で、実行基盤にログオンできる低権限の攻撃者がローカルから容易に悪用でき、製品の侵害につながる可能性があります。",
         "affected_ja": "Oracle Application Testing Suite 13.3.0.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2026,7 +2026,7 @@
         "summary_ja": "Core コンポーネントの脆弱性で、HTTP 経由でアクセスできる低権限の攻撃者が容易に悪用でき、重要なデータの読み取りにつながります。他の製品にも影響が及ぶ評価です。",
         "affected_ja": "Oracle REST Data Services 24.2.0〜26.2.2",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2080,7 +2080,7 @@
         "summary_ja": "Application expert UI の脆弱性で、HTTP 経由の低権限の攻撃者が容易に悪用でき、重要なデータの読み取りにつながります。他の製品にも影響が及ぶ評価です。",
         "affected_ja": "Oracle Trusted Answer Search 26.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2134,7 +2134,7 @@
         "summary_ja": "Application expert UI のクロスサイトリクエストフォージェリで、低権限の攻撃者が HTTP 経由で悪用できます。成功には攻撃者以外の人の操作が必要で、データの読み取りや一部の改ざんにつながる可能性があります。",
         "affected_ja": "Oracle Trusted Answer Search 26.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2188,7 +2188,7 @@
         "summary_ja": "NextGen Installer コンポーネントの脆弱性で、HTTP 経由で認証されていない攻撃者が悪用でき、サービス拒否を起こせます。認証・ユーザー操作不要で、自動化可能と評価されています。",
         "affected_ja": "Oracle Global Lifecycle Management NextGen OUI Framework（Fusion Middleware）12.2.1.4.0、14.1.1.0.0、14.1.2.0.0、14.1.2.1.0、15.1.1.0.0",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2242,7 +2242,7 @@
         "summary_ja": "HTTPS 経由で認証されていない攻撃者が悪用でき、MySQL Router でアクセスできるデータの作成・削除・変更につながる可能性があります。悪用の難易度は高い評価です。",
         "affected_ja": "Oracle MySQL Router 26.7.0",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2296,7 +2296,7 @@
         "summary_ja": "EDI Gateway の脆弱性で、HTTP 経由の高権限の攻撃者が容易に悪用でき、製品の侵害につながる可能性があります。記載では複数の脆弱性が含まれます。",
         "affected_ja": "Oracle E-Business Suite（Oracle EDI Gateway）12.2.3〜12.2.15",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2350,7 +2350,7 @@
         "summary_ja": "OpenScript の脆弱性で、実行基盤にログオンできる低権限の攻撃者がローカルから悪用できる可能性があります。悪用の難易度は高い評価です。",
         "affected_ja": "Oracle Application Testing Suite 13.3.0.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2404,7 +2404,7 @@
         "summary_ja": "認証された攻撃者が細工したリクエストで認可と入力検証のチェックを回避し、悪意あるコードを実行して権限を昇格できます。スコープが変わる評価で CVSS は 9.9 です。",
         "affected_ja": "IBM Db2 Mirror for i 7.4、7.5、7.6",
         "action_ja": "IBM の案内を確認し、修正を適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2457,7 +2457,7 @@
         "summary_ja": "EapSessionConfig.java の isEapOnlySafeMethod のロジックエラーで権限の回避が可能です。追加の実行権限やユーザー操作なしに、リモートから権限昇格が起こりえます。CVSS 9.8 で、自動化可能と評価されています。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2511,7 +2511,7 @@
         "summary_ja": "EapSessionConfig.java の isEapOnlySafeMethod のロジックエラーにより権限の回避が可能で、追加の実行権限やユーザー操作なしにリモートから権限昇格が起こりえます。CVE-2026-58983 と同種の問題で、CVSS 9.8、自動化可能と評価されています。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2565,7 +2565,7 @@
         "summary_ja": "IccPhoneBookInterfaceManager.java の getAdnRecordsInEf で入力検証が不適切なため権限をバイパスでき、追加の実行権限やユーザー操作なしにローカルで権限昇格が起こりえます。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2619,7 +2619,7 @@
         "summary_ja": "IccPhoneBookInterfaceManager.java の updateAdnRecordsInEfByIndex で入力検証が不適切なため権限を回避でき、追加の実行権限やユーザー操作なしにローカルで権限昇格が起こりえます。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2673,7 +2673,7 @@
         "summary_ja": "複数の箇所でロジックエラーにより解放済みメモリの使用が発生し、追加の実行権限やユーザー操作なしにローカルで権限昇格が起こりえます。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2727,7 +2727,7 @@
         "summary_ja": "複数の箇所で境界チェックが欠けているため境界外書き込みが起こり、追加の実行権限やユーザー操作なしにローカルで権限昇格が起こりえます。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2781,7 +2781,7 @@
         "summary_ja": "複数の箇所でレースコンディションにより権限をバイパスでき、追加の実行権限やユーザー操作なしにリモートから権限昇格が起こりえます。攻撃の複雑さは高いと評価されています。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2835,7 +2835,7 @@
         "summary_ja": "複数の箇所で競合状態が起こり、権限のバイパスから追加の実行権限やユーザー操作なしで特権昇格に至ります。攻撃の複雑さは高いと評価されています。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2889,7 +2889,7 @@
         "summary_ja": "CarrierKeyDownloadManager.java の onDownloadComplete で例外が捕捉されず、追加の実行権限やユーザー操作なしにリモートからサービス拒否を起こせます。自動化可能と評価されています。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2936,7 +2936,7 @@
         "summary_ja": "mptcp でサブフローを閉じる際に、バックログのクリーンアップがロック取得前に行われ、古い skb->sk を参照する問題があります。CVSS は 9.8（認証不要・ネットワーク経由）ですが、実際の悪用可否は記載から分かりません。",
         "affected_ja": "Linux Kernel（MPTCP を使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。ディストリビューションの案内を確認してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2983,7 +2983,7 @@
         "summary_ja": "ksmbd の create、mkdir、hardlink 操作で、共有フォルダを基点にしたパス解決（LOOKUP_BENEATH）が使われておらず、共有外のパスにアクセスできる恐れがあります。CVSS 9.1 で、認証不要・ネットワーク経由で改ざんと可用性への影響があります。",
         "affected_ja": "Linux Kernel（ksmbd を使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。ksmbd を使っていなければ影響は限定されます。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3037,7 +3037,7 @@
         "summary_ja": "drm_gpusvm_get_pages() が失敗した際に dpagemap の公開が遅れ、デバイスマッピングがリークします。ローカルの低権限ユーザーが権限昇格などにつなげる可能性があります。",
         "affected_ja": "Linux Kernel（drm/gpusvm を使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3091,7 +3091,7 @@
         "summary_ja": "nsm_dev_ioctl() の最初の copy_from_user() が失敗すると、取得していないミューテックスを解除してしまいます。ローカルから悪用される可能性があります（CVSS 8.4）。",
         "affected_ja": "Linux Kernel（nsm ドライバーを使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3138,7 +3138,7 @@
         "summary_ja": "wilc_parse_assoc_resp_info() がアソシエーション応答の長さを検証する前にヘッダー長を引いており、境界外読み取りが起こります。隣接ネットワークの攻撃者が悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（wilc1000 Wi-Fi ドライバーを使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3192,7 +3192,7 @@
         "summary_ja": "mptcp_pm_userspace_get_local_id() がロック解除後にエントリの id を読み、並行する削除で Use-After-Free が起こります。ローカルの低権限ユーザーが悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（MPTCP のユーザー空間 PM を使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3239,7 +3239,7 @@
         "summary_ja": "mei_cl_bus_dev_release() が device_lock なしで mei_cl_flush_queues() を実行し、bus への最後の参照を解放する際に競合が起こります。ローカルの低権限ユーザーが悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（mei ドライバーを使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3286,7 +3286,7 @@
         "summary_ja": "rmap のウォークコードが device-private PMD エントリに対応しておらず、型の取り違えが起こります。ローカルの低権限ユーザーが悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（device-private エントリを扱う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3340,7 +3340,7 @@
         "summary_ja": "UUID リストの走査を保護するロックの変更により、add_uuid()／remove_uuid() が更新するリストを、別のロックを保持するワーカーが走査する競合が起こります。ローカルの低権限ユーザーが悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（Bluetooth を使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3387,7 +3387,7 @@
         "summary_ja": "TCP-AO オプションを含む単独の TCP 応答で、4バイト境界に切り上げたパディングが初期化されません。認証不要のネットワーク経由で、カーネルメモリの一部が漏えいする可能性があります。",
         "affected_ja": "Linux Kernel（TCP-AO を使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3441,7 +3441,7 @@
         "summary_ja": "mmc_ioctl_cdrom_volume() が、ブロックディスクリプタ分だけ buflen を増やして32バイトのスタックバッファを再度読み込むため、スタックの境界外読み取りが起こります。ローカルの低権限ユーザーが悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（cdrom ドライバー。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3495,7 +3495,7 @@
         "summary_ja": "rtw_get_wps_ie() が IE ヘッダーとペイロードが残りのバッファ内に収まるか検証せずに読み取ります。ローカルの低権限ユーザーが悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（staging の rtl8723bs ドライバー。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3687,7 +3687,7 @@
         "summary_ja": "日立のエンタープライズサーバ EP8000 シリーズのシステムファームウェア、ハードウェア マネジメント コンソール（HWMC）および HRL3 の BMC コードで、複数のセキュリティ問題が修正されました。最大の CVSS は 9.6（隣接ネットワークから、認証不要、スコープ変更あり）です。具体的な脆弱性の内容は、記載からは分かりません。",
         "affected_ja": "日立 EP8000（E980、S914、S924）のシステムファームウェア、日立 HWMC および HRL3 の BMC コード（対象バージョンは不明）",
         "action_ja": "日立の案内（JVN の各ベンダー情報）を確認し、修正済みのファームウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [
@@ -3747,7 +3747,7 @@
         "summary_ja": "ウェブページ生成時の入力の無害化が不適切で、認証されていない攻撃者がネットワーク経由でなりすましを行えます。ユーザー操作が必要ですが、CVSS は 9.3 でスコープが変わる評価です。",
         "affected_ja": "Microsoft Exchange Server、Exchange Server Subscription Edition（SE）",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3801,7 +3801,7 @@
         "summary_ja": "認証メソッドポータル拡張機能で、ウェブページ生成時の入力の無害化が不適切です。認証されていない攻撃者がネットワーク経由で権限を昇格できます。ユーザー操作が必要で、CVSS は 9.3 です。",
         "affected_ja": "Microsoft Entra ID（認証メソッドポータル拡張機能）",
         "action_ja": "Microsoft の案内を確認してください。クラウドサービスの場合は Microsoft 側で対応される場合があります。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3855,7 +3855,7 @@
         "summary_ja": "制限されたディレクトリへのパスの制限が不適切で、認可された攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Microsoft SharePoint Online",
         "action_ja": "Microsoft の案内を確認してください。クラウドサービスの場合は Microsoft 側で対応される場合があります。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3919,7 +3919,7 @@
         "summary_ja": "リモートデスクトップクライアントの重要な機能で認証が欠けており、認可されていない攻撃者がネットワーク経由で改ざんを行えます。ユーザー操作が必要です。",
         "affected_ja": "Microsoft Windows 10（1809、21H2、22H2 など）を含む複数の Windows",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3973,7 +3973,7 @@
         "summary_ja": "ファイル名またはパスの外部制御により、権限を持つ攻撃者がネットワーク越しに権限を昇格できます。",
         "affected_ja": "Microsoft Dynamics NAV（Dynamics 365 Business Central）",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4027,7 +4027,7 @@
         "summary_ja": "ウェブページ生成時の入力の無害化が不適切で、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft Visual Studio Code（対象のバージョンは不明）",
         "action_ja": "Visual Studio Code を最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4094,7 +4094,7 @@
         "summary_ja": "DNS サーバーで信頼されていないポインタの逆参照が起こり、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft Windows 10（1607、1809、21H2 など）を含む複数の Windows（DNS サーバー）",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4149,7 +4149,7 @@
         "summary_ja": "不適切な認可により、認証された攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "Microsoft Exchange Server、Exchange Server Subscription Edition（SE）",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4215,7 +4215,7 @@
         "summary_ja": "XPS ドキュメント コンバーターのヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由で権限を昇格できます。ユーザー操作が必要で、複数の脆弱性が含まれます。",
         "affected_ja": "Microsoft Windows 10（1607、1809、21H2 など）を含む複数の Windows",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4274,7 +4274,7 @@
         "summary_ja": "リモートデスクトップクライアントの信頼されていない検索パスにより、認証されていない攻撃者がネットワーク経由で権限を昇格できます。ユーザー操作が必要です。",
         "affected_ja": "Microsoft Windows 11（23H2、24H2、25H2 など）を含む複数の Windows",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4329,7 +4329,7 @@
         "summary_ja": "スタックベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。認証・ユーザー操作は不要ですが、攻撃の複雑さは高いと評価されています。",
         "affected_ja": "Microsoft Exchange Server、Exchange Server Subscription Edition（SE）",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4383,7 +4383,7 @@
         "summary_ja": "コード生成の制御が不適切で、認証されていない攻撃者がネットワーク経由でなりすましを行えます。ユーザー操作が必要です。",
         "affected_ja": "Microsoft Teams for Android（対象のバージョンは不明）",
         "action_ja": "Teams アプリを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4437,7 +4437,7 @@
         "summary_ja": "OS コマンドで使う特殊要素の無害化が不適切で、認可された攻撃者がローカルで権限を昇格できます。",
         "affected_ja": "Windows Sandbox を含む Windows（対象のバージョンは不明）",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4491,7 +4491,7 @@
         "summary_ja": ".NET に非効率なアルゴリズムの複雑性があり、認証されていない攻撃者がネットワーク経由でサービス拒否を起こせます。認証・ユーザー操作は不要で、自動化可能と評価されています。",
         "affected_ja": "Microsoft .NET（対象のバージョンは不明）",
         "action_ja": ".NET のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4545,7 +4545,7 @@
         "summary_ja": "Microsoft.AspNetCore.WebUtilities で、リソースの割り当てに制限やスロットリングがなく、認証されていない攻撃者がネットワーク経由でサービス拒否を起こせます。自動化可能と評価されています。",
         "affected_ja": "Microsoft.AspNetCore.WebUtilities（ASP.NET Core。対象のバージョンは不明）",
         "action_ja": "ASP.NET Core のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4601,7 +4601,7 @@
         "summary_ja": "ASP.NET Core に非効率なアルゴリズムの複雑性があり、認証されていない攻撃者がネットワーク経由でサービス拒否を起こせます。自動化可能と評価されています。",
         "affected_ja": "Microsoft .NET、ASP.NET Core（対象のバージョンは不明）",
         "action_ja": ".NET／ASP.NET Core のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4656,7 +4656,7 @@
         "summary_ja": "ASP.NET Core でリソースの割り当てに制限やスロットリングがなく、認証されていない攻撃者がネットワーク経由でサービス拒否を起こせます。自動化可能と評価されています。",
         "affected_ja": "Microsoft .NET、ASP.NET Core（対象のバージョンは不明）",
         "action_ja": ".NET／ASP.NET Core のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4718,7 +4718,7 @@
         "summary_ja": "HTTP 以外の API リクエスト（インライン認証やワークフローなど）で操作の種類が検証されず、一部の内部操作がログインとして扱われてトークンが発行されます。ID エンティティの解決により、ポリシーが付いたトークンになる可能性があります。既存のコミュニティ製プラグインは内部操作でポリシー解決をしないため、影響は限定的です。CVSS のスコアは未提供です。",
         "affected_ja": "github.com/openbao/openbao/v2 2.6.2 未満、github.com/openbao/openbao 1.1.5 以下",
         "action_ja": "v2 系は 2.6.2 へアップデートしてください。無印のパッケージには修正バージョンの記載がありません。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -4771,7 +4771,7 @@
         "summary_ja": "OS コマンドで使う特殊要素の無効化が不適切で、低権限のローカル攻撃者がスクリプトインジェクションなどを起こせます。スコープが変わる評価（CVSS 8.8）です。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4825,7 +4825,7 @@
         "summary_ja": "サーバーサイドリクエストフォージェリにより、認証されていないローカル攻撃者がコマンド実行に至る可能性があります。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4879,7 +4879,7 @@
         "summary_ja": "重要な機能に認証がなく、ローカルアクセス権を持つ攻撃者が、機密情報の不正な取得、システムリソースの変更、特権操作の実行を行い、アプライアンスを侵害できます。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 以前",
         "action_ja": "5.36.00.16 より新しい版、または Dell の案内する修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4933,7 +4933,7 @@
         "summary_ja": "スタックベースのバッファオーバーフローにより、認証されていないローカル攻撃者がコードを実行できる可能性があります。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4987,7 +4987,7 @@
         "summary_ja": "証明書の検証が不適切で、低権限のローカル攻撃者が権限昇格やリモート実行を起こせる可能性があります。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5041,7 +5041,7 @@
         "summary_ja": "証明書の検証に関する脆弱性で、ローカルの攻撃者による悪用が想定されます（CVSS 8.4）。詳細な悪用内容は記載からは分かりません。",
         "affected_ja": "Dell Secure Connect Gateway（Virtual Edition）。対象のバージョンは不明",
         "action_ja": "Dell の案内を確認し、同グループの他の脆弱性と合わせて修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5095,7 +5095,7 @@
         "summary_ja": "OS コマンドインジェクションにより、アプライアンスにローカルアクセスできる攻撃者が任意のコマンドを実行し、権限を昇格できます。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5149,7 +5149,7 @@
         "summary_ja": "OS コマンドインジェクションにより、低権限のローカル攻撃者がスクリプトインジェクションなどを起こせます。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 より前",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5203,7 +5203,7 @@
         "summary_ja": "OS コマンドインジェクションの脆弱性で、ローカルの低権限の攻撃者による悪用が想定されます（CVSS 7.8）。詳細な悪用内容は記載からは分かりません。",
         "affected_ja": "Dell Secure Connect Gateway（Virtual Edition）。対象のバージョンは不明",
         "action_ja": "Dell の案内を確認し、同グループの他の脆弱性と合わせて修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5257,7 +5257,7 @@
         "summary_ja": "OS コマンドインジェクションの脆弱性で、ローカルの低権限の攻撃者による悪用が想定されます（CVSS 7.8）。詳細な悪用内容は記載からは分かりません。",
         "affected_ja": "Dell Secure Connect Gateway（Virtual Edition）。対象のバージョンは不明",
         "action_ja": "Dell の案内を確認し、同グループの他の脆弱性と合わせて修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5311,7 +5311,7 @@
         "summary_ja": "重要な機能の認証が欠けており、ローカルアクセス権を持つ攻撃者が機密情報への不正アクセス、保護されたリソースの改ざん、特権操作の実行を行えます。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5365,7 +5365,7 @@
         "summary_ja": "ハードコーディングされた暗号鍵が使われているため、ローカルの低権限の攻撃者が悪用できる可能性があります（CVSS 7.8）。詳細な悪用内容は記載からは分かりません。",
         "affected_ja": "Dell Secure Connect Gateway（Virtual Edition）。対象のバージョンは不明",
         "action_ja": "Dell の案内を確認し、同グループの他の脆弱性と合わせて修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5419,7 +5419,7 @@
         "summary_ja": "ハードコーディングされた暗号鍵を使用しており、低権限のローカル攻撃者がリモートでの実行につなげられる可能性があります。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 より前",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5473,7 +5473,7 @@
         "summary_ja": "リソースが誤った範囲に露出しており、低権限のローカル攻撃者がリモートでのコード実行につなげられる可能性があります。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 以前",
         "action_ja": "5.36.00.16 より新しい版、または Dell の案内する修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5527,7 +5527,7 @@
         "summary_ja": "不必要な特権で実行されるため、ローカルアクセス権を持つ低権限の攻撃者が権限を昇格できます。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 より前",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5581,7 +5581,7 @@
         "summary_ja": "未指定のライブラリ呼び出し（制御されていない検索パス）を悪用して、認証されたユーザーが権限を昇格できます。攻撃者が用意したコードを管理者権限で実行させられます。",
         "affected_ja": "IBM i 7.3、7.4、7.5、7.6",
         "action_ja": "IBM の案内を確認し、修正を適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -7529,10 +7529,10 @@
         "summary_ja": "LDAP IAM バックエンドでアクセスキー ID が無害化されずに LDAP 検索フィルタへ組み込まれています。認証前のネットワーク攻撃者がブラインド手法で LDAP ユーザー（管理者を含む）の S3 シークレットキーを抜き出し、そのユーザーとして全権限でログインできます。PoC が公開済みで、攻撃の自動化が可能と評価されています。",
         "affected_ja": "github.com/versity/versitygw 1.7.0 未満（LDAP IAM バックエンド使用時）",
         "action_ja": "1.7.0 へアップデートしてください。LDAP 連携を使っている場合は、アップデート後にシークレットキーの再発行も検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-64854"
     },
     {
@@ -7765,10 +7765,10 @@
         "summary_ja": "middleware.Static がデコード済みのパスをもう一度デコードするため、二重エンコードされたパス区切りがファイルシステム解決の前に復元されます。静的ミドルウェアを全体に登録していると、保護されたルート配下のファイルに認証なしでアクセスされる恐れがあります。",
         "affected_ja": "labstack Echo v4 系は 4.15.3 より前、v5 系は 5.2.0 より前",
         "action_ja": "v4 は 4.15.3 以降、v5 は 5.2.0 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118655"
     },
     {
@@ -7968,10 +7968,10 @@
         "summary_ja": "非同期展開で、シンボリックリンクやハードリンクの linkpath が深いと二次関数的に重い処理（getDirs）が走り、捕捉できない形で処理が止まります。悪意ある tar を展開させると、サービス拒否になります。CVSS のスコアは未提供で、ベクタ上はネットワーク経由・認証不要・ユーザー操作ありです。PoC が公開されています。",
         "affected_ja": "tar（npm）8.0.0 未満",
         "action_ja": "8.0.0 へアップデートしてください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140119"
     },
     {
@@ -8064,10 +8064,10 @@
         "summary_ja": "入力値検証の不備（CWE-20）や、ユーザーが制御できる識別子による認可の回避（CWE-639）、無害化の不備（CWE-707）など複数の脆弱性があります。ネットワーク経由で低権限の攻撃者が、情報の漏えい・改ざんや業務停止に至る可能性があります。JPCERT/CC が開発者と調整して公開した国内の医療機関向け製品の情報です。",
         "affected_ja": "日本医師会 ORCA 管理機構 日医標準レセプトソフト WebORCA オンプレ版（対象バージョンは不明）",
         "action_ja": "JVN とベンダーの案内を確認し、修正版を適用してください。対象は医療機関の利用者です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-137167"
     },
     {
@@ -8106,10 +8106,10 @@
         "summary_ja": "整数アンダーフロー、境界外書き込み、Off-by-one、整数オーバーフローなど複数のメモリ安全性の問題があります。ネットワーク経由で、ユーザーの操作を伴って情報の一部改ざんや動作不全を起こされる可能性があります。JPCERT/CC が調整して公開した、国内で利用者の多い SSH/ターミナルソフトの情報です。",
         "affected_ja": "TeraTerm Project の Tera Term（TTProxy、TTSSH2 を含む。対象バージョンは不明）",
         "action_ja": "JVN と開発元の案内を確認し、修正版の Tera Term へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
-      "priority": "中",
+      "priority": "低",
       "_entry": "CVE-2026-137692"
     },
     {
@@ -8152,10 +8152,10 @@
         "summary_ja": "AST フィルタを回避してインプロセスのサンドボックスから抜け出せるため、認証済みのリモート攻撃者が任意のコードを実行できます。スコープが変わる評価（S:C）で CVSS は 9.9 です。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115550"
     },
     {
@@ -8198,10 +8198,10 @@
         "summary_ja": "コード生成の制御が不適切で、認証済みのリモート攻撃者が任意の Python モジュールのインポート中に任意のコードを実行できます。CVSS は 9.9 です。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115555"
     },
     {
@@ -8244,10 +8244,10 @@
         "summary_ja": "コードで使う特殊要素が適切に無効化されておらず、認証済みのリモート攻撃者が任意のコードを実行できます。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127065"
     },
     {
@@ -8290,10 +8290,10 @@
         "summary_ja": "式評価に使う特殊要素の無効化が不適切で、認証済みのリモート攻撃者が任意のコードを実行できます。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122088"
     },
     {
@@ -8336,10 +8336,10 @@
         "summary_ja": "AST の拒否リストを回避して、コードをデータとして扱うパターンの検査をすり抜けられます。認証済みのリモート攻撃者が任意のコードを実行できます。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120069"
     },
     {
@@ -8382,10 +8382,10 @@
         "summary_ja": "ユーザー入力の検証が不適切で、認証済みのユーザーが権限を昇格し、システム上で任意のコマンドを実行できます。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120601"
     },
     {
@@ -8428,10 +8428,10 @@
         "summary_ja": "MCP のツール一覧を作る際、管理者権限の確認より前に保存済みコンポーネントをインスタンス化してしまいます。カスタムコンポーネントのコード実行を管理者限定にしていても、認証済みユーザーが制限を回避できる状態です。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0（MCP 機能）",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128876"
     },
     {
@@ -8474,10 +8474,10 @@
         "summary_ja": "MCP のツール呼び出しで、管理者限定のチェックが適用される前に保存済みフローを組み立ててカスタムコンポーネントのコードを実行してしまいます。認証済みクライアントが、管理者限定のはずのコード実行に到達できます。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0（MCP 機能）",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128867"
     },
     {
@@ -8520,10 +8520,10 @@
         "summary_ja": "認可制御が不適切で、ユーザーとフローストレージの間で名前空間が衝突します。認証済みのリモート攻撃者が、機密情報の取得やデータの改ざん、サービス拒否を起こせる可能性があります。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-127067"
     },
     {
@@ -8566,10 +8566,10 @@
         "summary_ja": "agentic MCP エンドポイントが、リクエスターの Host ヘッダーから内部クライアントの送信先を決め、信頼するホスト名の制限もありません。認証済みの攻撃者が Host を自分の管理するホストにして、サーバーに任意の宛先へリクエストを送らせられます。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128877"
     },
     {
@@ -8612,10 +8612,10 @@
         "summary_ja": "公開フローのビルド機能に認可チェックがなく、認証されていない攻撃者がサーバー上で任意のコードを実行できる可能性があります。攻撃の複雑さが高いと評価され、CVSS は 8.1 です。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。公開フローを使っている場合は優先して対応してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120068"
     },
     {
@@ -8658,10 +8658,10 @@
         "summary_ja": "保存済みワークフロー定義に対して管理者専用のコード実行ポリシーが正しく適用されず、認可を回避できます。認証済みのリモート攻撃者が任意のコードを実行できる可能性があります。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120078"
     },
     {
@@ -8704,10 +8704,10 @@
         "summary_ja": "入力検証が不適切なため、認証不要でネットワーク経由の攻撃者が機密情報を取得できる可能性があります。自動化可能と評価されています。",
         "affected_ja": "IBM Langflow OSS 1.0.0〜1.13.0",
         "action_ja": "IBM／Langflow の案内を確認し、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115549"
     },
     {
@@ -8750,10 +8750,10 @@
         "summary_ja": "PLSQL パッケージの脆弱性で、Oracle Net 経由でアクセスできる低権限の攻撃者が容易に悪用でき、他の製品にも影響が及ぶ評価（CVSS 9.9）です。乗っ取りに至る可能性があります。",
         "affected_ja": "Oracle Trusted Answer Search 26.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101503"
     },
     {
@@ -8796,10 +8796,10 @@
         "summary_ja": "PLSQL パッケージの脆弱性で、Oracle Net 経由の低権限の攻撃者が容易に悪用でき、他の製品にも影響が及ぶ評価（CVSS 9.9）です。データの改ざんやサービス拒否につながる可能性があります。",
         "affected_ja": "Oracle Trusted Answer Search 26.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101501"
     },
     {
@@ -8842,10 +8842,10 @@
         "summary_ja": "HTTPS 経由で認証されていない攻撃者が容易に悪用でき、Oracle APEX の制御を奪われる恐れがあります。CVSS 9.8 で、認証不要・ユーザー操作不要で、自動化可能と評価されています。",
         "affected_ja": "Oracle APEX 24.1.0〜24.1.21、24.2.0〜24.2.20、26.1.0〜26.1.4",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用し、修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-101521"
     },
     {
@@ -8891,10 +8891,10 @@
         "summary_ja": "JSSE コンポーネントの脆弱性で、ネットワーク経由で認証されていない攻撃者が悪用でき、重要なデータの読み取りや改ざんにつながる可能性があります。CVSS 9.1 で、認証・ユーザー操作不要、自動化可能と評価されています。Java は広く使われるため影響範囲が広い点にも注意が必要です。",
         "affected_ja": "Oracle Java SE（8u511、11.0.33、17.0.21、21.0.13、25.0.5、27.0.1 など）および Oracle GraalVM for JDK",
         "action_ja": "Oracle のセキュリティパッチ（CPU）で提供される最新の Java へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-91403"
     },
     {
@@ -8937,10 +8937,10 @@
         "summary_ja": "Agent Next Gen コンポーネントの脆弱性で、HTTP 経由でアクセスできる低権限の攻撃者が容易に悪用でき、Enterprise Manager Base Platform の乗っ取りにつながる恐れがあります。",
         "affected_ja": "Oracle Enterprise Manager Base Platform 13.5、24.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101518"
     },
     {
@@ -8983,10 +8983,10 @@
         "summary_ja": "Application expert UI の脆弱性で、低権限の攻撃者が HTTP 経由で悪用できます。成功には攻撃者以外の人の操作が必要で、他の製品にも影響が及ぶ評価（CVSS 8.7）です。",
         "affected_ja": "Oracle Trusted Answer Search 26.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101505"
     },
     {
@@ -9029,10 +9029,10 @@
         "summary_ja": "認証エンジンの脆弱性で、HTTP 経由で認証されていない攻撃者が容易に悪用でき、重要なデータへの不正なアクセスや一部の改ざんにつながる可能性があります。認証不要・ユーザー操作不要で、自動化可能と評価されています。",
         "affected_ja": "Oracle Access Manager 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-83407"
     },
     {
@@ -9075,10 +9075,10 @@
         "summary_ja": "PLSQL パッケージの SQL インジェクションで、Oracle Net 経由の認証されていない攻撃者が悪用でき、乗っ取りにつながる可能性があります。悪用の難易度は高い評価です。",
         "affected_ja": "Oracle Trusted Answer Search 26.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101498"
     },
     {
@@ -9121,10 +9121,10 @@
         "summary_ja": "認証エンジンの脆弱性で、SAML 経由でアクセスできる認証されていない攻撃者が悪用でき、Oracle Access Manager の乗っ取りにつながる可能性があります。悪用の難易度は高い評価です。",
         "affected_ja": "Oracle Access Manager 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-83409"
     },
     {
@@ -9167,10 +9167,10 @@
         "summary_ja": "OpenScript の脆弱性で、実行基盤にログオンできる低権限の攻撃者がローカルから容易に悪用でき、製品の侵害につながる可能性があります。",
         "affected_ja": "Oracle Application Testing Suite 13.3.0.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101549"
     },
     {
@@ -9213,10 +9213,10 @@
         "summary_ja": "Core コンポーネントの脆弱性で、HTTP 経由でアクセスできる低権限の攻撃者が容易に悪用でき、重要なデータの読み取りにつながります。他の製品にも影響が及ぶ評価です。",
         "affected_ja": "Oracle REST Data Services 24.2.0〜26.2.2",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101494"
     },
     {
@@ -9259,10 +9259,10 @@
         "summary_ja": "Application expert UI の脆弱性で、HTTP 経由の低権限の攻撃者が容易に悪用でき、重要なデータの読み取りにつながります。他の製品にも影響が及ぶ評価です。",
         "affected_ja": "Oracle Trusted Answer Search 26.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101506"
     },
     {
@@ -9305,10 +9305,10 @@
         "summary_ja": "Application expert UI のクロスサイトリクエストフォージェリで、低権限の攻撃者が HTTP 経由で悪用できます。成功には攻撃者以外の人の操作が必要で、データの読み取りや一部の改ざんにつながる可能性があります。",
         "affected_ja": "Oracle Trusted Answer Search 26.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101504"
     },
     {
@@ -9351,10 +9351,10 @@
         "summary_ja": "NextGen Installer コンポーネントの脆弱性で、HTTP 経由で認証されていない攻撃者が悪用でき、サービス拒否を起こせます。認証・ユーザー操作不要で、自動化可能と評価されています。",
         "affected_ja": "Oracle Global Lifecycle Management NextGen OUI Framework（Fusion Middleware）12.2.1.4.0、14.1.1.0.0、14.1.2.0.0、14.1.2.1.0、15.1.1.0.0",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101520"
     },
     {
@@ -9397,10 +9397,10 @@
         "summary_ja": "HTTPS 経由で認証されていない攻撃者が悪用でき、MySQL Router でアクセスできるデータの作成・削除・変更につながる可能性があります。悪用の難易度は高い評価です。",
         "affected_ja": "Oracle MySQL Router 26.7.0",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101783"
     },
     {
@@ -9443,10 +9443,10 @@
         "summary_ja": "EDI Gateway の脆弱性で、HTTP 経由の高権限の攻撃者が容易に悪用でき、製品の侵害につながる可能性があります。記載では複数の脆弱性が含まれます。",
         "affected_ja": "Oracle E-Business Suite（Oracle EDI Gateway）12.2.3〜12.2.15",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101519"
     },
     {
@@ -9489,10 +9489,10 @@
         "summary_ja": "OpenScript の脆弱性で、実行基盤にログオンできる低権限の攻撃者がローカルから悪用できる可能性があります。悪用の難易度は高い評価です。",
         "affected_ja": "Oracle Application Testing Suite 13.3.0.1",
         "action_ja": "Oracle のセキュリティパッチ（CPU）を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101548"
     },
     {
@@ -9535,10 +9535,10 @@
         "summary_ja": "認証された攻撃者が細工したリクエストで認可と入力検証のチェックを回避し、悪意あるコードを実行して権限を昇格できます。スコープが変わる評価で CVSS は 9.9 です。",
         "affected_ja": "IBM Db2 Mirror for i 7.4、7.5、7.6",
         "action_ja": "IBM の案内を確認し、修正を適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96012"
     },
     {
@@ -9581,10 +9581,10 @@
         "summary_ja": "EapSessionConfig.java の isEapOnlySafeMethod のロジックエラーで権限の回避が可能です。追加の実行権限やユーザー操作なしに、リモートから権限昇格が起こりえます。CVSS 9.8 で、自動化可能と評価されています。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-58983"
     },
     {
@@ -9627,10 +9627,10 @@
         "summary_ja": "EapSessionConfig.java の isEapOnlySafeMethod のロジックエラーにより権限の回避が可能で、追加の実行権限やユーザー操作なしにリモートから権限昇格が起こりえます。CVE-2026-58983 と同種の問題で、CVSS 9.8、自動化可能と評価されています。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-58982"
     },
     {
@@ -9673,10 +9673,10 @@
         "summary_ja": "IccPhoneBookInterfaceManager.java の getAdnRecordsInEf で入力検証が不適切なため権限をバイパスでき、追加の実行権限やユーザー操作なしにローカルで権限昇格が起こりえます。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58948"
     },
     {
@@ -9719,10 +9719,10 @@
         "summary_ja": "IccPhoneBookInterfaceManager.java の updateAdnRecordsInEfByIndex で入力検証が不適切なため権限を回避でき、追加の実行権限やユーザー操作なしにローカルで権限昇格が起こりえます。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58947"
     },
     {
@@ -9765,10 +9765,10 @@
         "summary_ja": "複数の箇所でロジックエラーにより解放済みメモリの使用が発生し、追加の実行権限やユーザー操作なしにローカルで権限昇格が起こりえます。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58939"
     },
     {
@@ -9811,10 +9811,10 @@
         "summary_ja": "複数の箇所で境界チェックが欠けているため境界外書き込みが起こり、追加の実行権限やユーザー操作なしにローカルで権限昇格が起こりえます。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58940"
     },
     {
@@ -9857,10 +9857,10 @@
         "summary_ja": "複数の箇所でレースコンディションにより権限をバイパスでき、追加の実行権限やユーザー操作なしにリモートから権限昇格が起こりえます。攻撃の複雑さは高いと評価されています。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58981"
     },
     {
@@ -9903,10 +9903,10 @@
         "summary_ja": "複数の箇所で競合状態が起こり、権限のバイパスから追加の実行権限やユーザー操作なしで特権昇格に至ります。攻撃の複雑さは高いと評価されています。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58950"
     },
     {
@@ -9949,10 +9949,10 @@
         "summary_ja": "CarrierKeyDownloadManager.java の onDownloadComplete で例外が捕捉されず、追加の実行権限やユーザー操作なしにリモートからサービス拒否を起こせます。自動化可能と評価されています。",
         "affected_ja": "Google Android（対象のバージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58952"
     },
     {
@@ -9988,10 +9988,10 @@
         "summary_ja": "mptcp でサブフローを閉じる際に、バックログのクリーンアップがロック取得前に行われ、古い skb->sk を参照する問題があります。CVSS は 9.8（認証不要・ネットワーク経由）ですが、実際の悪用可否は記載から分かりません。",
         "affected_ja": "Linux Kernel（MPTCP を使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。ディストリビューションの案内を確認してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-68170"
     },
     {
@@ -10027,10 +10027,10 @@
         "summary_ja": "ksmbd の create、mkdir、hardlink 操作で、共有フォルダを基点にしたパス解決（LOOKUP_BENEATH）が使われておらず、共有外のパスにアクセスできる恐れがあります。CVSS 9.1 で、認証不要・ネットワーク経由で改ざんと可用性への影響があります。",
         "affected_ja": "Linux Kernel（ksmbd を使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。ksmbd を使っていなければ影響は限定されます。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-68083"
     },
     {
@@ -10073,10 +10073,10 @@
         "summary_ja": "drm_gpusvm_get_pages() が失敗した際に dpagemap の公開が遅れ、デバイスマッピングがリークします。ローカルの低権限ユーザーが権限昇格などにつなげる可能性があります。",
         "affected_ja": "Linux Kernel（drm/gpusvm を使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68240"
     },
     {
@@ -10119,10 +10119,10 @@
         "summary_ja": "nsm_dev_ioctl() の最初の copy_from_user() が失敗すると、取得していないミューテックスを解除してしまいます。ローカルから悪用される可能性があります（CVSS 8.4）。",
         "affected_ja": "Linux Kernel（nsm ドライバーを使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68179"
     },
     {
@@ -10158,10 +10158,10 @@
         "summary_ja": "wilc_parse_assoc_resp_info() がアソシエーション応答の長さを検証する前にヘッダー長を引いており、境界外読み取りが起こります。隣接ネットワークの攻撃者が悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（wilc1000 Wi-Fi ドライバーを使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68196"
     },
     {
@@ -10204,10 +10204,10 @@
         "summary_ja": "mptcp_pm_userspace_get_local_id() がロック解除後にエントリの id を読み、並行する削除で Use-After-Free が起こります。ローカルの低権限ユーザーが悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（MPTCP のユーザー空間 PM を使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68169"
     },
     {
@@ -10243,10 +10243,10 @@
         "summary_ja": "mei_cl_bus_dev_release() が device_lock なしで mei_cl_flush_queues() を実行し、bus への最後の参照を解放する際に競合が起こります。ローカルの低権限ユーザーが悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（mei ドライバーを使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68181"
     },
     {
@@ -10282,10 +10282,10 @@
         "summary_ja": "rmap のウォークコードが device-private PMD エントリに対応しておらず、型の取り違えが起こります。ローカルの低権限ユーザーが悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（device-private エントリを扱う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68163"
     },
     {
@@ -10328,10 +10328,10 @@
         "summary_ja": "UUID リストの走査を保護するロックの変更により、add_uuid()／remove_uuid() が更新するリストを、別のロックを保持するワーカーが走査する競合が起こります。ローカルの低権限ユーザーが悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（Bluetooth を使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68189"
     },
     {
@@ -10367,10 +10367,10 @@
         "summary_ja": "TCP-AO オプションを含む単独の TCP 応答で、4バイト境界に切り上げたパディングが初期化されません。認証不要のネットワーク経由で、カーネルメモリの一部が漏えいする可能性があります。",
         "affected_ja": "Linux Kernel（TCP-AO を使う構成。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68119"
     },
     {
@@ -10413,10 +10413,10 @@
         "summary_ja": "mmc_ioctl_cdrom_volume() が、ブロックディスクリプタ分だけ buflen を増やして32バイトのスタックバッファを再度読み込むため、スタックの境界外読み取りが起こります。ローカルの低権限ユーザーが悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（cdrom ドライバー。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68184"
     },
     {
@@ -10459,10 +10459,10 @@
         "summary_ja": "rtw_get_wps_ie() が IE ヘッダーとペイロードが残りのバッファ内に収まるか検証せずに読み取ります。ローカルの低権限ユーザーが悪用できる可能性があります。",
         "affected_ja": "Linux Kernel（staging の rtl8723bs ドライバー。対象のバージョンは不明）",
         "action_ja": "修正を含むカーネルへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68190"
     },
     {
@@ -10527,10 +10527,10 @@
         "summary_ja": "日立のエンタープライズサーバ EP8000 シリーズのシステムファームウェア、ハードウェア マネジメント コンソール（HWMC）および HRL3 の BMC コードで、複数のセキュリティ問題が修正されました。最大の CVSS は 9.6（隣接ネットワークから、認証不要、スコープ変更あり）です。具体的な脆弱性の内容は、記載からは分かりません。",
         "affected_ja": "日立 EP8000（E980、S914、S924）のシステムファームウェア、日立 HWMC および HRL3 の BMC コード（対象バージョンは不明）",
         "action_ja": "日立の案内（JVN の各ベンダー情報）を確認し、修正済みのファームウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-36194"
     },
     {
@@ -10579,10 +10579,10 @@
         "summary_ja": "日立のエンタープライズサーバ EP8000 シリーズのシステムファームウェア、ハードウェア マネジメント コンソール（HWMC）および HRL3 の BMC コードで、複数のセキュリティ問題が修正されました。最大の CVSS は 9.6（隣接ネットワークから、認証不要、スコープ変更あり）です。具体的な脆弱性の内容は、記載からは分かりません。",
         "affected_ja": "日立 EP8000（E980、S914、S924）のシステムファームウェア、日立 HWMC および HRL3 の BMC コード（対象バージョンは不明）",
         "action_ja": "日立の案内（JVN の各ベンダー情報）を確認し、修正済みのファームウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-36194"
     },
     {
@@ -10635,10 +10635,10 @@
         "summary_ja": "日立のエンタープライズサーバ EP8000 シリーズのシステムファームウェア、ハードウェア マネジメント コンソール（HWMC）および HRL3 の BMC コードで、複数のセキュリティ問題が修正されました。最大の CVSS は 9.6（隣接ネットワークから、認証不要、スコープ変更あり）です。具体的な脆弱性の内容は、記載からは分かりません。",
         "affected_ja": "日立 EP8000（E980、S914、S924）のシステムファームウェア、日立 HWMC および HRL3 の BMC コード（対象バージョンは不明）",
         "action_ja": "日立の案内（JVN の各ベンダー情報）を確認し、修正済みのファームウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-36194"
     },
     {
@@ -10682,10 +10682,10 @@
         "summary_ja": "ウェブページ生成時の入力の無害化が不適切で、認証されていない攻撃者がネットワーク経由でなりすましを行えます。ユーザー操作が必要ですが、CVSS は 9.3 でスコープが変わる評価です。",
         "affected_ja": "Microsoft Exchange Server、Exchange Server Subscription Edition（SE）",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-70279"
     },
     {
@@ -10728,10 +10728,10 @@
         "summary_ja": "認証メソッドポータル拡張機能で、ウェブページ生成時の入力の無害化が不適切です。認証されていない攻撃者がネットワーク経由で権限を昇格できます。ユーザー操作が必要で、CVSS は 9.3 です。",
         "affected_ja": "Microsoft Entra ID（認証メソッドポータル拡張機能）",
         "action_ja": "Microsoft の案内を確認してください。クラウドサービスの場合は Microsoft 側で対応される場合があります。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109490"
     },
     {
@@ -10774,10 +10774,10 @@
         "summary_ja": "制限されたディレクトリへのパスの制限が不適切で、認可された攻撃者がネットワーク経由でコードを実行できる可能性があります。",
         "affected_ja": "Microsoft SharePoint Online",
         "action_ja": "Microsoft の案内を確認してください。クラウドサービスの場合は Microsoft 側で対応される場合があります。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-70193"
     },
     {
@@ -10830,10 +10830,10 @@
         "summary_ja": "リモートデスクトップクライアントの重要な機能で認証が欠けており、認可されていない攻撃者がネットワーク経由で改ざんを行えます。ユーザー操作が必要です。",
         "affected_ja": "Microsoft Windows 10（1809、21H2、22H2 など）を含む複数の Windows",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119824"
     },
     {
@@ -10876,10 +10876,10 @@
         "summary_ja": "ファイル名またはパスの外部制御により、権限を持つ攻撃者がネットワーク越しに権限を昇格できます。",
         "affected_ja": "Microsoft Dynamics NAV（Dynamics 365 Business Central）",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105727"
     },
     {
@@ -10922,10 +10922,10 @@
         "summary_ja": "ウェブページ生成時の入力の無害化が不適切で、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft Visual Studio Code（対象のバージョンは不明）",
         "action_ja": "Visual Studio Code を最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119975"
     },
     {
@@ -10981,10 +10981,10 @@
         "summary_ja": "DNS サーバーで信頼されていないポインタの逆参照が起こり、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft Windows 10（1607、1809、21H2 など）を含む複数の Windows（DNS サーバー）",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112727"
     },
     {
@@ -11028,10 +11028,10 @@
         "summary_ja": "不適切な認可により、認証された攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "Microsoft Exchange Server、Exchange Server Subscription Edition（SE）",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-77910"
     },
     {
@@ -11086,10 +11086,10 @@
         "summary_ja": "XPS ドキュメント コンバーターのヒープベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由で権限を昇格できます。ユーザー操作が必要で、複数の脆弱性が含まれます。",
         "affected_ja": "Microsoft Windows 10（1607、1809、21H2 など）を含む複数の Windows",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119881"
     },
     {
@@ -11137,10 +11137,10 @@
         "summary_ja": "リモートデスクトップクライアントの信頼されていない検索パスにより、認証されていない攻撃者がネットワーク経由で権限を昇格できます。ユーザー操作が必要です。",
         "affected_ja": "Microsoft Windows 11（23H2、24H2、25H2 など）を含む複数の Windows",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119839"
     },
     {
@@ -11184,10 +11184,10 @@
         "summary_ja": "スタックベースのバッファオーバーフローにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。認証・ユーザー操作は不要ですが、攻撃の複雑さは高いと評価されています。",
         "affected_ja": "Microsoft Exchange Server、Exchange Server Subscription Edition（SE）",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-70571"
     },
     {
@@ -11230,10 +11230,10 @@
         "summary_ja": "コード生成の制御が不適切で、認証されていない攻撃者がネットワーク経由でなりすましを行えます。ユーザー操作が必要です。",
         "affected_ja": "Microsoft Teams for Android（対象のバージョンは不明）",
         "action_ja": "Teams アプリを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122979"
     },
     {
@@ -11276,10 +11276,10 @@
         "summary_ja": "OS コマンドで使う特殊要素の無害化が不適切で、認可された攻撃者がローカルで権限を昇格できます。",
         "affected_ja": "Windows Sandbox を含む Windows（対象のバージョンは不明）",
         "action_ja": "Microsoft のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119906"
     },
     {
@@ -11322,10 +11322,10 @@
         "summary_ja": ".NET に非効率なアルゴリズムの複雑性があり、認証されていない攻撃者がネットワーク経由でサービス拒否を起こせます。認証・ユーザー操作は不要で、自動化可能と評価されています。",
         "affected_ja": "Microsoft .NET（対象のバージョンは不明）",
         "action_ja": ".NET のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118747"
     },
     {
@@ -11368,10 +11368,10 @@
         "summary_ja": "Microsoft.AspNetCore.WebUtilities で、リソースの割り当てに制限やスロットリングがなく、認証されていない攻撃者がネットワーク経由でサービス拒否を起こせます。自動化可能と評価されています。",
         "affected_ja": "Microsoft.AspNetCore.WebUtilities（ASP.NET Core。対象のバージョンは不明）",
         "action_ja": "ASP.NET Core のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118750"
     },
     {
@@ -11416,10 +11416,10 @@
         "summary_ja": "ASP.NET Core に非効率なアルゴリズムの複雑性があり、認証されていない攻撃者がネットワーク経由でサービス拒否を起こせます。自動化可能と評価されています。",
         "affected_ja": "Microsoft .NET、ASP.NET Core（対象のバージョンは不明）",
         "action_ja": ".NET／ASP.NET Core のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118749"
     },
     {
@@ -11463,10 +11463,10 @@
         "summary_ja": "ASP.NET Core でリソースの割り当てに制限やスロットリングがなく、認証されていない攻撃者がネットワーク経由でサービス拒否を起こせます。自動化可能と評価されています。",
         "affected_ja": "Microsoft .NET、ASP.NET Core（対象のバージョンは不明）",
         "action_ja": ".NET／ASP.NET Core のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118748"
     },
     {
@@ -11517,10 +11517,10 @@
         "summary_ja": "HTTP 以外の API リクエスト（インライン認証やワークフローなど）で操作の種類が検証されず、一部の内部操作がログインとして扱われてトークンが発行されます。ID エンティティの解決により、ポリシーが付いたトークンになる可能性があります。既存のコミュニティ製プラグインは内部操作でポリシー解決をしないため、影響は限定的です。CVSS のスコアは未提供です。",
         "affected_ja": "github.com/openbao/openbao/v2 2.6.2 未満、github.com/openbao/openbao 1.1.5 以下",
         "action_ja": "v2 系は 2.6.2 へアップデートしてください。無印のパッケージには修正バージョンの記載がありません。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-104088"
     },
     {
@@ -11563,10 +11563,10 @@
         "summary_ja": "OS コマンドで使う特殊要素の無効化が不適切で、低権限のローカル攻撃者がスクリプトインジェクションなどを起こせます。スコープが変わる評価（CVSS 8.8）です。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81135"
     },
     {
@@ -11609,10 +11609,10 @@
         "summary_ja": "サーバーサイドリクエストフォージェリにより、認証されていないローカル攻撃者がコマンド実行に至る可能性があります。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81137"
     },
     {
@@ -11655,10 +11655,10 @@
         "summary_ja": "重要な機能に認証がなく、ローカルアクセス権を持つ攻撃者が、機密情報の不正な取得、システムリソースの変更、特権操作の実行を行い、アプライアンスを侵害できます。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 以前",
         "action_ja": "5.36.00.16 より新しい版、または Dell の案内する修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80283"
     },
     {
@@ -11701,10 +11701,10 @@
         "summary_ja": "スタックベースのバッファオーバーフローにより、認証されていないローカル攻撃者がコードを実行できる可能性があります。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80246"
     },
     {
@@ -11747,10 +11747,10 @@
         "summary_ja": "証明書の検証が不適切で、低権限のローカル攻撃者が権限昇格やリモート実行を起こせる可能性があります。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81133"
     },
     {
@@ -11793,10 +11793,10 @@
         "summary_ja": "証明書の検証に関する脆弱性で、ローカルの攻撃者による悪用が想定されます（CVSS 8.4）。詳細な悪用内容は記載からは分かりません。",
         "affected_ja": "Dell Secure Connect Gateway（Virtual Edition）。対象のバージョンは不明",
         "action_ja": "Dell の案内を確認し、同グループの他の脆弱性と合わせて修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80450"
     },
     {
@@ -11839,10 +11839,10 @@
         "summary_ja": "OS コマンドインジェクションにより、アプライアンスにローカルアクセスできる攻撃者が任意のコマンドを実行し、権限を昇格できます。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80273"
     },
     {
@@ -11885,10 +11885,10 @@
         "summary_ja": "OS コマンドインジェクションにより、低権限のローカル攻撃者がスクリプトインジェクションなどを起こせます。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 より前",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81138"
     },
     {
@@ -11931,10 +11931,10 @@
         "summary_ja": "OS コマンドインジェクションの脆弱性で、ローカルの低権限の攻撃者による悪用が想定されます（CVSS 7.8）。詳細な悪用内容は記載からは分かりません。",
         "affected_ja": "Dell Secure Connect Gateway（Virtual Edition）。対象のバージョンは不明",
         "action_ja": "Dell の案内を確認し、同グループの他の脆弱性と合わせて修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80471"
     },
     {
@@ -11977,10 +11977,10 @@
         "summary_ja": "OS コマンドインジェクションの脆弱性で、ローカルの低権限の攻撃者による悪用が想定されます（CVSS 7.8）。詳細な悪用内容は記載からは分かりません。",
         "affected_ja": "Dell Secure Connect Gateway（Virtual Edition）。対象のバージョンは不明",
         "action_ja": "Dell の案内を確認し、同グループの他の脆弱性と合わせて修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80449"
     },
     {
@@ -12023,10 +12023,10 @@
         "summary_ja": "重要な機能の認証が欠けており、ローカルアクセス権を持つ攻撃者が機密情報への不正アクセス、保護されたリソースの改ざん、特権操作の実行を行えます。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80247"
     },
     {
@@ -12069,10 +12069,10 @@
         "summary_ja": "ハードコーディングされた暗号鍵が使われているため、ローカルの低権限の攻撃者が悪用できる可能性があります（CVSS 7.8）。詳細な悪用内容は記載からは分かりません。",
         "affected_ja": "Dell Secure Connect Gateway（Virtual Edition）。対象のバージョンは不明",
         "action_ja": "Dell の案内を確認し、同グループの他の脆弱性と合わせて修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80451"
     },
     {
@@ -12115,10 +12115,10 @@
         "summary_ja": "ハードコーディングされた暗号鍵を使用しており、低権限のローカル攻撃者がリモートでの実行につなげられる可能性があります。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 より前",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80271"
     },
     {
@@ -12161,10 +12161,10 @@
         "summary_ja": "リソースが誤った範囲に露出しており、低権限のローカル攻撃者がリモートでのコード実行につなげられる可能性があります。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 以前",
         "action_ja": "5.36.00.16 より新しい版、または Dell の案内する修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80268"
     },
     {
@@ -12207,10 +12207,10 @@
         "summary_ja": "不必要な特権で実行されるため、ローカルアクセス権を持つ低権限の攻撃者が権限を昇格できます。",
         "affected_ja": "Dell Secure Connect Gateway Virtual Edition 5.36.00.16 より前",
         "action_ja": "5.36.00.16 以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80285"
     },
     {
@@ -12253,10 +12253,10 @@
         "summary_ja": "未指定のライブラリ呼び出し（制御されていない検索パス）を悪用して、認証されたユーザーが権限を昇格できます。攻撃者が用意したコードを管理者権限で実行させられます。",
         "affected_ja": "IBM i 7.3、7.4、7.5、7.6",
         "action_ja": "IBM の案内を確認し、修正を適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124158"
     },
     {
@@ -12348,10 +12348,10 @@
         }
       },
       "summary": {
-        "priority": "緊急",
+        "priority": "高",
         "title_ja": "Apache Software FoundationのApache Strutsにおける不正な認証に関する脆弱性"
       },
-      "priority": "緊急",
+      "priority": "高",
       "_followup": {
         "date": "2026-11-30",
         "key": "CVE-2026-133644",
@@ -12394,10 +12394,10 @@
         }
       },
       "summary": {
-        "priority": "緊急",
+        "priority": "高",
         "title_ja": "Apache Software FoundationのApache Strutsにおける解釈の競合に関する脆弱性"
       },
-      "priority": "緊急",
+      "priority": "高",
       "_followup": {
         "date": "2026-11-30",
         "key": "CVE-2026-133642",
@@ -12441,10 +12441,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "中",
         "title_ja": "マイクロソフトの.NET等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性"
       },
-      "priority": "高",
+      "priority": "中",
       "_followup": {
         "date": "2026-11-11",
         "key": "CVE-2026-118745",
@@ -12488,7 +12488,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105728"
     },
     {
@@ -12538,7 +12538,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119880"
     },
     {
@@ -12576,7 +12576,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119989"
     },
     {
@@ -12614,7 +12614,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-69901"
     },
     {
@@ -12652,7 +12652,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-69877"
     },
     {
@@ -12693,7 +12693,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-69327"
     },
     {
@@ -12743,7 +12743,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119849"
     },
     {
@@ -12781,7 +12781,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119981"
     },
     {
@@ -12819,7 +12819,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80267"
     },
     {
@@ -12857,7 +12857,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80263"
     },
     {
@@ -12895,7 +12895,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80248"
     },
     {
@@ -12933,7 +12933,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80448"
     },
     {
@@ -12971,7 +12971,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80269"
     },
     {
@@ -13009,7 +13009,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81143"
     },
     {
@@ -13047,7 +13047,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81139"
     },
     {
@@ -13085,7 +13085,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81136"
     },
     {
@@ -13123,7 +13123,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80270"
     },
     {
@@ -13161,7 +13161,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134493"
     },
     {
@@ -13199,7 +13199,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116317"
     },
     {
@@ -13237,7 +13237,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116335"
     },
     {
@@ -13275,7 +13275,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116328"
     },
     {
@@ -13313,7 +13313,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116319"
     },
     {
@@ -13351,7 +13351,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116309"
     },
     {
@@ -13389,7 +13389,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116306"
     },
     {
@@ -13427,7 +13427,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116304"
     },
     {
@@ -13465,7 +13465,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-14661"
     },
     {
@@ -13503,7 +13503,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-140364"
     },
     {
@@ -13541,7 +13541,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-140363"
     },
     {
@@ -13579,7 +13579,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-140360"
     },
     {
@@ -13625,7 +13625,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115875"
     },
     {
@@ -13668,7 +13668,7 @@
           "date": "2026-12-07"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113961"
     },
     {
@@ -13709,7 +13709,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-62375"
     },
     {
@@ -13748,8 +13748,9 @@
           "date": "2026-12-18"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-77284"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

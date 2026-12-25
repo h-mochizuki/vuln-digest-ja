@@ -47,7 +47,7 @@
         "summary_ja": "cPanel & WHM用Acronis Backupプラグインのシステムログ収集機能に不適切な認可の問題があり、ローカルの攻撃者が権限を昇格できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Acronis Backup（cPanel & WHM用プラグイン）。対象バージョンは不明",
         "action_ja": "ベンダーのアドバイザリ（SEC-12765）に従い対策を適用してください。CISAの対応期限は2027-01-01です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": [],
@@ -97,7 +97,7 @@
         "summary_ja": "cPanel & WHM用Acronis BackupプラグインにOSコマンドインジェクションの脆弱性があり、ローカルの攻撃者が権限を昇格できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Acronis Backup（cPanel & WHM用プラグイン）。対象バージョンは不明",
         "action_ja": "ベンダーの指示に従い対策を適用してください。CISAの対応期限は2027-01-01です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": [],
@@ -261,7 +261,7 @@
         "summary_ja": "MiCollabのAWVコンポーネントにOSコマンドインジェクションがあり、管理者権限を持つ認証済みのリモートの攻撃者が任意のコマンドを実行できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Mitel MiCollab。対象バージョンは不明（AWVコンポーネント）",
         "action_ja": "Mitelの提供する修正・緩和策を直ちに適用してください。CISAの対応期限は2026-12-21です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": [],
@@ -311,7 +311,7 @@
         "summary_ja": "MiCollabのAWVコンポーネントで入力の検証が不十分なため、管理者権限を持つ認証済みのリモートの攻撃者がSQLインジェクションを実行できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Mitel MiCollab。対象バージョンは不明（AWVコンポーネント）",
         "action_ja": "Mitelの提供する修正・緩和策を直ちに適用してください。CISAの対応期限は2026-12-21です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": [],
@@ -361,7 +361,7 @@
         "summary_ja": "MiCollabのNuPoint Unified Messaging（NPM）コンポーネントに信頼できない検索パスの問題があり、認証済みのローカルの攻撃者が昇格した権限で任意のコマンドを実行できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Mitel MiCollab。対象バージョンは不明（NPMコンポーネント）",
         "action_ja": "Mitelの提供する修正・緩和策を直ちに適用してください。CISAの対応期限は2026-12-21です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": [],
@@ -468,7 +468,7 @@
         "summary_ja": "MiCollabのAWVコンポーネントでパラメータの検証が不十分なため、認証済みの攻撃者がシステム上で任意のコマンドを実行できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Mitel MiCollab。対象バージョンは不明（AWVコンポーネント）",
         "action_ja": "Mitelの提供する修正・緩和策を直ちに適用してください。CISAの対応期限は2026-12-21です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": [],
@@ -525,7 +525,7 @@
         "summary_ja": "MiCollabおよびMiVoice Business Solution Virtual Instance（MiVB SVI）のMiCollab Client Serviceに、危険な種類のファイルを無制限にアップロードできる問題があります。認証済みのリモートの攻撃者が悪用できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Mitel MiCollab、MiVoice Business Solution Virtual Instance（MiVB SVI）。対象バージョンは不明",
         "action_ja": "Mitelの提供する修正・緩和策を直ちに適用してください。CISAの対応期限は2026-12-21です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": []
@@ -580,7 +580,7 @@
         "summary_ja": "Node.js 26系に同梱されるV8のJSONパーサに解放後メモリ使用（Use-after-free）があり、深くネストした不正なJSONを処理するとメモリが破損します。認証・ユーザー操作なしにネットワーク経由で攻撃でき、CVSSは9.8です。JPCERT/CCが注意喚起を出しています。",
         "affected_ja": "Node.js（npm: node）26.0.0以上26.15.1未満",
         "action_ja": "26.15.1へアップデートしてください。JPCERT/CC注意喚起（AT-2026-0041相当）も参照してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -592,8 +592,8 @@
           "score": 0.17675,
           "percentile": 0.97308,
           "level": 1,
-          "priority_from": "緊急",
-          "priority_to": "緊急"
+          "priority_from": "高",
+          "priority_to": "高"
         }
       ]
     },
@@ -645,7 +645,7 @@
         "summary_ja": "Azure Kubernetes Serviceの認可の不備により、低権限の認可済み攻撃者がネットワーク経由で権限を昇格できます。CVSSは9.9で、影響範囲が他のコンポーネントにも及びます。",
         "affected_ja": "Microsoft Azure Kubernetes Service",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -702,7 +702,7 @@
         "summary_ja": "SQL Serverのヒープベースのバッファオーバーフローにより、認証済みの攻撃者がネットワーク経由でコードを実行できます。CVSSは9.9です。",
         "affected_ja": "SQL Server 2017、2019、2022、2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -756,7 +756,7 @@
         "summary_ja": "Microsoft Tunnel（Intune関連）のヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できます。CVSS 9.8で、SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "Microsoft Tunnel",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -814,7 +814,7 @@
         "summary_ja": "SQL Serverのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できます。CVSSは9.8です。",
         "affected_ja": "SQL Server 2017、2019、2022、2022 Integration Services、2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -871,7 +871,7 @@
         "summary_ja": "Windows DNSのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由で攻撃できます。CVSS 9.8で、SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "Windows Server 2016、2019、2022、2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -936,7 +936,7 @@
         "summary_ja": "Windows NetBIOSのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できます。CVSSは9.8です。",
         "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（24H2、25H2、26H1、26H2）、Windows Server 2016〜2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -991,7 +991,7 @@
         "summary_ja": "SQL Serverのヒープベースのバッファオーバーフローにより、高い権限を持つ認可済みの攻撃者がネットワーク経由でコードを実行できます。CVSSは9.1です。",
         "affected_ja": "SQL Server 2022、2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1046,7 +1046,7 @@
         "summary_ja": "SQL Serverのヒープベースのバッファオーバーフローにより、高い権限を持つ認証済みの攻撃者がネットワーク経由でコードを実行できます。CVSSは9.1です。",
         "affected_ja": "SQL Server 2022、2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1176,7 +1176,7 @@
         "summary_ja": "Windows Codecs Libraryのヒープベースのバッファオーバーフローにより、細工されたデータを開かせることでコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Windows 10、Windows 11、Windows Server 2016〜2025（Windows 10は1607〜22H2、Windows 11は24H2〜26H2）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1232,7 +1232,7 @@
         "summary_ja": "SQL Serverに対するSQLインジェクションにより、認証済みの攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "SQL Server 2017、2019、2022",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1288,7 +1288,7 @@
         "summary_ja": "SQL Serverの権限管理の不備により、認証済みの攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "SQL Server 2017、2019、2022",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1346,7 +1346,7 @@
         "summary_ja": "Excelのヒープベースのバッファオーバーフローにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1404,7 +1404,7 @@
         "summary_ja": "Excelのダブルフリーにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1462,7 +1462,7 @@
         "summary_ja": "Excelのヒープベースのバッファオーバーフローにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1527,7 +1527,7 @@
         "summary_ja": "Windows SNMPサービスのヒープベースのバッファオーバーフローにより、認証済みの攻撃者がネットワーク経由でコードを実行できます。",
         "affected_ja": "Windows 10、Windows 11、Windows Server 2016〜2025（Windows 10は1607〜22H2、Windows 11は24H2〜26H2）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1582,7 +1582,7 @@
         "summary_ja": "SQL Serverのヒープベースのバッファオーバーフローにより、認可済みの攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "SQL Server 2022、2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1647,7 +1647,7 @@
         "summary_ja": "Windows Shellで信頼できないポインタが参照されるため、攻撃者がネットワーク経由でコードを実行できる恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Windows 10、Windows 11、Windows Server 2016〜2025（Windows 10は1607〜22H2、Windows 11は24H2〜26H2）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1705,7 +1705,7 @@
         "summary_ja": "Excelの境界外読み取りにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1762,7 +1762,7 @@
         "summary_ja": "Excelのヒープベースのバッファオーバーフローにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1820,7 +1820,7 @@
         "summary_ja": "Excelのヒープベースのバッファオーバーフローにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1878,7 +1878,7 @@
         "summary_ja": "Excelのヒープベースのバッファオーバーフローにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1935,7 +1935,7 @@
         "summary_ja": "Excelの未初期化リソースの使用により、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1993,7 +1993,7 @@
         "summary_ja": "Excelの整数アンダーフロー（ラップアラウンド）により、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2047,7 +2047,7 @@
         "summary_ja": "ANGLEのバッファオーバーフローにより、細工されたHTMLページを開かせることでサンドボックス外で任意のコードを実行される恐れがあります。Chromium側の重大度は「重大」で、CVSSは9.6です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2101,7 +2101,7 @@
         "summary_ja": "ANGLEの境界外書き込みにより、細工されたHTMLページからサンドボックス外で任意のコードを実行される恐れがあります。Chromium側の重大度は「クリティカル」、CVSSは9.6です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2155,7 +2155,7 @@
         "summary_ja": "ナビゲーション処理のUse-after-freeにより、細工されたHTMLページからサンドボックス外で任意のコードを実行される恐れがあります。Chromium側の重大度は「重大」、CVSSは9.6です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2209,7 +2209,7 @@
         "summary_ja": "FedCMのUse-after-freeにより、ソーシャルエンジニアリングを併用してサンドボックス外で任意のコードを実行される恐れがあります。Chromium側の重大度は「高」、CVSSは9.6です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2263,7 +2263,7 @@
         "summary_ja": "V8の型の取り違え（タイプコンフュージョン）により、細工されたHTMLページからサンドボックス内で任意のコードを実行される恐れがあります。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2317,7 +2317,7 @@
         "summary_ja": "EncryptedコンポーネントのUse-after-freeにより、細工されたHTMLページからサンドボックス内で任意のコードを実行される恐れがあります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2371,7 +2371,7 @@
         "summary_ja": "InlineコンポーネントのUse-after-freeにより、細工されたHTMLページからサンドボックス内で任意のコードを実行される恐れがあります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2425,7 +2425,7 @@
         "summary_ja": "AnimationコンポーネントのUse-after-freeにより、細工されたHTMLページからサンドボックス内で任意のコードを実行される恐れがあります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2479,7 +2479,7 @@
         "summary_ja": "InputコンポーネントのUse-after-freeにより、細工されたHTMLページからサンドボックス内で任意のコードを実行される恐れがあります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2533,7 +2533,7 @@
         "summary_ja": "拡張機能のUse-after-freeにより、レンダラープロセスが侵害された場合にサンドボックス外で任意のコードを実行される恐れがあります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2587,7 +2587,7 @@
         "summary_ja": "Android版ChromeのANGLEのバッファオーバーフローにより、レンダラープロセスを侵害した攻撃者がサンドボックス外で任意のコードを実行できる恐れがあります。Chromium側の重大度は「高」です。",
         "affected_ja": "Android版Google Chrome 159.0.8154.58より前",
         "action_ja": "Chrome 159.0.8154.58以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2641,7 +2641,7 @@
         "summary_ja": "Glicの認可の不備により、レンダラープロセスが侵害された場合に、細工されたHTMLページから特権ページへアクセスされる恐れがあります。Chromium側の重大度は「中」です。",
         "affected_ja": "Google Chrome 159.0.8154.58より前",
         "action_ja": "Chrome 159.0.8154.58以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2695,7 +2695,7 @@
         "summary_ja": "SuperTokensのappleRedirectHandlerPOSTにオープンリダイレクトがあり、署名されていないstateを悪用して認可コードとid_tokenを窃取され、被害者としてログインされる恐れがあります。認証不要でリモートから攻撃できますが、被害者の操作が必要です。",
         "affected_ja": "supertokens-node 22.1.2未満、23.1.1未満、24.0.4未満",
         "action_ja": "22.1.2、23.1.1、24.0.4以降の各系統へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2749,7 +2749,7 @@
         "summary_ja": "SuperTokensのappleRedirectHandlerPOSTにオープンリダイレクトがあり、署名されていないstateを悪用して認可コードとid_tokenを窃取され、被害者としてログインされる恐れがあります。認証不要でリモートから攻撃できますが、被害者の操作が必要です。",
         "affected_ja": "supertokens-golang 0.26.1未満",
         "action_ja": "0.26.1以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2803,7 +2803,7 @@
         "summary_ja": "SuperTokensのappleRedirectHandlerPOSTにオープンリダイレクトがあり、署名されていないstateを悪用して認可コードとid_tokenを窃取され、被害者としてログインされる恐れがあります。認証不要でリモートから攻撃できますが、被害者の操作が必要です。",
         "affected_ja": "supertokens-python 0.29.3未満、0.30.4未満、0.31.4未満",
         "action_ja": "0.29.3、0.30.4、0.31.4以降の各系統へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2857,7 +2857,7 @@
         "summary_ja": "supertokens-golangのoauth2_GetUserInfoがOIDC id_tokenのaudienceクレームを検証しないため、攻撃者が別のOAuthクライアント向けに発行された被害者のid_tokenを送り、被害者としてセッションを取得できます。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "supertokens-golang 0.26.1以前",
         "action_ja": "最新版へアップデートしてください。修正バージョンは情報源に記載がなく不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2920,7 +2920,7 @@
         "summary_ja": "HTML/CSSをPDFに変換するfulgurで、絶対配置の疑似要素の包含ブロック解決が二次的な計算量になり、悪意ある入力でサービス拒否を引き起こせます。認証不要でリモートから攻撃でき、SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "Rust: fulgur 0.6.0以上0.33.0未満",
         "action_ja": "0.33.0へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2967,7 +2967,7 @@
         "summary_ja": "baserCMSのUploaderFilesService::createAdminIndexConditions()が、ユーザー指定の条件配列を検証せずに使うため、SQLインジェクションが可能です。攻撃には管理者権限が必要です。",
         "affected_ja": "baserCMS（composer: baserproject/basercms）5.0.0以上5.2.9以下",
         "action_ja": "5.2.10へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -8956,10 +8956,10 @@
         "summary_ja": "cPanel & WHM用Acronis Backupプラグインのシステムログ収集機能に不適切な認可の問題があり、ローカルの攻撃者が権限を昇格できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Acronis Backup（cPanel & WHM用プラグイン）。対象バージョンは不明",
         "action_ja": "ベンダーのアドバイザリ（SEC-12765）に従い対策を適用してください。CISAの対応期限は2027-01-01です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-152070"
     },
     {
@@ -8998,10 +8998,10 @@
         "summary_ja": "cPanel & WHM用Acronis BackupプラグインにOSコマンドインジェクションの脆弱性があり、ローカルの攻撃者が権限を昇格できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Acronis Backup（cPanel & WHM用プラグイン）。対象バージョンは不明",
         "action_ja": "ベンダーの指示に従い対策を適用してください。CISAの対応期限は2027-01-01です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-152079"
     },
     {
@@ -9138,10 +9138,10 @@
         "summary_ja": "MiCollabのAWVコンポーネントにOSコマンドインジェクションがあり、管理者権限を持つ認証済みのリモートの攻撃者が任意のコマンドを実行できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Mitel MiCollab。対象バージョンは不明（AWVコンポーネント）",
         "action_ja": "Mitelの提供する修正・緩和策を直ちに適用してください。CISAの対応期限は2026-12-21です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-146859"
     },
     {
@@ -9180,10 +9180,10 @@
         "summary_ja": "MiCollabのAWVコンポーネントで入力の検証が不十分なため、管理者権限を持つ認証済みのリモートの攻撃者がSQLインジェクションを実行できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Mitel MiCollab。対象バージョンは不明（AWVコンポーネント）",
         "action_ja": "Mitelの提供する修正・緩和策を直ちに適用してください。CISAの対応期限は2026-12-21です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-146857"
     },
     {
@@ -9222,10 +9222,10 @@
         "summary_ja": "MiCollabのNuPoint Unified Messaging（NPM）コンポーネントに信頼できない検索パスの問題があり、認証済みのローカルの攻撃者が昇格した権限で任意のコマンドを実行できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Mitel MiCollab。対象バージョンは不明（NPMコンポーネント）",
         "action_ja": "Mitelの提供する修正・緩和策を直ちに適用してください。CISAの対応期限は2026-12-21です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-155117"
     },
     {
@@ -9313,10 +9313,10 @@
         "summary_ja": "MiCollabのAWVコンポーネントでパラメータの検証が不十分なため、認証済みの攻撃者がシステム上で任意のコマンドを実行できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Mitel MiCollab。対象バージョンは不明（AWVコンポーネント）",
         "action_ja": "Mitelの提供する修正・緩和策を直ちに適用してください。CISAの対応期限は2026-12-21です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-155112"
     },
     {
@@ -9362,10 +9362,10 @@
         "summary_ja": "MiCollabおよびMiVoice Business Solution Virtual Instance（MiVB SVI）のMiCollab Client Serviceに、危険な種類のファイルを無制限にアップロードできる問題があります。認証済みのリモートの攻撃者が悪用できます。CISA KEVに掲載されており、実際に悪用が確認されています。",
         "affected_ja": "Mitel MiCollab、MiVoice Business Solution Virtual Instance（MiVB SVI）。対象バージョンは不明",
         "action_ja": "Mitelの提供する修正・緩和策を直ちに適用してください。CISAの対応期限は2026-12-21です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-146868"
     },
     {
@@ -9410,10 +9410,10 @@
         "summary_ja": "Node.js 26系に同梱されるV8のJSONパーサに解放後メモリ使用（Use-after-free）があり、深くネストした不正なJSONを処理するとメモリが破損します。認証・ユーザー操作なしにネットワーク経由で攻撃でき、CVSSは9.8です。JPCERT/CCが注意喚起を出しています。",
         "affected_ja": "Node.js（npm: node）26.0.0以上26.15.1未満",
         "action_ja": "26.15.1へアップデートしてください。JPCERT/CC注意喚起（AT-2026-0041相当）も参照してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-143945"
     },
     {
@@ -9456,10 +9456,10 @@
         "summary_ja": "Azure Kubernetes Serviceの認可の不備により、低権限の認可済み攻撃者がネットワーク経由で権限を昇格できます。CVSSは9.9で、影響範囲が他のコンポーネントにも及びます。",
         "affected_ja": "Microsoft Azure Kubernetes Service",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-136558"
     },
     {
@@ -9505,10 +9505,10 @@
         "summary_ja": "SQL Serverのヒープベースのバッファオーバーフローにより、認証済みの攻撃者がネットワーク経由でコードを実行できます。CVSSは9.9です。",
         "affected_ja": "SQL Server 2017、2019、2022、2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133381"
     },
     {
@@ -9551,10 +9551,10 @@
         "summary_ja": "Microsoft Tunnel（Intune関連）のヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できます。CVSS 9.8で、SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "Microsoft Tunnel",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-145700"
     },
     {
@@ -9601,10 +9601,10 @@
         "summary_ja": "SQL Serverのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できます。CVSSは9.8です。",
         "affected_ja": "SQL Server 2017、2019、2022、2022 Integration Services、2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-133386"
     },
     {
@@ -9650,10 +9650,10 @@
         "summary_ja": "Windows DNSのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由で攻撃できます。CVSS 9.8で、SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "Windows Server 2016、2019、2022、2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-122851"
     },
     {
@@ -9707,10 +9707,10 @@
         "summary_ja": "Windows NetBIOSのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できます。CVSSは9.8です。",
         "affected_ja": "Windows 10（1607、1809、21H2、22H2）、Windows 11（24H2、25H2、26H1、26H2）、Windows Server 2016〜2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-125554"
     },
     {
@@ -9754,10 +9754,10 @@
         "summary_ja": "SQL Serverのヒープベースのバッファオーバーフローにより、高い権限を持つ認可済みの攻撃者がネットワーク経由でコードを実行できます。CVSSは9.1です。",
         "affected_ja": "SQL Server 2022、2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133382"
     },
     {
@@ -9801,10 +9801,10 @@
         "summary_ja": "SQL Serverのヒープベースのバッファオーバーフローにより、高い権限を持つ認証済みの攻撃者がネットワーク経由でコードを実行できます。CVSSは9.1です。",
         "affected_ja": "SQL Server 2022、2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133383"
     },
     {
@@ -9915,10 +9915,10 @@
         "summary_ja": "Windows Codecs Libraryのヒープベースのバッファオーバーフローにより、細工されたデータを開かせることでコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Windows 10、Windows 11、Windows Server 2016〜2025（Windows 10は1607〜22H2、Windows 11は24H2〜26H2）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122205"
     },
     {
@@ -9963,10 +9963,10 @@
         "summary_ja": "SQL Serverに対するSQLインジェクションにより、認証済みの攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "SQL Server 2017、2019、2022",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-134071"
     },
     {
@@ -10011,10 +10011,10 @@
         "summary_ja": "SQL Serverの権限管理の不備により、認証済みの攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "SQL Server 2017、2019、2022",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133380"
     },
     {
@@ -10061,10 +10061,10 @@
         "summary_ja": "Excelのヒープベースのバッファオーバーフローにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141582"
     },
     {
@@ -10111,10 +10111,10 @@
         "summary_ja": "Excelのダブルフリーにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141586"
     },
     {
@@ -10161,10 +10161,10 @@
         "summary_ja": "Excelのヒープベースのバッファオーバーフローにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141660"
     },
     {
@@ -10218,10 +10218,10 @@
         "summary_ja": "Windows SNMPサービスのヒープベースのバッファオーバーフローにより、認証済みの攻撃者がネットワーク経由でコードを実行できます。",
         "affected_ja": "Windows 10、Windows 11、Windows Server 2016〜2025（Windows 10は1607〜22H2、Windows 11は24H2〜26H2）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124080"
     },
     {
@@ -10265,10 +10265,10 @@
         "summary_ja": "SQL Serverのヒープベースのバッファオーバーフローにより、認可済みの攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "SQL Server 2022、2025",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133384"
     },
     {
@@ -10322,10 +10322,10 @@
         "summary_ja": "Windows Shellで信頼できないポインタが参照されるため、攻撃者がネットワーク経由でコードを実行できる恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Windows 10、Windows 11、Windows Server 2016〜2025（Windows 10は1607〜22H2、Windows 11は24H2〜26H2）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122907"
     },
     {
@@ -10372,10 +10372,10 @@
         "summary_ja": "Excelの境界外読み取りにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131662"
     },
     {
@@ -10421,10 +10421,10 @@
         "summary_ja": "Excelのヒープベースのバッファオーバーフローにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133375"
     },
     {
@@ -10471,10 +10471,10 @@
         "summary_ja": "Excelのヒープベースのバッファオーバーフローにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135336"
     },
     {
@@ -10521,10 +10521,10 @@
         "summary_ja": "Excelのヒープベースのバッファオーバーフローにより、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135344"
     },
     {
@@ -10570,10 +10570,10 @@
         "summary_ja": "Excelの未初期化リソースの使用により、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130314"
     },
     {
@@ -10620,10 +10620,10 @@
         "summary_ja": "Excelの整数アンダーフロー（ラップアラウンド）により、細工されたファイルを開かせることで任意のコードを実行される恐れがあります。ユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021 LTSC、Office 2024 LTSC、Office 365、Office Online Server（脆弱性により対象の製品は一部異なる）",
         "action_ja": "マイクロソフトの2026年12月の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131661"
     },
     {
@@ -10666,10 +10666,10 @@
         "summary_ja": "ANGLEのバッファオーバーフローにより、細工されたHTMLページを開かせることでサンドボックス外で任意のコードを実行される恐れがあります。Chromium側の重大度は「重大」で、CVSSは9.6です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141885"
     },
     {
@@ -10712,10 +10712,10 @@
         "summary_ja": "ANGLEの境界外書き込みにより、細工されたHTMLページからサンドボックス外で任意のコードを実行される恐れがあります。Chromium側の重大度は「クリティカル」、CVSSは9.6です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141692"
     },
     {
@@ -10758,10 +10758,10 @@
         "summary_ja": "ナビゲーション処理のUse-after-freeにより、細工されたHTMLページからサンドボックス外で任意のコードを実行される恐れがあります。Chromium側の重大度は「重大」、CVSSは9.6です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141711"
     },
     {
@@ -10804,10 +10804,10 @@
         "summary_ja": "FedCMのUse-after-freeにより、ソーシャルエンジニアリングを併用してサンドボックス外で任意のコードを実行される恐れがあります。Chromium側の重大度は「高」、CVSSは9.6です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141884"
     },
     {
@@ -10850,10 +10850,10 @@
         "summary_ja": "V8の型の取り違え（タイプコンフュージョン）により、細工されたHTMLページからサンドボックス内で任意のコードを実行される恐れがあります。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141693"
     },
     {
@@ -10896,10 +10896,10 @@
         "summary_ja": "EncryptedコンポーネントのUse-after-freeにより、細工されたHTMLページからサンドボックス内で任意のコードを実行される恐れがあります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141708"
     },
     {
@@ -10942,10 +10942,10 @@
         "summary_ja": "InlineコンポーネントのUse-after-freeにより、細工されたHTMLページからサンドボックス内で任意のコードを実行される恐れがあります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141709"
     },
     {
@@ -10988,10 +10988,10 @@
         "summary_ja": "AnimationコンポーネントのUse-after-freeにより、細工されたHTMLページからサンドボックス内で任意のコードを実行される恐れがあります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141881"
     },
     {
@@ -11034,10 +11034,10 @@
         "summary_ja": "InputコンポーネントのUse-after-freeにより、細工されたHTMLページからサンドボックス内で任意のコードを実行される恐れがあります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141882"
     },
     {
@@ -11080,10 +11080,10 @@
         "summary_ja": "拡張機能のUse-after-freeにより、レンダラープロセスが侵害された場合にサンドボックス外で任意のコードを実行される恐れがあります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chrome 158.0.8127.107以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141883"
     },
     {
@@ -11126,10 +11126,10 @@
         "summary_ja": "Android版ChromeのANGLEのバッファオーバーフローにより、レンダラープロセスを侵害した攻撃者がサンドボックス外で任意のコードを実行できる恐れがあります。Chromium側の重大度は「高」です。",
         "affected_ja": "Android版Google Chrome 159.0.8154.58より前",
         "action_ja": "Chrome 159.0.8154.58以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148066"
     },
     {
@@ -11172,10 +11172,10 @@
         "summary_ja": "Glicの認可の不備により、レンダラープロセスが侵害された場合に、細工されたHTMLページから特権ページへアクセスされる恐れがあります。Chromium側の重大度は「中」です。",
         "affected_ja": "Google Chrome 159.0.8154.58より前",
         "action_ja": "Chrome 159.0.8154.58以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147899"
     },
     {
@@ -11218,10 +11218,10 @@
         "summary_ja": "SuperTokensのappleRedirectHandlerPOSTにオープンリダイレクトがあり、署名されていないstateを悪用して認可コードとid_tokenを窃取され、被害者としてログインされる恐れがあります。認証不要でリモートから攻撃できますが、被害者の操作が必要です。",
         "affected_ja": "supertokens-node 22.1.2未満、23.1.1未満、24.0.4未満",
         "action_ja": "22.1.2、23.1.1、24.0.4以降の各系統へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-146634"
     },
     {
@@ -11264,10 +11264,10 @@
         "summary_ja": "SuperTokensのappleRedirectHandlerPOSTにオープンリダイレクトがあり、署名されていないstateを悪用して認可コードとid_tokenを窃取され、被害者としてログインされる恐れがあります。認証不要でリモートから攻撃できますが、被害者の操作が必要です。",
         "affected_ja": "supertokens-golang 0.26.1未満",
         "action_ja": "0.26.1以降へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-146636"
     },
     {
@@ -11310,10 +11310,10 @@
         "summary_ja": "SuperTokensのappleRedirectHandlerPOSTにオープンリダイレクトがあり、署名されていないstateを悪用して認可コードとid_tokenを窃取され、被害者としてログインされる恐れがあります。認証不要でリモートから攻撃できますが、被害者の操作が必要です。",
         "affected_ja": "supertokens-python 0.29.3未満、0.30.4未満、0.31.4未満",
         "action_ja": "0.29.3、0.30.4、0.31.4以降の各系統へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-146635"
     },
     {
@@ -11356,10 +11356,10 @@
         "summary_ja": "supertokens-golangのoauth2_GetUserInfoがOIDC id_tokenのaudienceクレームを検証しないため、攻撃者が別のOAuthクライアント向けに発行された被害者のid_tokenを送り、被害者としてセッションを取得できます。SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "supertokens-golang 0.26.1以前",
         "action_ja": "最新版へアップデートしてください。修正バージョンは情報源に記載がなく不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-146633"
     },
     {
@@ -11411,10 +11411,10 @@
         "summary_ja": "HTML/CSSをPDFに変換するfulgurで、絶対配置の疑似要素の包含ブロック解決が二次的な計算量になり、悪意ある入力でサービス拒否を引き起こせます。認証不要でリモートから攻撃でき、SSVCでは攻撃の自動化が可能とされています。",
         "affected_ja": "Rust: fulgur 0.6.0以上0.33.0未満",
         "action_ja": "0.33.0へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68540"
     },
     {
@@ -11451,10 +11451,10 @@
         "summary_ja": "baserCMSのUploaderFilesService::createAdminIndexConditions()が、ユーザー指定の条件配列を検証せずに使うため、SQLインジェクションが可能です。攻撃には管理者権限が必要です。",
         "affected_ja": "baserCMS（composer: baserproject/basercms）5.0.0以上5.2.9以下",
         "action_ja": "5.2.10へアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-59872"
     },
     {
@@ -12037,7 +12037,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145323"
     },
     {
@@ -12075,7 +12075,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145335"
     },
     {
@@ -12120,7 +12120,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122767"
     },
     {
@@ -12169,7 +12169,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119973"
     },
     {
@@ -12210,7 +12210,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122941"
     },
     {
@@ -12251,7 +12251,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122879"
     },
     {
@@ -12292,7 +12292,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122917"
     },
     {
@@ -12330,7 +12330,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122975"
     },
     {
@@ -12371,7 +12371,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122206"
     },
     {
@@ -12409,7 +12409,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122207"
     },
     {
@@ -12458,7 +12458,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144369"
     },
     {
@@ -12507,7 +12507,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144368"
     },
     {
@@ -12554,7 +12554,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122201"
     },
     {
@@ -12603,7 +12603,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125478"
     },
     {
@@ -12645,7 +12645,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144378"
     },
     {
@@ -12688,7 +12688,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122819"
     },
     {
@@ -12737,7 +12737,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122937"
     },
     {
@@ -12785,7 +12785,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145703"
     },
     {
@@ -12834,7 +12834,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145704"
     },
     {
@@ -12883,7 +12883,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122821"
     },
     {
@@ -12925,7 +12925,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122829"
     },
     {
@@ -12967,7 +12967,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122842"
     },
     {
@@ -13016,7 +13016,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122843"
     },
     {
@@ -13065,7 +13065,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122849"
     },
     {
@@ -13114,7 +13114,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122853"
     },
     {
@@ -13163,7 +13163,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122903"
     },
     {
@@ -13212,7 +13212,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122908"
     },
     {
@@ -13254,7 +13254,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124119"
     },
     {
@@ -13303,7 +13303,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125492"
     },
     {
@@ -13352,7 +13352,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122636"
     },
     {
@@ -13401,7 +13401,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122645"
     },
     {
@@ -13444,7 +13444,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122690"
     },
     {
@@ -13491,7 +13491,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122696"
     },
     {
@@ -13540,7 +13540,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122738"
     },
     {
@@ -13589,7 +13589,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122769"
     },
     {
@@ -13638,7 +13638,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122801"
     },
     {
@@ -13680,7 +13680,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122920"
     },
     {
@@ -13721,7 +13721,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122943"
     },
     {
@@ -13770,7 +13770,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125534"
     },
     {
@@ -13819,7 +13819,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125541"
     },
     {
@@ -13868,7 +13868,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125550"
     },
     {
@@ -13917,7 +13917,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145698"
     },
     {
@@ -13966,7 +13966,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145318"
     },
     {
@@ -14008,7 +14008,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145331"
     },
     {
@@ -14057,7 +14057,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122202"
     },
     {
@@ -14106,7 +14106,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122825"
     },
     {
@@ -14147,7 +14147,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122883"
     },
     {
@@ -14189,7 +14189,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145332"
     },
     {
@@ -14227,7 +14227,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133283"
     },
     {
@@ -14276,7 +14276,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124120"
     },
     {
@@ -14317,7 +14317,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122857"
     },
     {
@@ -14366,7 +14366,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122906"
     },
     {
@@ -14415,7 +14415,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122772"
     },
     {
@@ -14457,7 +14457,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145261"
     },
     {
@@ -14506,7 +14506,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145324"
     },
     {
@@ -14548,7 +14548,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144372"
     },
     {
@@ -14597,7 +14597,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122200"
     },
     {
@@ -14646,7 +14646,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122203"
     },
     {
@@ -14695,7 +14695,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144370"
     },
     {
@@ -14740,7 +14740,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122642"
     },
     {
@@ -14789,7 +14789,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122929"
     },
     {
@@ -14827,7 +14827,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133372"
     },
     {
@@ -14876,7 +14876,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122978"
     },
     {
@@ -14925,7 +14925,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124111"
     },
     {
@@ -14974,7 +14974,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124117"
     },
     {
@@ -15021,7 +15021,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122973"
     },
     {
@@ -15068,7 +15068,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122643"
     },
     {
@@ -15115,7 +15115,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122820"
     },
     {
@@ -15162,7 +15162,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122823"
     },
     {
@@ -15211,7 +15211,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122839"
     },
     {
@@ -15253,7 +15253,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122854"
     },
     {
@@ -15302,7 +15302,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122855"
     },
     {
@@ -15349,7 +15349,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122916"
     },
     {
@@ -15398,7 +15398,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122936"
     },
     {
@@ -15447,7 +15447,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122951"
     },
     {
@@ -15496,7 +15496,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124118"
     },
     {
@@ -15537,7 +15537,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125480"
     },
     {
@@ -15586,7 +15586,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122580"
     },
     {
@@ -15633,7 +15633,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122638"
     },
     {
@@ -15682,7 +15682,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122739"
     },
     {
@@ -15731,7 +15731,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122762"
     },
     {
@@ -15778,7 +15778,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122770"
     },
     {
@@ -15822,7 +15822,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122779"
     },
     {
@@ -15864,7 +15864,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122780"
     },
     {
@@ -15906,7 +15906,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122802"
     },
     {
@@ -15951,7 +15951,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122810"
     },
     {
@@ -16000,7 +16000,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145701"
     },
     {
@@ -16042,7 +16042,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122813"
     },
     {
@@ -16091,7 +16091,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123399"
     },
     {
@@ -16140,7 +16140,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122926"
     },
     {
@@ -16189,7 +16189,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122891"
     },
     {
@@ -16238,7 +16238,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122840"
     },
     {
@@ -16287,7 +16287,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122845"
     },
     {
@@ -16336,7 +16336,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122846"
     },
     {
@@ -16385,7 +16385,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122725"
     },
     {
@@ -16430,7 +16430,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122737"
     },
     {
@@ -16479,7 +16479,7 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144377"
     },
     {
@@ -16528,8 +16528,9 @@
           "date": "2026-12-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145325"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

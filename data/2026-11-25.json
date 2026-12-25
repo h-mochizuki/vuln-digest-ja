@@ -186,7 +186,7 @@
         "summary_ja": "Mitel MiCollabのAWVコンポーネントが、エラー時に安全側へ倒れない（not failing securely）ため、認証なしの攻撃者が認証を回避して不正な操作を行えます。CISA KEVに掲載された悪用確認済みの脆弱性で、攻撃の自動化が可能と評価されています。",
         "affected_ja": "Mitel MiCollab（AWVコンポーネント）。影響バージョンは不明。",
         "action_ja": "Mitelのアドバイザリ（MISA-2026-0012）に従って緩和策・修正を適用してください。CISAの対応期限は2026-11-28です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": [],
@@ -249,7 +249,7 @@
         "summary_ja": "Mitel MiCollabのAWVコンポーネントに弱い認証の脆弱性があります。認証なしの攻撃者が、システムが生成した特定のランダムIDや事前に仕込んだコンテンツを使って、機密情報にアクセスできます。CISA KEVに掲載された悪用確認済みの脆弱性です。",
         "affected_ja": "Mitel MiCollab（AWVコンポーネント）。影響バージョンは不明。",
         "action_ja": "Mitelのアドバイザリ（MISA-2026-0012）に従って緩和策・修正を適用してください。CISAの対応期限は2026-12-09です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": [],
@@ -312,7 +312,7 @@
         "summary_ja": "Mitel MiCollabのAWVコンポーネントは、ファイル種別の検証が不十分です。認証なしの攻撃者が任意のファイルをアップロードできます。CISA KEVに掲載された悪用確認済みの脆弱性で、攻撃の自動化が可能と評価されています。",
         "affected_ja": "Mitel MiCollab（AWVコンポーネント）。影響バージョンは不明。",
         "action_ja": "Mitelのアドバイザリ（MISA-2026-0012）に従って緩和策・修正を適用してください。CISAの対応期限は2026-11-28です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": [],
@@ -375,7 +375,7 @@
         "summary_ja": "Danfoss AK-SM 800Aシリーズに入力検証の不備があり、リモートの攻撃者が対象システム上で任意のコマンドを実行できます。CISA KEVに掲載された悪用確認済みの脆弱性です。",
         "affected_ja": "Danfoss AK-SM 800Aシリーズ。影響バージョンは不明。",
         "action_ja": "Danfossのセキュリティアドバイザリ（DSA-2023-08-01）に従って緩和策・修正を適用してください。CISAの対応期限は2026-11-28です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": [],
@@ -438,7 +438,7 @@
         "summary_ja": "Danfoss AK-SM 800Aシリーズに認証の不備があり、攻撃者がWebレポートを生成して、内部IPアドレス、ユーザー名、店舗名などの機密情報を取得できます。CISA KEVに掲載された悪用確認済みの脆弱性です。",
         "affected_ja": "Danfoss AK-SM 800Aシリーズ。影響バージョンは不明。",
         "action_ja": "Danfossのセキュリティアドバイザリ（DSA-2025-03-01）に従って緩和策・修正を適用してください。CISAの対応期限は2026-12-09です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": [],
@@ -501,7 +501,7 @@
         "summary_ja": "Danfoss AK-SM 800AシリーズのXMLインターフェースにパストラバーサルの脆弱性があり、攻撃者が基盤サーバー上のシステムファイルを読み取れます。CISA KEVに掲載された悪用確認済みの脆弱性です。",
         "affected_ja": "Danfoss AK-SM 800Aシリーズ。影響バージョンは不明。",
         "action_ja": "Danfossのセキュリティアドバイザリ（DSA-2023-08-01）に従って緩和策・修正を適用してください。CISAの対応期限は2026-11-28です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": [],
@@ -671,7 +671,7 @@
         "summary_ja": "OpenEMRのOneTimeAuth.phpは、使用回数制限のフラグを無視し、使用済みトークンを失効させません。さらにレート制限なしでlogin_pinを確認します。攻撃者は、入手したトークンの再利用やPINのブルートフォースで患者ポータルのセッションを開き、PHI（個人健康情報）を取得できます。認証・ユーザー操作なしでネットワークから攻撃でき、PoCが公開されています。",
         "affected_ja": "OpenEMR 7.0.1以上8.4.0未満。",
         "action_ja": "OpenEMR 8.4.0以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1103,7 +1103,7 @@
         "summary_ja": "OpenEMRのOnsitePortalActivityController::Update()は、リクエストのpatientIdだけを確認し、保存済みレコードの所有者を確認していません。認証済みのポータル患者が、他の患者のアクティビティIDを指定してPUTし、データの開示、ナラティブやステータスの上書き、レコードの所有権の奪取を行えます。",
         "affected_ja": "OpenEMR 8.3.0より前のバージョン。",
         "action_ja": "OpenEMR 8.3.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1157,7 +1157,7 @@
         "summary_ja": "OpenEMRのoe-module-prior-authorizationsモジュールで、認可が欠けています。認証された低権限ユーザーが、全患者の名前、MRN、保険情報、事前承認データを閲覧し、他の患者の事前承認記録を上書きできます。",
         "affected_ja": "OpenEMR 8.3.0より前のバージョン。",
         "action_ja": "OpenEMR 8.3.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1211,7 +1211,7 @@
         "summary_ja": "Download Accelerator Plus（DAP）にSEHバッファオーバーフローの脆弱性があります。リモートの攻撃者が細工したURLを、アプリケーションのWebページインポート機能で取り込ませることで、任意のコードを実行できます。CVSSは9.8で、PoCが公開されています。",
         "affected_ja": "speedbit Download Accelerator Plus（DAP）10.0.6.0。",
         "action_ja": "修正版の有無は不明です。ベンダーの情報を確認し、修正がなければ利用の中止を検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -1424,7 +1424,7 @@
         "summary_ja": "デジタル庁が提供する源内Webに、サーバサイドリクエストフォージェリ（SSRF、CWE-918）の脆弱性があります。JPCERT/CCが開発者と調整して公開した情報で、国内の利用者（行政機関など）に関係します。CVSSは4.1で、攻撃には高い権限が必要です。",
         "affected_ja": "デジタル庁 源内Web。影響バージョンは不明。",
         "action_ja": "JVNの情報を確認し、デジタル庁の案内に従って対策版を適用してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
       "previous": []
@@ -1486,7 +1486,7 @@
         "summary_ja": "rufloのdocker-compose.ymlに含まれるMCPブリッジがPOST /mcpを認証なしで公開し、MongoDBとともにすべてのインターフェースにバインドされています。そのため、認証なしの攻撃者がterminal_executeでシェルを取得し、コンテナ内の各種APIキーを読み取れます。AgentDBへの不正パターンの注入も可能です。CVSSは10.0、EPSSは0.062です。",
         "affected_ja": "npmパッケージ ruflo 3.16.3未満（既定のDocker Compose構成で公開している環境）。",
         "action_ja": "ruflo 3.16.3へ更新してください。公開中の環境は、ポート3001と27017を直ちに遮断し、各種APIキーの再発行、AgentDBの不正パターンの確認と削除、MongoDBの監査を行ってください。再デプロイだけでは注入されたパターンは消えません。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1498,8 +1498,8 @@
           "score": 0.36425,
           "percentile": 0.98521,
           "level": 1,
-          "priority_from": "緊急",
-          "priority_to": "緊急"
+          "priority_from": "高",
+          "priority_to": "高"
         }
       ]
     },
@@ -1551,7 +1551,7 @@
         "summary_ja": "Microsoft SharePoint Serverの認可に不備があり、認可された攻撃者がネットワーク経由で権限を昇格させられます。CVSSは9.9で、影響範囲が変わる（S:C）ため他のコンポーネントにも波及します。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1622,7 +1622,7 @@
         "summary_ja": "Windowsのリッチテキスト編集コントロールにヒープベースのバッファオーバーフローがあります。認証・ユーザー操作なしでネットワーク経由のコード実行が可能になる恐れがあり、CVSSは9.8です。SSVCでは攻撃の自動化が可能と評価されています。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Windows 10、Windows 11、Windows Server 2012〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1688,7 +1688,7 @@
         "summary_ja": "Windows Color Managementにヒープベースのバッファオーバーフローがあります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあり、CVSSは9.8です。SSVCでは攻撃の自動化が可能と評価されています。",
         "affected_ja": "Windows 10（1607以降）、Windows 11、Windows Server 2016〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1754,7 +1754,7 @@
         "summary_ja": "Windows Color Managementに整数オーバーフロー（ラップアラウンド）があります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあり、CVSSは9.8です。SSVCでは攻撃の自動化が可能と評価されています。",
         "affected_ja": "Windows 10（1607以降）、Windows 11、Windows Server 2016〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1811,7 +1811,7 @@
         "summary_ja": "Windows iSCSIで、無効なポインタまたは参照の解放が起こります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあり、CVSSは9.8です。SSVCでは攻撃の自動化が可能と評価されています。",
         "affected_ja": "Windows Server 2016、2019、2022、2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。iSCSIを使っていないサーバーでも更新を優先してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1865,7 +1865,7 @@
         "summary_ja": "Microsoft SharePoint Serverに、Webページ生成時の入力の無害化が不適切なクロスサイトスクリプティングの脆弱性があります。認可された攻撃者がネットワーク上でなりすましを行えます。CVSSは9.0で、ユーザー操作が必要です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1919,7 +1919,7 @@
         "summary_ja": "Microsoft SharePoint Serverに、クロスサイトスクリプティングの脆弱性があります。権限を持つ攻撃者がネットワーク上で権限を昇格できます。CVSSは9.0で、ユーザー操作が必要です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1984,7 +1984,7 @@
         "summary_ja": "Windows Virtual Filtering Platform（VFP）に、解放済みメモリの使用（use-after-free）の脆弱性があります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあります。CVSSは9.0ですが、攻撃の難易度は高い（AC:H）と評価されています。",
         "affected_ja": "Windows 10（1809以降）、Windows 11、Windows Server 2016〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2038,7 +2038,7 @@
         "summary_ja": "Microsoft SharePoint Serverに、信頼できないデータのデシリアライズの脆弱性があります。認可された攻撃者がネットワーク経由でコードを実行できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2092,7 +2092,7 @@
         "summary_ja": "Microsoft SharePoint Serverに、信頼できないデータのデシリアライズの脆弱性があります。認証された攻撃者がネットワーク経由でコードを実行できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2146,7 +2146,7 @@
         "summary_ja": "Microsoft SharePoint Serverに、信頼できないデータのデシリアライズの脆弱性があります。権限を持つ攻撃者がネットワーク経由でコードを実行できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2200,7 +2200,7 @@
         "summary_ja": "Microsoft SharePoint Serverに、信頼できないデータのデシリアライズの脆弱性があります。認可された攻撃者がネットワーク経由でコードを実行できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2254,7 +2254,7 @@
         "summary_ja": "Microsoft SharePoint Serverに、信頼できないデータのデシリアライズの脆弱性があります。認可された攻撃者がネットワーク経由でコードを実行できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2320,7 +2320,7 @@
         "summary_ja": "Windows Print Spoolerに、相対パストラバーサルの脆弱性があります。認証なしの攻撃者がネットワーク経由で権限を昇格できる恐れがあります。CVSSは8.8で、ユーザー操作が必要です。",
         "affected_ja": "Windows 10（1607以降）、Windows 11、Windows Server 2016〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2374,7 +2374,7 @@
         "summary_ja": "Microsoft SharePoint Serverに、互換性のない型を使ってリソースにアクセスする型の取り違え（type confusion）の脆弱性があります。認証された攻撃者がネットワーク経由でコードを実行できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2429,7 +2429,7 @@
         "summary_ja": "Windows Raw Image Extensionにヒープベースのバッファオーバーフローがあります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあります。CVSSは8.8で、ユーザー操作が必要です。",
         "affected_ja": "Microsoft Edge（Chromium）、Raw画像拡張機能。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用し、Raw画像拡張機能を更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2495,7 +2495,7 @@
         "summary_ja": "Windows NTFSに、信頼できないポインタ参照の脆弱性があります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあります。CVSSは8.8で、ユーザー操作が必要です。",
         "affected_ja": "Windows 10（1607以降）、Windows 11、Windows Server 2016〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2549,7 +2549,7 @@
         "summary_ja": "Microsoft SharePoint Serverの認可に不備があり、権限を持つ攻撃者がネットワーク越しに権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2603,7 +2603,7 @@
         "summary_ja": "Microsoft SharePoint Serverに、サーバーサイドリクエストフォージェリ（SSRF）の脆弱性があります。認証された攻撃者がネットワーク上で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2657,7 +2657,7 @@
         "summary_ja": "Microsoft SharePoint Serverで認可が欠けており、権限を持つ攻撃者がネットワーク上で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2714,7 +2714,7 @@
         "summary_ja": "Windows DNSサーバーに、ヒープベースのバッファオーバーフローの脆弱性があります。認可された攻撃者がネットワーク越しにコードを実行できる恐れがあります。CVSSは8.8です。",
         "affected_ja": "Windows Server 2016、2019、2022、2025（DNSサーバー）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2780,7 +2780,7 @@
         "summary_ja": "Microsoft WDAC OLE DBプロバイダー for SQLに、ヒープベースのバッファオーバーフローがあります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあります。CVSSは8.8で、ユーザー操作が必要です。",
         "affected_ja": "Windows 10（1607以降）、Windows 11、Windows Server 2016〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2840,7 +2840,7 @@
         "summary_ja": "Windowsのデスクトップウィンドウマネージャーに、スタックベースのバッファオーバーフローがあります。ローカルの認証された攻撃者が権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Windows 11（23H2以降）、Windows Server 2022、2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2894,7 +2894,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに認証の不備があります。認証なしのリモートの攻撃者が、root権限で任意のコマンドを実行でき、システムを完全に制御される恐れがあります。CVSSは9.8で、Dellは早急なアップグレードを推奨しています。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへ早急にアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2948,7 +2948,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに、スタックベースのバッファオーバーフローがあります。認証なしのリモートの攻撃者がコマンドを実行できる恐れがあります。CVSSは9.8です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3002,7 +3002,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに、ハードコードされた暗号鍵の使用による脆弱性があります。認証なしのリモートの攻撃者が資格情報を漏えいさせ、侵害したユーザーの権限でシステムにアクセスできる恐れがあります。CVSSは9.8です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3056,7 +3056,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに認証の不備があります。認証なしのリモートの攻撃者が特権アカウントを作成でき、システムを完全に制御される恐れがあります。CVSSは9.8で、Dellは早急なアップグレードを推奨しています。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへ早急にアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3110,7 +3110,7 @@
         "summary_ja": "Dell PowerProtect Data Domain Management Centerに、SQLインジェクションの脆弱性があります。リモートの低権限の攻撃者が、管理対象のシステムへ不正にアクセスできる恐れがあります。CVSSは9.6です。",
         "affected_ja": "Dell PowerProtect Data Domain Management Center Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3164,7 +3164,7 @@
         "summary_ja": "Dell PowerProtect Data Domain Management Centerに、認可漏れの脆弱性があります。リモートの低権限の攻撃者が、管理対象のシステムに対して不正な操作を行える恐れがあります。CVSSは9.6です。",
         "affected_ja": "Dell PowerProtect Data Domain Management Center Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3218,7 +3218,7 @@
         "summary_ja": "Dell PowerProtect Data Domain Management Centerに、なりすましによる認証バイパスの脆弱性があります。リモートの低権限の攻撃者が権限を昇格でき、管理対象の他のData Domainシステムにも影響が及ぶ可能性があります。CVSSは9.1です。",
         "affected_ja": "Dell PowerProtect Data Domain Management Center Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3272,7 +3272,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに、OSコマンドインジェクションの脆弱性があります。リモートの低権限の攻撃者がコマンドを実行できる恐れがあります。CVSSは8.8で、EPSSは0.023です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3326,7 +3326,7 @@
         "summary_ja": "Dell PowerProtect Data Domainで、取り消された権限のチェックが不適切です。リモートの低権限の攻撃者が権限を昇格できる恐れがあります。CVSSは8.8です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3380,7 +3380,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに、パストラバーサルの脆弱性があります。リモートの低権限の攻撃者がファイルシステムにアクセスできる恐れがあります。CVSSは8.8です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3434,7 +3434,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに、認証の不備があります。リモートの低権限の攻撃者が保護メカニズムを回避できる恐れがあります。CVSSは8.3です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3488,7 +3488,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに、境界外書き込みの脆弱性があります。リモートの低権限の攻撃者がサービス拒否（DoS）状態を引き起こせます。CVSSは7.6です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3542,7 +3542,7 @@
         "summary_ja": "Dell PowerProtect Data Domain Management Centerに、OSコマンドインジェクションの脆弱性があります。リモートの高権限の攻撃者がコマンドを実行できる恐れがあります。CVSSは7.2、EPSSは0.028です。",
         "affected_ja": "Dell PowerProtect Data Domain Management Center Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3596,7 +3596,7 @@
         "summary_ja": "Dell PowerProtect Data Domain Virtual Editionに、OSコマンドインジェクションの脆弱性があります。リモートの高権限の攻撃者がコマンドを実行できる恐れがあります。CVSSは7.2、EPSSは0.028です。",
         "affected_ja": "Dell PowerProtect Data Domain Virtual Edition Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3650,7 +3650,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに、OSコマンドインジェクションの脆弱性があります。リモートの高権限の攻撃者がコマンドを実行できる恐れがあります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3704,7 +3704,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに、OSコマンドインジェクションの脆弱性があります。リモートの高権限の攻撃者がコマンドを実行できる恐れがあります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3758,7 +3758,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに、OSコマンドインジェクションの脆弱性があります。リモートの高権限の攻撃者がコマンドを実行できる可能性があります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3812,7 +3812,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに、整数オーバーフロー（ラップアラウンド）の脆弱性があります。リモートの高権限の攻撃者がコードを実行できる恐れがあります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3866,7 +3866,7 @@
         "summary_ja": "Dell PowerProtect Data Domain Virtual Editionに、パストラバーサルの脆弱性があります。リモートの高権限の攻撃者がコマンドを実行できる可能性があります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Virtual Edition Feature Release 7.7.1.0〜8.7、LTS2024 7.13.1.0〜7.13.1.70、LTS2025 8.3.1.0〜8.3.1.30、LTS2026 8.6.1.0〜8.6.1.10。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3920,7 +3920,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに、整数オーバーフロー（ラップアラウンド）の脆弱性があります。リモートの高権限の攻撃者が保護機構を回避できる可能性があります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3974,7 +3974,7 @@
         "summary_ja": "Dell PowerProtect Data Domainに、権限管理の不備があります。リモートの高権限の攻撃者が権限を昇格できる可能性があります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4028,7 +4028,7 @@
         "summary_ja": "Dell PowerProtect Data Domain Virtual Editionに、プロセス制御の脆弱性があります。リモートの高権限の攻撃者が保護機構を回避できる恐れがあります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Virtual Edition Feature Release 7.7.1.0〜8.7、LTS2024 7.13.1.0〜7.13.1.70、LTS2025 8.3.1.0〜8.3.1.30、LTS2026 8.6.1.0〜8.6.1.10。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4082,7 +4082,7 @@
         "summary_ja": "FFmpegのlibavfilter/vf_deband.cに、ヒープの境界外読み書きの脆弱性があります。攻撃者が、sendcmdや認証のないzmqフィルター経由で「deband coupling 1」コマンドを送ると、クラッシュや、場合によってはコード実行につながります。CVSSは9.8です。",
         "affected_ja": "FFmpeg 4.4以上9.1未満。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。zmqフィルターを外部から到達できる状態で動かさないでください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -4136,7 +4136,7 @@
         "summary_ja": "FFmpegのlibavfilter/vf_scale.cに、境界外読み取りの脆弱性があります。攻撃者が、sendcmdや認証のないzmq/azmqフィルター経由で、refを使った幅・高さのコマンドを送ると、config_props()が無効なポインタを参照してプロセスがクラッシュします。",
         "affected_ja": "FFmpeg 7.1以上9.1未満。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。zmq/azmqフィルターを外部から到達できる状態で動かさないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4190,7 +4190,7 @@
         "summary_ja": "FFmpegのdynaudnormフィルターで、実行時にgausssizeが変わるとcqueue_resize()がゲイン履歴キューの要素数を誤って計算し、ヒープの境界外読み書きが起こります。攻撃者が、asendcmdや認証のないazmqフィルター経由でgausssizeコマンドを送ると、クラッシュや任意のコード実行につながる恐れがあります。",
         "affected_ja": "FFmpeg 4.3以上9.1未満。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。azmqフィルターを外部から到達できる状態で動かさないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4244,7 +4244,7 @@
         "summary_ja": "FFmpegのlibavformat/wavenc.cで、ピークエンベロープが有効なまま、チャンネル数ゼロのWAV出力を宣言した細工PCMストリームを与えると、peak_maxposとpeak_maxnegの範囲外書き込みが起こります。クラッシュや、場合によってはコード実行につながります。ユーザー操作が必要なローカル攻撃です。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できない入力の処理を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4298,7 +4298,7 @@
         "summary_ja": "FFmpegのlibavformat/rtmppkt.cのff_rtmp_packet_write()に、スタックバッファオーバーフローがあります。悪意あるRTMPサーバーが、高いチャネルIDと拡張タイムスタンプを持つSet Chunk Sizeパケットを送ると、16バイトのヘッダバッファがあふれ、発行クライアントのスタックが破損します。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できないRTMPサーバーへの接続を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4352,7 +4352,7 @@
         "summary_ja": "FFmpegのlibavfilter/vf_readeia608.cで、build_histogram()が高ビット深度の輝度サンプルを上限に丸めないため、ヒープの境界外書き込みが起こります。9・10・12・14ビットの細工した動画で、クラッシュやコード実行につながります。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できない動画の処理を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4406,7 +4406,7 @@
         "summary_ja": "FFmpegのdeflickerフィルターで、高ビット深度の輝度サンプルが制限されないため、calc_avgy16()がヒストグラムの割り当て範囲を超えてカウンターを増やし、ヒープの境界外書き込みが起こります。細工した動画で、クラッシュやコード実行につながります。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できない動画の処理を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4460,7 +4460,7 @@
         "summary_ja": "FFmpegのlibavfilter/vf_signalstats.cで、高ビット深度のサンプルが丸められないため、ヒストグラムの末尾を超えてインデックスされ、ヒープの境界外書き込みが起こります。9〜14ビットのプレーナーYUV動画で、クラッシュや、場合によってはコード実行につながります。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できない動画の処理を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4514,7 +4514,7 @@
         "summary_ja": "FFmpegのtmidequalizerフィルターで、高ビット深度のサンプルが上限を超えるため、compute_histogram16()とapply_contrast_change16()が範囲外を参照し、ヒープの境界外読み書きが起こります。9・10・12・14ビットの細工した映像で、クラッシュ、ヒープ破損、ヒープ内容の漏えいにつながります。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できない動画の処理を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4568,7 +4568,7 @@
         "summary_ja": "FFmpegのlibavformat/imf_cpl.cのfill_marker()に、二重解放の脆弱性があります。割り当て失敗時にポインタをクリアせずMarkerラベルを解放するため、scope属性のないMarkerを含む細工したComposition Playlistでメモリ破損やクラッシュが起こります。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できないIMFファイルの処理を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4622,7 +4622,7 @@
         "summary_ja": "FFmpegのzmq/azmqフィルターのrecv_msg()に、ヒープバッファオーバーフローがあります。認証なしのネットワーク攻撃者が、デフォルトの待ち受けポートに4GiBのメッセージを送ると、int型のサイズが切り詰められてmemcpy()が範囲外に書き込み、FFmpegがクラッシュします。攻撃の自動化が可能と評価されています。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。zmq/azmqフィルターを外部から到達できる状態で動かさないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4676,7 +4676,7 @@
         "summary_ja": "Android版Google ChromeのWebViewに、use-after-freeの脆弱性があります。リモートの攻撃者が細工したネットワークトラフィックで、サンドボックス外で任意のコードを実行できる恐れがあります。Chromiumの重大度は「クリティカル」で、CVSSは9.0です（攻撃難易度は高い）。",
         "affected_ja": "Android版Google Chrome 158.0.8127.36未満。",
         "action_ja": "Google Chromeを158.0.8127.36以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -4730,7 +4730,7 @@
         "summary_ja": "Google ChromeのSyncに、混乱した代理（confused deputy）の脆弱性があります。レンダラープロセスを乗っ取ったリモートの攻撃者が、細工したネットワークトラフィックで、サンドボックス外で任意のコードを実行できる可能性があります。Chromiumの重大度は「高」で、CVSSは9.0です。",
         "affected_ja": "Google Chrome 158.0.8127.36以前（記載のまま）。",
         "action_ja": "Google Chromeを最新版（158.0.8127.36より後の版）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -4784,7 +4784,7 @@
         "summary_ja": "Android版Google Chromeに、名前や参照の解決が不適切な脆弱性があります。リモートの攻撃者がソーシャルエンジニアリングを使い、細工したHTMLページでWebオリジンポリシーを回避できます。Chromiumの重大度は「中」で、CVSSは8.1です。",
         "affected_ja": "Android版Google Chrome 158.0.8127.36以前（記載のまま）。",
         "action_ja": "Google Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4838,7 +4838,7 @@
         "summary_ja": "Google ChromeのWebAppInstallsで、認可が不適切です。リモートの攻撃者が、細工したHTMLページでWebオリジンポリシーを回避できます。Chromiumの重大度は「中」で、CVSSは8.1です。",
         "affected_ja": "Google Chrome 158.0.8127.36未満。",
         "action_ja": "Google Chromeを158.0.8127.36以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4892,7 +4892,7 @@
         "summary_ja": "Google ChromeのDevToolsで、認可が不適切です。リモートの攻撃者がソーシャルエンジニアリングを使い、細工したChrome拡張機能でWebオリジンポリシーを回避できます。Chromiumの重大度は「低」で、CVSSは8.1です。",
         "affected_ja": "Google Chrome 158.0.8127.36未満。",
         "action_ja": "Google Chromeを158.0.8127.36以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4946,7 +4946,7 @@
         "summary_ja": "Google ChromeのDevToolsで、認可が不適切です。リモートの攻撃者がソーシャルエンジニアリングを使い、細工したChrome拡張機能でWebオリジンポリシーを回避し、特権ページにアクセスできます。Chromiumの重大度は「低」で、CVSSは8.1です。",
         "affected_ja": "Google Chrome 158.0.8127.36未満。",
         "action_ja": "Google Chromeを158.0.8127.36以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5000,7 +5000,7 @@
         "summary_ja": "Google Chromeで、ネットワークの状態検証が不適切です。リモートの攻撃者が細工したネットワークトラフィックで、Webオリジンポリシーを回避できる可能性があります。Chromiumの重大度は「低」で、CVSSは7.4です。",
         "affected_ja": "Google Chrome 158.0.8127.36以前（記載のまま）。",
         "action_ja": "Google Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5054,7 +5054,7 @@
         "summary_ja": "Android版Google Chromeに、コードインジェクションの脆弱性があります。ローカルの攻撃者がソーシャルエンジニアリングを使い、同時にインストールされたアプリ経由でWebオリジンポリシーを回避できます。Chromiumの重大度は「中」で、CVSSは7.1です。",
         "affected_ja": "Android版Google Chrome 158.0.8127.36未満。",
         "action_ja": "Google Chromeを158.0.8127.36以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5108,7 +5108,7 @@
         "summary_ja": "JetBrains TeamCityのKotlin DSLサンドボックスで、ファイル書き込みの制限を回避できます。これにより、リモートからコードを実行できます。CVSSは8.8で、低権限のアカウントが必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5162,7 +5162,7 @@
         "summary_ja": "JetBrains TeamCityで、Mercurialリポジトリの内容を介して引数を挿入でき、リモートコード実行が可能でした。CVSSは8.8で、低権限のアカウントが必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5216,7 +5216,7 @@
         "summary_ja": "JetBrains TeamCityのP4 Code Reviewのビルドタブに、格納型クロスサイトスクリプティングの脆弱性があります。CVSSは8.4で、高権限のアカウントとユーザー操作が必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5270,7 +5270,7 @@
         "summary_ja": "JetBrains TeamCityのIssue Logタブに、格納型クロスサイトスクリプティングの脆弱性があります。CVSSは8.0で、低権限のアカウントとユーザー操作が必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2以前、2026.1.4以前、2025.11.8以前（記載のまま）。",
         "action_ja": "TeamCityを最新の修正版（2026.2、2026.1.4、2025.11.8のいずれかより後）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5324,7 +5324,7 @@
         "summary_ja": "JetBrains TeamCityのビルドページとキューページに、格納型クロスサイトスクリプティングの脆弱性があります。CVSSは7.6で、低権限のアカウントとユーザー操作が必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5378,7 +5378,7 @@
         "summary_ja": "JetBrains TeamCityで、Mercurial VCSルート設定のCRLFインジェクションにより、リモートコード実行が可能でした。CVSSは7.5で、低権限のアカウントが必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5432,7 +5432,7 @@
         "summary_ja": "JetBrains TeamCityのエージェントプロトコルで、信頼できないデータがデシリアライズされます。認証なしの攻撃者が、サービス拒否（DoS）を引き起こせます。CVSSは7.5で、攻撃の自動化が可能と評価されています。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5486,7 +5486,7 @@
         "summary_ja": "JetBrains TeamCityで、プロジェクトユーザーにビルドアクセスコードが開示される認証の不備があります。これを悪用するとリモートコード実行が可能でした。CVSSは7.5です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5540,7 +5540,7 @@
         "summary_ja": "JetBrains TeamCityのKotlin DSLサンドボックスで、ブラックリストが不完全なため、クラス注入によってリモートコードを実行できました。CVSSは7.2で、高権限のアカウントが必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2以前、2026.1.4以前、2025.11.8以前（記載のまま）。",
         "action_ja": "TeamCityを最新の修正版（2026.2、2026.1.4、2025.11.8のいずれかより後）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5594,7 +5594,7 @@
         "summary_ja": "JetBrains TeamCityのKotlin DSLサンドボックスで、ブラックリストが不完全なため、サーバー上の任意のファイルを削除できました。CVSSは7.1で、低権限のアカウントが必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -12795,10 +12795,10 @@
         "summary_ja": "Mitel MiCollabのAWVコンポーネントが、エラー時に安全側へ倒れない（not failing securely）ため、認証なしの攻撃者が認証を回避して不正な操作を行えます。CISA KEVに掲載された悪用確認済みの脆弱性で、攻撃の自動化が可能と評価されています。",
         "affected_ja": "Mitel MiCollab（AWVコンポーネント）。影響バージョンは不明。",
         "action_ja": "Mitelのアドバイザリ（MISA-2026-0012）に従って緩和策・修正を適用してください。CISAの対応期限は2026-11-28です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-133324"
     },
     {
@@ -12850,10 +12850,10 @@
         "summary_ja": "Mitel MiCollabのAWVコンポーネントに弱い認証の脆弱性があります。認証なしの攻撃者が、システムが生成した特定のランダムIDや事前に仕込んだコンテンツを使って、機密情報にアクセスできます。CISA KEVに掲載された悪用確認済みの脆弱性です。",
         "affected_ja": "Mitel MiCollab（AWVコンポーネント）。影響バージョンは不明。",
         "action_ja": "Mitelのアドバイザリ（MISA-2026-0012）に従って緩和策・修正を適用してください。CISAの対応期限は2026-12-09です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-133311"
     },
     {
@@ -12905,10 +12905,10 @@
         "summary_ja": "Mitel MiCollabのAWVコンポーネントは、ファイル種別の検証が不十分です。認証なしの攻撃者が任意のファイルをアップロードできます。CISA KEVに掲載された悪用確認済みの脆弱性で、攻撃の自動化が可能と評価されています。",
         "affected_ja": "Mitel MiCollab（AWVコンポーネント）。影響バージョンは不明。",
         "action_ja": "Mitelのアドバイザリ（MISA-2026-0012）に従って緩和策・修正を適用してください。CISAの対応期限は2026-11-28です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-133275"
     },
     {
@@ -12960,10 +12960,10 @@
         "summary_ja": "Danfoss AK-SM 800Aシリーズに入力検証の不備があり、リモートの攻撃者が対象システム上で任意のコマンドを実行できます。CISA KEVに掲載された悪用確認済みの脆弱性です。",
         "affected_ja": "Danfoss AK-SM 800Aシリーズ。影響バージョンは不明。",
         "action_ja": "Danfossのセキュリティアドバイザリ（DSA-2023-08-01）に従って緩和策・修正を適用してください。CISAの対応期限は2026-11-28です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2023-25915"
     },
     {
@@ -13015,10 +13015,10 @@
         "summary_ja": "Danfoss AK-SM 800Aシリーズに認証の不備があり、攻撃者がWebレポートを生成して、内部IPアドレス、ユーザー名、店舗名などの機密情報を取得できます。CISA KEVに掲載された悪用確認済みの脆弱性です。",
         "affected_ja": "Danfoss AK-SM 800Aシリーズ。影響バージョンは不明。",
         "action_ja": "Danfossのセキュリティアドバイザリ（DSA-2025-03-01）に従って緩和策・修正を適用してください。CISAの対応期限は2026-12-09です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2025-41450"
     },
     {
@@ -13070,10 +13070,10 @@
         "summary_ja": "Danfoss AK-SM 800AシリーズのXMLインターフェースにパストラバーサルの脆弱性があり、攻撃者が基盤サーバー上のシステムファイルを読み取れます。CISA KEVに掲載された悪用確認済みの脆弱性です。",
         "affected_ja": "Danfoss AK-SM 800Aシリーズ。影響バージョンは不明。",
         "action_ja": "Danfossのセキュリティアドバイザリ（DSA-2023-08-01）に従って緩和策・修正を適用してください。CISAの対応期限は2026-11-28です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2023-25914"
     },
     {
@@ -13217,10 +13217,10 @@
         "summary_ja": "OpenEMRのOneTimeAuth.phpは、使用回数制限のフラグを無視し、使用済みトークンを失効させません。さらにレート制限なしでlogin_pinを確認します。攻撃者は、入手したトークンの再利用やPINのブルートフォースで患者ポータルのセッションを開き、PHI（個人健康情報）を取得できます。認証・ユーザー操作なしでネットワークから攻撃でき、PoCが公開されています。",
         "affected_ja": "OpenEMR 7.0.1以上8.4.0未満。",
         "action_ja": "OpenEMR 8.4.0以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-124445"
     },
     {
@@ -13585,10 +13585,10 @@
         "summary_ja": "OpenEMRのOnsitePortalActivityController::Update()は、リクエストのpatientIdだけを確認し、保存済みレコードの所有者を確認していません。認証済みのポータル患者が、他の患者のアクティビティIDを指定してPUTし、データの開示、ナラティブやステータスの上書き、レコードの所有権の奪取を行えます。",
         "affected_ja": "OpenEMR 8.3.0より前のバージョン。",
         "action_ja": "OpenEMR 8.3.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124447"
     },
     {
@@ -13631,10 +13631,10 @@
         "summary_ja": "OpenEMRのoe-module-prior-authorizationsモジュールで、認可が欠けています。認証された低権限ユーザーが、全患者の名前、MRN、保険情報、事前承認データを閲覧し、他の患者の事前承認記録を上書きできます。",
         "affected_ja": "OpenEMR 8.3.0より前のバージョン。",
         "action_ja": "OpenEMR 8.3.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124456"
     },
     {
@@ -13677,10 +13677,10 @@
         "summary_ja": "Download Accelerator Plus（DAP）にSEHバッファオーバーフローの脆弱性があります。リモートの攻撃者が細工したURLを、アプリケーションのWebページインポート機能で取り込ませることで、任意のコードを実行できます。CVSSは9.8で、PoCが公開されています。",
         "affected_ja": "speedbit Download Accelerator Plus（DAP）10.0.6.0。",
         "action_ja": "修正版の有無は不明です。ベンダーの情報を確認し、修正がなければ利用の中止を検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2019-25628"
     },
     {
@@ -13862,10 +13862,10 @@
         "summary_ja": "デジタル庁が提供する源内Webに、サーバサイドリクエストフォージェリ（SSRF、CWE-918）の脆弱性があります。JPCERT/CCが開発者と調整して公開した情報で、国内の利用者（行政機関など）に関係します。CVSSは4.1で、攻撃には高い権限が必要です。",
         "affected_ja": "デジタル庁 源内Web。影響バージョンは不明。",
         "action_ja": "JVNの情報を確認し、デジタル庁の案内に従って対策版を適用してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
-      "priority": "中",
+      "priority": "低",
       "_entry": "CVE-2026-131916"
     },
     {
@@ -13917,10 +13917,10 @@
         "summary_ja": "rufloのdocker-compose.ymlに含まれるMCPブリッジがPOST /mcpを認証なしで公開し、MongoDBとともにすべてのインターフェースにバインドされています。そのため、認証なしの攻撃者がterminal_executeでシェルを取得し、コンテナ内の各種APIキーを読み取れます。AgentDBへの不正パターンの注入も可能です。CVSSは10.0、EPSSは0.062です。",
         "affected_ja": "npmパッケージ ruflo 3.16.3未満（既定のDocker Compose構成で公開している環境）。",
         "action_ja": "ruflo 3.16.3へ更新してください。公開中の環境は、ポート3001と27017を直ちに遮断し、各種APIキーの再発行、AgentDBの不正パターンの確認と削除、MongoDBの監査を行ってください。再デプロイだけでは注入されたパターンは消えません。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-59726"
     },
     {
@@ -13963,10 +13963,10 @@
         "summary_ja": "Microsoft SharePoint Serverの認可に不備があり、認可された攻撃者がネットワーク経由で権限を昇格させられます。CVSSは9.9で、影響範囲が変わる（S:C）ため他のコンポーネントにも波及します。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120002"
     },
     {
@@ -14026,10 +14026,10 @@
         "summary_ja": "Windowsのリッチテキスト編集コントロールにヒープベースのバッファオーバーフローがあります。認証・ユーザー操作なしでネットワーク経由のコード実行が可能になる恐れがあり、CVSSは9.8です。SSVCでは攻撃の自動化が可能と評価されています。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Windows 10、Windows 11、Windows Server 2012〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-70096"
     },
     {
@@ -14084,10 +14084,10 @@
         "summary_ja": "Windows Color Managementにヒープベースのバッファオーバーフローがあります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあり、CVSSは9.8です。SSVCでは攻撃の自動化が可能と評価されています。",
         "affected_ja": "Windows 10（1607以降）、Windows 11、Windows Server 2016〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-96078"
     },
     {
@@ -14142,10 +14142,10 @@
         "summary_ja": "Windows Color Managementに整数オーバーフロー（ラップアラウンド）があります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあり、CVSSは9.8です。SSVCでは攻撃の自動化が可能と評価されています。",
         "affected_ja": "Windows 10（1607以降）、Windows 11、Windows Server 2016〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-96067"
     },
     {
@@ -14191,10 +14191,10 @@
         "summary_ja": "Windows iSCSIで、無効なポインタまたは参照の解放が起こります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあり、CVSSは9.8です。SSVCでは攻撃の自動化が可能と評価されています。",
         "affected_ja": "Windows Server 2016、2019、2022、2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。iSCSIを使っていないサーバーでも更新を優先してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-88234"
     },
     {
@@ -14237,10 +14237,10 @@
         "summary_ja": "Microsoft SharePoint Serverに、Webページ生成時の入力の無害化が不適切なクロスサイトスクリプティングの脆弱性があります。認可された攻撃者がネットワーク上でなりすましを行えます。CVSSは9.0で、ユーザー操作が必要です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109454"
     },
     {
@@ -14283,10 +14283,10 @@
         "summary_ja": "Microsoft SharePoint Serverに、クロスサイトスクリプティングの脆弱性があります。権限を持つ攻撃者がネットワーク上で権限を昇格できます。CVSSは9.0で、ユーザー操作が必要です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80095"
     },
     {
@@ -14340,10 +14340,10 @@
         "summary_ja": "Windows Virtual Filtering Platform（VFP）に、解放済みメモリの使用（use-after-free）の脆弱性があります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあります。CVSSは9.0ですが、攻撃の難易度は高い（AC:H）と評価されています。",
         "affected_ja": "Windows 10（1809以降）、Windows 11、Windows Server 2016〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-95962"
     },
     {
@@ -14386,10 +14386,10 @@
         "summary_ja": "Microsoft SharePoint Serverに、信頼できないデータのデシリアライズの脆弱性があります。認可された攻撃者がネットワーク経由でコードを実行できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123390"
     },
     {
@@ -14432,10 +14432,10 @@
         "summary_ja": "Microsoft SharePoint Serverに、信頼できないデータのデシリアライズの脆弱性があります。認証された攻撃者がネットワーク経由でコードを実行できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109464"
     },
     {
@@ -14478,10 +14478,10 @@
         "summary_ja": "Microsoft SharePoint Serverに、信頼できないデータのデシリアライズの脆弱性があります。権限を持つ攻撃者がネットワーク経由でコードを実行できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110044"
     },
     {
@@ -14524,10 +14524,10 @@
         "summary_ja": "Microsoft SharePoint Serverに、信頼できないデータのデシリアライズの脆弱性があります。認可された攻撃者がネットワーク経由でコードを実行できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109472"
     },
     {
@@ -14570,10 +14570,10 @@
         "summary_ja": "Microsoft SharePoint Serverに、信頼できないデータのデシリアライズの脆弱性があります。認可された攻撃者がネットワーク経由でコードを実行できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124223"
     },
     {
@@ -14628,10 +14628,10 @@
         "summary_ja": "Windows Print Spoolerに、相対パストラバーサルの脆弱性があります。認証なしの攻撃者がネットワーク経由で権限を昇格できる恐れがあります。CVSSは8.8で、ユーザー操作が必要です。",
         "affected_ja": "Windows 10（1607以降）、Windows 11、Windows Server 2016〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112762"
     },
     {
@@ -14674,10 +14674,10 @@
         "summary_ja": "Microsoft SharePoint Serverに、互換性のない型を使ってリソースにアクセスする型の取り違え（type confusion）の脆弱性があります。認証された攻撃者がネットワーク経由でコードを実行できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109499"
     },
     {
@@ -14721,10 +14721,10 @@
         "summary_ja": "Windows Raw Image Extensionにヒープベースのバッファオーバーフローがあります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあります。CVSSは8.8で、ユーザー操作が必要です。",
         "affected_ja": "Microsoft Edge（Chromium）、Raw画像拡張機能。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用し、Raw画像拡張機能を更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96202"
     },
     {
@@ -14779,10 +14779,10 @@
         "summary_ja": "Windows NTFSに、信頼できないポインタ参照の脆弱性があります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあります。CVSSは8.8で、ユーザー操作が必要です。",
         "affected_ja": "Windows 10（1607以降）、Windows 11、Windows Server 2016〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105542"
     },
     {
@@ -14825,10 +14825,10 @@
         "summary_ja": "Microsoft SharePoint Serverの認可に不備があり、権限を持つ攻撃者がネットワーク越しに権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123391"
     },
     {
@@ -14871,10 +14871,10 @@
         "summary_ja": "Microsoft SharePoint Serverに、サーバーサイドリクエストフォージェリ（SSRF）の脆弱性があります。認証された攻撃者がネットワーク上で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109502"
     },
     {
@@ -14917,10 +14917,10 @@
         "summary_ja": "Microsoft SharePoint Serverで認可が欠けており、権限を持つ攻撃者がネットワーク上で権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Microsoft SharePoint Server（具体的なバージョンは不明）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88176"
     },
     {
@@ -14966,10 +14966,10 @@
         "summary_ja": "Windows DNSサーバーに、ヒープベースのバッファオーバーフローの脆弱性があります。認可された攻撃者がネットワーク越しにコードを実行できる恐れがあります。CVSSは8.8です。",
         "affected_ja": "Windows Server 2016、2019、2022、2025（DNSサーバー）。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96064"
     },
     {
@@ -15024,10 +15024,10 @@
         "summary_ja": "Microsoft WDAC OLE DBプロバイダー for SQLに、ヒープベースのバッファオーバーフローがあります。認証なしの攻撃者がネットワーク経由でコードを実行できる恐れがあります。CVSSは8.8で、ユーザー操作が必要です。",
         "affected_ja": "Windows 10（1607以降）、Windows 11、Windows Server 2016〜2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88222"
     },
     {
@@ -15076,10 +15076,10 @@
         "summary_ja": "Windowsのデスクトップウィンドウマネージャーに、スタックベースのバッファオーバーフローがあります。ローカルの認証された攻撃者が権限を昇格できます。CVSSは8.8です。",
         "affected_ja": "Windows 11（23H2以降）、Windows Server 2022、2025。",
         "action_ja": "マイクロソフトの月例セキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105581"
     },
     {
@@ -15122,10 +15122,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに認証の不備があります。認証なしのリモートの攻撃者が、root権限で任意のコマンドを実行でき、システムを完全に制御される恐れがあります。CVSSは9.8で、Dellは早急なアップグレードを推奨しています。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへ早急にアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-86400"
     },
     {
@@ -15168,10 +15168,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに、スタックベースのバッファオーバーフローがあります。認証なしのリモートの攻撃者がコマンドを実行できる恐れがあります。CVSSは9.8です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-103780"
     },
     {
@@ -15214,10 +15214,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに、ハードコードされた暗号鍵の使用による脆弱性があります。認証なしのリモートの攻撃者が資格情報を漏えいさせ、侵害したユーザーの権限でシステムにアクセスできる恐れがあります。CVSSは9.8です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-86384"
     },
     {
@@ -15260,10 +15260,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに認証の不備があります。認証なしのリモートの攻撃者が特権アカウントを作成でき、システムを完全に制御される恐れがあります。CVSSは9.8で、Dellは早急なアップグレードを推奨しています。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへ早急にアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-86397"
     },
     {
@@ -15306,10 +15306,10 @@
         "summary_ja": "Dell PowerProtect Data Domain Management Centerに、SQLインジェクションの脆弱性があります。リモートの低権限の攻撃者が、管理対象のシステムへ不正にアクセスできる恐れがあります。CVSSは9.6です。",
         "affected_ja": "Dell PowerProtect Data Domain Management Center Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-103792"
     },
     {
@@ -15352,10 +15352,10 @@
         "summary_ja": "Dell PowerProtect Data Domain Management Centerに、認可漏れの脆弱性があります。リモートの低権限の攻撃者が、管理対象のシステムに対して不正な操作を行える恐れがあります。CVSSは9.6です。",
         "affected_ja": "Dell PowerProtect Data Domain Management Center Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-103799"
     },
     {
@@ -15398,10 +15398,10 @@
         "summary_ja": "Dell PowerProtect Data Domain Management Centerに、なりすましによる認証バイパスの脆弱性があります。リモートの低権限の攻撃者が権限を昇格でき、管理対象の他のData Domainシステムにも影響が及ぶ可能性があります。CVSSは9.1です。",
         "affected_ja": "Dell PowerProtect Data Domain Management Center Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-90717"
     },
     {
@@ -15444,10 +15444,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに、OSコマンドインジェクションの脆弱性があります。リモートの低権限の攻撃者がコマンドを実行できる恐れがあります。CVSSは8.8で、EPSSは0.023です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86396"
     },
     {
@@ -15490,10 +15490,10 @@
         "summary_ja": "Dell PowerProtect Data Domainで、取り消された権限のチェックが不適切です。リモートの低権限の攻撃者が権限を昇格できる恐れがあります。CVSSは8.8です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86385"
     },
     {
@@ -15536,10 +15536,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに、パストラバーサルの脆弱性があります。リモートの低権限の攻撃者がファイルシステムにアクセスできる恐れがあります。CVSSは8.8です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86398"
     },
     {
@@ -15582,10 +15582,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに、認証の不備があります。リモートの低権限の攻撃者が保護メカニズムを回避できる恐れがあります。CVSSは8.3です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-103779"
     },
     {
@@ -15628,10 +15628,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに、境界外書き込みの脆弱性があります。リモートの低権限の攻撃者がサービス拒否（DoS）状態を引き起こせます。CVSSは7.6です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86377"
     },
     {
@@ -15674,10 +15674,10 @@
         "summary_ja": "Dell PowerProtect Data Domain Management Centerに、OSコマンドインジェクションの脆弱性があります。リモートの高権限の攻撃者がコマンドを実行できる恐れがあります。CVSSは7.2、EPSSは0.028です。",
         "affected_ja": "Dell PowerProtect Data Domain Management Center Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86379"
     },
     {
@@ -15720,10 +15720,10 @@
         "summary_ja": "Dell PowerProtect Data Domain Virtual Editionに、OSコマンドインジェクションの脆弱性があります。リモートの高権限の攻撃者がコマンドを実行できる恐れがあります。CVSSは7.2、EPSSは0.028です。",
         "affected_ja": "Dell PowerProtect Data Domain Virtual Edition Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86395"
     },
     {
@@ -15766,10 +15766,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに、OSコマンドインジェクションの脆弱性があります。リモートの高権限の攻撃者がコマンドを実行できる恐れがあります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86399"
     },
     {
@@ -15812,10 +15812,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに、OSコマンドインジェクションの脆弱性があります。リモートの高権限の攻撃者がコマンドを実行できる恐れがあります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86394"
     },
     {
@@ -15858,10 +15858,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに、OSコマンドインジェクションの脆弱性があります。リモートの高権限の攻撃者がコマンドを実行できる可能性があります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110541"
     },
     {
@@ -15904,10 +15904,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに、整数オーバーフロー（ラップアラウンド）の脆弱性があります。リモートの高権限の攻撃者がコードを実行できる恐れがあります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86389"
     },
     {
@@ -15950,10 +15950,10 @@
         "summary_ja": "Dell PowerProtect Data Domain Virtual Editionに、パストラバーサルの脆弱性があります。リモートの高権限の攻撃者がコマンドを実行できる可能性があります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Virtual Edition Feature Release 7.7.1.0〜8.7、LTS2024 7.13.1.0〜7.13.1.70、LTS2025 8.3.1.0〜8.3.1.30、LTS2026 8.6.1.0〜8.6.1.10。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-94346"
     },
     {
@@ -15996,10 +15996,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに、整数オーバーフロー（ラップアラウンド）の脆弱性があります。リモートの高権限の攻撃者が保護機構を回避できる可能性があります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86380"
     },
     {
@@ -16042,10 +16042,10 @@
         "summary_ja": "Dell PowerProtect Data Domainに、権限管理の不備があります。リモートの高権限の攻撃者が権限を昇格できる可能性があります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Feature Release 7.7.1.0〜8.8、LTS2024 7.13.1.0〜7.13.1.80、LTS2025 8.3.1.0〜8.3.1.40、LTS2026 8.6.1.0〜8.6.1.20。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-86393"
     },
     {
@@ -16088,10 +16088,10 @@
         "summary_ja": "Dell PowerProtect Data Domain Virtual Editionに、プロセス制御の脆弱性があります。リモートの高権限の攻撃者が保護機構を回避できる恐れがあります。CVSSは7.2です。",
         "affected_ja": "Dell PowerProtect Data Domain Virtual Edition Feature Release 7.7.1.0〜8.7、LTS2024 7.13.1.0〜7.13.1.70、LTS2025 8.3.1.0〜8.3.1.30、LTS2026 8.6.1.0〜8.6.1.10。",
         "action_ja": "Dellの案内に従って、修正済みバージョンへアップグレードしてください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-94347"
     },
     {
@@ -16134,10 +16134,10 @@
         "summary_ja": "FFmpegのlibavfilter/vf_deband.cに、ヒープの境界外読み書きの脆弱性があります。攻撃者が、sendcmdや認証のないzmqフィルター経由で「deband coupling 1」コマンドを送ると、クラッシュや、場合によってはコード実行につながります。CVSSは9.8です。",
         "affected_ja": "FFmpeg 4.4以上9.1未満。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。zmqフィルターを外部から到達できる状態で動かさないでください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-135736"
     },
     {
@@ -16180,10 +16180,10 @@
         "summary_ja": "FFmpegのlibavfilter/vf_scale.cに、境界外読み取りの脆弱性があります。攻撃者が、sendcmdや認証のないzmq/azmqフィルター経由で、refを使った幅・高さのコマンドを送ると、config_props()が無効なポインタを参照してプロセスがクラッシュします。",
         "affected_ja": "FFmpeg 7.1以上9.1未満。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。zmq/azmqフィルターを外部から到達できる状態で動かさないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135739"
     },
     {
@@ -16226,10 +16226,10 @@
         "summary_ja": "FFmpegのdynaudnormフィルターで、実行時にgausssizeが変わるとcqueue_resize()がゲイン履歴キューの要素数を誤って計算し、ヒープの境界外読み書きが起こります。攻撃者が、asendcmdや認証のないazmqフィルター経由でgausssizeコマンドを送ると、クラッシュや任意のコード実行につながる恐れがあります。",
         "affected_ja": "FFmpeg 4.3以上9.1未満。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。azmqフィルターを外部から到達できる状態で動かさないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135743"
     },
     {
@@ -16272,10 +16272,10 @@
         "summary_ja": "FFmpegのlibavformat/wavenc.cで、ピークエンベロープが有効なまま、チャンネル数ゼロのWAV出力を宣言した細工PCMストリームを与えると、peak_maxposとpeak_maxnegの範囲外書き込みが起こります。クラッシュや、場合によってはコード実行につながります。ユーザー操作が必要なローカル攻撃です。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できない入力の処理を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135722"
     },
     {
@@ -16318,10 +16318,10 @@
         "summary_ja": "FFmpegのlibavformat/rtmppkt.cのff_rtmp_packet_write()に、スタックバッファオーバーフローがあります。悪意あるRTMPサーバーが、高いチャネルIDと拡張タイムスタンプを持つSet Chunk Sizeパケットを送ると、16バイトのヘッダバッファがあふれ、発行クライアントのスタックが破損します。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できないRTMPサーバーへの接続を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135725"
     },
     {
@@ -16364,10 +16364,10 @@
         "summary_ja": "FFmpegのlibavfilter/vf_readeia608.cで、build_histogram()が高ビット深度の輝度サンプルを上限に丸めないため、ヒープの境界外書き込みが起こります。9・10・12・14ビットの細工した動画で、クラッシュやコード実行につながります。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できない動画の処理を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135740"
     },
     {
@@ -16410,10 +16410,10 @@
         "summary_ja": "FFmpegのdeflickerフィルターで、高ビット深度の輝度サンプルが制限されないため、calc_avgy16()がヒストグラムの割り当て範囲を超えてカウンターを増やし、ヒープの境界外書き込みが起こります。細工した動画で、クラッシュやコード実行につながります。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できない動画の処理を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135734"
     },
     {
@@ -16456,10 +16456,10 @@
         "summary_ja": "FFmpegのlibavfilter/vf_signalstats.cで、高ビット深度のサンプルが丸められないため、ヒストグラムの末尾を超えてインデックスされ、ヒープの境界外書き込みが起こります。9〜14ビットのプレーナーYUV動画で、クラッシュや、場合によってはコード実行につながります。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できない動画の処理を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135738"
     },
     {
@@ -16502,10 +16502,10 @@
         "summary_ja": "FFmpegのtmidequalizerフィルターで、高ビット深度のサンプルが上限を超えるため、compute_histogram16()とapply_contrast_change16()が範囲外を参照し、ヒープの境界外読み書きが起こります。9・10・12・14ビットの細工した映像で、クラッシュ、ヒープ破損、ヒープ内容の漏えいにつながります。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できない動画の処理を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135737"
     },
     {
@@ -16548,10 +16548,10 @@
         "summary_ja": "FFmpegのlibavformat/imf_cpl.cのfill_marker()に、二重解放の脆弱性があります。割り当て失敗時にポインタをクリアせずMarkerラベルを解放するため、scope属性のないMarkerを含む細工したComposition Playlistでメモリ破損やクラッシュが起こります。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。信頼できないIMFファイルの処理を避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135723"
     },
     {
@@ -16594,10 +16594,10 @@
         "summary_ja": "FFmpegのzmq/azmqフィルターのrecv_msg()に、ヒープバッファオーバーフローがあります。認証なしのネットワーク攻撃者が、デフォルトの待ち受けポートに4GiBのメッセージを送ると、int型のサイズが切り詰められてmemcpy()が範囲外に書き込み、FFmpegがクラッシュします。攻撃の自動化が可能と評価されています。",
         "affected_ja": "FFmpeg 9.1より前のバージョン。",
         "action_ja": "FFmpeg 9.1以降へ更新してください。zmq/azmqフィルターを外部から到達できる状態で動かさないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-135742"
     },
     {
@@ -16640,10 +16640,10 @@
         "summary_ja": "Android版Google ChromeのWebViewに、use-after-freeの脆弱性があります。リモートの攻撃者が細工したネットワークトラフィックで、サンドボックス外で任意のコードを実行できる恐れがあります。Chromiumの重大度は「クリティカル」で、CVSSは9.0です（攻撃難易度は高い）。",
         "affected_ja": "Android版Google Chrome 158.0.8127.36未満。",
         "action_ja": "Google Chromeを158.0.8127.36以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-130963"
     },
     {
@@ -16686,10 +16686,10 @@
         "summary_ja": "Google ChromeのSyncに、混乱した代理（confused deputy）の脆弱性があります。レンダラープロセスを乗っ取ったリモートの攻撃者が、細工したネットワークトラフィックで、サンドボックス外で任意のコードを実行できる可能性があります。Chromiumの重大度は「高」で、CVSSは9.0です。",
         "affected_ja": "Google Chrome 158.0.8127.36以前（記載のまま）。",
         "action_ja": "Google Chromeを最新版（158.0.8127.36より後の版）へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-130926"
     },
     {
@@ -16732,10 +16732,10 @@
         "summary_ja": "Android版Google Chromeに、名前や参照の解決が不適切な脆弱性があります。リモートの攻撃者がソーシャルエンジニアリングを使い、細工したHTMLページでWebオリジンポリシーを回避できます。Chromiumの重大度は「中」で、CVSSは8.1です。",
         "affected_ja": "Android版Google Chrome 158.0.8127.36以前（記載のまま）。",
         "action_ja": "Google Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130913"
     },
     {
@@ -16778,10 +16778,10 @@
         "summary_ja": "Google ChromeのWebAppInstallsで、認可が不適切です。リモートの攻撃者が、細工したHTMLページでWebオリジンポリシーを回避できます。Chromiumの重大度は「中」で、CVSSは8.1です。",
         "affected_ja": "Google Chrome 158.0.8127.36未満。",
         "action_ja": "Google Chromeを158.0.8127.36以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130924"
     },
     {
@@ -16824,10 +16824,10 @@
         "summary_ja": "Google ChromeのDevToolsで、認可が不適切です。リモートの攻撃者がソーシャルエンジニアリングを使い、細工したChrome拡張機能でWebオリジンポリシーを回避できます。Chromiumの重大度は「低」で、CVSSは8.1です。",
         "affected_ja": "Google Chrome 158.0.8127.36未満。",
         "action_ja": "Google Chromeを158.0.8127.36以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130927"
     },
     {
@@ -16870,10 +16870,10 @@
         "summary_ja": "Google ChromeのDevToolsで、認可が不適切です。リモートの攻撃者がソーシャルエンジニアリングを使い、細工したChrome拡張機能でWebオリジンポリシーを回避し、特権ページにアクセスできます。Chromiumの重大度は「低」で、CVSSは8.1です。",
         "affected_ja": "Google Chrome 158.0.8127.36未満。",
         "action_ja": "Google Chromeを158.0.8127.36以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130906"
     },
     {
@@ -16916,10 +16916,10 @@
         "summary_ja": "Google Chromeで、ネットワークの状態検証が不適切です。リモートの攻撃者が細工したネットワークトラフィックで、Webオリジンポリシーを回避できる可能性があります。Chromiumの重大度は「低」で、CVSSは7.4です。",
         "affected_ja": "Google Chrome 158.0.8127.36以前（記載のまま）。",
         "action_ja": "Google Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130912"
     },
     {
@@ -16962,10 +16962,10 @@
         "summary_ja": "Android版Google Chromeに、コードインジェクションの脆弱性があります。ローカルの攻撃者がソーシャルエンジニアリングを使い、同時にインストールされたアプリ経由でWebオリジンポリシーを回避できます。Chromiumの重大度は「中」で、CVSSは7.1です。",
         "affected_ja": "Android版Google Chrome 158.0.8127.36未満。",
         "action_ja": "Google Chromeを158.0.8127.36以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130928"
     },
     {
@@ -17008,10 +17008,10 @@
         "summary_ja": "JetBrains TeamCityのKotlin DSLサンドボックスで、ファイル書き込みの制限を回避できます。これにより、リモートからコードを実行できます。CVSSは8.8で、低権限のアカウントが必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132917"
     },
     {
@@ -17054,10 +17054,10 @@
         "summary_ja": "JetBrains TeamCityで、Mercurialリポジトリの内容を介して引数を挿入でき、リモートコード実行が可能でした。CVSSは8.8で、低権限のアカウントが必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132909"
     },
     {
@@ -17100,10 +17100,10 @@
         "summary_ja": "JetBrains TeamCityのP4 Code Reviewのビルドタブに、格納型クロスサイトスクリプティングの脆弱性があります。CVSSは8.4で、高権限のアカウントとユーザー操作が必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132913"
     },
     {
@@ -17146,10 +17146,10 @@
         "summary_ja": "JetBrains TeamCityのIssue Logタブに、格納型クロスサイトスクリプティングの脆弱性があります。CVSSは8.0で、低権限のアカウントとユーザー操作が必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2以前、2026.1.4以前、2025.11.8以前（記載のまま）。",
         "action_ja": "TeamCityを最新の修正版（2026.2、2026.1.4、2025.11.8のいずれかより後）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132914"
     },
     {
@@ -17192,10 +17192,10 @@
         "summary_ja": "JetBrains TeamCityのビルドページとキューページに、格納型クロスサイトスクリプティングの脆弱性があります。CVSSは7.6で、低権限のアカウントとユーザー操作が必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132918"
     },
     {
@@ -17238,10 +17238,10 @@
         "summary_ja": "JetBrains TeamCityで、Mercurial VCSルート設定のCRLFインジェクションにより、リモートコード実行が可能でした。CVSSは7.5で、低権限のアカウントが必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132908"
     },
     {
@@ -17284,10 +17284,10 @@
         "summary_ja": "JetBrains TeamCityのエージェントプロトコルで、信頼できないデータがデシリアライズされます。認証なしの攻撃者が、サービス拒否（DoS）を引き起こせます。CVSSは7.5で、攻撃の自動化が可能と評価されています。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132910"
     },
     {
@@ -17330,10 +17330,10 @@
         "summary_ja": "JetBrains TeamCityで、プロジェクトユーザーにビルドアクセスコードが開示される認証の不備があります。これを悪用するとリモートコード実行が可能でした。CVSSは7.5です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132911"
     },
     {
@@ -17376,10 +17376,10 @@
         "summary_ja": "JetBrains TeamCityのKotlin DSLサンドボックスで、ブラックリストが不完全なため、クラス注入によってリモートコードを実行できました。CVSSは7.2で、高権限のアカウントが必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2以前、2026.1.4以前、2025.11.8以前（記載のまま）。",
         "action_ja": "TeamCityを最新の修正版（2026.2、2026.1.4、2025.11.8のいずれかより後）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132912"
     },
     {
@@ -17422,10 +17422,10 @@
         "summary_ja": "JetBrains TeamCityのKotlin DSLサンドボックスで、ブラックリストが不完全なため、サーバー上の任意のファイルを削除できました。CVSSは7.1で、低権限のアカウントが必要です。",
         "affected_ja": "JetBrains TeamCity 2026.2未満、2026.1.4未満、2025.11.8未満。",
         "action_ja": "TeamCityを2026.2、2026.1.4、2025.11.8以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132916"
     },
     {
@@ -17474,10 +17474,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "緊急",
         "title_ja": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability"
       },
-      "priority": "高",
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-24",
         "key": "CVE-2026-133469",
@@ -17520,10 +17520,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "中",
         "title_ja": "AIOHTTPにおける複数の脆弱性"
       },
-      "priority": "高",
+      "priority": "中",
       "_followup": {
         "date": "2026-11-16",
         "key": "CVE-2026-128132",
@@ -17566,10 +17566,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "中",
         "title_ja": "AIOHTTPにおける複数の脆弱性"
       },
-      "priority": "高",
+      "priority": "中",
       "_followup": {
         "date": "2026-11-16",
         "key": "CVE-2026-128131",
@@ -17612,10 +17612,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "中",
         "title_ja": "AIOHTTPにおける複数の脆弱性"
       },
-      "priority": "高",
+      "priority": "中",
       "_followup": {
         "date": "2026-11-16",
         "key": "CVE-2026-128130",
@@ -17658,10 +17658,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "中",
         "title_ja": "AIOHTTPにおける制限またはスロットリング無しのリソースの割り当てに関する脆弱性"
       },
-      "priority": "高",
+      "priority": "中",
       "_followup": {
         "date": "2026-11-16",
         "key": "CVE-2026-128129",
@@ -17716,10 +17716,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "緊急",
         "title_ja": "optimizelyのWeb Experimentationにおける重要な状態データの外部制御に関する脆弱性"
       },
-      "priority": "高",
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-24",
         "key": "CVE-2026-132224",
@@ -17773,10 +17773,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "緊急",
         "title_ja": "n-ableのMailAssureにおけるサーバサイドのリクエストフォージェリの脆弱性"
       },
-      "priority": "高",
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-23",
         "key": "CVE-2026-134624",
@@ -17945,7 +17945,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95960"
     },
     {
@@ -17983,7 +17983,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113753"
     },
     {
@@ -18025,7 +18025,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-70187"
     },
     {
@@ -18071,7 +18071,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95956"
     },
     {
@@ -18109,7 +18109,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96177"
     },
     {
@@ -18147,7 +18147,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111296"
     },
     {
@@ -18185,7 +18185,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109466"
     },
     {
@@ -18235,7 +18235,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96053"
     },
     {
@@ -18285,7 +18285,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112760"
     },
     {
@@ -18330,7 +18330,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88235"
     },
     {
@@ -18380,7 +18380,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95935"
     },
     {
@@ -18430,7 +18430,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88230"
     },
     {
@@ -18480,7 +18480,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112981"
     },
     {
@@ -18530,7 +18530,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105505"
     },
     {
@@ -18580,7 +18580,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95963"
     },
     {
@@ -18623,7 +18623,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88238"
     },
     {
@@ -18673,7 +18673,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96036"
     },
     {
@@ -18723,7 +18723,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96074"
     },
     {
@@ -18773,7 +18773,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96057"
     },
     {
@@ -18824,7 +18824,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95948"
     },
     {
@@ -18872,7 +18872,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113748"
     },
     {
@@ -18919,7 +18919,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96175"
     },
     {
@@ -18966,7 +18966,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96172"
     },
     {
@@ -19014,7 +19014,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95983"
     },
     {
@@ -19064,7 +19064,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-108412"
     },
     {
@@ -19107,7 +19107,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105528"
     },
     {
@@ -19157,7 +19157,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96054"
     },
     {
@@ -19207,7 +19207,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105543"
     },
     {
@@ -19253,7 +19253,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96052"
     },
     {
@@ -19302,7 +19302,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96038"
     },
     {
@@ -19352,7 +19352,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96037"
     },
     {
@@ -19402,7 +19402,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96023"
     },
     {
@@ -19452,7 +19452,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95965"
     },
     {
@@ -19500,7 +19500,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95934"
     },
     {
@@ -19550,7 +19550,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95933"
     },
     {
@@ -19603,7 +19603,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95932"
     },
     {
@@ -19651,7 +19651,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105569"
     },
     {
@@ -19692,7 +19692,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96179"
     },
     {
@@ -19739,7 +19739,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96174"
     },
     {
@@ -19785,7 +19785,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96084"
     },
     {
@@ -19835,7 +19835,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96076"
     },
     {
@@ -19883,7 +19883,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96066"
     },
     {
@@ -19933,7 +19933,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96062"
     },
     {
@@ -19983,7 +19983,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96060"
     },
     {
@@ -20033,7 +20033,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96056"
     },
     {
@@ -20083,7 +20083,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96055"
     },
     {
@@ -20133,7 +20133,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96028"
     },
     {
@@ -20182,7 +20182,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88239"
     },
     {
@@ -20224,7 +20224,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88232"
     },
     {
@@ -20271,7 +20271,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105583"
     },
     {
@@ -20321,7 +20321,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95947"
     },
     {
@@ -20371,7 +20371,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96029"
     },
     {
@@ -20421,7 +20421,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88233"
     },
     {
@@ -20469,7 +20469,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112763"
     },
     {
@@ -20516,7 +20516,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105582"
     },
     {
@@ -20554,7 +20554,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120000"
     },
     {
@@ -20604,7 +20604,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96077"
     },
     {
@@ -20648,7 +20648,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88236"
     },
     {
@@ -20689,7 +20689,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96975"
     },
     {
@@ -20739,7 +20739,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112985"
     },
     {
@@ -20789,7 +20789,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105578"
     },
     {
@@ -20839,7 +20839,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105558"
     },
     {
@@ -20889,7 +20889,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96081"
     },
     {
@@ -20939,7 +20939,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113752"
     },
     {
@@ -20989,7 +20989,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95964"
     },
     {
@@ -21027,7 +21027,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110065"
     },
     {
@@ -21065,7 +21065,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110045"
     },
     {
@@ -21103,7 +21103,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109497"
     },
     {
@@ -21141,7 +21141,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109504"
     },
     {
@@ -21179,7 +21179,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-83844"
     },
     {
@@ -21229,7 +21229,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113750"
     },
     {
@@ -21279,7 +21279,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112987"
     },
     {
@@ -21327,7 +21327,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105522"
     },
     {
@@ -21369,7 +21369,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95979"
     },
     {
@@ -21419,7 +21419,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-108413"
     },
     {
@@ -21469,7 +21469,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95966"
     },
     {
@@ -21519,7 +21519,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105554"
     },
     {
@@ -21567,7 +21567,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105547"
     },
     {
@@ -21617,7 +21617,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95950"
     },
     {
@@ -21658,7 +21658,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112989"
     },
     {
@@ -21703,7 +21703,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112761"
     },
     {
@@ -21753,7 +21753,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112759"
     },
     {
@@ -21803,7 +21803,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105526"
     },
     {
@@ -21853,7 +21853,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96051"
     },
     {
@@ -21904,7 +21904,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96047"
     },
     {
@@ -21954,7 +21954,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96035"
     },
     {
@@ -22005,7 +22005,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96026"
     },
     {
@@ -22055,7 +22055,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95961"
     },
     {
@@ -22105,7 +22105,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95938"
     },
     {
@@ -22153,7 +22153,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-108414"
     },
     {
@@ -22203,7 +22203,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96994"
     },
     {
@@ -22254,7 +22254,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96073"
     },
     {
@@ -22304,7 +22304,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96072"
     },
     {
@@ -22354,7 +22354,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96061"
     },
     {
@@ -22399,7 +22399,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88221"
     },
     {
@@ -22446,7 +22446,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112986"
     },
     {
@@ -22494,7 +22494,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113751"
     },
     {
@@ -22544,7 +22544,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105546"
     },
     {
@@ -22594,7 +22594,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96158"
     },
     {
@@ -22645,7 +22645,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105545"
     },
     {
@@ -22691,7 +22691,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96075"
     },
     {
@@ -22729,7 +22729,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110540"
     },
     {
@@ -22767,7 +22767,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-132915"
     },
     {
@@ -22805,7 +22805,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101692"
     },
     {
@@ -22843,7 +22843,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101700"
     },
     {
@@ -22881,7 +22881,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101682"
     },
     {
@@ -22919,7 +22919,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101676"
     },
     {
@@ -22957,7 +22957,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101703"
     },
     {
@@ -22995,7 +22995,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101680"
     },
     {
@@ -23033,7 +23033,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101694"
     },
     {
@@ -23071,7 +23071,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101683"
     },
     {
@@ -23109,7 +23109,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101681"
     },
     {
@@ -23155,7 +23155,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64855"
     },
     {
@@ -23196,7 +23196,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-92821"
     },
     {
@@ -23234,7 +23234,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115586"
     },
     {
@@ -23274,7 +23274,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129837"
     },
     {
@@ -23367,7 +23367,7 @@
           "date": "2026-11-24"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20556"
     },
     {
@@ -23406,7 +23406,7 @@
           "date": "2026-11-30"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-136453"
     },
     {
@@ -23436,8 +23436,9 @@
         ],
         "cvss_vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-jp3c-6v3g-mpxv"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

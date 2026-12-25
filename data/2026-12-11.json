@@ -869,7 +869,7 @@
         "summary_ja": "user_settings.php で、認証済みのバックエンドユーザーが大文字の GLOBAL: 設定キーを使うことで、セキュリティ上重要なグローバル変数を上書きできます。LDAP 認証を自分のサーバーへ向けて管理者としてログインしたり、アップロードチェックを無効化したり、gbl_custom_receipt を設定して PHP コードを実行させたりできます。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -923,7 +923,7 @@
         "summary_ja": "患者ポータルの GenericRouter で bootstrap_pid が設定されないため、認証済みスタッフがルートレベルの ACL チェックを回避できます。_REWRITE_COMMAND や _method パラメータを含むポータル API ルートを呼び出して、全患者の PHI の読み取り、監査記録の改ざん、patient_data 行の完全削除が可能です。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -977,7 +977,7 @@
         "summary_ja": "モジュール ACL の AclController にある ajaxAction に認可チェックがなく、低権限ユーザーが管理者の確認や CSRF トークンなしでモジュールグループの ACL を変更できます。save_acl_advanced に細工した module_id と acl_data を POST することで、自分のグループに患者データ大量エクスポートの Care Coordination アクセス権を付与したり、管理者のモジュールアクセス権を剥奪したりできます。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1031,7 +1031,7 @@
         "summary_ja": "PatientRestController に不正な直接オブジェクト参照があり、認証済み API ユーザーが任意の患者 UUID を指定して自施設外の患者情報にアクセスできます。user/patient.read、user/patient.write スコープを持つ攻撃者が GET または PUT で他の患者の PII や人口統計情報を読み取り・変更できます。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1085,7 +1085,7 @@
         "summary_ja": "PortalPatientAccessGuard とポータル文書コントローラーに認可の欠如があり、ポータルが有効なスタッフユーザーが患者グループの制限を無効化できます。制限された患者 ID で /portal/patient/api/onsitedocuments や患者エンドポイントにリクエストすると、ポータル文書の閲覧・改変や人口統計情報の読み取りが可能です。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1139,7 +1139,7 @@
         "summary_ja": "record_disclosure.php と disclosure_full.php に認可回避があり、disclosure-write 権限を持つスタッフが別の患者のグローバル開示 ID を指定して制限を回避できます。editlid、disclosure_id、deletelid パラメータ経由で、制限された患者の開示会計記録を読み取り・上書き・削除できます。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1193,7 +1193,7 @@
         "summary_ja": "library/ESign/Form/Controller.php に認可の欠如があり、認証済みの臨床ユーザーがエンカウンターの機微性や患者グループのチェックを回避できます。esign_form_submit メソッドへの POST で、制限された患者の高機微フォームに署名・ロックを行い、偽の承認記録を作成したり通常の編集を妨げたりできます。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1247,7 +1247,7 @@
         "summary_ja": "Comlink Telehealth モジュールで、TeleconferenceRoomController がユーザー指定の eid を信頼し、moduleConfig.php に ACL チェックがありません。低権限ユーザーは eid の列挙で他の医療提供者のセッションや患者 PHI を読み取り・改ざんでき、ポータルの authUser パラメータ経由で提供者の API トークンを読み取ったり、設定 URL の上書きによる SSRF で Comlink の認証情報を漏えいさせたりできます。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1301,7 +1301,7 @@
         "summary_ja": "fee_sheet/new.php に認可の欠如があり、認証済みユーザーが患者グループのチェックを受けずに請求ラインを保存できます。fee_sheet の書き込み権限を持つ攻撃者は、制限された患者の診療情報に請求データを POST し、診断、サービス、料金、自己負担額を挿入・変更できます。",
         "affected_ja": "OpenEMR 8.6.0 未満",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1720,7 +1720,7 @@
         "summary_ja": "JP1/IT Desktop Management 2 に 26 件の CVE にまたがる複数の脆弱性があり、CVSS は 10.0 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性への影響が高く、スコープが変更されます。攻撃の自動化が可能とされています。具体的な脆弱性の種類は説明に記載がなく不明です。",
         "affected_ja": "日立 JP1/IT Desktop Management 2 - Manager、同 - Operations Director、Job Management Partner 1/IT Desktop Management 2 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1811,7 +1811,7 @@
         "summary_ja": "Hitachi Advanced Database と Hitachi Advanced Data Binder に、19 件の CVE にまたがるバッファ境界外書き込みの脆弱性があります。ネットワーク経由で攻撃でき、低権限が必要で、機密性・完全性・可用性への影響が高く、スコープが変更されます。攻撃の自動化が可能とされています。",
         "affected_ja": "日立 Hitachi Advanced Database、Hitachi Advanced Data Binder（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1866,7 +1866,7 @@
         "summary_ja": "JP1/Integrated Management 3 および 2 にサーバーサイドリクエスト偽造の脆弱性があります。ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高く、スコープが変更されます。",
         "affected_ja": "日立 JP1/Integrated Management 2 - Manager、同 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1926,7 +1926,7 @@
         "summary_ja": "JP1/Integrated Management 3、2 および無印版に 3 件の脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Integrated Management - Manager、同 2 - Manager、同 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2018,7 +2018,7 @@
         "summary_ja": "JP1/IT Desktop Management 2 などに 18 件の CVE にまたがる脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/IT Desktop Management - Manager、同 2 - Manager、同 2 - Operations Director、Job Management Partner 1 版（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2072,7 +2072,7 @@
         "summary_ja": "JP1/File Transmission Server/FTP に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。同製品には別の CVE-2026-110387 もあります。",
         "affected_ja": "日立 JP1/File Transmission Server/FTP（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2127,7 +2127,7 @@
         "summary_ja": "JP1/IT Desktop Management 2 に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/IT Desktop Management 2 - Manager、同 - Operations Director（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2184,7 +2184,7 @@
         "summary_ja": "Hitachi Advanced Database と Hitachi Advanced Data Binder に認証バイパスの脆弱性（2 件の CVE）があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、攻撃の自動化が可能とされています。",
         "affected_ja": "日立 Hitachi Advanced Database、Hitachi Advanced Data Binder（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2242,7 +2242,7 @@
         "summary_ja": "JP1/IT Desktop Management 2 に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/IT Desktop Management（- Manager）、同 2 - Manager、同 2 - Operations Director、Job Management Partner 1 版（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2297,7 +2297,7 @@
         "summary_ja": "JP1/IT Desktop Management 2 に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/IT Desktop Management 2 - Manager、同 - Operations Director（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2351,7 +2351,7 @@
         "summary_ja": "JP1/SNMP System Observer に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/SNMP System Observer（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2405,7 +2405,7 @@
         "summary_ja": "JP1/SNMP System Observer - Agent for Process に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/SNMP System Observer（Agent for Process、バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2459,7 +2459,7 @@
         "summary_ja": "JP1/File Transmission Server/FTP に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/File Transmission Server/FTP（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2522,7 +2522,7 @@
         "summary_ja": "Hitachi Advanced Database と Hitachi Advanced Data Binder に、5 件の CVE にまたがるバッファ境界外読み取りの脆弱性があります。CVSS は 9.6 で、攻撃元区分は隣接ネットワーク（AV:A）、認証不要・ユーザー操作不要、スコープが変更されます。",
         "affected_ja": "日立 Hitachi Advanced Database、Hitachi Advanced Data Binder（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2577,7 +2577,7 @@
         "summary_ja": "JP1/Integrated Management 3 および 2 に、信頼できないサイトへ URL リダイレクトを行う脆弱性があります。CVSS は 9.6 で、認証不要ですがユーザー操作が必要で、スコープが変更され、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 JP1/Integrated Management 2 - Manager、同 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2640,7 +2640,7 @@
         "summary_ja": "JP1/Automatic Job Management System 3、JP1/Base、JP1/Integrated Management 3 に 4 件の脆弱性があり、CVSS は 9.4 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Automatic Job Management System 3 - Agent／- Manager、JP1/Base、JP1/Integrated Management 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2695,7 +2695,7 @@
         "summary_ja": "JP1/Automatic Job Management System 3 に脆弱性があり、CVSS は 9.4 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Automatic Job Management System 3 - Agent／- Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2750,7 +2750,7 @@
         "summary_ja": "JP1/Automatic Job Management System 3 に脆弱性があり、CVSS は 9.4 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Automatic Job Management System 3 - Agent／- Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2805,7 +2805,7 @@
         "summary_ja": "JP1/Integrated Management 3 および 2 にクロスサイトリクエスト偽造の脆弱性があります。CVSS は 9.3 で、認証不要ですがユーザー操作が必要で、スコープが変更され、完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 JP1/Integrated Management 2 - Manager、同 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2945,7 +2945,7 @@
         "summary_ja": "HiRDB に OS コマンドインジェクション（CVE-2026-106643）とスタックバッファオーバーフロー（CVE-2026-106644）の脆弱性があります。同じ CVE が JP1/Automatic Job Management System 3 や JP1/Integrated Management、JP1/Service Support などの JP1 製品の情報でも公表されています。ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 HiRDB Server（Additional Function 含む）、JP1/Automatic Job Management System 3 - Manager、JP1/Integrated Management 系、JP1/Service Support 系（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3006,7 +3006,7 @@
         "summary_ja": "JP1/Integrated Management 3 および 2 に 4 件の脆弱性があります。CVSS は 8.8 で、ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高いとされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Integrated Management 2 - Manager、同 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3062,7 +3062,7 @@
         "summary_ja": "Hitachi Advanced Database に認証情報の検証不備の脆弱性（2 件の CVE）があります。Keycloak 認証機能を使用している場合に影響を受けます。ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 Hitachi Advanced Database（Keycloak 認証機能を使用している場合。バージョンは不明）",
         "action_ja": "Keycloak 認証機能を使用している場合は、日立のセキュリティ情報を確認して修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3116,7 +3116,7 @@
         "summary_ja": "JP1/Automatic Job Management System 3 - Manager に脆弱性があります。CVSS は 8.8 で、ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高いとされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Automatic Job Management System 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3171,7 +3171,7 @@
         "summary_ja": "Hitachi Advanced Database と Hitachi Advanced Data Binder にアクセス制御不備の脆弱性があります。CVSS は 8.8 で、ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 Hitachi Advanced Database、Hitachi Advanced Data Binder（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3226,7 +3226,7 @@
         "summary_ja": "Hitachi Advanced Database と Hitachi Advanced Data Binder に不適切なファイルアクセス権設定の脆弱性があります。CVSS は 8.8 で、攻撃元区分はローカル（AV:L）、低権限が必要で、スコープが変更され、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 Hitachi Advanced Database、Hitachi Advanced Data Binder（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3280,7 +3280,7 @@
         "summary_ja": "JP1/Automatic Job Management System 3 - Manager に脆弱性があります。CVSS は 8.6 で、認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能です。完全性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Automatic Job Management System 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3338,7 +3338,7 @@
         "summary_ja": "JP1/Integrated Management 3、2 および無印版に 2 件の脆弱性があります。CVSS は 8.2 で、攻撃元区分はローカル、高権限が必要で、スコープが変更され、機密性・完全性・可用性への影響が高いとされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Integrated Management - Manager、同 2 - Manager、同 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3438,7 +3438,7 @@
         "summary_ja": "HiRDB の ODBC ドライバにスタックバッファオーバーフローとヒープバッファオーバーフローの脆弱性があり、ODBC ドライバを使用している場合のみ該当します。JP1/Integrated Management - Service Support などの JP1 製品でも同じ CVE が公表されています。CVSS は 8.1 で、認証不要ですが攻撃の難易度は高いとされています。",
         "affected_ja": "日立 HiRDB Developer's Suite／Server／Run Time、JP1/Integrated Management - Service Support 系、JP1/Service Support 系（バージョンは不明）",
         "action_ja": "ODBC ドライバを使用している場合は、日立のセキュリティ情報を確認して修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3492,7 +3492,7 @@
         "summary_ja": "Hitachi Advanced Database のサーバー上へ不正にファイルを書き込まれる脆弱性があります。CVSS は 8.1 で、ネットワーク経由で低権限から攻撃でき、完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 Hitachi Advanced Database（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3549,7 +3549,7 @@
         "summary_ja": "JP1/IT Desktop Management 2 に 2 件の脆弱性があります。CVSS は 8.1 で、認証不要ですが攻撃の難易度は高いとされ、機密性・完全性・可用性への影響が高いとされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/IT Desktop Management 2 - Manager、同 - Operations Director（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3648,7 +3648,7 @@
         "summary_ja": "HiRDB のクライアントライブラリにヒープバッファオーバーフローの脆弱性があり、クライアントライブラリを使用している場合のみ該当します。JP1/Automatic Job Management System 3 や JP1/Integrated Management などの JP1 製品でも同じ CVE が公表されています。CVSS は 8.1 で、認証不要ですが攻撃の難易度は高いとされています。",
         "affected_ja": "日立 HiRDB Developer's Suite／Server／Run Time、JP1/Automatic Job Management System 3 - Manager、JP1/Integrated Management 系（バージョンは不明）",
         "action_ja": "クライアントライブラリを使用している場合は、日立のセキュリティ情報を確認して修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3706,7 +3706,7 @@
         "summary_ja": "HiRDB の OLE DB プロバイダにヒープバッファオーバーフロー、.NET Framework 用データプロバイダにスタックおよびヒープバッファオーバーフローの脆弱性があります。これらのプロバイダを使用している場合のみ該当します。CVSS は 8.1 で、認証不要ですが攻撃の難易度は高いとされています。",
         "affected_ja": "日立 HiRDB Developer's Suite、HiRDB/Developer's Kit、HiRDB/Run Time（OLE DB プロバイダまたは .NET Framework 用データプロバイダ使用時。バージョンは不明）",
         "action_ja": "該当プロバイダを使用している場合は、日立のセキュリティ情報を確認して修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3760,7 +3760,7 @@
         "summary_ja": "JP1/Integrated Management 3 に SQL インジェクションの脆弱性があります。CVSS は 8.1 で、認証不要ですが攻撃の難易度は高いとされ、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 JP1/Integrated Management 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3817,7 +3817,7 @@
         "summary_ja": "JP1/Automatic Job Management System 3、JP1/Base、JP1/Integrated Management 3 に脆弱性があります。CVSS は 7.8 で、攻撃元区分はローカル、低権限が必要で、機密性・完全性・可用性への影響が高いとされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Automatic Job Management System 3 - Agent／- Manager、JP1/Base、JP1/Integrated Management 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4011,7 +4011,7 @@
         "summary_ja": "bracex で、カンマ区切りの空スロットが出力カウンターに加算されないため、limit が機能しません。比較的短い入力で、上限を超える結果の返却と無制限のメモリ使用、またはプロセスのセグメンテーション違反による終了が起こりえます。認証不要でネットワーク経由で攻撃できます。",
         "affected_ja": "pip: bracex 2.6 以下",
         "action_ja": "bracex を 2.7 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4074,7 +4074,7 @@
         "summary_ja": "bracex は、有効なグループにならない「{」を見つけるたびに残りを再パースするため、「{」が 1 つ増えるごとに処理量が倍になります。約 24 バイトの入力で CPU を際限なく消費させられ、limit オプションでは防げません。認証不要でネットワーク経由で攻撃できます。",
         "affected_ja": "pip: bracex 3.0 未満",
         "action_ja": "bracex を 3.0 に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4176,7 +4176,7 @@
         "summary_ja": "株式会社GROWI が提供する GROWI に権限チェックの欠如（CWE-862）の脆弱性があります。CVSS は 4.3 と低めですが、JPCERT/CC が開発者と調整して公表した国内製品の情報で、GROWI の利用者に関係します。具体的な影響範囲は説明に詳細がなく不明です。",
         "affected_ja": "株式会社GROWI GROWI（バージョンは不明）",
         "action_ja": "JVN の情報とベンダーの案内を確認し、修正版へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
       "previous": []
@@ -4229,7 +4229,7 @@
         "summary_ja": "App Wizard が生成するコネクターコードにユーザー提供の識別子を検証なく組み込むため、Apps 編集・Containers 編集・Playbooks 実行の権限を持つ認証済みユーザーが、Splunk SOAR を実行するユーザーアカウントとして任意のコードを実行できます。CVSS は 9.9 です。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4283,7 +4283,7 @@
         "summary_ja": "削除されたリポジトリ名を Splunk SOAR が再利用する際、既存のクロスリポジトリのプレイブック参照が別のソース管理リポジトリに紐づいてしまいます。プレイブックの表示・編集・実行・削除権限を持つユーザーが、攻撃者の制御するプレイブックコードを実行させる可能性があります。CVSS は 9.6 です。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4337,7 +4337,7 @@
         "summary_ja": "依存関係のインストールコマンドをアプリ提供のメタデータから構築する際に引数の変更を防いでいないため、apps:edit 権限のみのユーザーが、アプリディレクトリ外に攻撃者制御のファイルを書き込むコネクターアプリをインストールできます。その結果、Splunk SOAR 実行ユーザーとして任意のコードを実行される恐れがあります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4391,7 +4391,7 @@
         "summary_ja": "アプリの依存関係を、検証済みのバイナリパッケージに制限せずにインストールするため、アプリの編集権限を持つユーザーが悪意のあるアプリをインストールし、Splunk SOAR 実行ユーザーとして任意のコードを実行できる可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4445,7 +4445,7 @@
         "summary_ja": "子プレイブックの実行を認可する際の識別情報が親プレイブックの実行コンテキストに紐づいていないため、プレイブックの作成・実行権限を持つユーザーが、許可されたラベルやリポジトリ範囲外のコンテナ上で子プレイブックを起動できます。コンテナデータの露出や範囲外の自動化への影響が起こりえます。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4499,7 +4499,7 @@
         "summary_ja": "アプリ検証のワークフローが信頼できないコードを信頼された環境から分離していないため、Apps 編集権限を持つユーザーがインストール済みアプリを検証した際に、ホスト上で任意のコードが実行される可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4553,7 +4553,7 @@
         "summary_ja": "ソース管理リポジトリのパスを設定済みリポジトリ内に制限していないため、リポジトリの編集アクセス権を持つ認証済みユーザーが、リポジトリ外にファイルを書き込めます。Splunk SOAR 実行ユーザーが書き込み可能なファイルを変更される可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4607,7 +4607,7 @@
         "summary_ja": "スラッシュコマンドが、認可済みアーティファクトからアクセスする関連オブジェクトに認可を強制していません。1 つのラベルのコンテナの表示・編集権限を持つ認証済みユーザーが、REST API 経由で許可範囲外の機密データや認証情報にアクセスできる可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4661,7 +4661,7 @@
         "summary_ja": "コンテナのインポート時に HTML ノートを正規化せず、Mission Control でのレンダリング前にサニタイズしません。containers:edit 権限を持つユーザーが悪意ある HTML ノートを含むコンテナをインポートし、別のユーザーがノートを表示すると、そのブラウザ内で不正な JavaScript が実行されます。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4715,7 +4715,7 @@
         "summary_ja": "Mission Control でノートをレンダリングする前に、アクティブなコンテンツを無効化していません。コンテナやワークブックタスクの編集権限を持つユーザーが HTML をノートに保存し、閲覧権限を持つ別のユーザーが開くと、そのブラウザで不正な JavaScript が実行され、認証済みセッションの権限で情報の露出や操作が行われます。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4769,7 +4769,7 @@
         "summary_ja": "プレイブック自動化 API がデータ操作をアクティブなプレイブック実行に正しく紐づけていないため、編集・実行権限を持つ認証済みユーザーが、許可範囲外のプレイブック実行の永続データ（入力、結果、出力、実行データ内のシークレットなど）を読み取り・上書きできます。上書きにより、後続の実行結果が破損するおそれがあります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4823,7 +4823,7 @@
         "summary_ja": "外部ユーザーアカウントをプロビジョニングした ID プロバイダーに紐づけず、ユーザー名だけで認証しています。信頼ドメインの異なる複数の IdP が設定されている環境で、ある IdP のオペレーターが別の IdP のユーザーとして認証でき、対象が Administrator ロールなら展開を制御されます。攻撃の難易度は高いとされています。",
         "affected_ja": "Splunk SOAR 8.8.0 未満（複数の外部 ID プロバイダーを設定している環境）",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4877,7 +4877,7 @@
         "summary_ja": "製品プロセス間の通信ログでパスワードリセットのメール本文をマスクしていないため、「オブザーバー」ロールのユーザーが診断ログバンドルからリセット用の資格情報を取得し、アクティブなローカルアカウントのパスワードをリセットできます。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4931,7 +4931,7 @@
         "summary_ja": "変更された検索設定エンドポイントに置換パスワードを要求せず、保存済みの Elasticsearch パスワードを再利用します。システム設定の編集権限を持つユーザーが、そのパスワードを自分の制御するホストへ送信させられます。攻撃の難易度は高いとされています。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4985,7 +4985,7 @@
         "summary_ja": "ユーザー管理 REST API が数値のロール名を要求されたロール名として扱わず、ロール識別子として解釈します。ユーザーの作成・変更とロール割り当ての権限を持つユーザーが、対象アカウントに数値名のロールを割り当てることで、意図しないロールにより管理者権限を取得される可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5039,7 +5039,7 @@
         "summary_ja": "App Editor のデバッグアクションが、機密の実行時情報を同一ホストの他のローカルユーザーに公開します。ホストへのローカルアクセス権を持つユーザーが、別のユーザーのデバッグ実行時に、有効なセッショントークンや復号されたアセット構成を取得できる可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5093,7 +5093,7 @@
         "summary_ja": "root 権限で実行するロードバランサーヘルパーの整合性や所有権を検証しないため、設定済みロードバランサーアカウントにアクセスできるユーザーがヘルパーを置き換えられます。管理者がクラスタのライフサイクル操作を実行すると、ロードバランサー上で root 権限の任意コードが実行される可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5150,7 +5150,7 @@
         "summary_ja": "Model Registry のコアサーバーには認証・認可がなく、テナント分離を Istio の AuthorizationPolicy に頼っています。そのポリシーに、空でない Authorization ヘッダーがあり kubeflow-userid ヘッダーがなければ許可する広すぎるルールがあり、任意の名前空間の Pod が自分の ServiceAccount トークンで他のテナントの Model Registry に到達し、モデル・バージョン・アーティファクトの読み取り・改ざん・削除ができます。",
         "affected_ja": "go: github.com/kubeflow/hub 0.3.11 未満",
         "action_ja": "github.com/kubeflow/hub を 0.3.11 に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5233,7 +5233,7 @@
         "summary_ja": "セッション ID の検証が機能せず（preg_match の戻り値の比較ミス）、FileHandler がクライアント指定の sid Cookie をそのままパスに連結します。認証不要のリクエストで、セッションディレクトリ外の任意の場所にセッションデータを書き込み（不足するディレクトリも作成）できます。書き込み内容を攻撃者が部分的に制御できる場合、.php ファイルの書き込みなどにより RCE に発展します。セッション固定も可能です。",
         "affected_ja": "composer: spiral/framework 3.13.1 未満、および 3.14.0 以上 3.17.1 未満（spiral/session も同様）",
         "action_ja": "spiral/framework と spiral/session を 3.13.1（3.13 系）または 3.17.1（3.14 以降）に更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -5286,7 +5286,7 @@
         "summary_ja": "Google Chrome の Core に Use after free があり、リモートの攻撃者が細工した HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。ユーザー操作が必要です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5340,7 +5340,7 @@
         "summary_ja": "Google Chrome の Ozone に Use after free があり、ソーシャルエンジニアリングを利用して細工された HTML ページを介し、サンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5394,7 +5394,7 @@
         "summary_ja": "Google Chrome の PictureInPicture に Use after free があり、ソーシャルエンジニアリングを悪用した細工 HTML ページから、サンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5448,7 +5448,7 @@
         "summary_ja": "Google Chrome の Payments に Use after free があり、ソーシャルエンジニアリングを利用した細工 HTML ページから、サンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5502,7 +5502,7 @@
         "summary_ja": "iOS 版 Google Chrome に不要な特権で実行される問題があり、細工されたメディアファイルを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は低とされていますが、JVN の CVSS は 9.6 です。",
         "affected_ja": "iOS 版 Google Chrome 159.0.8154.58 以前",
         "action_ja": "Chrome を最新版に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5556,7 +5556,7 @@
         "summary_ja": "Google Chrome の通知機能に Use after free があり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は低とされていますが、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5610,7 +5610,7 @@
         "summary_ja": "Google Chrome の FileSystem に不適切な認可があり、ソーシャルエンジニアリングを悪用した細工 HTML ページから、サンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は低とされていますが、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5664,7 +5664,7 @@
         "summary_ja": "Google Chrome に不完全なクリーンアップの問題があり、ローカルの攻撃者がローカルプログラムを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は低とされています。JVN の CVSS は 9.6 ですが、説明上の攻撃元はローカルです。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5718,7 +5718,7 @@
         "summary_ja": "Android 版 Google Chrome の Dawn で未初期化変数が使用され、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は重大、JVN の CVSS は 9.6 です。",
         "affected_ja": "Android 版 Google Chrome 159.0.8154.58 より前",
         "action_ja": "Android 版 Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5772,7 +5772,7 @@
         "summary_ja": "Google Chrome の Web 認証（パスキー、セキュリティキー）に Use after free があり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は重大、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5826,7 +5826,7 @@
         "summary_ja": "Google Chrome の Skia に整数オーバーフローがあり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は重大、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5880,7 +5880,7 @@
         "summary_ja": "Google Chrome の Skia に Use after free があり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は重大、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5934,7 +5934,7 @@
         "summary_ja": "Google Chrome の ANGLE にメモリ破損があり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5988,7 +5988,7 @@
         "summary_ja": "Google Chrome の WebRTC に Use after free があり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6042,7 +6042,7 @@
         "summary_ja": "Google Chrome の Auth に Use after free があり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は重大、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6096,7 +6096,7 @@
         "summary_ja": "Google Chrome に Use after free があり、ソーシャルエンジニアリングを悪用した特製 HTML ページを通じて、サンドボックス外で任意のコードを実行できる可能性があります。対象コンポーネントは説明に記載がなく不明です。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6150,7 +6150,7 @@
         "summary_ja": "Google Chrome の FedCM に Use after free があり、ソーシャルエンジニアリングを利用した細工 HTML ページから、サンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6204,7 +6204,7 @@
         "summary_ja": "Windows 上の Google Chrome の ANGLE に範囲外書き込みがあり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Windows 版 Google Chrome 159.0.8154.58 未満",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6258,7 +6258,7 @@
         "summary_ja": "Google Chrome の Cast に Use after free があり、隣接する攻撃者が細工したネットワークトラフィックを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6312,7 +6312,7 @@
         "summary_ja": "Google Chrome の V8 に型混同があり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は中、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6366,7 +6366,7 @@
         "summary_ja": "Google Chrome の Turbolev に型混同があり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6420,7 +6420,7 @@
         "summary_ja": "Google Chrome の V8 に型の混乱があり、細工された HTML ページを通じてサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6474,7 +6474,7 @@
         "summary_ja": "Google Chrome の Sources に型混同があり、ソーシャルエンジニアリングを利用した細工 HTML ページから、サンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6528,7 +6528,7 @@
         "summary_ja": "Google Chrome の V8 で整数オーバーフローが発生し、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は中、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6582,7 +6582,7 @@
         "summary_ja": "Google Chrome の V8 に Use after free があり、細工された HTML ページを通じて、リモートの攻撃者がサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は中、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6636,7 +6636,7 @@
         "summary_ja": "Google Chrome の V8 に範囲外読み取りがあり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は中、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6690,7 +6690,7 @@
         "summary_ja": "Google Chrome の CSS で共有リソースの同期が不適切なため同時実行の問題が起こり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6744,7 +6744,7 @@
         "summary_ja": "Google Chrome の WebAudio に整数オーバーフローがあり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6798,7 +6798,7 @@
         "summary_ja": "Google Chrome の WebXR に Use after free があり、ソーシャルエンジニアリングを用いた細工 HTML ページから、サンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6852,7 +6852,7 @@
         "summary_ja": "Google Chrome の V8 にバッファオーバーフローがあり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6906,7 +6906,7 @@
         "summary_ja": "Google Chrome の UI に Use after free があり、ソーシャルエンジニアリングを悪用した細工 HTML ページから、サンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は中、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6960,7 +6960,7 @@
         "summary_ja": "Google Chrome の V8 に Use after free があり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -7014,7 +7014,7 @@
         "summary_ja": "Google Chrome の DOM に Use after free があり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -7089,7 +7089,7 @@
         "summary_ja": "過去の修正（GHSA-wp4p-hr79-q4g8）は Kargo の Role 管理 API にだけ昇格チェックを追加しており、汎用リソースエンドポイント（POST／PUT /v1beta1/resources と旧 gRPC 版。kargo create／apply -f の裏側）は対象外でした。これらは API サーバーの強い権限で書き込みを行うため、プロジェクト内の RBAC 管理権限を委任されたユーザーが、この経路で権限昇格できます。",
         "affected_ja": "go: github.com/akuity/kargo 0.1.0 以上 1.9.10 未満、1.10.0 以上 1.10.9 未満、1.11.0 以上 1.11.12 未満",
         "action_ja": "github.com/akuity/kargo を 1.9.10、1.10.9、1.11.12 のいずれか該当する系統の修正版に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -12174,10 +12174,10 @@
         "summary_ja": "user_settings.php で、認証済みのバックエンドユーザーが大文字の GLOBAL: 設定キーを使うことで、セキュリティ上重要なグローバル変数を上書きできます。LDAP 認証を自分のサーバーへ向けて管理者としてログインしたり、アップロードチェックを無効化したり、gbl_custom_receipt を設定して PHP コードを実行させたりできます。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148924"
     },
     {
@@ -12220,10 +12220,10 @@
         "summary_ja": "患者ポータルの GenericRouter で bootstrap_pid が設定されないため、認証済みスタッフがルートレベルの ACL チェックを回避できます。_REWRITE_COMMAND や _method パラメータを含むポータル API ルートを呼び出して、全患者の PHI の読み取り、監査記録の改ざん、patient_data 行の完全削除が可能です。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148912"
     },
     {
@@ -12266,10 +12266,10 @@
         "summary_ja": "モジュール ACL の AclController にある ajaxAction に認可チェックがなく、低権限ユーザーが管理者の確認や CSRF トークンなしでモジュールグループの ACL を変更できます。save_acl_advanced に細工した module_id と acl_data を POST することで、自分のグループに患者データ大量エクスポートの Care Coordination アクセス権を付与したり、管理者のモジュールアクセス権を剥奪したりできます。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148897"
     },
     {
@@ -12312,10 +12312,10 @@
         "summary_ja": "PatientRestController に不正な直接オブジェクト参照があり、認証済み API ユーザーが任意の患者 UUID を指定して自施設外の患者情報にアクセスできます。user/patient.read、user/patient.write スコープを持つ攻撃者が GET または PUT で他の患者の PII や人口統計情報を読み取り・変更できます。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148898"
     },
     {
@@ -12358,10 +12358,10 @@
         "summary_ja": "PortalPatientAccessGuard とポータル文書コントローラーに認可の欠如があり、ポータルが有効なスタッフユーザーが患者グループの制限を無効化できます。制限された患者 ID で /portal/patient/api/onsitedocuments や患者エンドポイントにリクエストすると、ポータル文書の閲覧・改変や人口統計情報の読み取りが可能です。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148925"
     },
     {
@@ -12404,10 +12404,10 @@
         "summary_ja": "record_disclosure.php と disclosure_full.php に認可回避があり、disclosure-write 権限を持つスタッフが別の患者のグローバル開示 ID を指定して制限を回避できます。editlid、disclosure_id、deletelid パラメータ経由で、制限された患者の開示会計記録を読み取り・上書き・削除できます。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148856"
     },
     {
@@ -12450,10 +12450,10 @@
         "summary_ja": "library/ESign/Form/Controller.php に認可の欠如があり、認証済みの臨床ユーザーがエンカウンターの機微性や患者グループのチェックを回避できます。esign_form_submit メソッドへの POST で、制限された患者の高機微フォームに署名・ロックを行い、偽の承認記録を作成したり通常の編集を妨げたりできます。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148888"
     },
     {
@@ -12496,10 +12496,10 @@
         "summary_ja": "Comlink Telehealth モジュールで、TeleconferenceRoomController がユーザー指定の eid を信頼し、moduleConfig.php に ACL チェックがありません。低権限ユーザーは eid の列挙で他の医療提供者のセッションや患者 PHI を読み取り・改ざんでき、ポータルの authUser パラメータ経由で提供者の API トークンを読み取ったり、設定 URL の上書きによる SSRF で Comlink の認証情報を漏えいさせたりできます。",
         "affected_ja": "OpenEMR 8.6.0 より前",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148907"
     },
     {
@@ -12542,10 +12542,10 @@
         "summary_ja": "fee_sheet/new.php に認可の欠如があり、認証済みユーザーが患者グループのチェックを受けずに請求ラインを保存できます。fee_sheet の書き込み権限を持つ攻撃者は、制限された患者の診療情報に請求データを POST し、診断、サービス、料金、自己負担額を挿入・変更できます。",
         "affected_ja": "OpenEMR 8.6.0 未満",
         "action_ja": "OpenEMR を修正版へ更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148921"
     },
     {
@@ -12839,10 +12839,10 @@
         "summary_ja": "JP1/IT Desktop Management 2 に 26 件の CVE にまたがる複数の脆弱性があり、CVSS は 10.0 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性への影響が高く、スコープが変更されます。攻撃の自動化が可能とされています。具体的な脆弱性の種類は説明に記載がなく不明です。",
         "affected_ja": "日立 JP1/IT Desktop Management 2 - Manager、同 - Operations Director、Job Management Partner 1/IT Desktop Management 2 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-129558"
     },
     {
@@ -12904,10 +12904,10 @@
         "summary_ja": "Hitachi Advanced Database と Hitachi Advanced Data Binder に、19 件の CVE にまたがるバッファ境界外書き込みの脆弱性があります。ネットワーク経由で攻撃でき、低権限が必要で、機密性・完全性・可用性への影響が高く、スコープが変更されます。攻撃の自動化が可能とされています。",
         "affected_ja": "日立 Hitachi Advanced Database、Hitachi Advanced Data Binder（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-114747"
     },
     {
@@ -12951,10 +12951,10 @@
         "summary_ja": "JP1/Integrated Management 3 および 2 にサーバーサイドリクエスト偽造の脆弱性があります。ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高く、スコープが変更されます。",
         "affected_ja": "日立 JP1/Integrated Management 2 - Manager、同 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-107473"
     },
     {
@@ -13001,10 +13001,10 @@
         "summary_ja": "JP1/Integrated Management 3、2 および無印版に 3 件の脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Integrated Management - Manager、同 2 - Manager、同 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-107438"
     },
     {
@@ -13068,10 +13068,10 @@
         "summary_ja": "JP1/IT Desktop Management 2 などに 18 件の CVE にまたがる脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/IT Desktop Management - Manager、同 2 - Manager、同 2 - Operations Director、Job Management Partner 1 版（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-129565"
     },
     {
@@ -13114,10 +13114,10 @@
         "summary_ja": "JP1/File Transmission Server/FTP に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。同製品には別の CVE-2026-110387 もあります。",
         "affected_ja": "日立 JP1/File Transmission Server/FTP（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-110388"
     },
     {
@@ -13161,10 +13161,10 @@
         "summary_ja": "JP1/IT Desktop Management 2 に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/IT Desktop Management 2 - Manager、同 - Operations Director（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-129563"
     },
     {
@@ -13209,10 +13209,10 @@
         "summary_ja": "Hitachi Advanced Database と Hitachi Advanced Data Binder に認証バイパスの脆弱性（2 件の CVE）があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、攻撃の自動化が可能とされています。",
         "affected_ja": "日立 Hitachi Advanced Database、Hitachi Advanced Data Binder（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-114771"
     },
     {
@@ -13259,10 +13259,10 @@
         "summary_ja": "JP1/IT Desktop Management 2 に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/IT Desktop Management（- Manager）、同 2 - Manager、同 2 - Operations Director、Job Management Partner 1 版（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-129608"
     },
     {
@@ -13306,10 +13306,10 @@
         "summary_ja": "JP1/IT Desktop Management 2 に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/IT Desktop Management 2 - Manager、同 - Operations Director（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-129564"
     },
     {
@@ -13352,10 +13352,10 @@
         "summary_ja": "JP1/SNMP System Observer に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/SNMP System Observer（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-110389"
     },
     {
@@ -13398,10 +13398,10 @@
         "summary_ja": "JP1/SNMP System Observer - Agent for Process に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/SNMP System Observer（Agent for Process、バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-110386"
     },
     {
@@ -13444,10 +13444,10 @@
         "summary_ja": "JP1/File Transmission Server/FTP に脆弱性があり、CVSS は 9.8 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性・可用性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/File Transmission Server/FTP（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-110387"
     },
     {
@@ -13495,10 +13495,10 @@
         "summary_ja": "Hitachi Advanced Database と Hitachi Advanced Data Binder に、5 件の CVE にまたがるバッファ境界外読み取りの脆弱性があります。CVSS は 9.6 で、攻撃元区分は隣接ネットワーク（AV:A）、認証不要・ユーザー操作不要、スコープが変更されます。",
         "affected_ja": "日立 Hitachi Advanced Database、Hitachi Advanced Data Binder（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-114766"
     },
     {
@@ -13542,10 +13542,10 @@
         "summary_ja": "JP1/Integrated Management 3 および 2 に、信頼できないサイトへ URL リダイレクトを行う脆弱性があります。CVSS は 9.6 で、認証不要ですがユーザー操作が必要で、スコープが変更され、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 JP1/Integrated Management 2 - Manager、同 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-107475"
     },
     {
@@ -13594,10 +13594,10 @@
         "summary_ja": "JP1/Automatic Job Management System 3、JP1/Base、JP1/Integrated Management 3 に 4 件の脆弱性があり、CVSS は 9.4 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Automatic Job Management System 3 - Agent／- Manager、JP1/Base、JP1/Integrated Management 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-115306"
     },
     {
@@ -13641,10 +13641,10 @@
         "summary_ja": "JP1/Automatic Job Management System 3 に脆弱性があり、CVSS は 9.4 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Automatic Job Management System 3 - Agent／- Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-115659"
     },
     {
@@ -13688,10 +13688,10 @@
         "summary_ja": "JP1/Automatic Job Management System 3 に脆弱性があり、CVSS は 9.4 です。認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、機密性・完全性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Automatic Job Management System 3 - Agent／- Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-115666"
     },
     {
@@ -13735,10 +13735,10 @@
         "summary_ja": "JP1/Integrated Management 3 および 2 にクロスサイトリクエスト偽造の脆弱性があります。CVSS は 9.3 で、認証不要ですがユーザー操作が必要で、スコープが変更され、完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 JP1/Integrated Management 2 - Manager、同 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109865"
     },
     {
@@ -13782,10 +13782,10 @@
         "summary_ja": "HiRDB に OS コマンドインジェクション（CVE-2026-106643）とスタックバッファオーバーフロー（CVE-2026-106644）の脆弱性があります。同じ CVE が JP1/Automatic Job Management System 3 や JP1/Integrated Management、JP1/Service Support などの JP1 製品の情報でも公表されています。ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 HiRDB Server（Additional Function 含む）、JP1/Automatic Job Management System 3 - Manager、JP1/Integrated Management 系、JP1/Service Support 系（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-106643"
     },
     {
@@ -13829,10 +13829,10 @@
         "summary_ja": "HiRDB に OS コマンドインジェクション（CVE-2026-106643）とスタックバッファオーバーフロー（CVE-2026-106644）の脆弱性があります。同じ CVE が JP1/Automatic Job Management System 3 や JP1/Integrated Management、JP1/Service Support などの JP1 製品の情報でも公表されています。ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 HiRDB Server（Additional Function 含む）、JP1/Automatic Job Management System 3 - Manager、JP1/Integrated Management 系、JP1/Service Support 系（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-106643"
     },
     {
@@ -13886,10 +13886,10 @@
         "summary_ja": "HiRDB に OS コマンドインジェクション（CVE-2026-106643）とスタックバッファオーバーフロー（CVE-2026-106644）の脆弱性があります。同じ CVE が JP1/Automatic Job Management System 3 や JP1/Integrated Management、JP1/Service Support などの JP1 製品の情報でも公表されています。ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 HiRDB Server（Additional Function 含む）、JP1/Automatic Job Management System 3 - Manager、JP1/Integrated Management 系、JP1/Service Support 系（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-106643"
     },
     {
@@ -13936,10 +13936,10 @@
         "summary_ja": "JP1/Integrated Management 3 および 2 に 4 件の脆弱性があります。CVSS は 8.8 で、ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高いとされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Integrated Management 2 - Manager、同 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-107480"
     },
     {
@@ -13983,10 +13983,10 @@
         "summary_ja": "Hitachi Advanced Database に認証情報の検証不備の脆弱性（2 件の CVE）があります。Keycloak 認証機能を使用している場合に影響を受けます。ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 Hitachi Advanced Database（Keycloak 認証機能を使用している場合。バージョンは不明）",
         "action_ja": "Keycloak 認証機能を使用している場合は、日立のセキュリティ情報を確認して修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-114773"
     },
     {
@@ -14029,10 +14029,10 @@
         "summary_ja": "JP1/Automatic Job Management System 3 - Manager に脆弱性があります。CVSS は 8.8 で、ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高いとされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Automatic Job Management System 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115670"
     },
     {
@@ -14076,10 +14076,10 @@
         "summary_ja": "Hitachi Advanced Database と Hitachi Advanced Data Binder にアクセス制御不備の脆弱性があります。CVSS は 8.8 で、ネットワーク経由で低権限から攻撃でき、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 Hitachi Advanced Database、Hitachi Advanced Data Binder（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-114775"
     },
     {
@@ -14123,10 +14123,10 @@
         "summary_ja": "Hitachi Advanced Database と Hitachi Advanced Data Binder に不適切なファイルアクセス権設定の脆弱性があります。CVSS は 8.8 で、攻撃元区分はローカル（AV:L）、低権限が必要で、スコープが変更され、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 Hitachi Advanced Database、Hitachi Advanced Data Binder（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-114779"
     },
     {
@@ -14169,10 +14169,10 @@
         "summary_ja": "JP1/Automatic Job Management System 3 - Manager に脆弱性があります。CVSS は 8.6 で、認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能です。完全性への影響が高く、攻撃の自動化が可能とされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Automatic Job Management System 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115665"
     },
     {
@@ -14218,10 +14218,10 @@
         "summary_ja": "JP1/Integrated Management 3、2 および無印版に 2 件の脆弱性があります。CVSS は 8.2 で、攻撃元区分はローカル、高権限が必要で、スコープが変更され、機密性・完全性・可用性への影響が高いとされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Integrated Management - Manager、同 2 - Manager、同 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121788"
     },
     {
@@ -14269,10 +14269,10 @@
         "summary_ja": "HiRDB の ODBC ドライバにスタックバッファオーバーフローとヒープバッファオーバーフローの脆弱性があり、ODBC ドライバを使用している場合のみ該当します。JP1/Integrated Management - Service Support などの JP1 製品でも同じ CVE が公表されています。CVSS は 8.1 で、認証不要ですが攻撃の難易度は高いとされています。",
         "affected_ja": "日立 HiRDB Developer's Suite／Server／Run Time、JP1/Integrated Management - Service Support 系、JP1/Service Support 系（バージョンは不明）",
         "action_ja": "ODBC ドライバを使用している場合は、日立のセキュリティ情報を確認して修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-106637"
     },
     {
@@ -14319,10 +14319,10 @@
         "summary_ja": "HiRDB の ODBC ドライバにスタックバッファオーバーフローとヒープバッファオーバーフローの脆弱性があり、ODBC ドライバを使用している場合のみ該当します。JP1/Integrated Management - Service Support などの JP1 製品でも同じ CVE が公表されています。CVSS は 8.1 で、認証不要ですが攻撃の難易度は高いとされています。",
         "affected_ja": "日立 HiRDB Developer's Suite／Server／Run Time、JP1/Integrated Management - Service Support 系、JP1/Service Support 系（バージョンは不明）",
         "action_ja": "ODBC ドライバを使用している場合は、日立のセキュリティ情報を確認して修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-106637"
     },
     {
@@ -14365,10 +14365,10 @@
         "summary_ja": "Hitachi Advanced Database のサーバー上へ不正にファイルを書き込まれる脆弱性があります。CVSS は 8.1 で、ネットワーク経由で低権限から攻撃でき、完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 Hitachi Advanced Database（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-114780"
     },
     {
@@ -14413,10 +14413,10 @@
         "summary_ja": "JP1/IT Desktop Management 2 に 2 件の脆弱性があります。CVSS は 8.1 で、認証不要ですが攻撃の難易度は高いとされ、機密性・完全性・可用性への影響が高いとされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/IT Desktop Management 2 - Manager、同 - Operations Director（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129593"
     },
     {
@@ -14463,10 +14463,10 @@
         "summary_ja": "HiRDB のクライアントライブラリにヒープバッファオーバーフローの脆弱性があり、クライアントライブラリを使用している場合のみ該当します。JP1/Automatic Job Management System 3 や JP1/Integrated Management などの JP1 製品でも同じ CVE が公表されています。CVSS は 8.1 で、認証不要ですが攻撃の難易度は高いとされています。",
         "affected_ja": "日立 HiRDB Developer's Suite／Server／Run Time、JP1/Automatic Job Management System 3 - Manager、JP1/Integrated Management 系（バージョンは不明）",
         "action_ja": "クライアントライブラリを使用している場合は、日立のセキュリティ情報を確認して修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-106636"
     },
     {
@@ -14514,10 +14514,10 @@
         "summary_ja": "HiRDB のクライアントライブラリにヒープバッファオーバーフローの脆弱性があり、クライアントライブラリを使用している場合のみ該当します。JP1/Automatic Job Management System 3 や JP1/Integrated Management などの JP1 製品でも同じ CVE が公表されています。CVSS は 8.1 で、認証不要ですが攻撃の難易度は高いとされています。",
         "affected_ja": "日立 HiRDB Developer's Suite／Server／Run Time、JP1/Automatic Job Management System 3 - Manager、JP1/Integrated Management 系（バージョンは不明）",
         "action_ja": "クライアントライブラリを使用している場合は、日立のセキュリティ情報を確認して修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-106636"
     },
     {
@@ -14563,10 +14563,10 @@
         "summary_ja": "HiRDB の OLE DB プロバイダにヒープバッファオーバーフロー、.NET Framework 用データプロバイダにスタックおよびヒープバッファオーバーフローの脆弱性があります。これらのプロバイダを使用している場合のみ該当します。CVSS は 8.1 で、認証不要ですが攻撃の難易度は高いとされています。",
         "affected_ja": "日立 HiRDB Developer's Suite、HiRDB/Developer's Kit、HiRDB/Run Time（OLE DB プロバイダまたは .NET Framework 用データプロバイダ使用時。バージョンは不明）",
         "action_ja": "該当プロバイダを使用している場合は、日立のセキュリティ情報を確認して修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-106639"
     },
     {
@@ -14609,10 +14609,10 @@
         "summary_ja": "JP1/Integrated Management 3 に SQL インジェクションの脆弱性があります。CVSS は 8.1 で、認証不要ですが攻撃の難易度は高いとされ、機密性・完全性・可用性への影響が高いとされています。",
         "affected_ja": "日立 JP1/Integrated Management 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-107476"
     },
     {
@@ -14658,10 +14658,10 @@
         "summary_ja": "JP1/Automatic Job Management System 3、JP1/Base、JP1/Integrated Management 3 に脆弱性があります。CVSS は 7.8 で、攻撃元区分はローカル、低権限が必要で、機密性・完全性・可用性への影響が高いとされています。具体的な種類は不明です。",
         "affected_ja": "日立 JP1/Automatic Job Management System 3 - Agent／- Manager、JP1/Base、JP1/Integrated Management 3 - Manager（バージョンは不明）",
         "action_ja": "日立のセキュリティ情報を確認し、修正版・対策を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115311"
     },
     {
@@ -14829,10 +14829,10 @@
         "summary_ja": "bracex で、カンマ区切りの空スロットが出力カウンターに加算されないため、limit が機能しません。比較的短い入力で、上限を超える結果の返却と無制限のメモリ使用、またはプロセスのセグメンテーション違反による終了が起こりえます。認証不要でネットワーク経由で攻撃できます。",
         "affected_ja": "pip: bracex 2.6 以下",
         "action_ja": "bracex を 2.7 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-62981"
     },
     {
@@ -14884,10 +14884,10 @@
         "summary_ja": "bracex は、有効なグループにならない「{」を見つけるたびに残りを再パースするため、「{」が 1 つ増えるごとに処理量が倍になります。約 24 バイトの入力で CPU を際限なく消費させられ、limit オプションでは防げません。認証不要でネットワーク経由で攻撃できます。",
         "affected_ja": "pip: bracex 3.0 未満",
         "action_ja": "bracex を 3.0 に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63185"
     },
     {
@@ -14971,10 +14971,10 @@
         "summary_ja": "株式会社GROWI が提供する GROWI に権限チェックの欠如（CWE-862）の脆弱性があります。CVSS は 4.3 と低めですが、JPCERT/CC が開発者と調整して公表した国内製品の情報で、GROWI の利用者に関係します。具体的な影響範囲は説明に詳細がなく不明です。",
         "affected_ja": "株式会社GROWI GROWI（バージョンは不明）",
         "action_ja": "JVN の情報とベンダーの案内を確認し、修正版へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
-      "priority": "中",
+      "priority": "低",
       "_entry": "CVE-2026-144686"
     },
     {
@@ -15017,10 +15017,10 @@
         "summary_ja": "App Wizard が生成するコネクターコードにユーザー提供の識別子を検証なく組み込むため、Apps 編集・Containers 編集・Playbooks 実行の権限を持つ認証済みユーザーが、Splunk SOAR を実行するユーザーアカウントとして任意のコードを実行できます。CVSS は 9.9 です。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131253"
     },
     {
@@ -15063,10 +15063,10 @@
         "summary_ja": "削除されたリポジトリ名を Splunk SOAR が再利用する際、既存のクロスリポジトリのプレイブック参照が別のソース管理リポジトリに紐づいてしまいます。プレイブックの表示・編集・実行・削除権限を持つユーザーが、攻撃者の制御するプレイブックコードを実行させる可能性があります。CVSS は 9.6 です。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131287"
     },
     {
@@ -15109,10 +15109,10 @@
         "summary_ja": "依存関係のインストールコマンドをアプリ提供のメタデータから構築する際に引数の変更を防いでいないため、apps:edit 権限のみのユーザーが、アプリディレクトリ外に攻撃者制御のファイルを書き込むコネクターアプリをインストールできます。その結果、Splunk SOAR 実行ユーザーとして任意のコードを実行される恐れがあります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131263"
     },
     {
@@ -15155,10 +15155,10 @@
         "summary_ja": "アプリの依存関係を、検証済みのバイナリパッケージに制限せずにインストールするため、アプリの編集権限を持つユーザーが悪意のあるアプリをインストールし、Splunk SOAR 実行ユーザーとして任意のコードを実行できる可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131261"
     },
     {
@@ -15201,10 +15201,10 @@
         "summary_ja": "子プレイブックの実行を認可する際の識別情報が親プレイブックの実行コンテキストに紐づいていないため、プレイブックの作成・実行権限を持つユーザーが、許可されたラベルやリポジトリ範囲外のコンテナ上で子プレイブックを起動できます。コンテナデータの露出や範囲外の自動化への影響が起こりえます。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131295"
     },
     {
@@ -15247,10 +15247,10 @@
         "summary_ja": "アプリ検証のワークフローが信頼できないコードを信頼された環境から分離していないため、Apps 編集権限を持つユーザーがインストール済みアプリを検証した際に、ホスト上で任意のコードが実行される可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131269"
     },
     {
@@ -15293,10 +15293,10 @@
         "summary_ja": "ソース管理リポジトリのパスを設定済みリポジトリ内に制限していないため、リポジトリの編集アクセス権を持つ認証済みユーザーが、リポジトリ外にファイルを書き込めます。Splunk SOAR 実行ユーザーが書き込み可能なファイルを変更される可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131270"
     },
     {
@@ -15339,10 +15339,10 @@
         "summary_ja": "スラッシュコマンドが、認可済みアーティファクトからアクセスする関連オブジェクトに認可を強制していません。1 つのラベルのコンテナの表示・編集権限を持つ認証済みユーザーが、REST API 経由で許可範囲外の機密データや認証情報にアクセスできる可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131271"
     },
     {
@@ -15385,10 +15385,10 @@
         "summary_ja": "コンテナのインポート時に HTML ノートを正規化せず、Mission Control でのレンダリング前にサニタイズしません。containers:edit 権限を持つユーザーが悪意ある HTML ノートを含むコンテナをインポートし、別のユーザーがノートを表示すると、そのブラウザ内で不正な JavaScript が実行されます。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131260"
     },
     {
@@ -15431,10 +15431,10 @@
         "summary_ja": "Mission Control でノートをレンダリングする前に、アクティブなコンテンツを無効化していません。コンテナやワークブックタスクの編集権限を持つユーザーが HTML をノートに保存し、閲覧権限を持つ別のユーザーが開くと、そのブラウザで不正な JavaScript が実行され、認証済みセッションの権限で情報の露出や操作が行われます。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131258"
     },
     {
@@ -15477,10 +15477,10 @@
         "summary_ja": "プレイブック自動化 API がデータ操作をアクティブなプレイブック実行に正しく紐づけていないため、編集・実行権限を持つ認証済みユーザーが、許可範囲外のプレイブック実行の永続データ（入力、結果、出力、実行データ内のシークレットなど）を読み取り・上書きできます。上書きにより、後続の実行結果が破損するおそれがあります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131293"
     },
     {
@@ -15523,10 +15523,10 @@
         "summary_ja": "外部ユーザーアカウントをプロビジョニングした ID プロバイダーに紐づけず、ユーザー名だけで認証しています。信頼ドメインの異なる複数の IdP が設定されている環境で、ある IdP のオペレーターが別の IdP のユーザーとして認証でき、対象が Administrator ロールなら展開を制御されます。攻撃の難易度は高いとされています。",
         "affected_ja": "Splunk SOAR 8.8.0 未満（複数の外部 ID プロバイダーを設定している環境）",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131297"
     },
     {
@@ -15569,10 +15569,10 @@
         "summary_ja": "製品プロセス間の通信ログでパスワードリセットのメール本文をマスクしていないため、「オブザーバー」ロールのユーザーが診断ログバンドルからリセット用の資格情報を取得し、アクティブなローカルアカウントのパスワードをリセットできます。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131282"
     },
     {
@@ -15615,10 +15615,10 @@
         "summary_ja": "変更された検索設定エンドポイントに置換パスワードを要求せず、保存済みの Elasticsearch パスワードを再利用します。システム設定の編集権限を持つユーザーが、そのパスワードを自分の制御するホストへ送信させられます。攻撃の難易度は高いとされています。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131266"
     },
     {
@@ -15661,10 +15661,10 @@
         "summary_ja": "ユーザー管理 REST API が数値のロール名を要求されたロール名として扱わず、ロール識別子として解釈します。ユーザーの作成・変更とロール割り当ての権限を持つユーザーが、対象アカウントに数値名のロールを割り当てることで、意図しないロールにより管理者権限を取得される可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131255"
     },
     {
@@ -15707,10 +15707,10 @@
         "summary_ja": "App Editor のデバッグアクションが、機密の実行時情報を同一ホストの他のローカルユーザーに公開します。ホストへのローカルアクセス権を持つユーザーが、別のユーザーのデバッグ実行時に、有効なセッショントークンや復号されたアセット構成を取得できる可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131278"
     },
     {
@@ -15753,10 +15753,10 @@
         "summary_ja": "root 権限で実行するロードバランサーヘルパーの整合性や所有権を検証しないため、設定済みロードバランサーアカウントにアクセスできるユーザーがヘルパーを置き換えられます。管理者がクラスタのライフサイクル操作を実行すると、ロードバランサー上で root 権限の任意コードが実行される可能性があります。",
         "affected_ja": "Splunk SOAR 8.8.0 未満",
         "action_ja": "Splunk SOAR を 8.8.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131288"
     },
     {
@@ -15802,10 +15802,10 @@
         "summary_ja": "Model Registry のコアサーバーには認証・認可がなく、テナント分離を Istio の AuthorizationPolicy に頼っています。そのポリシーに、空でない Authorization ヘッダーがあり kubeflow-userid ヘッダーがなければ許可する広すぎるルールがあり、任意の名前空間の Pod が自分の ServiceAccount トークンで他のテナントの Model Registry に到達し、モデル・バージョン・アーティファクトの読み取り・改ざん・削除ができます。",
         "affected_ja": "go: github.com/kubeflow/hub 0.3.11 未満",
         "action_ja": "github.com/kubeflow/hub を 0.3.11 に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63631"
     },
     {
@@ -15878,10 +15878,10 @@
         "summary_ja": "セッション ID の検証が機能せず（preg_match の戻り値の比較ミス）、FileHandler がクライアント指定の sid Cookie をそのままパスに連結します。認証不要のリクエストで、セッションディレクトリ外の任意の場所にセッションデータを書き込み（不足するディレクトリも作成）できます。書き込み内容を攻撃者が部分的に制御できる場合、.php ファイルの書き込みなどにより RCE に発展します。セッション固定も可能です。",
         "affected_ja": "composer: spiral/framework 3.13.1 未満、および 3.14.0 以上 3.17.1 未満（spiral/session も同様）",
         "action_ja": "spiral/framework と spiral/session を 3.13.1（3.13 系）または 3.17.1（3.14 以降）に更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-77402"
     },
     {
@@ -15924,10 +15924,10 @@
         "summary_ja": "Google Chrome の Core に Use after free があり、リモートの攻撃者が細工した HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。ユーザー操作が必要です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148083"
     },
     {
@@ -15970,10 +15970,10 @@
         "summary_ja": "Google Chrome の Ozone に Use after free があり、ソーシャルエンジニアリングを利用して細工された HTML ページを介し、サンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141869"
     },
     {
@@ -16016,10 +16016,10 @@
         "summary_ja": "Google Chrome の PictureInPicture に Use after free があり、ソーシャルエンジニアリングを悪用した細工 HTML ページから、サンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141837"
     },
     {
@@ -16062,10 +16062,10 @@
         "summary_ja": "Google Chrome の Payments に Use after free があり、ソーシャルエンジニアリングを利用した細工 HTML ページから、サンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141830"
     },
     {
@@ -16108,10 +16108,10 @@
         "summary_ja": "iOS 版 Google Chrome に不要な特権で実行される問題があり、細工されたメディアファイルを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は低とされていますが、JVN の CVSS は 9.6 です。",
         "affected_ja": "iOS 版 Google Chrome 159.0.8154.58 以前",
         "action_ja": "Chrome を最新版に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148064"
     },
     {
@@ -16154,10 +16154,10 @@
         "summary_ja": "Google Chrome の通知機能に Use after free があり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は低とされていますが、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148079"
     },
     {
@@ -16200,10 +16200,10 @@
         "summary_ja": "Google Chrome の FileSystem に不適切な認可があり、ソーシャルエンジニアリングを悪用した細工 HTML ページから、サンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は低とされていますが、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141842"
     },
     {
@@ -16246,10 +16246,10 @@
         "summary_ja": "Google Chrome に不完全なクリーンアップの問題があり、ローカルの攻撃者がローカルプログラムを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は低とされています。JVN の CVSS は 9.6 ですが、説明上の攻撃元はローカルです。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141878"
     },
     {
@@ -16292,10 +16292,10 @@
         "summary_ja": "Android 版 Google Chrome の Dawn で未初期化変数が使用され、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は重大、JVN の CVSS は 9.6 です。",
         "affected_ja": "Android 版 Google Chrome 159.0.8154.58 より前",
         "action_ja": "Android 版 Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147989"
     },
     {
@@ -16338,10 +16338,10 @@
         "summary_ja": "Google Chrome の Web 認証（パスキー、セキュリティキー）に Use after free があり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は重大、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141857"
     },
     {
@@ -16384,10 +16384,10 @@
         "summary_ja": "Google Chrome の Skia に整数オーバーフローがあり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は重大、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141877"
     },
     {
@@ -16430,10 +16430,10 @@
         "summary_ja": "Google Chrome の Skia に Use after free があり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は重大、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141847"
     },
     {
@@ -16476,10 +16476,10 @@
         "summary_ja": "Google Chrome の ANGLE にメモリ破損があり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147987"
     },
     {
@@ -16522,10 +16522,10 @@
         "summary_ja": "Google Chrome の WebRTC に Use after free があり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141858"
     },
     {
@@ -16568,10 +16568,10 @@
         "summary_ja": "Google Chrome の Auth に Use after free があり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は重大、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141840"
     },
     {
@@ -16614,10 +16614,10 @@
         "summary_ja": "Google Chrome に Use after free があり、ソーシャルエンジニアリングを悪用した特製 HTML ページを通じて、サンドボックス外で任意のコードを実行できる可能性があります。対象コンポーネントは説明に記載がなく不明です。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141861"
     },
     {
@@ -16660,10 +16660,10 @@
         "summary_ja": "Google Chrome の FedCM に Use after free があり、ソーシャルエンジニアリングを利用した細工 HTML ページから、サンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141859"
     },
     {
@@ -16706,10 +16706,10 @@
         "summary_ja": "Windows 上の Google Chrome の ANGLE に範囲外書き込みがあり、細工された HTML ページを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Windows 版 Google Chrome 159.0.8154.58 未満",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148077"
     },
     {
@@ -16752,10 +16752,10 @@
         "summary_ja": "Google Chrome の Cast に Use after free があり、隣接する攻撃者が細工したネットワークトラフィックを介してサンドボックス外で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141870"
     },
     {
@@ -16798,10 +16798,10 @@
         "summary_ja": "Google Chrome の V8 に型混同があり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は中、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141876"
     },
     {
@@ -16844,10 +16844,10 @@
         "summary_ja": "Google Chrome の Turbolev に型混同があり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141867"
     },
     {
@@ -16890,10 +16890,10 @@
         "summary_ja": "Google Chrome の V8 に型の混乱があり、細工された HTML ページを通じてサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141862"
     },
     {
@@ -16936,10 +16936,10 @@
         "summary_ja": "Google Chrome の Sources に型混同があり、ソーシャルエンジニアリングを利用した細工 HTML ページから、サンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141838"
     },
     {
@@ -16982,10 +16982,10 @@
         "summary_ja": "Google Chrome の V8 で整数オーバーフローが発生し、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は中、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141852"
     },
     {
@@ -17028,10 +17028,10 @@
         "summary_ja": "Google Chrome の V8 に Use after free があり、細工された HTML ページを通じて、リモートの攻撃者がサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は中、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141846"
     },
     {
@@ -17074,10 +17074,10 @@
         "summary_ja": "Google Chrome の V8 に範囲外読み取りがあり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は中、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141828"
     },
     {
@@ -17120,10 +17120,10 @@
         "summary_ja": "Google Chrome の CSS で共有リソースの同期が不適切なため同時実行の問題が起こり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141863"
     },
     {
@@ -17166,10 +17166,10 @@
         "summary_ja": "Google Chrome の WebAudio に整数オーバーフローがあり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141855"
     },
     {
@@ -17212,10 +17212,10 @@
         "summary_ja": "Google Chrome の WebXR に Use after free があり、ソーシャルエンジニアリングを用いた細工 HTML ページから、サンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141848"
     },
     {
@@ -17258,10 +17258,10 @@
         "summary_ja": "Google Chrome の V8 にバッファオーバーフローがあり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を最新版（159.0.8154.58 以降）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141872"
     },
     {
@@ -17304,10 +17304,10 @@
         "summary_ja": "Google Chrome の UI に Use after free があり、ソーシャルエンジニアリングを悪用した細工 HTML ページから、サンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は中、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148086"
     },
     {
@@ -17350,10 +17350,10 @@
         "summary_ja": "Google Chrome の V8 に Use after free があり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148085"
     },
     {
@@ -17396,10 +17396,10 @@
         "summary_ja": "Google Chrome の DOM に Use after free があり、細工された HTML ページを介してサンドボックス内で任意のコードを実行できる可能性があります。Chromium の重大度は高、JVN の CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148080"
     },
     {
@@ -17463,10 +17463,10 @@
         "summary_ja": "過去の修正（GHSA-wp4p-hr79-q4g8）は Kargo の Role 管理 API にだけ昇格チェックを追加しており、汎用リソースエンドポイント（POST／PUT /v1beta1/resources と旧 gRPC 版。kargo create／apply -f の裏側）は対象外でした。これらは API サーバーの強い権限で書き込みを行うため、プロジェクト内の RBAC 管理権限を委任されたユーザーが、この経路で権限昇格できます。",
         "affected_ja": "go: github.com/akuity/kargo 0.1.0 以上 1.9.10 未満、1.10.0 以上 1.10.9 未満、1.11.0 以上 1.11.12 未満",
         "action_ja": "github.com/akuity/kargo を 1.9.10、1.10.9、1.11.12 のいずれか該当する系統の修正版に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-77624"
     },
     {
@@ -17517,10 +17517,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "緊急",
         "title_ja": "Palo Alto NetworksのPAN-OS等の複数製品におけるデジタル署名の検証に関する脆弱性"
       },
-      "priority": "高",
+      "priority": "緊急",
       "_followup": {
         "date": "2026-12-10",
         "key": "CVE-2026-0342",
@@ -17564,7 +17564,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115310"
     },
     {
@@ -17606,7 +17606,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115312"
     },
     {
@@ -17645,7 +17645,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-114776"
     },
     {
@@ -17687,7 +17687,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115660"
     },
     {
@@ -17725,7 +17725,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-55969"
     },
     {
@@ -17764,7 +17764,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-114777"
     },
     {
@@ -17803,7 +17803,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115667"
     },
     {
@@ -17841,7 +17841,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-41254"
     },
     {
@@ -17879,7 +17879,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115669"
     },
     {
@@ -17917,7 +17917,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115668"
     },
     {
@@ -17957,7 +17957,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-106641"
     },
     {
@@ -18000,7 +18000,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-106641"
     },
     {
@@ -18040,7 +18040,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-107106"
     },
     {
@@ -18079,7 +18079,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-114778"
     },
     {
@@ -18117,7 +18117,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115671"
     },
     {
@@ -18155,7 +18155,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115672"
     },
     {
@@ -18193,7 +18193,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131272"
     },
     {
@@ -18231,7 +18231,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131256"
     },
     {
@@ -18269,7 +18269,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131268"
     },
     {
@@ -18307,7 +18307,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131262"
     },
     {
@@ -18345,7 +18345,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131286"
     },
     {
@@ -18383,7 +18383,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147984"
     },
     {
@@ -18421,7 +18421,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141875"
     },
     {
@@ -18459,7 +18459,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141879"
     },
     {
@@ -18497,7 +18497,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141873"
     },
     {
@@ -18535,7 +18535,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141868"
     },
     {
@@ -18573,7 +18573,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141860"
     },
     {
@@ -18611,7 +18611,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141850"
     },
     {
@@ -18649,7 +18649,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141839"
     },
     {
@@ -18687,7 +18687,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141836"
     },
     {
@@ -18725,7 +18725,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141829"
     },
     {
@@ -18763,7 +18763,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141843"
     },
     {
@@ -18801,7 +18801,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148068"
     },
     {
@@ -18839,7 +18839,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141835"
     },
     {
@@ -18877,7 +18877,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141831"
     },
     {
@@ -18915,7 +18915,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148084"
     },
     {
@@ -18953,7 +18953,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148071"
     },
     {
@@ -18991,7 +18991,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147996"
     },
     {
@@ -19029,7 +19029,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148065"
     },
     {
@@ -19067,7 +19067,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147994"
     },
     {
@@ -19105,7 +19105,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141865"
     },
     {
@@ -19143,7 +19143,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141834"
     },
     {
@@ -19192,7 +19192,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128283"
     },
     {
@@ -19230,7 +19230,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-70003"
     },
     {
@@ -19279,7 +19279,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128290"
     },
     {
@@ -19327,7 +19327,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122184"
     },
     {
@@ -19376,7 +19376,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128276"
     },
     {
@@ -19423,7 +19423,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128287"
     },
     {
@@ -19470,7 +19470,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128282"
     },
     {
@@ -19519,7 +19519,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128272"
     },
     {
@@ -19568,7 +19568,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128280"
     },
     {
@@ -19613,7 +19613,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128284"
     },
     {
@@ -19662,7 +19662,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128292"
     },
     {
@@ -19700,7 +19700,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133080"
     },
     {
@@ -19738,7 +19738,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133087"
     },
     {
@@ -19776,7 +19776,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133086"
     },
     {
@@ -19814,7 +19814,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133084"
     },
     {
@@ -19852,7 +19852,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133081"
     },
     {
@@ -19890,7 +19890,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133076"
     },
     {
@@ -19928,7 +19928,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133082"
     },
     {
@@ -19966,7 +19966,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133078"
     },
     {
@@ -20004,7 +20004,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133079"
     },
     {
@@ -20042,7 +20042,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133077"
     },
     {
@@ -20080,7 +20080,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133085"
     },
     {
@@ -20119,7 +20119,7 @@
           "date": "2026-12-14"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111186"
     },
     {
@@ -20158,7 +20158,7 @@
           "date": "2026-12-15"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111182"
     },
     {
@@ -20196,7 +20196,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-107183"
     },
     {
@@ -20229,7 +20229,7 @@
           "date": "2026-12-15"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-143798"
     },
     {
@@ -20262,7 +20262,7 @@
           "date": "2026-12-16"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141914"
     },
     {
@@ -20301,7 +20301,7 @@
           "date": "2026-12-15"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-85276"
     },
     {
@@ -20340,7 +20340,7 @@
           "date": "2026-12-11"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-85273"
     },
     {
@@ -20546,7 +20546,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-136570"
     },
     {
@@ -20759,7 +20759,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133289"
     },
     {
@@ -20881,7 +20881,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133290"
     },
     {
@@ -21003,7 +21003,7 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133284"
     },
     {
@@ -21048,8 +21048,9 @@
           "date": "2026-12-10"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-62358"
     }
-  ]
+  ],
+  "priority_rule": 2
 }
