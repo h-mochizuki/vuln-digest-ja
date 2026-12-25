@@ -663,6 +663,8 @@ def apply_summaries(entries: list[dict], summaries: dict | None) -> list[str]:
             e["summary"] = {k: s.get(k) or fb[k] for k in SUMMARY_FIELDS}
             e["summary"]["priority"] = fb["priority"]  # 優先度は Claude に決めさせない
             e["summary"]["generated"] = True
+            if s.get("summary_ja") and any(is_critical(x) for x in e["sources"]):
+                e["summary"]["warned"] = True  # 警戒を促す文を要約に書かせた（ない項目には、表示のときに1行足す）
         else:
             e["summary"] = fb
             missing.append(e["key"])

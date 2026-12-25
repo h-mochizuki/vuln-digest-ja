@@ -88,6 +88,31 @@ def followup(source, cve):
     return {"item": f, "original": {"date": "2026-12-01", "key": cve, "cve": cve}}
 
 
+class CriticalWarningTest(unittest.TestCase):
+    def md(self, updates=None, warned=False, severity="critical", **kw):
+        src = item("CVE-1", severity=severity, **kw)
+        if "ssvc" in src["extra"]:
+            src["extra"]["ssvc"].update({"cve": "CVE-1"})
+        e = entry(src, summary={"title_ja": "t", "summary_ja": "概要文", "affected_ja": "a", "action_ja": "a",
+                                "priority": "高", **({"warned": True} if warned else {})})
+        if updates:
+            e["updates"] = [{"date": "2026-12-12", "cve": "CVE-1", "priority_from": "高", "priority_to": "緊急", **updates}]
+        return "\n".join(R.render_entry(e))
+
+    def test_line_follows_summary_and_depends_on_exploitation(self):
+        for want, kw in (("悪用の情報がなくても", {}), ("悪用の情報がなくても", {"ssvc": "none"}),
+                         ("PoC（実証コード）が公開されており", {"ssvc": "poc"}),
+                         ("すでに悪用が確認", {"ssvc": "active"}), ("すでに悪用が確認", {"kev": True}),
+                         ("すでに悪用が確認", {"updates": {"kind": "kev"}}),
+                         ("PoC（実証コード）が公開されており", {"updates": {"kind": "ssvc", "ssvc": {"exploitation": "poc"}}})):
+            with self.subTest(**kw):
+                self.assertRegex(self.md(**kw), r"\*\*概要\*\*: 概要文\n- \*\*⚠️ CVSS 9.0 以上\*\*: .*" + want)
+
+    def test_no_line_when_warned_or_not_critical(self):
+        self.assertNotIn("⚠️", self.md(warned=True))
+        self.assertNotIn("⚠️", self.md(severity="high"))
+
+
 class ReportLayoutTest(unittest.TestCase):
     def report(self, **kw):
         def e(ident, **x):
