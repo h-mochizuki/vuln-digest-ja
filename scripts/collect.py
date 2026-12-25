@@ -16,7 +16,8 @@
   タイトルに CVE があれば、その CVE の項目に extra.alerts を付ける
 - セキュリティ全般のインシデント・ニュース（RSS のタイトルと抜粋だけ）は、項目にはせず news として書き出す。
   公開日（日本時間）が対象日のものだけを拾い、遅れて出てきたものは拾わない。1日 max_per_day 件まで
-- CISA Vulnrichment の SSVC（悪用の状況: none / poc / active など）を、各項目に extra.ssvc として付ける
+- CISA Vulnrichment の SSVC（悪用の状況: none / poc / active など）を、各項目に extra.ssvc として付ける。
+  以前に載せた項目の今の評価も ssvc_watch に入れる（後から付いた PoC 公開・悪用確認を、prepare.py が続報にする）
 - 標準ライブラリのみで動作する。
 """
 from __future__ import annotations
@@ -575,11 +576,10 @@ def fetch_ssvc(cve: str) -> dict | None:
     return None
 
 
-def annotate_ssvc(items: list[dict]) -> str | None:
-    """各項目に extra.ssvc（CVE の中で悪用の状況が最も進んだもの）を付ける。取得の失敗が多ければ、エラー文を返す。"""
-    cves = sorted({c for it in items for c in it.get("cves") or []})
+def fetch_ssvc_all(cves: list[str], label: str = "") -> tuple[dict[str, dict], str | None]:
+    """CVE ごとの SSVC（CVE → 評価）と、取得の失敗が多かったときのエラー文を返す。"""
     if not cves:
-        return None
+        return {}, None
     failed = 0
 
     def get(c):
@@ -592,14 +592,26 @@ def annotate_ssvc(items: list[dict]) -> str | None:
 
     with ThreadPoolExecutor(max_workers=CONFIG["vulnrichment"].get("workers", 8)) as ex:
         found = {c: v for c, v in ex.map(get, cves) if v}
+    print(f"[info] vulnrichment{label}: {len(cves)}件中 {len(found)}件に SSVC あり（取得失敗 {failed}件）")
+    if failed >= max(5, len(cves) // 5):
+        return found, f"vulnrichment{label}: {len(cves)}件中 {failed}件の取得に失敗"
+    return found, None
+
+
+def annotate_ssvc(items: list[dict]) -> str | None:
+    """各項目に extra.ssvc（CVE の中で悪用の状況が最も進んだもの）を付ける。取得の失敗が多ければ、エラー文を返す。"""
+    found, err = fetch_ssvc_all(sorted({c for it in items for c in it.get("cves") or []}))
     for it in items:
         hits = [found[c] for c in it.get("cves") or [] if c in found]
         if hits:
             it.setdefault("extra", {})["ssvc"] = min(hits, key=lambda v: SSVC_ORDER.get(v["exploitation"], 3))
-    print(f"[info] vulnrichment: {len(cves)}件中 {len(found)}件に SSVC あり（取得失敗 {failed}件）")
-    if failed >= max(5, len(cves) // 5):
-        return f"vulnrichment: {len(cves)}件中 {failed}件の取得に失敗"
-    return None
+    return err
+
+
+def watch_ssvc(date: str) -> tuple[dict[str, dict], str | None]:
+    """以前に載せた項目（vulnrichment.watch_days 日以内）の、今の SSVC。prepare.py が続報の判定に使う。"""
+    tracked = E.ssvc_tracking(DATA, date, int(CONFIG["vulnrichment"].get("watch_days", 0)))
+    return fetch_ssvc_all(sorted({c for t in tracked for c in t["cves"]}), "（以前に載せた項目）")
 
 
 # ---------------------------------------------------------------- main
@@ -692,11 +704,12 @@ def main() -> int:
     if ncfg.get("enabled"):
         news, errs = collect_news(ncfg, lambda ident, d: d == date and ident not in scope.known)
         errors += [f"news: {e}" for e in errs]
+    ssvc_watch: dict[str, dict] = {}
     if (CONFIG.get("vulnrichment") or {}).get("enabled"):
-        try:  # 取得に失敗しても、SSVC なしで続ける
+        try:  # 取得に失敗しても、SSVC なしで続ける（続報は次の実行でまた判定する）
             err = annotate_ssvc(all_items)
-            if err:
-                errors.append(err)
+            ssvc_watch, watch_err = watch_ssvc(date)
+            errors += [e for e in (err, watch_err) if e]
         except Exception as e:
             errors.append(f"vulnrichment: {type(e).__name__}: {e}")
             print(f"[warn] vulnrichment failed: {e}", file=sys.stderr)
@@ -718,6 +731,7 @@ def main() -> int:
         "alerts": alerts,
         "news": news,
         "errors": errors,
+        "ssvc_watch": ssvc_watch,
         "jvn_gap": jvn_gap_found,
         "jvn_year_feeds": jvn_year_feeds,
     }, ensure_ascii=False, indent=2), encoding="utf-8")

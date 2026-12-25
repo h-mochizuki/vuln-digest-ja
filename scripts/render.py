@@ -62,31 +62,57 @@ def sort_entries(entries: list[dict]) -> list[dict]:
     return sorted(entries, key=lambda e: (E.PRIORITY_ORDER[e["summary"]["priority"]], E.entry_rank(e)))
 
 
-FOLLOWUP_KIND = {"jvn": "JVN iPedia に掲載", "ghsa": "GitHub Advisory に掲載"}  # KEV・EPSS は悪用の欄に出す
+FOLLOWUP_KIND = {"jvn": "JVN iPedia に掲載", "ghsa": "GitHub Advisory に掲載"}  # KEV・SSVC・EPSS は悪用の欄に出す
 
 
 def short_date(d: str) -> str:
     return f"{int(d[5:7])}/{int(d[8:10])}"
 
 
-def epss_updates(entry: dict) -> list[dict]:
-    return [u for u in entry.get("updates") or [] if u.get("kind") == "epss"]
+def updates_of(entry: dict) -> list[dict]:
+    """後日の続報（KEV・SSVC・EPSS）の書き足し。日付順。"""
+    return sorted((u for u in entry.get("updates") or [] if u.get("kind") in E.UPDATE_KINDS), key=lambda u: u["date"])
 
 
 def raised_priority(entry: dict) -> str | None:
     """後日の続報で引き上げた優先度（引き上げていなければ None）。"""
     prio = None
-    for u in epss_updates(entry):
+    for u in updates_of(entry):
         if u["priority_to"] != u["priority_from"]:
             prio = E.higher(u["priority_to"], prio)
     return prio
 
 
+def raised_note(entry: dict) -> str:
+    """一覧の優先度に付ける「 → 🟠 高（12/10）」。日付は、その優先度に上がった日。"""
+    raised = raised_priority(entry)
+    if not raised or raised == entry["summary"]["priority"]:
+        return ""
+    day = next(u["date"] for u in updates_of(entry) if u["priority_to"] == raised)
+    return f" → {PRIORITY_BADGE[raised]}（{short_date(day)}）"
+
+
+def ssvc_label(ssvc: dict) -> str:
+    """SSVC の続報の理由。"""
+    return {2: "悪用が確認されました", 1: "PoC（実証コード）が公開されました"}.get(
+        E.ssvc_rank(ssvc), "攻撃を自動化でき、影響が全面的と評価されました")
+
+
+def priority_change(x: dict) -> str:
+    """「🟡 中 → 🟠 高」。変わらなければ「🟠 高（変わらず）」。"""
+    a, b = x["priority_from"], x["priority_to"]
+    return f"{PRIORITY_BADGE[a]} → {PRIORITY_BADGE[b]}" if a != b else f"{PRIORITY_BADGE[b]}（変わらず）"
+
+
 def update_note(u: dict) -> str:
     change = (f'優先度を {PRIORITY_BADGE[u["priority_from"]]} から {PRIORITY_BADGE[u["priority_to"]]} に引き上げ'
               if u["priority_to"] != u["priority_from"] else f'優先度は {PRIORITY_BADGE[u["priority_to"]]} のまま')
-    return (f'[{short_date(u["date"])}]({u["date"]}.html#exploited) に {esc(u["cve"])} の EPSS が '
-            f'{P.fmt(u)}に上昇し、{change}')
+    link = f'[{short_date(u["date"])}]({u["date"]}.html#exploited)'
+    if u["kind"] == "kev":
+        return f'{link} に {esc(u["cve"])} が CISA KEV に追加され（悪用確認済み）、{change}'
+    if u["kind"] == "ssvc":
+        return f'{link} に {esc(u["cve"])} の CISA の評価が更新され（{ssvc_label(u["ssvc"])}）、{change}'
+    return f'{link} に {esc(u["cve"])} の EPSS が {P.fmt(u)}に上昇し、{change}'
 
 
 def esc(text) -> str:
@@ -209,6 +235,9 @@ def render_report(doc: dict, flash: bool = False) -> str:
     d, followups, overflow = doc["date"], doc["followups"], doc["overflow_entries"]
     entries = sort_entries(doc["entries"])
     kev_followups = [f for f in followups if f["item"]["source"] == "kev"]
+    ssvc_followups = [f for f in followups if f["item"]["source"] == "ssvc"]
+    active_followups = [f for f in ssvc_followups if E.ssvc_rank(f["item"]["extra"]["ssvc"]) == 2]
+    likely_followups = [f for f in ssvc_followups if f not in active_followups]  # PoC 公開など
     title = f"脆弱性情報 速報 {d}（暫定）" if flash else f"脆弱性情報まとめ {d}"
     lines = [
         "---", "layout: default", f'title: "{title}"', "---", "",
@@ -230,12 +259,13 @@ def render_report(doc: dict, flash: bool = False) -> str:
     n_news = news_count(doc)
     exploited = [e for e in entries if is_exploited(e)]
     epss_followups = [f for f in followups if f["item"]["source"] == "epss"]
-    other_followups = [f for f in followups if f["item"]["source"] not in ("kev", "epss")]  # 悪用の欄に出したものは除く
-    n_exploited = len(exploited) + len(kev_followups) + len(epss_followups)
+    other_followups = [f for f in followups if f["item"]["source"] not in E.UPDATE_KINDS]  # 悪用の欄に出したものは除く
+    n_before = len(kev_followups) + len(ssvc_followups) + len(epss_followups)
+    n_exploited = len(exploited) + n_before
     # 目次を兼ねるので、下の各欄と同じ順にする
     rows = [
         ("🚨 悪用の確認・可能性の増大", n_exploited, "exploited",
-         f"新規 {len(exploited)}・以前に掲載 {len(kev_followups) + len(epss_followups)}"),
+         f"新規 {len(exploited)}・以前に掲載 {n_before}"),
         ("🇯🇵 国内の注意喚起", len(alerts), "alerts", "JPCERT/CC・IPA"),
         ("📰 インシデント・ニュース", n_news, "news", "CVE の有無によらない報道など"),
         ("新規の脆弱性", len(entries), "list", "CVE ごとにまとめた件数"),
@@ -248,7 +278,7 @@ def render_report(doc: dict, flash: bool = False) -> str:
 
     if n_exploited:
         lines += ['<h2 id="exploited">🚨 悪用の確認・可能性の増大</h2>', ""]
-    if exploited or kev_followups:
+    if exploited or kev_followups or active_followups:
         lines += ["### 悪用が確認された脆弱性", "",
                   "| CVE | 内容 | 悪用の確認 | 掲載 |", "|---|---|---|---|"]
         for e in exploited:
@@ -258,17 +288,22 @@ def render_report(doc: dict, flash: bool = False) -> str:
             it, o = f["item"], f["original"]
             lines.append(f'| [{esc(o["cve"])}]({it["url"]}) | {esc(it["title"])} | CISA KEV（{esc(it.get("published"))}） | '
                          f'[{o["date"]}]({o["date"]}.html#{anchor(o["key"])}) に掲載 |')
+        for f in active_followups:
+            it, o = f["item"], f["original"]
+            day = it["extra"]["ssvc"].get("date")
+            lines.append(f'| [{esc(o["cve"])}]({it["url"]}) | {esc(it["title"])} | CISA SSVC{f"（{esc(day)}）" if day else ""} | '
+                         f'[{o["date"]}]({o["date"]}.html#{anchor(o["key"])}) に掲載 |')
         lines.append("")
-    if epss_followups:
+    if epss_followups or likely_followups:
         lines += ["### 📈 以前に載せた脆弱性で、悪用される可能性が高まったもの", "",
-                  "EPSS（今後30日以内に悪用される確率の推定値）が上の段階に上がった項目です。", "",
-                  "| CVE | EPSS | 優先度 | 最初に載せた日 |", "|---|---|---|---|"]
-        for f in epss_followups:
+                  "EPSS（今後30日以内に悪用される確率の推定値）が上の段階に上がった項目と、CISA の評価（SSVC）で "
+                  "PoC の公開などが後から分かった項目です。", "",
+                  "| CVE | 変化 | 優先度 | 最初に載せた日 |", "|---|---|---|---|"]
+        for f in likely_followups + epss_followups:
             it, o = f["item"], f["original"]
             ex = it["extra"]
-            prio = (f'{PRIORITY_BADGE[ex["priority_from"]]} → {PRIORITY_BADGE[ex["priority_to"]]}'
-                    if ex["priority_from"] != ex["priority_to"] else f'{PRIORITY_BADGE[ex["priority_to"]]}（変わらず）')
-            lines.append(f'| [{esc(o["cve"])}]({it["url"]}) | {P.fmt(ex["epss"])} | {prio} | '
+            what = f'EPSS {P.fmt(ex["epss"])}' if it["source"] == "epss" else esc(ssvc_label(ex["ssvc"]))
+            lines.append(f'| [{esc(o["cve"])}]({it["url"]}) | {what} | {priority_change(ex)} | '
                          f'[{o["date"]}]({o["date"]}.html#{anchor(o["key"])}) |')
         lines.append("")
 
@@ -302,10 +337,7 @@ def render_report(doc: dict, flash: bool = False) -> str:
                 continue
             e = es[0]
             s = e["summary"]
-            raised = raised_priority(e)
-            prio = priority_cell(s["priority"]) + (f' → {PRIORITY_BADGE[raised]}（{short_date(epss_updates(e)[-1]["date"])}）'
-                                                   if raised and raised != s["priority"] else "")
-            lines.append(f'| {prio} | [{esc(e["key"])}](#{anchor(e["key"])}) | '
+            lines.append(f'| {priority_cell(s["priority"])}{raised_note(e)} | [{esc(e["key"])}](#{anchor(e["key"])}) | '
                          f'{remote_mark(es)}{esc(s["title_ja"])} | {sources_cell(e)} |')
         lines += ["", "## 新規の脆弱性の詳細", ""]
         for gid, es in units:
@@ -330,7 +362,7 @@ def render_report(doc: dict, flash: bool = False) -> str:
             cvss = max((s.get("cvss") or 0) for s in e["sources"]) or "-"
             links = " ".join(f'[{esc(s["id"])}]({s["url"]})' for s in e["sources"])
             # 続報からリンクできるように、行にもアンカーを付ける
-            notes = "".join(f"<br>📈 {update_note(u)}" for u in epss_updates(e))
+            notes = "".join(f"<br>📈 {update_note(u)}" for u in updates_of(e))
             lines.append(f'| {cvss} | <a id="{esc(anchor(e["key"]))}"></a>{esc(e["key"])}（{links}） | '
                          f'{esc(first["title"])}{notes} | {sources_cell(e)} |')
         lines.append("")
@@ -412,9 +444,10 @@ def source_count_table(entries: list[dict], followups: list[dict], overflow: lis
         if overflow:
             row += f" {sum(has(e, src) for e in overflow)} |"
         lines.append(row)
-    n_epss = sum(f["item"]["source"] == "epss" for f in followups)
-    if n_epss:
-        lines.append(f"| EPSS（悪用の可能性の上昇） | - | {n_epss} |" + (" - |" if overflow else ""))
+    for src, label in (("ssvc", "CISA SSVC（PoC 公開・悪用確認など）"), ("epss", "EPSS（悪用の可能性の上昇）")):
+        n = sum(f["item"]["source"] == src for f in followups)
+        if n:
+            lines.append(f"| {label} | - | {n} |" + (" - |" if overflow else ""))
     return lines + ["", "※ 1つの CVE が複数の情報源に載っている場合は、それぞれの情報源で数えています。", ""]
 
 
@@ -492,7 +525,7 @@ def render_entry(e: dict, level: int = 3) -> list[str]:
     ee = E.entry_epss(e)
     if ee:
         lines.append(f'- **EPSS**: {esc(ee["cve"])} は {P.fmt(ee)}（{esc(ee["date"])} 時点。今後30日以内に悪用される確率の推定値）')
-    for u in epss_updates(e):
+    for u in updates_of(e):
         lines.append(f"- **📈 続報**: {update_note(u)}")
     if any((x.get("extra") or {}).get("jpcert") for x in e["sources"]):
         lines.append("- **JPCERT/CC 調整済み**: 開発者と JPCERT/CC が調整して公開した情報です（国内製品が中心のため CVSS によらず掲載）")
@@ -523,6 +556,7 @@ def load_days() -> list[dict]:
             "errors": len(doc.get("errors") or []),
             "alerts": len(doc.get("alerts") or []),
             "news": news_count(doc),
+            "ruled": doc.get("priority_rule") == E.PRIORITY_RULE,
             "urgent": sum(1 for e in entries if (e.get("summary") or {}).get("priority") == "緊急"),
             "high": sum(1 for e in entries if (e.get("summary") or {}).get("priority") == "高"),
         })
@@ -554,6 +588,15 @@ def day_table(days: list[dict], prefix: str) -> list[str]:
     return lines
 
 
+def rule_note(days: list[dict], prefix: str) -> list[str]:
+    """優先度の基準を変えた日をまたぐ一覧に付ける注記（以前の基準の日か、今の基準の日しかなければ付けない）。"""
+    old = [d["date"] for d in days if not d["ruled"] and d["total"]]
+    if not old or not any(d["ruled"] for d in days):
+        return []
+    return [f"※ {max(old)} までの優先度は以前の基準（CVSS 中心）で決めたものです。それより後の日とは、"
+            f"🔴 緊急・🟠 高の件数を比べられません（→ [優先度の決め方]({prefix}how-to-read.html#priority)）。", ""]
+
+
 def front_matter(title: str) -> list[str]:
     return ["---", "layout: default", f'title: "{title}"', "---", ""]
 
@@ -572,6 +615,7 @@ def render_index(days: list[dict], months: dict[str, list[dict]]) -> str:
         *flash_link(days),
         f"## 直近{INDEX_RECENT_DAYS}日", "",
         *day_table(recent, ""), "",
+        *rule_note(days, ""),
         "## 月別アーカイブ", "",
         "| 月 | 日数 | 件数 | 🔴 緊急 | 🟠 高 |", "|---|---|---|---|---|",
     ]
@@ -604,7 +648,7 @@ def clear_flash(upto: str) -> None:
 def render_month(ym: str, days: list[dict]) -> str:
     lines = front_matter(f"脆弱性情報 {month_label(ym)}") + [
         f"# 脆弱性情報 {month_label(ym)}", "", "[← ホームに戻る](../) ／ [🔍 検索](../search.html)", "", *day_table(days, "../"),
-        "", SORT_SCRIPT.format(prefix="../"),
+        "", *rule_note(days, "../"), SORT_SCRIPT.format(prefix="../"),
     ]
     return "\n".join(lines) + "\n"
 
@@ -690,7 +734,7 @@ def finalize_day(draft: dict, summaries: dict | None, flash: bool = False) -> tu
     """要約を入れて data と日次レポートを書く。(doc, 問題の一覧) を返す。
 
     flash（速報）のときは data/ と過去の日には書かず、state/today.json と docs/reports/today.md だけを書く。
-    確定のときは、その日の日付で過去の日に書き足した EPSS の続報を消してから書き足し直す（作り直しで重ならないように）。
+    確定のときは、その日の日付で過去の日に書き足した EPSS の続報を消してから書き足し直す（作り直しで重ならないように）。SSVC・KEV の続報も同じ。
     """
     problems: list[str] = []
     summaries = E.sanitize_summaries(summaries)
@@ -714,8 +758,6 @@ def finalize_day(draft: dict, summaries: dict | None, flash: bool = False) -> tu
             problems.append(f"{len(pending)}件（とグループ）のうち{len(missing)}件の日本語要約が生成されませんでした（原文で掲載）: "
                             + ", ".join(missing[:10]) + (" ほか" if len(missing) > 10 else ""))
         draft["overview"] = (summaries or {}).get("overview") or draft.get("overview")
-    for e in draft["entries"]:
-        E.enforce_priority(e)
     for err in draft.pop("_new_errors", []):
         problems.append(f"情報源の取得に失敗しました: `{err}`")
 
@@ -732,11 +774,11 @@ def finalize_day(draft: dict, summaries: dict | None, flash: bool = False) -> tu
     DATA.mkdir(exist_ok=True)
     touched = set(E.remove_updates_since(DATA, doc["date"], doc["date"]))
     (DATA / f'{doc["date"]}.json').write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
-    applied = E.apply_followup_updates(doc, DATA)  # EPSS の続報を元の日にも書き足す
+    applied = E.apply_followup_updates(doc, DATA)  # KEV・SSVC・EPSS の続報を元の日にも書き足す
     for d in sorted(touched | set(applied)):
         rerender_day(d)
     for d in applied:
-        print(f"[info] EPSS の続報を {d} の項目に書き足しました")
+        print(f"[info] KEV・SSVC・EPSS の続報を {d} の項目に書き足しました")
     report = REPORTS / f'{doc["date"]}.md'
     if doc_has_content(doc):
         report.write_text(render_report(doc), encoding="utf-8")
@@ -778,7 +820,7 @@ def rerender_day(day: str) -> None:
 def rerender_all() -> int:
     """data/*.json から日次レポートとホーム・月別アーカイブを作り直す（要約はし直さない）。
 
-    照合用の items / overflow_items も今の決め方で作り直し、変わった日のデータは書き直す。
+    照合用の items / overflow_items も、その日の優先度の基準（priority_rule）で作り直し、変わった日のデータは書き直す。
     """
     n = refreshed = 0
     for path in sorted(DATA.glob("*.json")):

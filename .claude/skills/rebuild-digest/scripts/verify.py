@@ -27,18 +27,18 @@ def entries(doc: dict) -> list[dict]:
 
 
 def item_days(docs: dict[str, dict]) -> dict[tuple[str, str], list[str]]:
-    """(情報源, ID) → 載っている日。EPSS の続報は、作り直すと出し直すので除く。"""
+    """(情報源, ID) → 載っている日。EPSS・SSVC の続報は、作り直すと変わるので除く。"""
     out: dict[tuple[str, str], list[str]] = {}
     for day, doc in docs.items():
         for i in (doc.get("items") or []) + (doc.get("overflow_items") or []):
             days = out.setdefault((i["source"], i["id"]), [])
-            if i["source"] != "epss" and day not in days:
+            if i["source"] not in ("epss", "ssvc") and day not in days:
                 days.append(day)
     return {k: v for k, v in out.items() if v}
 
 
 def updates(docs: dict[str, dict]) -> set[tuple[str, str, str]]:
-    """後日の EPSS の続報の書き足し（元の日, CVE, 続報の日）。"""
+    """後日の続報（KEV・SSVC・EPSS）の書き足し（元の日, CVE, 続報の日）。"""
     return {(day, u["cve"], u["date"]) for day, doc in docs.items() for e in entries(doc) for u in e.get("updates") or []}
 
 
@@ -89,7 +89,7 @@ def verify(before: Path, after: Path, start: str, end: str, summaries: bool = Tr
     ng("ニュースが減る日", [f'{d} {len(a[d].get("news") or [])}→{len((b.get(d) or {}).get("news") or [])}' for d in period(a)
                     if len((b.get(d) or {}).get("news") or []) < len(a[d].get("news") or [])])
     ng("2日に重複する項目", [f"{k[1]}（{'・'.join(v)}）" for k, v in ib.items() if len(v) > 1 and len(ia.get(k, [])) < 2])
-    ng("消える EPSS の書き足し", sorted(updates(a) - updates(b)))
+    ng("消える続報の書き足し", sorted(updates(a) - updates(b)))
     ng("期間外で変わる日", [d for d in sorted(a.keys() | b.keys()) if not start <= d <= end and a.get(d) != b.get(d)])
     if summaries:
         ng("要約の抜け", missing_summaries(period(b)))
