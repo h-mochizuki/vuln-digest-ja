@@ -30,7 +30,7 @@ CVE.org（CVE List）の新着は情報源にしていません。1日に数百�
 | `grouping.max_entries_per_group` | 1つのまとめから要約する件数の上限（KEV 掲載などの必ず要約するものは除く） |
 | `alerts` | JPCERT/CC の注意喚起・IPA の重要なセキュリティ情報の RSS。タイトルに CVE があれば、その項目に 🇯🇵注意喚起 を付け、優先度を「高」以上にする |
 | `news` | インシデント・ニュースの RSS（`feeds`。公式発表のフィードには `"official": true` を付ける）。`max_per_day` は1日に集める記事の上限、`excerpt_max_chars` は Claude に渡す抜粋の文字数。記事の本文は取得しない |
-| `vulnrichment` | CISA Vulnrichment の SSVC（悪用確認・PoC 公開など）を CVE ごとに取得する |
+| `vulnrichment` | CISA Vulnrichment の SSVC（悪用確認・PoC 公開など）を CVE ごとに取得する。`watch_days` は、以前に載せた項目の評価を見張る日数。この期間に PoC 公開・悪用確認などが付いたら続報にする |
 | `sources.jvn.min_cvss` | JVN の対象にする CVSS の下限 |
 | `sources.jvn.always_include_jpcert` | JPCERT/CC 調整分（`JVNDB-xxxx-000xxx`）を CVSS によらず含めるか |
 | `sources.ghsa.severities` | GitHub Advisory の対象にする深刻度 |

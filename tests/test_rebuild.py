@@ -62,5 +62,21 @@ class ReapplyLaterUpdatesTest(unittest.TestCase):
         self.assertEqual(len(self.load(self.BEFORE)["entries"][0]["updates"]), 1)
 
 
+class SaveSsvcFollowupsTest(unittest.TestCase):
+    def test_keeps_only_followups_to_days_before_period(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, path = Path(tmp), Path(tmp) / "cache" / "ssvc.json"
+            doc = E.empty_doc("2026-12-10")
+
+            def followup(source, day):
+                return {"item": item(f"{source}-{day}", source), "original": {"date": day, "key": "K", "cve": "CVE-1"}}
+            doc["followups"] = [followup("ssvc", "2026-12-01"), followup("ssvc", "2026-12-09"), followup("jvn", "2026-12-01")]
+            write_day(data_dir, doc)
+            B.save_ssvc_followups(data_dir, ["2026-12-09", "2026-12-10", "2026-12-11"], path)
+            kept = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual({d: [f["item"]["id"] for f in fs] for d, fs in kept.items()},
+                             {"2026-12-10": ["ssvc-2026-12-01"]})
+
+
 if __name__ == "__main__":
     unittest.main()

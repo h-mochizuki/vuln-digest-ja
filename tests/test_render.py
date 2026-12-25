@@ -81,6 +81,10 @@ def followup(source, cve):
     if source == "epss":
         f["extra"] = {"epss": {"cve": cve, "score": 0.2, "percentile": 0.9}, "level": 1,
                       "priority_from": "中", "priority_to": "高"}
+    if source.startswith("ssvc"):  # ssvc:active / ssvc:poc
+        f["source"], exploitation = source.split(":")
+        f["extra"] = {"ssvc": {"cve": cve, "exploitation": exploitation, "date": "2026-12-09"},
+                      "priority_from": "中", "priority_to": "緊急" if exploitation == "active" else "高"}
     return {"item": f, "original": {"date": "2026-12-01", "key": cve, "cve": cve}}
 
 
@@ -122,6 +126,38 @@ class ReportLayoutTest(unittest.TestCase):
         self.assertIn("CVE-F-jvn", rest)
         self.assertNotIn("CVE-F-kev", rest)
         self.assertNotIn("CVE-F-epss", rest)
+
+    def test_ssvc_followups_are_in_exploited_section(self):
+        md = self.report(followups=[followup("ssvc:active", "CVE-S-A"), followup("ssvc:poc", "CVE-S-P")])
+        confirmed, likely = md[md.index('<h2 id="exploited">'):md.index('<h2 id="alerts">')].split("### 📈")
+        self.assertIn("CVE-S-A", confirmed)
+        self.assertIn("CISA SSVC（2026-12-09）", confirmed)
+        self.assertIn("CVE-S-P", likely)
+        self.assertIn("🟡 中 → 🟠 高", likely)
+        self.assertNotIn("CVE-S-A", likely)
+        self.assertNotIn('<h2 id="followups">', md)
+        self.assertIn("| CISA SSVC（PoC 公開・悪用確認など） | - | 2 |", md)
+
+    def test_updates_are_noted_in_original_entry(self):
+        e = entry(item("CVE-1"), summary={"title_ja": "t", "summary_ja": "s", "affected_ja": "a", "action_ja": "a",
+                                          "priority": "中"})
+        e["updates"] = [
+            {"date": "2026-12-12", "kind": "ssvc", "cve": "CVE-1", "ssvc": {"exploitation": "poc"},
+             "priority_from": "中", "priority_to": "高"},
+            {"date": "2026-12-14", "kind": "kev", "cve": "CVE-1", "priority_from": "高", "priority_to": "緊急"},
+            {"date": "2026-12-15", "kind": "epss", "cve": "CVE-1", "score": 0.6, "percentile": 0.99, "level": 2,
+             "priority_from": "緊急", "priority_to": "緊急"}]
+        self.assertEqual(R.raised_note(e), " → 🔴 緊急（12/14）")
+        md = "\n".join(R.render_entry(e))
+        for text in ("PoC（実証コード）が公開されました", "CISA KEV に追加され", "EPSS が 60.0%", "🔴 緊急 のまま"):
+            self.assertIn(text, md)
+
+    def test_rule_note_only_when_rules_are_mixed(self):
+        old = {"date": "2026-12-24", "ruled": False, "total": 1}
+        new = {"date": "2026-12-25", "ruled": True, "total": 1}
+        self.assertEqual(R.rule_note([old], ""), [])
+        self.assertEqual(R.rule_note([new], ""), [])
+        self.assertIn("2026-12-24 まで", R.rule_note([new, old], "../")[0])
 
     def test_empty_sections_are_omitted(self):
         md = self.report(entries=[], followups=[], alerts=[], overflow_entries=[])

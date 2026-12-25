@@ -6,6 +6,7 @@
   key と情報源の ID の集まりが同じ entry だけを引き継ぎ、それ以外を Claude に要約させる
 - 前の日に載せた CVE だけからなるものは「続報」にする（要約しない）
 - 以前に載せた項目の EPSS が上の段階に上がったものも「続報」にする（work/epss_scores.csv.gz を使う）
+- 以前に載せた項目の SSVC に PoC 公開・悪用確認などが後から付いたものも「続報」にする（collect.py の ssvc_watch を使う）
 - 国内の注意喚起（JPCERT/CC・IPA）は、関連する項目へのリンクを付けて doc["alerts"] に入れる
 - セキュリティ全般のインシデント・ニュースは doc["news"] に入れる（見出し・URL・出典・公開日だけ）。
   記事の集まりが以前と同じなら要約を引き継ぎ、そうでなければ見出しと RSS の抜粋を Claude に渡して、その日の分をまとめ直させる
@@ -32,6 +33,7 @@ WORK = ROOT / "work"
 DATA = ROOT / "data"
 TODAY_PATH = ROOT / "state" / "today.json"
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+SSVC_WATCH_DAYS = int((CONFIG.get("vulnrichment") or {}).get("watch_days", 0))
 
 
 def load_doc(path: Path, date: str) -> dict | None:
@@ -58,7 +60,12 @@ def prepare(new: dict, data_dir: Path, work_dir: Path, max_entries: int,
     if P.ENABLED and epss_path.exists():
         n = E.add_epss_followups(doc, data_dir, P.load(epss_path))
         print(f"[info] EPSS の続報: {n}件")
+    if "ssvc_watch" in new:
+        tracked = E.ssvc_tracking(data_dir, date, SSVC_WATCH_DAYS)
+        print(f'[info] SSVC の続報: {E.add_ssvc_followups(doc, tracked, new["ssvc_watch"])}件')
     n_e, n_g, kept_overview = E.reuse_summaries(doc, olds)
+    for e in doc["entries"]:  # 引き継いだ要約の優先度も、今の情報源で決め直す
+        E.set_priority(e)
     if olds:
         print(f"[info] 以前の要約を引き継ぎました: 項目 {n_e}件・グループ {n_g}件"
               + ("・全体のまとめ" if kept_overview else ""))

@@ -25,7 +25,7 @@ class SanitizeTest(unittest.TestCase):
         }
         self.assertEqual(E.sanitize_summaries(raw), {
             "overview": "全体",
-            "entries": {"CVE-1": {"title_ja": "t", "priority": "高"}},
+            "entries": {"CVE-1": {"title_ja": "t"}},  # 優先度は受け取らない
             "groups": {"group-1": {"title_ja": "g"}},
         })
 
@@ -43,18 +43,14 @@ class ApplySummariesTest(unittest.TestCase):
         self.assertEqual(s["title_ja"], "要約タイトル")
         self.assertEqual(s["summary_ja"], "JVNDB-1 description")
         self.assertEqual(s["affected_ja"], "Acme App")
-        self.assertEqual(s["priority"], "高")
+        self.assertEqual(s["priority"], "低")
         self.assertTrue(s["generated"])
 
-    def test_invalid_priority_falls_back(self):
-        e = entry(item("A", cves=["CVE-1"], severity="medium"))
-        E.apply_summaries([e], {"entries": {"CVE-1": {"title_ja": "t", "priority": "とても高い"}}})
-        self.assertEqual(e["summary"]["priority"], "中")
-
-    def test_priority_is_not_lowered_below_floor(self):
-        e = entry(item("A", cves=["CVE-1"], severity="low", kev=True))
-        E.apply_summaries([e], {"entries": {"CVE-1": {"title_ja": "t", "priority": "低"}}})
-        self.assertEqual(e["summary"]["priority"], "高")
+    def test_priority_is_decided_by_script(self):
+        for prio in ("低", "高", "とても高い"):
+            e = entry(item("A", cves=["CVE-1"], severity="low", kev=True))
+            E.apply_summaries([e], {"entries": {"CVE-1": {"title_ja": "t", "priority": prio}}})
+            self.assertEqual(e["summary"]["priority"], "緊急")
 
     def test_missing_summary_uses_original_text(self):
         e = entry(item("A", cves=["CVE-1"]))
@@ -103,8 +99,15 @@ class ClaudeInputTest(unittest.TestCase):
     def test_only_text_fields_are_passed(self):
         e = entry(item("A", cves=["CVE-1"], kev=True))
         (out,) = E.claude_input([e])
-        self.assertEqual(set(out), {"key", "cves", "sources"})
+        self.assertEqual(set(out), {"key", "cves", "priority", "critical", "sources"})
+        self.assertEqual((out["priority"], out["critical"]), ("緊急", False))
         self.assertNotIn("previous", out["sources"][0])
+
+    def test_critical_flag(self):
+        for cvss, severity, want in ((9.0, "critical", True), (None, "critical", True), (8.9, "high", False)):
+            it = item("A", severity=severity)
+            it["cvss"] = cvss
+            self.assertEqual(E.claude_input([entry(it)])[0]["critical"], want)
 
 
 def news_doc(*urls, topics=None):

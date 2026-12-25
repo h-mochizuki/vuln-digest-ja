@@ -9,7 +9,9 @@
   上限では1件として数える。entry に group（グループの id）を付け、doc["groups"] に製品名と要約を持つ
 - 同じベンダーの製品が同じ回に多く出た日（月例パッチなど）は、ベンダー単位で1つのグループにする
 - 国内の注意喚起（JPCERT/CC・IPA）は doc["alerts"] に持ち、関連する CVE の項目へのリンクを付ける
-- 以前に載せた entry の EPSS が上の段階に上がったら「続報（source: epss）」にし、元の entry に updates を追記する
+- 優先度はスクリプトが決める（rate）。Claude の出力からは取らない
+- 以前に載せた entry の EPSS が上の段階に上がったら「続報（source: epss）」、CISA の SSVC で PoC 公開・悪用確認などが
+  後から付いたら「続報（source: ssvc）」にする。KEV への追加と合わせて、元の entry に updates を追記し、優先度を引き上げる
 - セキュリティ全般のインシデント・ニュースは doc["news"] に持つ（CVE ごとの項目とは別。RSS の抜粋は保存しない）。
   Claude が選んで同じ話題をまとめた要約は doc["news_topics"] に持つ（要約がなければ None）
 
@@ -29,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import epss as P  # noqa: E402
 
 VERSION = 2
+PRIORITY_RULE = 2  # 優先度の決め方の版（doc["priority_rule"]）。ない日は、以前の基準で決めたもの
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 PRIORITY_ORDER = {"緊急": 0, "高": 1, "中": 2, "低": 3}
 SOURCE_ORDER = {"jvn": 0, "kev": 1, "ghsa": 2}  # タイトルなどに使う情報源の優先順（日本語の JVN を先に）
@@ -49,6 +52,7 @@ def ssvc_exploitation(item: dict) -> str | None:
 
 
 SSVC_RANK = {"active": 0, "poc": 1}
+UPDATE_KINDS = ("kev", "ssvc", "epss")  # 元の日の entry に書き足し、優先度を引き上げる続報
 
 
 def item_epss(item: dict) -> dict | None:
@@ -81,37 +85,77 @@ def item_rank(item: dict) -> tuple:
             SEVERITY_ORDER.get(item.get("severity"), 4), -(item.get("cvss") or 0), -(e["score"] if e else 0))
 
 
-def must_summarize(entry: dict) -> bool:
-    """上限に関係なく要約する entry（KEV 掲載、国内の注意喚起、SSVC で悪用確認・PoC 公開、critical、
-    または EPSS がしきい値以上の情報源を含む）。"""
-    return any(is_kev(s) or has_alert(s) or ssvc_exploitation(s) in SSVC_RANK
-               or s.get("severity") == "critical" or epss_level(s) > 0 for s in entry["sources"])
+def is_critical(item: dict) -> bool:
+    """CVSS 9.0 以上（スコアがなければ深刻度が critical）か。"""
+    return (item.get("cvss") or 0) >= 9.0 or item.get("severity") == "critical"
 
 
-def priority_floor(item: dict) -> str | None:
-    """KEV・国内の注意喚起・SSVC・EPSS から決まる優先度の下限。"""
-    floor = P.level_priority(epss_level(item))
-    if is_kev(item) or has_alert(item) or ssvc_exploitation(item) == "active":
-        floor = higher("高", floor)  # 悪用確認済み・国内で注意喚起が出たものは高以上
-    return floor
+def is_mass_exploitable(ssvc: dict | None) -> bool:
+    """SSVC で「攻撃を自動化でき、影響が全面的」と評価されているか。"""
+    return bool(ssvc) and ssvc.get("automatable") == "yes" and ssvc.get("technical_impact") == "total"
+
+
+def item_ssvc(item: dict) -> dict | None:
+    return (item.get("extra") or {}).get("ssvc")
+
+
+def rate(sources: list[dict]) -> str:
+    """優先度を決める（要約の有無によらず、ここだけで決める）。悪用の状況 → 攻撃のしやすさ → 深刻さの順に見る。
+
+    - 緊急: KEV 掲載、SSVC で悪用確認、EPSS の段階（50% 以上）
+    - 高: 国内の注意喚起、PoC 公開、EPSS の段階（10% 以上）、または認証・操作なしでネットワークから攻撃でき、
+      かつ「CVSS 9.0 以上」か「自動化可能で影響が全面的」
+    - 中: 上に当てはまらない CVSS 7.0 以上 ／ 低: それ以外
+    """
+    if any(is_kev(s) or ssvc_exploitation(s) == "active" for s in sources):
+        return "緊急"
+    prio = "中" if any(is_critical(s) or (s.get("cvss") or 0) >= 7.0 or s.get("severity") == "high"
+                      for s in sources) else "低"
+    for s in sources:
+        prio = higher(prio, P.level_priority(epss_level(s)))
+    remote = (attack_conditions({"sources": sources}) or {}).get("remote_unauth")
+    if (any(has_alert(s) or ssvc_exploitation(s) == "poc" for s in sources)
+            or (remote and any(is_critical(s) or is_mass_exploitable(item_ssvc(s)) for s in sources))):
+        prio = higher("高", prio)
+    return prio
 
 
 def default_priority(item: dict) -> str:
-    prio = {"critical": "緊急", "high": "高", "medium": "中"}.get(item.get("severity"), "低")
-    return higher(prio, priority_floor(item))
+    return rate([item])
 
 
 def entry_default_priority(entry: dict) -> str:
-    return min((default_priority(s) for s in entry["sources"]), key=PRIORITY_ORDER.get)
+    return rate(entry["sources"])
 
 
-def enforce_priority(entry: dict) -> None:
-    """KEV・EPSS から決まる下限より、要約の優先度を下げない（KEV は高以上、EPSS は段階ごとの優先度以上）。"""
-    s = entry.get("summary")
-    if not s or s.get("priority") not in PRIORITY_ORDER:
-        return
-    for x in entry["sources"]:
-        s["priority"] = higher(s["priority"], priority_floor(x))
+def legacy_priority(item: dict) -> str:
+    """基準を変える前（priority_rule がないデータ）の優先度。過去の日の優先度を変えないために使う。"""
+    prio = {"critical": "緊急", "high": "高", "medium": "中"}.get(item.get("severity"), "低")
+    prio = higher(prio, P.level_priority(epss_level(item)))
+    if is_kev(item) or has_alert(item) or ssvc_exploitation(item) == "active":
+        prio = higher("高", prio)
+    return prio
+
+
+def base_priority(doc: dict, entry: dict) -> str:
+    """載せた時点の優先度。要約があればその優先度、なければその日のデータの基準で決める。"""
+    prio = (entry.get("summary") or {}).get("priority")
+    if prio in PRIORITY_ORDER:
+        return prio
+    if doc.get("priority_rule") == PRIORITY_RULE:
+        return entry_default_priority(entry)
+    return min((legacy_priority(s) for s in entry["sources"]), key=PRIORITY_ORDER.get)
+
+
+def set_priority(entry: dict) -> None:
+    """要約の優先度を、今の情報源から決め直す。"""
+    if entry.get("summary"):
+        entry["summary"]["priority"] = entry_default_priority(entry)
+
+
+def must_summarize(entry: dict) -> bool:
+    """上限に関係なく要約する entry（CVSS 9.0 以上、または優先度が「高」以上になるもの）。"""
+    return any(is_critical(s) for s in entry["sources"]) or entry_default_priority(entry) in ("緊急", "高")
 
 
 # ---------------------------------------------------------------- 攻撃条件（CVSS ベクタ）
@@ -417,7 +461,7 @@ def add_to_index(index: dict[str, dict], doc: dict) -> None:
 
 
 def empty_doc(date: str) -> dict:
-    return {"version": VERSION, "date": date, "overview": None, "entries": [], "followups": [],
+    return {"version": VERSION, "priority_rule": PRIORITY_RULE, "date": date, "overview": None, "entries": [], "followups": [],
             "overflow_entries": [], "groups": {}, "alerts": [], "news": [], "errors": []}
 
 
@@ -443,7 +487,7 @@ def build_day(date: str, new_items: list[dict], prev_doc: dict | None, reported:
             hit["cves"] = sorted(set(hit["cves"]) | set(cves))
             for c in cves:
                 today[c] = hit
-            enforce_priority(hit)
+            set_priority(hit)
         elif cves and all(c in reported for c in cves):  # 前の日に載せた CVE だけ: 続報
             doc["followups"].append({"item": it, "original": {**reported[cves[0]], "cve": cves[0]}})
         else:
@@ -569,7 +613,7 @@ def fallback_summary(entry: dict) -> dict:
     }
 
 
-SUMMARY_FIELDS = ("title_ja", "summary_ja", "affected_ja", "action_ja", "priority")
+SUMMARY_FIELDS = ("title_ja", "summary_ja", "affected_ja", "action_ja")
 GROUP_SUMMARY_FIELDS = ("title_ja", "summary_ja", "action_ja")
 
 
@@ -616,24 +660,33 @@ def apply_summaries(entries: list[dict], summaries: dict | None) -> list[str]:
         s = smap.get(e["key"])
         fb = fallback_summary(e)
         if s:
-            e["summary"] = {k: s.get(k) or fb[k] for k in ("title_ja", "summary_ja", "affected_ja", "action_ja")}
-            e["summary"]["priority"] = s.get("priority") if s.get("priority") in PRIORITY_ORDER else fb["priority"]
+            e["summary"] = {k: s.get(k) or fb[k] for k in SUMMARY_FIELDS}
+            e["summary"]["priority"] = fb["priority"]  # 優先度は Claude に決めさせない
             e["summary"]["generated"] = True
         else:
             e["summary"] = fb
             missing.append(e["key"])
-        enforce_priority(e)
     return missing
 
 
 def claude_input(entries: list[dict]) -> list[dict]:
-    """Claude に渡す形（説明文などに絞る）。"""
+    """Claude に渡す形（説明文などに絞る）。priority は決めた優先度、critical は CVSS 9.0 以上か（要約で警戒を促す）。"""
     keep = ("id", "source", "title", "description", "severity", "cvss", "cves", "products", "published", "url", "extra")
-    return [{"key": e["key"], "cves": e["cves"], "sources": [{k: s.get(k) for k in keep} for s in e["sources"]]}
+    return [{"key": e["key"], "cves": e["cves"], "priority": entry_default_priority(e),
+             "critical": any(is_critical(s) for s in e["sources"]), "sources": [{k: s.get(k) for k in keep} for s in e["sources"]]}
             for e in entries]
 
 
-# ---------------------------------------------------------------- EPSS の続報
+# ---------------------------------------------------------------- 続報による引き上げ（EPSS・SSVC・KEV）
+
+def current_priority(doc: dict, entry: dict, skip=lambda day: False) -> str:
+    """続報（updates）で上がった分を含む、今の優先度。skip(日付) が真の続報は除く。"""
+    prio = base_priority(doc, entry)
+    for u in entry.get("updates") or []:
+        if u.get("priority_to") in PRIORITY_ORDER and not skip(u["date"]):
+            prio = higher(prio, u["priority_to"])
+    return prio
+
 
 def epss_tracking(data_dir: Path, before: str) -> tuple[dict[str, dict], str | None]:
     """before より前の日のデータから、EPSS を見張る entry の一覧と、直近に使った EPSS のモデルを返す。
@@ -666,11 +719,10 @@ def epss_tracking(data_dir: Path, before: str) -> tuple[dict[str, dict], str | N
                     continue
                 ee = entry_epss(e)
                 t = {"date": doc["date"], "key": e["key"], "cves": cves, "level": P.level(ee["score"]) if ee else 0,
-                     "priority": (e.get("summary") or {}).get("priority") or entry_default_priority(e)}
+                     "priority": current_priority(doc, e, lambda day: day >= before)}
                 for u in e.get("updates") or []:
                     if u.get("kind") == "epss" and u["date"] < before:
                         t["level"] = max(t["level"], u["level"])
-                        t["priority"] = higher(t["priority"], u["priority_to"])
                 tracked[f'{doc["date"]}|{e["key"]}'] = t
         for k, lv in (meta.get("rebaseline") or {}).items():
             if k in tracked:
@@ -726,12 +778,98 @@ def add_epss_followups(doc: dict, data_dir: Path, data: dict | None) -> int:
     return added
 
 
+def ssvc_rank(ssvc: dict | None) -> int:
+    """悪用の状況の進み具合（2: 悪用確認、1: PoC 公開、0: どちらでもない）。"""
+    return {"active": 2, "poc": 1}.get((ssvc or {}).get("exploitation"), 0)
+
+
+def ssvc_tracking(data_dir: Path, before: str, days: int) -> list[dict]:
+    """before より前の days 日に載せた entry のうち、SSVC を見張るもの（KEV 掲載済み・悪用確認済み・CVE なしは除く）。
+
+    戻り値: {date, key, cves, sources, known（これまでに分かっている SSVC）, priority（今の優先度）} の一覧。
+    before の日に出した続報は含めない（作り直しても同じ結果にするため）。後の日に出したものは、二重に出さないよう含める。
+    """
+    since = (Date.fromisoformat(before) - timedelta(days=days)).isoformat()
+    tracked: list[dict] = []
+    kev_cves: set[str] = set()
+    for path in sorted(data_dir.glob("*.json")):
+        if path.stem < since or path.stem == before:
+            continue
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        for f in doc.get("followups") or []:
+            if f["item"]["source"] == "kev":
+                kev_cves.update(f["item"].get("cves") or [])
+        if path.stem > before:
+            continue
+        for e in (doc.get("entries") or []) + (doc.get("overflow_entries") or []):
+            old = {p["cve"] for p in e.get("previous") or []}
+            cves = [c for c in e.get("cves") or [] if c not in old]
+            known = [s for s in map(item_ssvc, e["sources"]) if s]
+            known += [u["ssvc"] for u in e.get("updates") or [] if u.get("kind") == "ssvc" and u["date"] != before]
+            if not cves or any(is_kev(s) for s in e["sources"]) or any(ssvc_rank(s) == 2 for s in known):
+                continue
+            tracked.append({"date": doc["date"], "key": e["key"], "cves": cves, "sources": e["sources"], "known": known,
+                            "priority": current_priority(doc, e, lambda day: day == before)})
+    return [t for t in tracked if not set(t["cves"]) & kev_cves]
+
+
+def add_ssvc_followups(doc: dict, tracked: list[dict], found: dict[str, dict]) -> int:
+    """見張っている entry の SSVC（found: CVE → 今の評価）が進んでいれば、doc に続報を足す。足した件数を返す。
+
+    続報にするのは、PoC 公開・悪用確認が新しく付いたときと、「自動化可能で影響が全面的」と評価されて優先度が上がるとき。
+    """
+    kev_today = {c for f in doc["followups"] if f["item"]["source"] == "kev" for c in f["item"].get("cves") or []}
+    present = {f["item"]["id"] for f in doc["followups"]}
+    added = []
+    for t in tracked:
+        hits = [found[c] for c in t["cves"] if c in found]
+        if not hits or set(t["cves"]) & kev_today:
+            continue
+        new = max(hits, key=lambda v: (ssvc_rank(v), is_mass_exploitable(v)))
+        prio = higher(t["priority"], rate(t["sources"] + [{"source": "ssvc", "extra": {"ssvc": new}}]))
+        advanced = ssvc_rank(new) > max(map(ssvc_rank, t["known"]), default=0)
+        spreading = is_mass_exploitable(new) and not any(map(is_mass_exploitable, t["known"])) and prio != t["priority"]
+        ident = f'SSVC:{new["cve"]}:{doc["date"]}'
+        if not (advanced or spreading) or ident in present:
+            continue
+        present.add(ident)
+        label = {2: "悪用が確認されました", 1: "PoC（実証コード）が公開されました"}.get(
+            ssvc_rank(new), "攻撃を自動化でき、影響が全面的と評価されました")
+        added.append({
+            "item": {"id": ident, "source": "ssvc", "title": f"CISA の評価: {label}", "description": "",
+                     "severity": None, "cvss": None, "cves": [new["cve"]], "products": [], "published": new.get("date"),
+                     "url": f'https://nvd.nist.gov/vuln/detail/{new["cve"]}',
+                     "extra": {"ssvc": new, "priority_from": t["priority"], "priority_to": prio}},
+            "original": {"date": t["date"], "key": t["key"], "cve": new["cve"]}})
+    added.sort(key=lambda f: (-ssvc_rank(f["item"]["extra"]["ssvc"]), f["original"]["date"], f["original"]["key"]))
+    doc["followups"] += added
+    return len(added)
+
+
+def followup_update(doc: dict, f: dict, target: dict, entry: dict) -> dict:
+    """続報 f を、元の日（target）の entry に書き足す形にする。"""
+    it, kind = f["item"], f["item"]["source"]
+    ex = it["extra"]
+    update = {"date": doc["date"], "kind": kind, "cve": f["original"]["cve"]}
+    if kind == "epss":
+        return {**update, "score": ex["epss"]["score"], "percentile": ex["epss"]["percentile"], "level": ex["level"],
+                "priority_from": ex["priority_from"], "priority_to": ex["priority_to"]}
+    if kind == "ssvc":
+        update["ssvc"] = ex["ssvc"]
+    before = current_priority(target, entry, lambda day: day >= doc["date"])
+    return {**update, "priority_from": before,
+            "priority_to": higher(before, ex["priority_to"] if kind == "ssvc" else default_priority(it))}
+
+
 def apply_followup_updates(doc: dict, data_dir: Path) -> list[str]:
-    """EPSS の続報を、元の日の entry の updates に追記する（同じものは足さない）。書き換えた日付を返す。"""
+    """EPSS・SSVC・KEV の続報を、元の日の entry の updates に追記する（同じものは足さない）。書き換えた日付を返す。"""
     changed: dict[str, dict] = {}
     for f in doc.get("followups") or []:
         it, o = f["item"], f["original"]
-        if it["source"] != "epss" or o["date"] >= doc["date"]:
+        if it["source"] not in UPDATE_KINDS or o["date"] >= doc["date"]:
             continue
         path = data_dir / f'{o["date"]}.json'
         if o["date"] not in changed:
@@ -739,15 +877,12 @@ def apply_followup_updates(doc: dict, data_dir: Path) -> list[str]:
                 continue
             changed[o["date"]] = json.loads(path.read_text(encoding="utf-8"))
         target = changed[o["date"]]
-        ex = it["extra"]
-        update = {"date": doc["date"], "kind": "epss", "cve": o["cve"], "score": ex["epss"]["score"],
-                  "percentile": ex["epss"]["percentile"], "level": ex["level"],
-                  "priority_from": ex["priority_from"], "priority_to": ex["priority_to"]}
         for e in (target.get("entries") or []) + (target.get("overflow_entries") or []):
             if e["key"] == o["key"]:
-                ups = e.setdefault("updates", [])
-                if not any(u["date"] == update["date"] and u["kind"] == "epss" and u["cve"] == update["cve"] for u in ups):
-                    ups.append(update)
+                if not any((u["date"], u["kind"], u["cve"]) == (doc["date"], it["source"], o["cve"])
+                           for u in e.get("updates") or []):
+                    update = followup_update(doc, f, target, e)
+                    e.setdefault("updates", []).append(update)
                 break
     for d, target in changed.items():
         finalize_doc(target)  # 照合用の items の優先度にも反映する
@@ -781,38 +916,37 @@ def remove_updates_since(data_dir: Path, start: str, end: str | None = None) -> 
 
 
 def final_priority(base: str, entry: dict) -> dict:
-    """照合用の最終的な優先度。base に、後日の EPSS の続報（entry の updates）で上がった分を反映する。
+    """照合用の最終的な優先度。base に、後日の続報（entry の updates）で上がった分を反映する。
 
     {"priority": 優先度} を返し、EPSS の続報で上がったときは "epss_raised": True も付ける。
     """
-    prio = base
+    prio, by_epss = base, False
     for u in entry.get("updates") or []:
-        if u.get("kind") == "epss" and u.get("priority_to") in PRIORITY_ORDER:
+        if u.get("priority_to") in PRIORITY_ORDER:
+            by_epss |= u.get("kind") == "epss" and higher(base, u["priority_to"]) != base
             prio = higher(prio, u["priority_to"])
-    return {"priority": prio, **({"epss_raised": True} if prio != base else {})}
+    return {"priority": prio, **({"epss_raised": True} if by_epss else {})}
 
 
 def finalize_doc(doc: dict) -> dict:
     """保存用に、vuln-check-local 互換の items / overflow_items を付ける（作り直しても同じ結果になる）。
 
     各件の priority は、まとめが決めた最終的な優先度（vuln-check-local はこれをそのまま使う）。
-    - entries: 要約の優先度（KEV などの下限を反映済み）
-    - followups: EPSS の続報は上げた先の優先度、それ以外は情報源の既定の優先度
-    - overflow_entries: 情報源の既定の優先度（深刻度に、KEV・国内の注意喚起・SSVC・EPSS の下限を加えたもの）
-    entries と overflow_entries は、後日の EPSS の続報で上がった分も反映する。
+    - entries: 要約の優先度 ／ overflow_entries: 同じ基準で決めた優先度。どちらも後日の続報で上がった分を反映する
+    - followups: EPSS・SSVC の続報は上げた先の優先度、それ以外は情報源だけで決めた優先度
+    priority_rule がない（基準を変える前の）日は、以前の基準のままにする。
     """
+    ruled = doc.get("priority_rule") == PRIORITY_RULE
     items = []
     for e in doc["entries"]:
-        base = (e.get("summary") or {}).get("priority")
-        base = base if base in PRIORITY_ORDER else entry_default_priority(e)
         for s in e["sources"]:
-            items.append({**s, "summary": e["summary"], **final_priority(base, e), "_entry": e["key"]})
+            items.append({**s, "summary": e["summary"], **final_priority(base_priority(doc, e), e), "_entry": e["key"]})
     for f in doc["followups"]:
         it = f["item"]
-        prio = it["extra"]["priority_to"] if it["source"] == "epss" else default_priority(it)
+        prio = it["extra"].get("priority_to") or (default_priority(it) if ruled else legacy_priority(it))
         items.append({**it, "summary": {"priority": prio, "title_ja": it["title"]}, "priority": prio,
                       "_followup": f["original"]})
-    overflow_items = [{**s, **final_priority(default_priority(s), e), "_entry": e["key"]}
+    overflow_items = [{**s, **final_priority(base_priority(doc, e) if ruled else legacy_priority(s), e), "_entry": e["key"]}
                       for e in doc["overflow_entries"] for s in e["sources"]]
     doc["items"] = items
     doc["overflow_items"] = overflow_items

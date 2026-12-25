@@ -151,11 +151,11 @@ class FinalizeDocTest(unittest.TestCase):
         E.finalize_doc(doc)
         by_id = {i["id"]: i for i in doc["items"]}
         self.assertEqual(by_id["G1"]["_entry"], "CVE-1")
-        self.assertEqual(by_id["G0"]["summary"]["priority"], "高")
+        self.assertEqual(by_id["G0"]["summary"]["priority"], "緊急")  # KEV
         self.assertEqual(by_id["G0"]["_followup"]["date"], "2026-12-01")
 
     def test_final_priority_for_each_item(self):
-        doc, _ = build([item("G1", cves=["CVE-1"], severity="medium"),
+        doc, _ = build([item("G1", cves=["CVE-1"], severity="high"),
                         item("G2", cves=["CVE-2"], severity="medium", kev=True),
                         item("G3", cves=["CVE-3"], severity="low")], max_entries=1)
         # G2（KEV）だけを要約し、G1・G3 は要約なし
@@ -166,7 +166,7 @@ class FinalizeDocTest(unittest.TestCase):
         E.finalize_doc(doc)
         by_id = {i["id"]: i for i in doc["items"] + doc["overflow_items"]}
         self.assertEqual(by_id["G2"]["priority"], "緊急")       # 要約の優先度
-        self.assertEqual(by_id["G1"]["priority"], "中")         # 要約なしは既定の優先度
+        self.assertEqual(by_id["G1"]["priority"], "中")         # 要約なしも同じ基準で決める
         self.assertEqual(by_id["G3"]["priority"], "低")
         self.assertEqual(by_id["EPSS:CVE-0"]["priority"], "緊急")  # EPSS の続報は上げた先
         self.assertNotIn("epss_raised", by_id["G1"])

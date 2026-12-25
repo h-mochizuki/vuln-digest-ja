@@ -55,7 +55,7 @@ class VerifyTest(unittest.TestCase):
 
     def test_lost_item_and_update(self):
         self.assertEqual(self.problems(lambda d: d.update({IN: {**E.finalize_doc(E.empty_doc(IN)), "news": [{"id": "n1"}]}})),
-                         ["消える項目", "消える EPSS の書き足し"])
+                         ["消える項目", "消える続報の書き足し"])
 
     def test_fewer_news(self):
         self.assertEqual(self.problems(lambda d: d[IN].update(news=[])), ["ニュースが減る日"])

@@ -10,7 +10,8 @@
 - EPSS は、毎朝の定期実行と同じく前日の日付のスコア（過去分の CSV）を使う。以前に載せた項目の EPSS が
   上の段階に上がった日は続報にし、元の日の項目にも書き足す（作り直す期間の分は、作り直す前に消す）。
   期間より後の日に出した続報は、作り直した項目に書き足し直す
-- 国内の注意喚起は RSS に残っている直近の分だけを照合する（古い期間には付かない）。SSVC は今の評価を使う
+- 国内の注意喚起は RSS に残っている直近の分だけを照合する（古い期間には付かない）。SSVC は今の評価を使う。
+  今の評価では「いつ付いたか」が分からないので、SSVC の続報は新しく作らず、期間より前の日の項目への続報だけを残す
 - 要約は手元の claude コマンド（Claude サブスクリプション）で1日ずつ行う
 - 終了日の既定は前日（今日の分は、翌朝の定期実行が確定する）。作り直した日までの速報（state/today.json）は消す
 """
@@ -139,7 +140,7 @@ def load_epss(day: str) -> dict | None:
 
 
 def reapply_later_updates(data_dir: Path, start: str, end: str) -> list[str]:
-    """end より後の日に出した EPSS の続報を、作り直した日（start〜end）の項目に書き足し直す。書き換えた日付を返す。
+    """end より後の日に出した続報（KEV・SSVC・EPSS）を、作り直した日（start〜end）の項目に書き足し直す。書き換えた日付を返す。
 
     続報は後の日のデータに残っているが、元の日の項目への書き足しは、作り直すと消えるため。
     """
@@ -152,6 +153,22 @@ def reapply_later_updates(data_dir: Path, start: str, end: str) -> list[str]:
         if followups:
             changed.update(E.apply_followup_updates({"date": doc["date"], "followups": followups}, data_dir))
     return sorted(changed)
+
+
+def save_ssvc_followups(data_dir: Path, days: list[str], path: Path) -> None:
+    """作り直す日にある SSVC の続報のうち、期間より前の日の項目へのものを path に控える（--resume でも使う）。
+
+    期間内の項目は、作り直すと今の SSVC が付くので、続報は要らない。
+    """
+    keep = {}
+    for day in days:
+        doc = R.load_json(data_dir / f"{day}.json") if (data_dir / f"{day}.json").exists() else None
+        found = [f for f in (doc or {}).get("followups") or []
+                 if f["item"]["source"] == "ssvc" and f["original"]["date"] < days[0]]
+        if found:
+            keep[day] = found
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(keep, ensure_ascii=False), encoding="utf-8")
 
 
 def worktree_snapshot() -> str:
@@ -232,13 +249,16 @@ def main() -> int:
     for it in items:
         by_day.setdefault(it.pop("_date"), []).append(it)
 
+    ssvc_path = CACHE / "ssvc_followups.json"
     if not args.resume:  # 期間内の既存分を消してから作る
+        save_ssvc_followups(R.DATA, days, ssvc_path)
         for day in days:
             for p in (R.DATA / f"{day}.json", R.REPORTS / f"{day}.md"):
                 p.unlink(missing_ok=True)
-        for d in E.remove_updates_since(R.DATA, args.start, args.end):  # 作り直す期間に出した EPSS の続報を、元の日から消す
+        for d in E.remove_updates_since(R.DATA, args.start, args.end):  # 作り直す期間に出した続報の書き足しを、元の日から消す
             R.rerender_day(d)
 
+    ssvc_followups = (R.load_json(ssvc_path) if ssvc_path.exists() else None) or {}
     reported = E.reported_index(R.DATA, args.start)
     WORK.mkdir(exist_ok=True)
     stopped = False
@@ -255,6 +275,7 @@ def main() -> int:
                                 R.CONFIG.get("max_summaries_per_day"), R.CONFIG.get("grouping"))
         E.add_alerts(doc, alerts_by_day.get(day, []), reported)
         E.add_news(doc, news_by_day.get(day, []))
+        doc["followups"] += ssvc_followups.get(day, [])
         n_epss = E.add_epss_followups(doc, R.DATA, epss)
         doc["rebuilt"] = True
         doc["_new_errors"] = [] if epss or not P.ENABLED else [f"epss: {day} の前日分を取得できませんでした"]
@@ -291,7 +312,7 @@ def main() -> int:
     if not stopped:
         for d in reapply_later_updates(R.DATA, args.start, args.end):
             R.rerender_day(d)
-            print(f"[info] 期間より後に出した EPSS の続報を {d} の項目に書き足し直しました")
+            print(f"[info] 期間より後に出した続報を {d} の項目に書き足し直しました")
         R.clear_flash(args.end)
     R.render_site()
     return 2 if stopped else 0  # 2: 要約に失敗して中断した（--resume で続きから）
