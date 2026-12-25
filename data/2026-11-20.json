@@ -124,7 +124,7 @@
         "summary_ja": "Apache Roller の XML-RPC エンドポイントが、認証の前にベンダー拡張型をデシリアライズします。認証なしのリモートの攻撃者が任意のコードを実行できます。CVE-2026-82384 と同じ根本原因で、より広い範囲のバージョンに当てはまるとされています。CISA KEV に掲載されており、悪用が確認されています。",
         "affected_ja": "Apache Roller（具体的なバージョンは不明。CVE-2026-82384 より広い範囲）",
         "action_ja": "Apache のアナウンスに従って修正版へ更新するか、緩和策を適用してください。CISA の対応期限は 2026-11-23 です。XML-RPC エンドポイントを公開している場合は特に優先してください。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": []
@@ -302,7 +302,7 @@
         "summary_ja": "flyto-core の data.* / file.* の書き込みモジュールにガードがなく、パストラバーサルによる任意ファイル書き込みができます。ファイルの上書きを通じてコード実行にまで至り得ます。CVE-2026-67429 の修正が不完全だったものです。認証なしでリモートから悪用でき、CVSS は 10.0、PoC が公開されています。",
         "affected_ja": "pip: flyto-core 2.26.7 以前",
         "action_ja": "2.26.8 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -468,7 +468,7 @@
         "summary_ja": "http.paginate は最初の base_url しか検証せず、サーバーが返すページ送り先（Link ヘッダーやカーソル）を再検証せずにたどります。攻撃者が用意した最初のレスポンスから、内部アドレスなどへリクエストを送らせることができます。CVSS は 8.5 です。",
         "affected_ja": "pip: flyto-core 2.26.7 以前",
         "action_ja": "2.26.8 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -525,7 +525,7 @@
         "summary_ja": "Etherpad の /static/* ハンドラーにパストラバーサルがあり、認証なしのリモートの攻撃者がサーバー上の任意のファイルを読み取れます。CVSS は 9.8 で、PoC が公開されており、攻撃の自動化が可能とされています。",
         "affected_ja": "npm: ep_etherpad-lite 1.8.14 以上 3.3.3 未満",
         "action_ja": "3.3.3 へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -580,7 +580,7 @@
         "summary_ja": "nltk.internals.java() の JVM 引数注入対策が不完全で、検証されないランチャートークンを通じてサンドボックスを回避できます。認証なしでリモートから悪用でき、CVSS は 9.8 です。PoC が公開されており、攻撃の自動化が可能とされています。",
         "affected_ja": "pip: nltk 3.10.3 以上 3.10.4 未満",
         "action_ja": "3.10.4 へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -803,7 +803,7 @@
         "summary_ja": "DependencyGraph.tree() / triples() が深さを制限しない再帰を使うため、細工した依存構造ファイルでクラッシュ（DoS）します。認証なしでリモートから悪用でき、CVSS は 7.5 です。",
         "affected_ja": "pip: nltk 3.10.3 以下",
         "action_ja": "3.10.4 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -858,7 +858,7 @@
         "summary_ja": "WordNet の Synset.tree() / acyclic_tree() に再帰の深さ制限がなく、長い非循環の関係をたどるとクラッシュ（DoS）します。認証なしでリモートから悪用でき、CVSS は 7.5 です。",
         "affected_ja": "pip: nltk 3.10.3 以下",
         "action_ja": "3.10.4 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -914,7 +914,7 @@
         "summary_ja": "config_prover9 の binary_location に相対パスを渡せるため、カレントディレクトリ内の細工したバイナリが実行され、ローカルでコードが実行されます。ユーザー操作が必要なローカル攻撃で、CVSS は 7.3 です。",
         "affected_ja": "pip: nltk 3.10.3 以下",
         "action_ja": "3.10.4 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1027,7 +1027,7 @@
         "summary_ja": "エンティティ一覧のエンドポイント（GET /api/ ）の sort パラメーターが生の SQL に連結され、認証なしの攻撃者が任意の SQL を実行できます。全テーブルが対象で、CVSS は 9.4、攻撃の自動化が可能とされています。",
         "affected_ja": "go: github.com/daptin/daptin 0.12.29 以下",
         "action_ja": "0.12.30 へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1999,7 +1999,7 @@
         "summary_ja": "Mistune のインライン画像の解析（precedence_scan）で二次の計算量になり、画像の深さ制限（max_image_depth）が働かないため、1 回のリクエストでワーカーを占有できます。認証なしでリモートから悪用でき、CVSS は 7.5 です。",
         "affected_ja": "pip: mistune 3.3.4 未満",
         "action_ja": "3.3.4 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2478,7 +2478,7 @@
         "summary_ja": "verify_bundle は DSSE エンベロープとクレームごとの署名を検証すると説明していますが、実際にはクレームごとの署名を検証しません。署名の不正なクレームを含むバンドルが検証を通ります。重大度は High です（CVSS v4 のベクタのみ）。",
         "affected_ja": "pip: mareforma 0.3.0 以上 0.3.8 未満",
         "action_ja": "0.3.8 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2664,7 +2664,7 @@
         "summary_ja": "Fabio はルートの選択に、正規化していない生のリクエストパスを使います。ドットセグメントや二重スラッシュを含むパスで別のルートが選ばれ、ルートごとの ACL と Basic 認証を回避できます。認証なしでリモートから悪用でき、CVSS は 9.1、攻撃の自動化が可能とされています。",
         "affected_ja": "go: github.com/fabiolb/fabio 1.7.3 未満",
         "action_ja": "1.7.3 へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -2795,7 +2795,7 @@
         "summary_ja": "Tomcat の RewriteValve で [F]/[G]/[R] のルールに一致しても処理が止まらず（Execution After Redirect）、本来拒否・リダイレクトされるべきリクエストが処理されます。認証なしでリモートから悪用でき、CVSS は 9.1、攻撃の自動化が可能とされています。",
         "affected_ja": "Apache Tomcat 11.0.0-M18〜11.0.28、10.1.20〜10.1.61、9.0.87〜9.0.123、8.5.100（EOL）",
         "action_ja": "11.0.29、10.1.62、9.0.124 以降へ更新してください。8.5.100 は修正版がなく、サポート中の系列への移行が必要です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -2850,7 +2850,7 @@
         "summary_ja": "update_folder の処理に認可確認がなく、認証済みの書き込み権限のあるユーザーが、任意のフォルダーの名前変更や親の変更、個人用への変換ができます。他チームの認証情報のサブツリーを自分の個人領域へ移動できます。CVSS は 8.3 です。",
         "affected_ja": "composer: nilsteampassnet/TeamPass 3.2.2.0 未満",
         "action_ja": "3.2.2.0 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2911,7 +2911,7 @@
         "summary_ja": "読み取り専用モード（既定）で、文の連結と describe_table の SQL インジェクションにより、DB への書き込み、他の SQLite ファイルの読み取り、書き込み可能な任意の場所への新規ファイルの作成ができます。MCP のツールを呼べるクライアントが認証なしで悪用でき、CVSS は 8.2 です。",
         "affected_ja": "go: github.com/StacklokLabs/sqlite-mcp 0.1.2 未満",
         "action_ja": "0.1.2 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2979,7 +2979,7 @@
         "summary_ja": "CodeWhale の exec_shell の並列読み取り専用の分類器が、fd / rg / git grep の実行フラグを自動承認するため、ユーザーに気付かれずに任意のコマンドが実行されます。CVSS は 8.1 です。",
         "affected_ja": "rust: codewhale-tui、npm: codewhale 0.8.67 以下",
         "action_ja": "0.9.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3048,7 +3048,7 @@
         "summary_ja": "自動実行の auto_approve の既定値が true であるため、タスクパスの強化の修正が効かず、定期的なエージェントの実行が通知なしで行われます。CVSS は 7.5 で、攻撃には条件が必要です。",
         "affected_ja": "rust: codewhale-tui、npm: codewhale 0.8.67 以下",
         "action_ja": "0.9.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3105,7 +3105,7 @@
         "summary_ja": "Paymenter の Livewire コンポーネントで、public メソッドを任意に呼び出せるため、ロックされたデータも上書きできます。CVSS は 8.1 です。見出しは認証なしとしていますが、CVSS ベクタでは低権限（PR:L）が必要とされています。",
         "affected_ja": "composer: paymenter/paymenter 1.5.6 以下",
         "action_ja": "1.5.7 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3166,7 +3166,7 @@
         "summary_ja": "CVE-2025-58450 の修正で _select は厳しく検査されるようになりましたが、_groupby は弱い検査のままで、関数式による SQL インジェクションができます。低権限の認証済みユーザーが悪用でき、CVSS は 8.1 です。",
         "affected_ja": "go: github.com/prest/prest 1.5.5 以下（修正版なし）、prest/v2 2.3.0 以下",
         "action_ja": "v2 は 2.4.0 へ更新してください。v1 系には修正版がなく、v2 への移行が必要です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3227,7 +3227,7 @@
         "summary_ja": "Gortex の write_file / edit_file / move_inline ツールが、絶対パスをリポジトリの範囲に制限せず、シンボリックリンクの確認もしません。リポジトリ外の任意のファイルを書き換えて、コード実行に至ります。ローカルでの攻撃でユーザー操作が必要、CVSS は 7.8 です。",
         "affected_ja": "go: github.com/zzet/gortex 0.55.0 未満",
         "action_ja": "0.55.0 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3294,7 +3294,7 @@
         "summary_ja": "NATS Server が、不完全な MQTT CONNECT パケットを受け取ると、認証なしの状態でメモリを使い切ります。認証なしでリモートから悪用でき、CVSS は 7.5、攻撃の自動化が可能とされています。",
         "affected_ja": "go: nats-server/v2 2.12.12 未満、2.14.0-RC.1 以上 2.14.3 未満",
         "action_ja": "2.12.12 または 2.14.3 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3362,7 +3362,7 @@
         "summary_ja": "リーフノードやルート経由で転送される MQTT SUBSCRIBE にプロトコルの注入ができ、任意の NATS コマンドを注入できます。低権限の認証済みユーザーが悪用でき、CVSS は 7.1 です。",
         "affected_ja": "go: nats-server/v2 2.12.9 未満、2.14.0-RC.1 以上 2.14.1 未満",
         "action_ja": "2.12.9 または 2.14.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3430,7 +3430,7 @@
         "summary_ja": "HtmlSanitizer の CSS の除去処理に時間がかかり、認証なしのリクエストが同期ワーカーを数秒占有します。リクエストが重なると、全ワーカーが埋まってサービス拒否が続きます。CVSS は 7.5、攻撃の自動化が可能とされています。",
         "affected_ja": "nuget: HtmlSanitizer 9.0.967 未満、9.1.878-beta 以上 9.1.968-beta 未満",
         "action_ja": "9.0.967、または beta 系は 9.1.968-beta 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3498,7 +3498,7 @@
         "summary_ja": "MCP Python SDK の OAuth クライアントが、認可サーバーのメタデータの issuer を毎回検証しないため、接続先の MCP サーバーが OAuth の認証情報の送信先を選べます。認証情報が漏えいします。認証なしでリモートから悪用でき、CVSS は 7.5 です。",
         "affected_ja": "pip: mcp 1.9.1 以上 1.30.0 未満、2.0.0a1 以上 2.2.0 未満",
         "action_ja": "1.30.0 または 2.2.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3553,7 +3553,7 @@
         "summary_ja": "aMQTT で、QoS 2 の未完了のトランザクションが、クライアントの切断後もメモリ上に残り、リモートからメモリを使い切るサービス拒否になります。認証なしで悪用でき、CVSS は 7.5 です。",
         "affected_ja": "pip: amqtt 0.11.0 以上 0.12.0 以下",
         "action_ja": "0.12.1 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3610,7 +3610,7 @@
         "summary_ja": "MQTT のトピックフィルターの検証が不十分で、壊滅的な正規表現のバックトラックにより、細工した SUBSCRIBE 1 つでブローカー全体が停止します。重大度は High です（CVSS v4 のベクタのみで、認証は不要）。",
         "affected_ja": "pip: amqtt 0.11.0 以上 0.11.3 以下",
         "action_ja": "0.11.4 以降（関連する別の脆弱性のため 0.12.1 を推奨）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3674,7 +3674,7 @@
         "summary_ja": "go-guerrilla で、引数のない XCLIENT コマンドを受け取ると、スライスの境界を 1 つ誤って参照してパニックします。認証なしでリモートからサーバーを停止でき、CVSS は 7.5、攻撃の自動化が可能とされています。",
         "affected_ja": "go: github.com/phires/go-guerrilla 1.6.7、1.6.7-1 未満",
         "action_ja": "1.6.7-1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3728,7 +3728,7 @@
         "summary_ja": "parse5 の Preprocessor#_processSurrogate で、連続する 2 つの下位サロゲート（U+DC00 U+DC00 など）を与えると、捕捉されない例外が起こり、アプリがクラッシュします。認証なしでリモートから悪用でき、CVSS は 7.5 です。",
         "affected_ja": "npm: parse5 7.0.0 以上 8.1.1 未満",
         "action_ja": "8.1.1 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3797,7 +3797,7 @@
         "summary_ja": "メールの二要素認証コードが mt_rand() で作られた 6 桁で、試行回数の制限やロックアウトがないため、パスワードを知る攻撃者が有効期間内に総当たりで突破できます。CVSS は 7.4 です。",
         "affected_ja": "composer: poweradmin/poweradmin 4.0.0 以上 4.2.6 未満、4.3.0 以上 4.3.5 未満、4.4.0 以上 4.4.1 未満",
         "action_ja": "4.2.6、4.3.5、4.4.1 のいずれか、該当する系列の修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3857,7 +3857,7 @@
         "summary_ja": "bin/fzf-tmux が、-l50 のように値を連結した形式のレイアウトサイズを検証せず、bash の算術展開に渡すため、a[$(cmd)] のような値で呼び出したユーザーの権限でコマンドが実行されます。ローカルでユーザー操作が必要で、CVSS は 7.0 です。",
         "affected_ja": "go: github.com/junegunn/fzf 0.74.4 以下",
         "action_ja": "0.74.5 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3931,7 +3931,7 @@
         "summary_ja": "XWiki の query REST API で、when 句の組み合わせや FROM 句の注入により、認証なしでデータベースの値を取り出せます。パスワードのハッシュも含まれます。CVSS v4 のベクタでは認証不要のリモート攻撃で、機密性への影響が高いとされています。",
         "affected_ja": "xwiki-platform-rest-server 4.3-milestone-1 以上 16.10.18 未満、17.0.0-rc-1 以上 17.10.5 未満、18.0.0-rc-1 以上 18.2.0 未満",
         "action_ja": "16.10.18、17.10.5、18.2.0 のうち該当する系列の修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4005,7 +4005,7 @@
         "summary_ja": "containerd で、子ディスクリプターに io.containerd.manifest.subject の注釈と不正な digest があると、回復されないパニックが起こります。細工したイメージを transfer service で pull / import するとデーモンが停止します。重大度は High です。",
         "affected_ja": "go: containerd/v2 2.2.0 以上 2.2.10 未満、2.3.0 以上 2.3.7 未満、2.4.0 以上 2.4.2 未満",
         "action_ja": "2.2.10、2.3.7、2.4.2 のうち該当する系列の修正版へ更新してください。信頼できないイメージの pull を控えてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4065,7 +4065,7 @@
         "summary_ja": "k8s-mcp-server の既定の SSE トランスポートで、tools/call に認証、セッショントークン、Origin の確認がありません。ポートに到達できるクライアントが、Kubernetes 操作のツールを認証なしで実行できます。重大度は High です。",
         "affected_ja": "go: github.com/reza-gholizade/k8s-mcp-server 1.1.0 未満",
         "action_ja": "1.1.0 へ更新し、ポートを外部に公開しないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4125,7 +4125,7 @@
         "summary_ja": "Schema.TemplateLiteral は、Schema.String のスパンを遅延ワイルドカードの正規表現にコンパイルします。2 つ以上のスパンがあると、細工した入力で ReDoS が起こります。重大度は High です。",
         "affected_ja": "npm: effect 3.22.0 以下",
         "action_ja": "3.22.1 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4187,7 +4187,7 @@
         "summary_ja": "tapir-openapi-codegen-core が、信頼できない OpenAPI 文書の名前や値を、エスケープや検証なしに Scala のソースへ文字列で埋め込むため、任意の Scala コードが混入し、生成されたコードの実行時に実行されます。ローカルでユーザー操作が必要です。",
         "affected_ja": "maven: tapir-openapi-codegen-core 1.13.27 未満",
         "action_ja": "1.13.27 へ更新してください。信頼できない OpenAPI 文書は処理しないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4249,7 +4249,7 @@
         "summary_ja": "悪意のあるリポジトリからオブジェクトを取得するとき、Git LFS が .lfsconfig で定義できる設定オプションを十分に制限せず、任意のコマンドやバイナリを実行することがあります。CVSS v4 のベクタではユーザー操作が必要で、攻撃の自動化が可能とされています。",
         "affected_ja": "go: git-lfs/v3 3.8.1 未満（1.3.0〜2.13.3 の旧系列は修正版なし）",
         "action_ja": "3.8.1 以降へ更新し、信頼できないリポジトリからの取得を控えてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4311,7 +4311,7 @@
         "summary_ja": "悪意のあるリポジトリからオブジェクトを取得するとき、Git LFS がサブモジュールの Git 設定を正しく解析せず、任意のコマンドやバイナリを実行することがあります。CVSS v4 のベクタではユーザー操作が必要です。",
         "affected_ja": "go: git-lfs/v3 3.8.1 未満（0.6.0〜2.13.3 の旧系列は修正版なし）",
         "action_ja": "3.8.1 以降へ更新し、信頼できないリポジトリからの取得を控えてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4373,7 +4373,7 @@
         "summary_ja": "HTTP のリダイレクトの後、Git LFS が一部のヘッダーを、意図しないホストへ転送することがあります。Authorization ヘッダーは転送されませんが、Cookie ヘッダーは不適切に転送されることがあります。攻撃の難易度は高めです。",
         "affected_ja": "go: git-lfs/v3 3.8.1 未満（0.5.0〜2.13.3 の旧系列は修正版なし）",
         "action_ja": "3.8.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4435,7 +4435,7 @@
         "summary_ja": "Git LFS が SSH 経由で転送・認証の要求を行うとき、リモートの SSH URL のパスを、単一の引数として整形せずにコマンドの一部として渡すため、細工した URL で任意のリモートコマンドが試行されます。ユーザー操作が必要です。",
         "affected_ja": "go: git-lfs/v3 3.8.1 未満（0.5.0〜2.13.3 の旧系列は修正版なし）",
         "action_ja": "3.8.1 以降へ更新し、信頼できない SSH URL の使用を控えてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4491,7 +4491,7 @@
         "summary_ja": "細工した PNG の zTXt（Raw profile type iptc）チャンクで、imagemeta.Decode が入力の大きさをはるかに超えるメモリを確保し、メモリ枯渇になります。2 つの経路が影響を受けます。認証不要でリモートから悪用でき、攻撃の自動化が可能とされています。",
         "affected_ja": "go: github.com/bep/imagemeta 0.17.3 未満",
         "action_ja": "0.17.3 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -4759,10 +4759,10 @@
         "summary_ja": "Apache Roller の XML-RPC エンドポイントが、認証の前にベンダー拡張型をデシリアライズします。認証なしのリモートの攻撃者が任意のコードを実行できます。CVE-2026-82384 と同じ根本原因で、より広い範囲のバージョンに当てはまるとされています。CISA KEV に掲載されており、悪用が確認されています。",
         "affected_ja": "Apache Roller（具体的なバージョンは不明。CVE-2026-82384 より広い範囲）",
         "action_ja": "Apache のアナウンスに従って修正版へ更新するか、緩和策を適用してください。CISA の対応期限は 2026-11-23 です。XML-RPC エンドポイントを公開している場合は特に優先してください。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-129448"
     },
     {
@@ -4916,10 +4916,10 @@
         "summary_ja": "flyto-core の data.* / file.* の書き込みモジュールにガードがなく、パストラバーサルによる任意ファイル書き込みができます。ファイルの上書きを通じてコード実行にまで至り得ます。CVE-2026-67429 の修正が不完全だったものです。認証なしでリモートから悪用でき、CVSS は 10.0、PoC が公開されています。",
         "affected_ja": "pip: flyto-core 2.26.7 以前",
         "action_ja": "2.26.8 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-77312"
     },
     {
@@ -5058,10 +5058,10 @@
         "summary_ja": "http.paginate は最初の base_url しか検証せず、サーバーが返すページ送り先（Link ヘッダーやカーソル）を再検証せずにたどります。攻撃者が用意した最初のレスポンスから、内部アドレスなどへリクエストを送らせることができます。CVSS は 8.5 です。",
         "affected_ja": "pip: flyto-core 2.26.7 以前",
         "action_ja": "2.26.8 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-77315"
     },
     {
@@ -5107,10 +5107,10 @@
         "summary_ja": "Etherpad の /static/* ハンドラーにパストラバーサルがあり、認証なしのリモートの攻撃者がサーバー上の任意のファイルを読み取れます。CVSS は 9.8 で、PoC が公開されており、攻撃の自動化が可能とされています。",
         "affected_ja": "npm: ep_etherpad-lite 1.8.14 以上 3.3.3 未満",
         "action_ja": "3.3.3 へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-114516"
     },
     {
@@ -5155,10 +5155,10 @@
         "summary_ja": "nltk.internals.java() の JVM 引数注入対策が不完全で、検証されないランチャートークンを通じてサンドボックスを回避できます。認証なしでリモートから悪用でき、CVSS は 9.8 です。PoC が公開されており、攻撃の自動化が可能とされています。",
         "affected_ja": "pip: nltk 3.10.3 以上 3.10.4 未満",
         "action_ja": "3.10.4 へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-128138"
     },
     {
@@ -5346,10 +5346,10 @@
         "summary_ja": "DependencyGraph.tree() / triples() が深さを制限しない再帰を使うため、細工した依存構造ファイルでクラッシュ（DoS）します。認証なしでリモートから悪用でき、CVSS は 7.5 です。",
         "affected_ja": "pip: nltk 3.10.3 以下",
         "action_ja": "3.10.4 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129222"
     },
     {
@@ -5393,10 +5393,10 @@
         "summary_ja": "WordNet の Synset.tree() / acyclic_tree() に再帰の深さ制限がなく、長い非循環の関係をたどるとクラッシュ（DoS）します。認証なしでリモートから悪用でき、CVSS は 7.5 です。",
         "affected_ja": "pip: nltk 3.10.3 以下",
         "action_ja": "3.10.4 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129223"
     },
     {
@@ -5441,10 +5441,10 @@
         "summary_ja": "config_prover9 の binary_location に相対パスを渡せるため、カレントディレクトリ内の細工したバイナリが実行され、ローカルでコードが実行されます。ユーザー操作が必要なローカル攻撃で、CVSS は 7.3 です。",
         "affected_ja": "pip: nltk 3.10.3 以下",
         "action_ja": "3.10.4 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129234"
     },
     {
@@ -5538,10 +5538,10 @@
         "summary_ja": "エンティティ一覧のエンドポイント（GET /api/ ）の sort パラメーターが生の SQL に連結され、認証なしの攻撃者が任意の SQL を実行できます。全テーブルが対象で、CVSS は 9.4、攻撃の自動化が可能とされています。",
         "affected_ja": "go: github.com/daptin/daptin 0.12.29 以下",
         "action_ja": "0.12.30 へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-77367"
     },
     {
@@ -6386,10 +6386,10 @@
         "summary_ja": "Mistune のインライン画像の解析（precedence_scan）で二次の計算量になり、画像の深さ制限（max_image_depth）が働かないため、1 回のリクエストでワーカーを占有できます。認証なしでリモートから悪用でき、CVSS は 7.5 です。",
         "affected_ja": "pip: mistune 3.3.4 未満",
         "action_ja": "3.3.4 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-97699"
     },
     {
@@ -6807,10 +6807,10 @@
         "summary_ja": "verify_bundle は DSSE エンベロープとクレームごとの署名を検証すると説明していますが、実際にはクレームごとの署名を検証しません。署名の不正なクレームを含むバンドルが検証を通ります。重大度は High です（CVSS v4 のベクタのみ）。",
         "affected_ja": "pip: mareforma 0.3.0 以上 0.3.8 未満",
         "action_ja": "0.3.8 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-71536"
     },
     {
@@ -6971,10 +6971,10 @@
         "summary_ja": "Fabio はルートの選択に、正規化していない生のリクエストパスを使います。ドットセグメントや二重スラッシュを含むパスで別のルートが選ばれ、ルートごとの ACL と Basic 認証を回避できます。認証なしでリモートから悪用でき、CVSS は 9.1、攻撃の自動化が可能とされています。",
         "affected_ja": "go: github.com/fabiolb/fabio 1.7.3 未満",
         "action_ja": "1.7.3 へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-104099"
     },
     {
@@ -7095,10 +7095,10 @@
         "summary_ja": "Tomcat の RewriteValve で [F]/[G]/[R] のルールに一致しても処理が止まらず（Execution After Redirect）、本来拒否・リダイレクトされるべきリクエストが処理されます。認証なしでリモートから悪用でき、CVSS は 9.1、攻撃の自動化が可能とされています。",
         "affected_ja": "Apache Tomcat 11.0.0-M18〜11.0.28、10.1.20〜10.1.61、9.0.87〜9.0.123、8.5.100（EOL）",
         "action_ja": "11.0.29、10.1.62、9.0.124 以降へ更新してください。8.5.100 は修正版がなく、サポート中の系列への移行が必要です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-118028"
     },
     {
@@ -7143,10 +7143,10 @@
         "summary_ja": "update_folder の処理に認可確認がなく、認証済みの書き込み権限のあるユーザーが、任意のフォルダーの名前変更や親の変更、個人用への変換ができます。他チームの認証情報のサブツリーを自分の個人領域へ移動できます。CVSS は 8.3 です。",
         "affected_ja": "composer: nilsteampassnet/TeamPass 3.2.2.0 未満",
         "action_ja": "3.2.2.0 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-103035"
     },
     {
@@ -7197,10 +7197,10 @@
         "summary_ja": "読み取り専用モード（既定）で、文の連結と describe_table の SQL インジェクションにより、DB への書き込み、他の SQLite ファイルの読み取り、書き込み可能な任意の場所への新規ファイルの作成ができます。MCP のツールを呼べるクライアントが認証なしで悪用でき、CVSS は 8.2 です。",
         "affected_ja": "go: github.com/StacklokLabs/sqlite-mcp 0.1.2 未満",
         "action_ja": "0.1.2 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130008"
     },
     {
@@ -7258,10 +7258,10 @@
         "summary_ja": "CodeWhale の exec_shell の並列読み取り専用の分類器が、fd / rg / git grep の実行フラグを自動承認するため、ユーザーに気付かれずに任意のコマンドが実行されます。CVSS は 8.1 です。",
         "affected_ja": "rust: codewhale-tui、npm: codewhale 0.8.67 以下",
         "action_ja": "0.9.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-83816"
     },
     {
@@ -7319,10 +7319,10 @@
         "summary_ja": "自動実行の auto_approve の既定値が true であるため、タスクパスの強化の修正が効かず、定期的なエージェントの実行が通知なしで行われます。CVSS は 7.5 で、攻撃には条件が必要です。",
         "affected_ja": "rust: codewhale-tui、npm: codewhale 0.8.67 以下",
         "action_ja": "0.9.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-83817"
     },
     {
@@ -7368,10 +7368,10 @@
         "summary_ja": "Paymenter の Livewire コンポーネントで、public メソッドを任意に呼び出せるため、ロックされたデータも上書きできます。CVSS は 8.1 です。見出しは認証なしとしていますが、CVSS ベクタでは低権限（PR:L）が必要とされています。",
         "affected_ja": "composer: paymenter/paymenter 1.5.6 以下",
         "action_ja": "1.5.7 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-103026"
     },
     {
@@ -7422,10 +7422,10 @@
         "summary_ja": "CVE-2025-58450 の修正で _select は厳しく検査されるようになりましたが、_groupby は弱い検査のままで、関数式による SQL インジェクションができます。低権限の認証済みユーザーが悪用でき、CVSS は 8.1 です。",
         "affected_ja": "go: github.com/prest/prest 1.5.5 以下（修正版なし）、prest/v2 2.3.0 以下",
         "action_ja": "v2 は 2.4.0 へ更新してください。v1 系には修正版がなく、v2 への移行が必要です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-104129"
     },
     {
@@ -7476,10 +7476,10 @@
         "summary_ja": "Gortex の write_file / edit_file / move_inline ツールが、絶対パスをリポジトリの範囲に制限せず、シンボリックリンクの確認もしません。リポジトリ外の任意のファイルを書き換えて、コード実行に至ります。ローカルでの攻撃でユーザー操作が必要、CVSS は 7.8 です。",
         "affected_ja": "go: github.com/zzet/gortex 0.55.0 未満",
         "action_ja": "0.55.0 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-62964"
     },
     {
@@ -7536,10 +7536,10 @@
         "summary_ja": "NATS Server が、不完全な MQTT CONNECT パケットを受け取ると、認証なしの状態でメモリを使い切ります。認証なしでリモートから悪用でき、CVSS は 7.5、攻撃の自動化が可能とされています。",
         "affected_ja": "go: nats-server/v2 2.12.12 未満、2.14.0-RC.1 以上 2.14.3 未満",
         "action_ja": "2.12.12 または 2.14.3 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58210"
     },
     {
@@ -7596,10 +7596,10 @@
         "summary_ja": "リーフノードやルート経由で転送される MQTT SUBSCRIBE にプロトコルの注入ができ、任意の NATS コマンドを注入できます。低権限の認証済みユーザーが悪用でき、CVSS は 7.1 です。",
         "affected_ja": "go: nats-server/v2 2.12.9 未満、2.14.0-RC.1 以上 2.14.1 未満",
         "action_ja": "2.12.9 または 2.14.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58213"
     },
     {
@@ -7656,10 +7656,10 @@
         "summary_ja": "HtmlSanitizer の CSS の除去処理に時間がかかり、認証なしのリクエストが同期ワーカーを数秒占有します。リクエストが重なると、全ワーカーが埋まってサービス拒否が続きます。CVSS は 7.5、攻撃の自動化が可能とされています。",
         "affected_ja": "nuget: HtmlSanitizer 9.0.967 未満、9.1.878-beta 以上 9.1.968-beta 未満",
         "action_ja": "9.0.967、または beta 系は 9.1.968-beta 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-102529"
     },
     {
@@ -7717,10 +7717,10 @@
         "summary_ja": "MCP Python SDK の OAuth クライアントが、認可サーバーのメタデータの issuer を毎回検証しないため、接続先の MCP サーバーが OAuth の認証情報の送信先を選べます。認証情報が漏えいします。認証なしでリモートから悪用でき、CVSS は 7.5 です。",
         "affected_ja": "pip: mcp 1.9.1 以上 1.30.0 未満、2.0.0a1 以上 2.2.0 未満",
         "action_ja": "1.30.0 または 2.2.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115563"
     },
     {
@@ -7765,10 +7765,10 @@
         "summary_ja": "aMQTT で、QoS 2 の未完了のトランザクションが、クライアントの切断後もメモリ上に残り、リモートからメモリを使い切るサービス拒否になります。認証なしで悪用でき、CVSS は 7.5 です。",
         "affected_ja": "pip: amqtt 0.11.0 以上 0.12.0 以下",
         "action_ja": "0.12.1 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130176"
     },
     {
@@ -7814,10 +7814,10 @@
         "summary_ja": "MQTT のトピックフィルターの検証が不十分で、壊滅的な正規表現のバックトラックにより、細工した SUBSCRIBE 1 つでブローカー全体が停止します。重大度は High です（CVSS v4 のベクタのみで、認証は不要）。",
         "affected_ja": "pip: amqtt 0.11.0 以上 0.11.3 以下",
         "action_ja": "0.11.4 以降（関連する別の脆弱性のため 0.12.1 を推奨）へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-104199"
     },
     {
@@ -7870,10 +7870,10 @@
         "summary_ja": "go-guerrilla で、引数のない XCLIENT コマンドを受け取ると、スライスの境界を 1 つ誤って参照してパニックします。認証なしでリモートからサーバーを停止でき、CVSS は 7.5、攻撃の自動化が可能とされています。",
         "affected_ja": "go: github.com/phires/go-guerrilla 1.6.7、1.6.7-1 未満",
         "action_ja": "1.6.7-1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115578"
     },
     {
@@ -7917,10 +7917,10 @@
         "summary_ja": "parse5 の Preprocessor#_processSurrogate で、連続する 2 つの下位サロゲート（U+DC00 U+DC00 など）を与えると、捕捉されない例外が起こり、アプリがクラッシュします。認証なしでリモートから悪用でき、CVSS は 7.5 です。",
         "affected_ja": "npm: parse5 7.0.0 以上 8.1.1 未満",
         "action_ja": "8.1.1 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133245"
     },
     {
@@ -7979,10 +7979,10 @@
         "summary_ja": "メールの二要素認証コードが mt_rand() で作られた 6 桁で、試行回数の制限やロックアウトがないため、パスワードを知る攻撃者が有効期間内に総当たりで突破できます。CVSS は 7.4 です。",
         "affected_ja": "composer: poweradmin/poweradmin 4.0.0 以上 4.2.6 未満、4.3.0 以上 4.3.5 未満、4.4.0 以上 4.4.1 未満",
         "action_ja": "4.2.6、4.3.5、4.4.1 のいずれか、該当する系列の修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-115463"
     },
     {
@@ -8032,10 +8032,10 @@
         "summary_ja": "bin/fzf-tmux が、-l50 のように値を連結した形式のレイアウトサイズを検証せず、bash の算術展開に渡すため、a[$(cmd)] のような値で呼び出したユーザーの権限でコマンドが実行されます。ローカルでユーザー操作が必要で、CVSS は 7.0 です。",
         "affected_ja": "go: github.com/junegunn/fzf 0.74.4 以下",
         "action_ja": "0.74.5 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121716"
     },
     {
@@ -8099,10 +8099,10 @@
         "summary_ja": "XWiki の query REST API で、when 句の組み合わせや FROM 句の注入により、認証なしでデータベースの値を取り出せます。パスワードのハッシュも含まれます。CVSS v4 のベクタでは認証不要のリモート攻撃で、機密性への影響が高いとされています。",
         "affected_ja": "xwiki-platform-rest-server 4.3-milestone-1 以上 16.10.18 未満、17.0.0-rc-1 以上 17.10.5 未満、18.0.0-rc-1 以上 18.2.0 未満",
         "action_ja": "16.10.18、17.10.5、18.2.0 のうち該当する系列の修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-61689"
     },
     {
@@ -8166,10 +8166,10 @@
         "summary_ja": "containerd で、子ディスクリプターに io.containerd.manifest.subject の注釈と不正な digest があると、回復されないパニックが起こります。細工したイメージを transfer service で pull / import するとデーモンが停止します。重大度は High です。",
         "affected_ja": "go: containerd/v2 2.2.0 以上 2.2.10 未満、2.3.0 以上 2.3.7 未満、2.4.0 以上 2.4.2 未満",
         "action_ja": "2.2.10、2.3.7、2.4.2 のうち該当する系列の修正版へ更新してください。信頼できないイメージの pull を控えてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95839"
     },
     {
@@ -8219,10 +8219,10 @@
         "summary_ja": "k8s-mcp-server の既定の SSE トランスポートで、tools/call に認証、セッショントークン、Origin の確認がありません。ポートに到達できるクライアントが、Kubernetes 操作のツールを認証なしで実行できます。重大度は High です。",
         "affected_ja": "go: github.com/reza-gholizade/k8s-mcp-server 1.1.0 未満",
         "action_ja": "1.1.0 へ更新し、ポートを外部に公開しないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130007"
     },
     {
@@ -8272,10 +8272,10 @@
         "summary_ja": "Schema.TemplateLiteral は、Schema.String のスパンを遅延ワイルドカードの正規表現にコンパイルします。2 つ以上のスパンがあると、細工した入力で ReDoS が起こります。重大度は High です。",
         "affected_ja": "npm: effect 3.22.0 以下",
         "action_ja": "3.22.1 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121707"
     },
     {
@@ -8327,10 +8327,10 @@
         "summary_ja": "tapir-openapi-codegen-core が、信頼できない OpenAPI 文書の名前や値を、エスケープや検証なしに Scala のソースへ文字列で埋め込むため、任意の Scala コードが混入し、生成されたコードの実行時に実行されます。ローカルでユーザー操作が必要です。",
         "affected_ja": "maven: tapir-openapi-codegen-core 1.13.27 未満",
         "action_ja": "1.13.27 へ更新してください。信頼できない OpenAPI 文書は処理しないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-76090"
     },
     {
@@ -8382,10 +8382,10 @@
         "summary_ja": "悪意のあるリポジトリからオブジェクトを取得するとき、Git LFS が .lfsconfig で定義できる設定オプションを十分に制限せず、任意のコマンドやバイナリを実行することがあります。CVSS v4 のベクタではユーザー操作が必要で、攻撃の自動化が可能とされています。",
         "affected_ja": "go: git-lfs/v3 3.8.1 未満（1.3.0〜2.13.3 の旧系列は修正版なし）",
         "action_ja": "3.8.1 以降へ更新し、信頼できないリポジトリからの取得を控えてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105803"
     },
     {
@@ -8436,10 +8436,10 @@
         "summary_ja": "悪意のあるリポジトリからオブジェクトを取得するとき、Git LFS がサブモジュールの Git 設定を正しく解析せず、任意のコマンドやバイナリを実行することがあります。CVSS v4 のベクタではユーザー操作が必要です。",
         "affected_ja": "go: git-lfs/v3 3.8.1 未満（0.6.0〜2.13.3 の旧系列は修正版なし）",
         "action_ja": "3.8.1 以降へ更新し、信頼できないリポジトリからの取得を控えてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105802"
     },
     {
@@ -8490,10 +8490,10 @@
         "summary_ja": "HTTP のリダイレクトの後、Git LFS が一部のヘッダーを、意図しないホストへ転送することがあります。Authorization ヘッダーは転送されませんが、Cookie ヘッダーは不適切に転送されることがあります。攻撃の難易度は高めです。",
         "affected_ja": "go: git-lfs/v3 3.8.1 未満（0.5.0〜2.13.3 の旧系列は修正版なし）",
         "action_ja": "3.8.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-69261"
     },
     {
@@ -8544,10 +8544,10 @@
         "summary_ja": "Git LFS が SSH 経由で転送・認証の要求を行うとき、リモートの SSH URL のパスを、単一の引数として整形せずにコマンドの一部として渡すため、細工した URL で任意のリモートコマンドが試行されます。ユーザー操作が必要です。",
         "affected_ja": "go: git-lfs/v3 3.8.1 未満（0.5.0〜2.13.3 の旧系列は修正版なし）",
         "action_ja": "3.8.1 以降へ更新し、信頼できない SSH URL の使用を控えてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-69260"
     },
     {
@@ -8592,12 +8592,13 @@
         "summary_ja": "細工した PNG の zTXt（Raw profile type iptc）チャンクで、imagemeta.Decode が入力の大きさをはるかに超えるメモリを確保し、メモリ枯渇になります。2 つの経路が影響を受けます。認証不要でリモートから悪用でき、攻撃の自動化が可能とされています。",
         "affected_ja": "go: github.com/bep/imagemeta 0.17.3 未満",
         "action_ja": "0.17.3 へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-103025"
     }
   ],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

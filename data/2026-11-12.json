@@ -45,7 +45,7 @@
         "summary_ja": "ソフトバンクが提供するAirターミナル6にOSコマンドインジェクション（CWE-78）の脆弱性があります。隣接ネットワークから認証・ユーザー操作なしで攻撃でき、機密性・完全性・可用性のすべてに高い影響が及ぶ可能性があります。JPCERT/CC が開発者と調整して公開した情報です。",
         "affected_ja": "ソフトバンク株式会社 Airターミナル6（対象バージョンは不明）",
         "action_ja": "ソフトバンクの案内に従って、最新のファームウェアへの更新などの対応を行ってください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -98,7 +98,7 @@
         "summary_ja": "Oracle E-Business Suite の Workflow（Workflow Notification Mailer）に脆弱性があり、認証されていない攻撃者がネットワーク経由のHTTPアクセスだけで容易に悪用できます。成功すると Workflow を乗っ取られ、影響が他の製品にも及ぶ可能性があります（スコープ変更）。SSVC では攻撃の自動化が可能とされています。",
         "affected_ja": "Oracle E-Business Suite Workflow 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -152,7 +152,7 @@
         "summary_ja": "Oracle Business Process Management Suite（Human Workflow）に脆弱性があり、ネットワークアクセス権を持つ低権限の攻撃者が SOAP 経由で容易に悪用できます。成功すると製品を乗っ取られ、他の製品にも影響が及ぶ可能性があります（スコープ変更）。",
         "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -206,7 +206,7 @@
         "summary_ja": "Oracle SOA Suite（アダプター）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると Oracle SOA Suite の制御を奪取され、他の製品にも影響が及ぶ可能性があります（スコープ変更）。",
         "affected_ja": "Oracle SOA Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -260,7 +260,7 @@
         "summary_ja": "Oracle SOA Suite（アダプター）に脆弱性があり、複数のプロトコル経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると製品を乗っ取られ、他の製品にも影響が及ぶ可能性があります（スコープ変更）。",
         "affected_ja": "Oracle SOA Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -314,7 +314,7 @@
         "summary_ja": "Oracle Communications BRM の Elastic Charging Engine（Cloud native deployment）に脆弱性があり、RMI 経由でネットワークアクセスできる認証されていない攻撃者が容易に悪用できます。成功すると製品を乗っ取られる可能性があります。SSVC では攻撃の自動化が可能とされています。",
         "affected_ja": "Oracle Communications BRM - Elastic Charging Engine 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -368,7 +368,7 @@
         "summary_ja": "Oracle Business Process Management Suite（Human Workflow）に脆弱性があり、HTTP 経由でネットワークアクセスできる未認証の攻撃者が容易に悪用できます。成功すると製品を乗っ取られる可能性があります。SSVC では攻撃の自動化が可能とされています。",
         "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -422,7 +422,7 @@
         "summary_ja": "Oracle Business Process Management Suite（Fabric Layer）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると、アクセス可能なデータの不正な閲覧・作成・変更・削除が行われる可能性があり、他の製品にも影響が及ぶ可能性があります（スコープ変更）。",
         "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -476,7 +476,7 @@
         "summary_ja": "Oracle Communications Billing and Revenue Management（BRMサーバー）に脆弱性があり、HTTP 経由でネットワークアクセスできる認証されていない攻撃者が容易に悪用できます。成功すると、重要データの不正な閲覧・作成・変更・削除が行われる可能性があります。SSVC では攻撃の自動化が可能とされています。",
         "affected_ja": "Oracle Communications Billing and Revenue Management 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -530,7 +530,7 @@
         "summary_ja": "Oracle Business Process Management Suite（BPM Composer）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると製品の制御権を奪われる可能性があります。",
         "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -584,7 +584,7 @@
         "summary_ja": "Oracle Service Bus（Core）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると製品を完全に乗っ取られるおそれがあります。",
         "affected_ja": "Oracle Service Bus 14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -638,7 +638,7 @@
         "summary_ja": "Oracle Service Bus（Core）に重要な機能に対する認証の欠如の脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると製品を乗っ取られる可能性があります。",
         "affected_ja": "Oracle Service Bus 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -692,7 +692,7 @@
         "summary_ja": "JD Edwards EnterpriseOne Tools（Interoperability SEC）に重要な機能に対する認証の欠如の脆弱性があり、JDENET 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると製品を乗っ取られる可能性があります。",
         "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -746,7 +746,7 @@
         "summary_ja": "JD Edwards EnterpriseOne Tools（Database and Comm SEC）に脆弱性があり、JDENET 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると製品の制御を奪われる可能性があります。",
         "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -800,7 +800,7 @@
         "summary_ja": "Oracle E-Business Suite の Product Hub（内部操作）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると Product Hub の制御を乗っ取られる恐れがあります。",
         "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -854,7 +854,7 @@
         "summary_ja": "Oracle E-Business Suite の Product Hub（Internal Operations）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると Product Hub の制御権を奪取される可能性があります。",
         "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -908,7 +908,7 @@
         "summary_ja": "Oracle E-Business Suite の Product Hub（内部操作）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると Product Hub を乗っ取られる可能性があります。",
         "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -962,7 +962,7 @@
         "summary_ja": "Oracle Outside In Technology（Outside In Clean Content SDK）に脆弱性があり、製品が動作する環境にログオンできる認証されていない攻撃者が、ローカルから容易に悪用できます。成功すると製品を乗っ取られる可能性があります。",
         "affected_ja": "Oracle Outside In Technology 8.5.8",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1016,7 +1016,7 @@
         "summary_ja": "Oracle Business Process Management Suite（ケース管理サービス）に重要な機能に対する認証の欠如の脆弱性があり、HTTP 経由でネットワークアクセスできる認証されていない攻撃者が容易に悪用できます。成功すると、重要データへの不正アクセスや一部データの更新・挿入・削除が行われる可能性があります。SSVC では攻撃の自動化が可能とされています。",
         "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1070,7 +1070,7 @@
         "summary_ja": "Oracle E-Business Suite の Shipping Execution（Workflow Events）に脆弱性があり、HTTP 経由でネットワークアクセスできる認証されていない攻撃者が悪用すると製品を乗っ取られる可能性があります。ただし悪用の難易度は高いとされています。",
         "affected_ja": "Oracle Shipping Execution 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1124,7 +1124,7 @@
         "summary_ja": "Oracle Communications BRM の Elastic Charging Engine（セキュリティ）に脆弱性があり、TLS 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると、重要データの不正な閲覧・作成・変更・削除が行われる可能性があります。",
         "affected_ja": "Oracle Communications BRM - Elastic Charging Engine 15.2.0.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1178,7 +1178,7 @@
         "summary_ja": "Oracle Communications Billing and Revenue Management（プラットフォーム）に脆弱性があり、製品が動作する環境にログオンできる低権限の攻撃者が、ローカルから容易に悪用できます。成功すると製品を乗っ取られる可能性があります。",
         "affected_ja": "Oracle Communications Billing and Revenue Management 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1232,7 +1232,7 @@
         "summary_ja": "JD Edwards EnterpriseOne Tools（Enterprise Infrastructure SEC）に脆弱性があり、製品が動作する環境にログオンできる低権限の攻撃者が、ローカルから容易に悪用できます。成功すると製品を乗っ取られる恐れがあります。",
         "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1286,7 +1286,7 @@
         "summary_ja": "Oracle E-Business Suite の Product Hub（Item Catalog）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が悪用すると、データへの不正アクセスや変更、部分的なサービス拒否が起こる可能性があります。他の製品にも影響が及ぶ可能性があります（スコープ変更）が、悪用の難易度は高いとされています。",
         "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1674,10 +1674,10 @@
         "summary_ja": "ソフトバンクが提供するAirターミナル6にOSコマンドインジェクション（CWE-78）の脆弱性があります。隣接ネットワークから認証・ユーザー操作なしで攻撃でき、機密性・完全性・可用性のすべてに高い影響が及ぶ可能性があります。JPCERT/CC が開発者と調整して公開した情報です。",
         "affected_ja": "ソフトバンク株式会社 Airターミナル6（対象バージョンは不明）",
         "action_ja": "ソフトバンクの案内に従って、最新のファームウェアへの更新などの対応を行ってください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101107"
     },
     {
@@ -1720,10 +1720,10 @@
         "summary_ja": "Oracle E-Business Suite の Workflow（Workflow Notification Mailer）に脆弱性があり、認証されていない攻撃者がネットワーク経由のHTTPアクセスだけで容易に悪用できます。成功すると Workflow を乗っ取られ、影響が他の製品にも及ぶ可能性があります（スコープ変更）。SSVC では攻撃の自動化が可能とされています。",
         "affected_ja": "Oracle E-Business Suite Workflow 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供する最新のセキュリティパッチを速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-101809"
     },
     {
@@ -1766,10 +1766,10 @@
         "summary_ja": "Oracle Business Process Management Suite（Human Workflow）に脆弱性があり、ネットワークアクセス権を持つ低権限の攻撃者が SOAP 経由で容易に悪用できます。成功すると製品を乗っ取られ、他の製品にも影響が及ぶ可能性があります（スコープ変更）。",
         "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91222"
     },
     {
@@ -1812,10 +1812,10 @@
         "summary_ja": "Oracle SOA Suite（アダプター）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると Oracle SOA Suite の制御を奪取され、他の製品にも影響が及ぶ可能性があります（スコープ変更）。",
         "affected_ja": "Oracle SOA Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91251"
     },
     {
@@ -1858,10 +1858,10 @@
         "summary_ja": "Oracle SOA Suite（アダプター）に脆弱性があり、複数のプロトコル経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると製品を乗っ取られ、他の製品にも影響が及ぶ可能性があります（スコープ変更）。",
         "affected_ja": "Oracle SOA Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91250"
     },
     {
@@ -1904,10 +1904,10 @@
         "summary_ja": "Oracle Communications BRM の Elastic Charging Engine（Cloud native deployment）に脆弱性があり、RMI 経由でネットワークアクセスできる認証されていない攻撃者が容易に悪用できます。成功すると製品を乗っ取られる可能性があります。SSVC では攻撃の自動化が可能とされています。",
         "affected_ja": "Oracle Communications BRM - Elastic Charging Engine 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-101763"
     },
     {
@@ -1950,10 +1950,10 @@
         "summary_ja": "Oracle Business Process Management Suite（Human Workflow）に脆弱性があり、HTTP 経由でネットワークアクセスできる未認証の攻撃者が容易に悪用できます。成功すると製品を乗っ取られる可能性があります。SSVC では攻撃の自動化が可能とされています。",
         "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-91220"
     },
     {
@@ -1996,10 +1996,10 @@
         "summary_ja": "Oracle Business Process Management Suite（Fabric Layer）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると、アクセス可能なデータの不正な閲覧・作成・変更・削除が行われる可能性があり、他の製品にも影響が及ぶ可能性があります（スコープ変更）。",
         "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91243"
     },
     {
@@ -2042,10 +2042,10 @@
         "summary_ja": "Oracle Communications Billing and Revenue Management（BRMサーバー）に脆弱性があり、HTTP 経由でネットワークアクセスできる認証されていない攻撃者が容易に悪用できます。成功すると、重要データの不正な閲覧・作成・変更・削除が行われる可能性があります。SSVC では攻撃の自動化が可能とされています。",
         "affected_ja": "Oracle Communications Billing and Revenue Management 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを速やかに適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-101765"
     },
     {
@@ -2088,10 +2088,10 @@
         "summary_ja": "Oracle Business Process Management Suite（BPM Composer）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると製品の制御権を奪われる可能性があります。",
         "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91213"
     },
     {
@@ -2134,10 +2134,10 @@
         "summary_ja": "Oracle Service Bus（Core）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると製品を完全に乗っ取られるおそれがあります。",
         "affected_ja": "Oracle Service Bus 14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87420"
     },
     {
@@ -2180,10 +2180,10 @@
         "summary_ja": "Oracle Service Bus（Core）に重要な機能に対する認証の欠如の脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると製品を乗っ取られる可能性があります。",
         "affected_ja": "Oracle Service Bus 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87419"
     },
     {
@@ -2226,10 +2226,10 @@
         "summary_ja": "JD Edwards EnterpriseOne Tools（Interoperability SEC）に重要な機能に対する認証の欠如の脆弱性があり、JDENET 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると製品を乗っ取られる可能性があります。",
         "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87313"
     },
     {
@@ -2272,10 +2272,10 @@
         "summary_ja": "JD Edwards EnterpriseOne Tools（Database and Comm SEC）に脆弱性があり、JDENET 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると製品の制御を奪われる可能性があります。",
         "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87310"
     },
     {
@@ -2318,10 +2318,10 @@
         "summary_ja": "Oracle E-Business Suite の Product Hub（内部操作）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると Product Hub の制御を乗っ取られる恐れがあります。",
         "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101854"
     },
     {
@@ -2364,10 +2364,10 @@
         "summary_ja": "Oracle E-Business Suite の Product Hub（Internal Operations）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると Product Hub の制御権を奪取される可能性があります。",
         "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101853"
     },
     {
@@ -2410,10 +2410,10 @@
         "summary_ja": "Oracle E-Business Suite の Product Hub（内部操作）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると Product Hub を乗っ取られる可能性があります。",
         "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101852"
     },
     {
@@ -2456,10 +2456,10 @@
         "summary_ja": "Oracle Outside In Technology（Outside In Clean Content SDK）に脆弱性があり、製品が動作する環境にログオンできる認証されていない攻撃者が、ローカルから容易に悪用できます。成功すると製品を乗っ取られる可能性があります。",
         "affected_ja": "Oracle Outside In Technology 8.5.8",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91355"
     },
     {
@@ -2502,10 +2502,10 @@
         "summary_ja": "Oracle Business Process Management Suite（ケース管理サービス）に重要な機能に対する認証の欠如の脆弱性があり、HTTP 経由でネットワークアクセスできる認証されていない攻撃者が容易に悪用できます。成功すると、重要データへの不正アクセスや一部データの更新・挿入・削除が行われる可能性があります。SSVC では攻撃の自動化が可能とされています。",
         "affected_ja": "Oracle Business Process Management Suite 12.2.1.4.0、14.1.2.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91358"
     },
     {
@@ -2548,10 +2548,10 @@
         "summary_ja": "Oracle E-Business Suite の Shipping Execution（Workflow Events）に脆弱性があり、HTTP 経由でネットワークアクセスできる認証されていない攻撃者が悪用すると製品を乗っ取られる可能性があります。ただし悪用の難易度は高いとされています。",
         "affected_ja": "Oracle Shipping Execution 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101834"
     },
     {
@@ -2594,10 +2594,10 @@
         "summary_ja": "Oracle Communications BRM の Elastic Charging Engine（セキュリティ）に脆弱性があり、TLS 経由でネットワークアクセスできる低権限の攻撃者が容易に悪用できます。成功すると、重要データの不正な閲覧・作成・変更・削除が行われる可能性があります。",
         "affected_ja": "Oracle Communications BRM - Elastic Charging Engine 15.2.0.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101791"
     },
     {
@@ -2640,10 +2640,10 @@
         "summary_ja": "Oracle Communications Billing and Revenue Management（プラットフォーム）に脆弱性があり、製品が動作する環境にログオンできる低権限の攻撃者が、ローカルから容易に悪用できます。成功すると製品を乗っ取られる可能性があります。",
         "affected_ja": "Oracle Communications Billing and Revenue Management 15.0.0.0.0、15.0.1.0.0、15.1.0.0.0、15.2.0.0.0",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91627"
     },
     {
@@ -2686,10 +2686,10 @@
         "summary_ja": "JD Edwards EnterpriseOne Tools（Enterprise Infrastructure SEC）に脆弱性があり、製品が動作する環境にログオンできる低権限の攻撃者が、ローカルから容易に悪用できます。成功すると製品を乗っ取られる恐れがあります。",
         "affected_ja": "JD Edwards EnterpriseOne Tools 9.2.0.0〜9.2.26.5",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87316"
     },
     {
@@ -2732,10 +2732,10 @@
         "summary_ja": "Oracle E-Business Suite の Product Hub（Item Catalog）に脆弱性があり、HTTP 経由でネットワークアクセスできる低権限の攻撃者が悪用すると、データへの不正アクセスや変更、部分的なサービス拒否が起こる可能性があります。他の製品にも影響が及ぶ可能性があります（スコープ変更）が、悪用の難易度は高いとされています。",
         "affected_ja": "Oracle Product Hub 12.2.3〜12.2.15",
         "action_ja": "Oracle が提供するセキュリティパッチを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101818"
     }
   ],
@@ -2775,7 +2775,7 @@
           "date": "2026-11-11"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101837"
     },
     {
@@ -2813,7 +2813,7 @@
           "date": "2026-11-11"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101759"
     },
     {
@@ -2851,7 +2851,7 @@
           "date": "2026-11-11"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101835"
     },
     {
@@ -2889,7 +2889,7 @@
           "date": "2026-11-11"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87315"
     },
     {
@@ -2927,7 +2927,7 @@
           "date": "2026-11-11"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87312"
     },
     {
@@ -2965,7 +2965,7 @@
           "date": "2026-11-11"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-87314"
     },
     {
@@ -3003,8 +3003,9 @@
           "date": "2026-11-11"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101816"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

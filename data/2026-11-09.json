@@ -188,7 +188,7 @@
         "summary_ja": "認証済みの利用者が細工したメッセージを送ることで認可を回避し、権限を昇格できる脆弱性です。CISA KEV に掲載された悪用確認済みの脆弱性で、SSVC では悪用が active、攻撃の自動化が可能とされています。",
         "affected_ja": "IBM Aspera Faspex（影響バージョンは不明）",
         "action_ja": "IBM のアドバイザリに従って修正を適用してください。CISA の対応期限は 2026-11-12 です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
       "previous": []
@@ -303,7 +303,7 @@
         "summary_ja": "WebSAM WinShare に、インストール時の不適切なファイルアクセス権限（CWE-276）、危険な機能の意図しない公開（CWE-749）、ヒープベースのバッファオーバーフロー（CWE-122）の3件があります。CVSS は 9.8 で、認証不要・ユーザー操作不要でリモートから攻撃できます。JPCERT/CC が開発者と調整して公開した情報です。",
         "affected_ja": "日本電気 WebSAM WinShare（影響バージョンは不明）",
         "action_ja": "JVN の情報とベンダーの案内を確認し、修正版への更新などの対策を行ってください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -355,7 +355,7 @@
         "summary_ja": "IT 資産管理ツール SS1／SS1クラウドとそのODM製品 rocoeyes に、重要な情報のセキュアでない格納（CWE-922）とパストラバーサル（CWE-22）の脆弱性があります。CVSS は 5.3 で、ネットワーク経由・認証不要で整合性への低い影響が想定されています。JPCERT/CC が調整した国内製品の情報です。",
         "affected_ja": "ディー・オー・エス SS1、SS1クラウド、ロココ rocoeyes（影響バージョンは不明）",
         "action_ja": "JVN の情報とベンダーの案内に従い、修正版へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
       "previous": []
@@ -455,7 +455,7 @@
         "summary_ja": "境界外書き込みの脆弱性で、ネットワークファイルサーバーの制御権を持つ攻撃者が予期しないシステム終了を引き起こせる可能性があります。CVSS は 9.8（AV:N/PR:N/UI:N）ですが、説明文に書かれている影響はシステム終了のみです。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -509,7 +509,7 @@
         "summary_ja": "悪意をもって細工されたファイルを処理すると、アプリが予期せず終了する可能性がある境界外書き込みの脆弱性です。CVSS は 7.8 で、ローカルでユーザー操作が必要です。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -563,7 +563,7 @@
         "summary_ja": "ディレクトリパスの処理における解析の問題で、アプリが root 権限を取得できる可能性があります。CVSS は 7.8 で、ローカルの低権限での攻撃が想定されています。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -617,7 +617,7 @@
         "summary_ja": "競合状態の問題により、悪意のあるアプリがサンドボックスから脱出できる可能性があります。CVSS は 7.8 で、ローカルでユーザー操作が必要です。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -671,7 +671,7 @@
         "summary_ja": "境界チェックの不備により、アプリが予期しないシステム終了を引き起こしたり、カーネルメモリを書き換えたりできる可能性があります。CVSS は 7.7 で、ローカルから攻撃されます。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -725,7 +725,7 @@
         "summary_ja": "権限の問題により、悪意のあるアプリがネットワークトラフィックを傍受できる可能性があります。CVSS は 7.5 で、認証不要・ユーザー操作不要でネットワーク経由の攻撃が想定されています。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -779,7 +779,7 @@
         "summary_ja": "権限の問題により、悪意のあるアプリが保護されたファイルを読み書きできる可能性があります。CVSS は 7.1 で、ローカルでユーザー操作が必要です。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -846,7 +846,7 @@
         "summary_ja": "WebDAV におけるパスの同等性の不適切な解決により、認可された攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1607 以降の各版）、Windows 11（23H2〜26H2 など）、Windows Server 2012〜2025",
         "action_ja": "マイクロソフトの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -913,7 +913,7 @@
         "summary_ja": "WebDAV における信頼されていないポインタ参照により、認証済みの攻撃者がローカルで特権を昇格できる可能性があります。CVSS は 7.8 です。",
         "affected_ja": "Windows 10（1607 以降の各版）、Windows 11（23H2〜26H2 など）、Windows Server 2012〜2025",
         "action_ja": "マイクロソフトの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -980,7 +980,7 @@
         "summary_ja": "WebDAV における不適切なアクセス制御（認証の欠如）により、認証済みの攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 7.8 です。",
         "affected_ja": "Windows 10（1607 以降の各版）、Windows 11（23H2〜26H2 など）、Windows Server 2012〜2025",
         "action_ja": "マイクロソフトの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1047,7 +1047,7 @@
         "summary_ja": "WebDAV のヒープベースのバッファオーバーフローにより、認可された攻撃者がローカルで特権を昇格できる可能性があります。CVSS は 7.0 で、攻撃の複雑さは高いとされています。",
         "affected_ja": "Windows 10（1607 以降の各版）、Windows 11（23H2〜26H2 など）、Windows Server 2012〜2025",
         "action_ja": "マイクロソフトの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1101,7 +1101,7 @@
         "summary_ja": "WebCodecs における不適切なリソース制御により、リモートの攻撃者が細工した HTML ページでウェブオリジンポリシーを回避できる可能性があります。Chromium のセキュリティ重大度は「中」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前",
         "action_ja": "Chrome を最新版に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1155,7 +1155,7 @@
         "summary_ja": "DevTools におけるユーザーエージェントの混乱により、ソーシャルエンジニアリングを使うリモートの攻撃者が、細工した HTML ページで同一オリジンポリシーを回避できる可能性があります。Chromium のセキュリティ重大度は「中」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前",
         "action_ja": "Chrome を最新版に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1209,7 +1209,7 @@
         "summary_ja": "SaveUi.java の複数の関数でコードの論理エラーがあり、パッケージインストールの要件を回避できます。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1263,7 +1263,7 @@
         "summary_ja": "AccountManagerService.java の onResult でコードの論理エラーがあり、信頼できない、または誤解を招く UI が表示される可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1317,7 +1317,7 @@
         "summary_ja": "UriGrantsManagerService.java の writeGrantedUriPermissions で入力検証が不適切なため、権限を回避できる可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1371,7 +1371,7 @@
         "summary_ja": "ExternalStorageProvider.java の shouldBlockDirectoryFromTree でコードの論理エラーがあり、保護されたデータにアクセスできる可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1425,7 +1425,7 @@
         "summary_ja": "ConnectionServiceWrapper.java の queryRemoteConnectionServices で、混乱した代理（confused deputy）により権限を回避できる可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1479,7 +1479,7 @@
         "summary_ja": "onActivityResult の複数箇所で混乱した代理者の問題があり、保護されたプロファイルから連絡先が漏れる可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1533,7 +1533,7 @@
         "summary_ja": "SettingsApplication.java の onCreate で入力検証が不適切なため、クロスプロファイル同意ダイアログにラベルを注入できる可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1587,7 +1587,7 @@
         "summary_ja": "複数の箇所でタップジャッキングやオーバーレイ攻撃により、ユーザーをだまして Autofill の内容を漏えいさせる可能性があります。追加の実行権限なしでローカル権限昇格が起き、CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1641,7 +1641,7 @@
         "summary_ja": "複数の箇所でタップジャッキングやオーバーレイ攻撃により、ユーザーをだまして権限を許可させる可能性があります。追加の実行権限なしでローカル権限昇格が起き、CVSS は 8.4 です。JVN の説明文では悪用にユーザー操作が必要とされています。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1695,7 +1695,7 @@
         "summary_ja": "Android のユーザー間の分離が不十分で、プライマリユーザーが他のフルユーザーのセキュア NFC を無効化できる可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1749,7 +1749,7 @@
         "summary_ja": "MmiUtils.java の複数の関数で入力検証が不適切なため、USSD/MMI コードを実行される可能性があります。追加の実行権限なしでローカル権限昇格が起きますが、悪用にはユーザー操作が必要です。CVSS は 7.8 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1803,7 +1803,7 @@
         "summary_ja": "ハードリンク保存オプションが無効でも、FLAG_HLINKED フラグ付きのファイルエントリで HLINK_BUMP 処理が動き、割り当て範囲を超えてメモリを破損できる境界外書き込みです。CVSS は 8.2 で、認証不要・ユーザー操作不要でネットワーク経由の攻撃が想定されています。",
         "affected_ja": "rsync 3.0.0 以上 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1857,7 +1857,7 @@
         "summary_ja": "read_args() で、悪意のある送信者が細工した引数リストを送ると、末尾の NULL 終端が割り当て境界の1つ先に書き込まれ、隣接するヒープメモリが破損します。CVSS は 8.2 で、認証不要・ユーザー操作不要でネットワーク経由の攻撃が想定されています。",
         "affected_ja": "rsync 3.0.1 以上 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1911,7 +1911,7 @@
         "summary_ja": "RSYNC_CONNECT_PROG 環境変数、デーモンフック、rsync-ssl ラッパー、リモートシェルコマンドの改行インジェクションなどから、ホスト名などの未サニタイズの入力にシェルのメタ文字や改行を注入し、任意のコマンドを実行できます。CVSS は 8.1 で、攻撃の複雑さは高いとされています。",
         "affected_ja": "rsync 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1965,7 +1965,7 @@
         "summary_ja": "--partial-dir や --backup-dir を使う際、モジュールルート内のシンボリックリンクを悪用してモジュールルートの外へ出られ、任意のファイルを書き込めます。シンボリックリンクを設置できる書き込み権限、または既存の信頼されたシンボリックリンクの悪用が前提です。CVSS は 8.1 です。",
         "affected_ja": "rsync 2.3.3 以上 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2019,7 +2019,7 @@
         "summary_ja": "rrsync 制限付きシェルラッパーに TOCTOU の競合状態があり、認証されたクライアントが検証後にパスをシンボリックリンクに置き換えて、ディレクトリ制限を回避できます。さらに --copy-unsafe-links、-D、--log-file などの制限されていないフラグを通じ、許可範囲外のファイルを読み書きできる可能性があります。CVSS は 8.1 です。",
         "affected_ja": "rsync 3.5.0 未満（rrsync を利用する環境）",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2073,7 +2073,7 @@
         "summary_ja": "hash_search() のアルゴリズムの複雑さに関する脆弱性で、リモートの攻撃者が細工したファイルリストを送り、最悪ケースの二次時間動作を引き起こして受信側の CPU を枯渇させ、持続的なサービス拒否にできます。CVSS は 7.5 で、認証不要・ユーザー操作不要です。",
         "affected_ja": "rsync 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2127,7 +2127,7 @@
         "summary_ja": "ホスト名ベースの拒否ルールで DNS 解決が失敗すると、デーモンが拒否判断をせずルールをスキップします。DNS 障害を起こせる攻撃者はモジュールレベルの IP アクセス制御を回避し、制限されたモジュールのファイルツリーに不正アクセスできます。CVSS は 7.4 です。",
         "affected_ja": "rsync 3.1.0 以上 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2181,7 +2181,7 @@
         "summary_ja": "モジュールのルートに /./ 境界マーカーが含まれる場合に、リモートクライアントが chroot 境界の外へ解決されるパスを構築でき、モジュール外のファイルを不正に読み書きできます。CVSS は 7.4 で、攻撃の複雑さは高いとされています。",
         "affected_ja": "rsync 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2235,7 +2235,7 @@
         "summary_ja": "--relative モードで、悪意のある送信者がシンボリックリンクを含む相対パスを細工すると、make_path() が宛先の外を指すリンクをたどり、受信側のファイルシステム上の宛先ツリー外に任意のファイルを書き込めます。CVSS は 7.1 で、ローカルの低権限での攻撃が想定されています。",
         "affected_ja": "rsync 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2289,7 +2289,7 @@
         "summary_ja": "OpenSSL の QUIC サーバーが、未知の接続 ID への有効な Initial パケットごとに受信チャネルを制限なく割り当てます。アプリケーションの受け入れより速く大量に送られるとメモリが増え続け、QUIC リスナーが使えなくなります。CVSS は 7.5 で、認証不要・ユーザー操作不要です。FIPS モジュールは影響を受けません。",
         "affected_ja": "OpenSSL 3.5 以降（QUIC サーバー実装を利用する場合）",
         "action_ja": "修正版へ更新してください。修正では保留中の接続数が既定 256 に制限され、SSL_set_value_uint(3ossl) で変更できます。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2340,7 +2340,7 @@
         "summary_ja": "悪意をもって細工されたファイルを処理すると、アプリが予期せず終了する可能性がある境界外読み取りです。CVSS は 7.5 で、認証不要・ユーザー操作不要でネットワーク経由の可用性への影響が想定されています。",
         "affected_ja": "iOS・iPadOS、macOS、tvOS、visionOS、watchOS（修正版: iOS/iPadOS 16.7.2・17.2、macOS 13.2・15.8.2 ほか、tvOS 17.2、visionOS 1.2、watchOS 10.2）",
         "action_ja": "各 OS の修正済みバージョンへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2395,7 +2395,7 @@
         "summary_ja": "配列の境界外読み取りにより、アプリが予期しないシステム終了を引き起こしたり、カーネルメモリを読み取ったりできる可能性があります。CVSS は 7.5 で、認証不要・ユーザー操作不要でネットワーク経由の可用性への影響が想定されています。",
         "affected_ja": "iOS・iPadOS、macOS（修正版: iOS/iPadOS 16.7.2・17.2、macOS 17.2・Sequoia 15.8.2 ほか）",
         "action_ja": "各 OS の修正済みバージョンへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2448,7 +2448,7 @@
         "summary_ja": "IBM Cloud Pak System が想定より弱い暗号アルゴリズムを使っているため、攻撃者が機密性の高い情報を復号できる可能性があります。CVSS は 7.5 で、認証不要・ユーザー操作不要でネットワーク経由の攻撃が想定されています。",
         "affected_ja": "IBM Cloud Pak System 2.3.6.0、2.3.6.1",
         "action_ja": "IBM の案内に従って修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2685,10 +2685,10 @@
         "summary_ja": "認証済みの利用者が細工したメッセージを送ることで認可を回避し、権限を昇格できる脆弱性です。CISA KEV に掲載された悪用確認済みの脆弱性で、SSVC では悪用が active、攻撃の自動化が可能とされています。",
         "affected_ja": "IBM Aspera Faspex（影響バージョンは不明）",
         "action_ja": "IBM のアドバイザリに従って修正を適用してください。CISA の対応期限は 2026-11-12 です。",
-        "priority": "高",
+        "priority": "緊急",
         "generated": true
       },
-      "priority": "高",
+      "priority": "緊急",
       "_entry": "CVE-2026-123218"
     },
     {
@@ -2784,10 +2784,10 @@
         "summary_ja": "WebSAM WinShare に、インストール時の不適切なファイルアクセス権限（CWE-276）、危険な機能の意図しない公開（CWE-749）、ヒープベースのバッファオーバーフロー（CWE-122）の3件があります。CVSS は 9.8 で、認証不要・ユーザー操作不要でリモートから攻撃できます。JPCERT/CC が開発者と調整して公開した情報です。",
         "affected_ja": "日本電気 WebSAM WinShare（影響バージョンは不明）",
         "action_ja": "JVN の情報とベンダーの案内を確認し、修正版への更新などの対策を行ってください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-113362"
     },
     {
@@ -2828,10 +2828,10 @@
         "summary_ja": "IT 資産管理ツール SS1／SS1クラウドとそのODM製品 rocoeyes に、重要な情報のセキュアでない格納（CWE-922）とパストラバーサル（CWE-22）の脆弱性があります。CVSS は 5.3 で、ネットワーク経由・認証不要で整合性への低い影響が想定されています。JPCERT/CC が調整した国内製品の情報です。",
         "affected_ja": "ディー・オー・エス SS1、SS1クラウド、ロココ rocoeyes（影響バージョンは不明）",
         "action_ja": "JVN の情報とベンダーの案内に従い、修正版へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
-      "priority": "中",
+      "priority": "低",
       "_entry": "CVE-2026-109582"
     },
     {
@@ -2914,10 +2914,10 @@
         "summary_ja": "境界外書き込みの脆弱性で、ネットワークファイルサーバーの制御権を持つ攻撃者が予期しないシステム終了を引き起こせる可能性があります。CVSS は 9.8（AV:N/PR:N/UI:N）ですが、説明文に書かれている影響はシステム終了のみです。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-112552"
     },
     {
@@ -2960,10 +2960,10 @@
         "summary_ja": "悪意をもって細工されたファイルを処理すると、アプリが予期せず終了する可能性がある境界外書き込みの脆弱性です。CVSS は 7.8 で、ローカルでユーザー操作が必要です。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112553"
     },
     {
@@ -3006,10 +3006,10 @@
         "summary_ja": "ディレクトリパスの処理における解析の問題で、アプリが root 権限を取得できる可能性があります。CVSS は 7.8 で、ローカルの低権限での攻撃が想定されています。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112541"
     },
     {
@@ -3052,10 +3052,10 @@
         "summary_ja": "競合状態の問題により、悪意のあるアプリがサンドボックスから脱出できる可能性があります。CVSS は 7.8 で、ローカルでユーザー操作が必要です。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112543"
     },
     {
@@ -3098,10 +3098,10 @@
         "summary_ja": "境界チェックの不備により、アプリが予期しないシステム終了を引き起こしたり、カーネルメモリを書き換えたりできる可能性があります。CVSS は 7.7 で、ローカルから攻撃されます。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112536"
     },
     {
@@ -3144,10 +3144,10 @@
         "summary_ja": "権限の問題により、悪意のあるアプリがネットワークトラフィックを傍受できる可能性があります。CVSS は 7.5 で、認証不要・ユーザー操作不要でネットワーク経由の攻撃が想定されています。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112542"
     },
     {
@@ -3190,10 +3190,10 @@
         "summary_ja": "権限の問題により、悪意のあるアプリが保護されたファイルを読み書きできる可能性があります。CVSS は 7.1 で、ローカルでユーザー操作が必要です。",
         "affected_ja": "Apple macOS（macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 より前）",
         "action_ja": "macOS Golden Gate 27.2、Sequoia 15.8.2、Tahoe 26.7.2 のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112539"
     },
     {
@@ -3249,10 +3249,10 @@
         "summary_ja": "WebDAV におけるパスの同等性の不適切な解決により、認可された攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1607 以降の各版）、Windows 11（23H2〜26H2 など）、Windows Server 2012〜2025",
         "action_ja": "マイクロソフトの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88136"
     },
     {
@@ -3308,10 +3308,10 @@
         "summary_ja": "WebDAV における信頼されていないポインタ参照により、認証済みの攻撃者がローカルで特権を昇格できる可能性があります。CVSS は 7.8 です。",
         "affected_ja": "Windows 10（1607 以降の各版）、Windows 11（23H2〜26H2 など）、Windows Server 2012〜2025",
         "action_ja": "マイクロソフトの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88126"
     },
     {
@@ -3367,10 +3367,10 @@
         "summary_ja": "WebDAV における不適切なアクセス制御（認証の欠如）により、認証済みの攻撃者がローカルで権限を昇格できる可能性があります。CVSS は 7.8 です。",
         "affected_ja": "Windows 10（1607 以降の各版）、Windows 11（23H2〜26H2 など）、Windows Server 2012〜2025",
         "action_ja": "マイクロソフトの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-88135"
     },
     {
@@ -3426,10 +3426,10 @@
         "summary_ja": "WebDAV のヒープベースのバッファオーバーフローにより、認可された攻撃者がローカルで特権を昇格できる可能性があります。CVSS は 7.0 で、攻撃の複雑さは高いとされています。",
         "affected_ja": "Windows 10（1607 以降の各版）、Windows 11（23H2〜26H2 など）、Windows Server 2012〜2025",
         "action_ja": "マイクロソフトの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-85827"
     },
     {
@@ -3472,10 +3472,10 @@
         "summary_ja": "WebCodecs における不適切なリソース制御により、リモートの攻撃者が細工した HTML ページでウェブオリジンポリシーを回避できる可能性があります。Chromium のセキュリティ重大度は「中」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 以前",
         "action_ja": "Chrome を最新版に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121170"
     },
     {
@@ -3518,10 +3518,10 @@
         "summary_ja": "DevTools におけるユーザーエージェントの混乱により、ソーシャルエンジニアリングを使うリモートの攻撃者が、細工した HTML ページで同一オリジンポリシーを回避できる可能性があります。Chromium のセキュリティ重大度は「中」ですが、CVSS は 8.8 です。",
         "affected_ja": "Google Chrome 157.0.8103.38 より前",
         "action_ja": "Chrome を最新版に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121171"
     },
     {
@@ -3564,10 +3564,10 @@
         "summary_ja": "SaveUi.java の複数の関数でコードの論理エラーがあり、パッケージインストールの要件を回避できます。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-45514"
     },
     {
@@ -3610,10 +3610,10 @@
         "summary_ja": "AccountManagerService.java の onResult でコードの論理エラーがあり、信頼できない、または誤解を招く UI が表示される可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-49923"
     },
     {
@@ -3656,10 +3656,10 @@
         "summary_ja": "UriGrantsManagerService.java の writeGrantedUriPermissions で入力検証が不適切なため、権限を回避できる可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-28597"
     },
     {
@@ -3702,10 +3702,10 @@
         "summary_ja": "ExternalStorageProvider.java の shouldBlockDirectoryFromTree でコードの論理エラーがあり、保護されたデータにアクセスできる可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-28588"
     },
     {
@@ -3748,10 +3748,10 @@
         "summary_ja": "ConnectionServiceWrapper.java の queryRemoteConnectionServices で、混乱した代理（confused deputy）により権限を回避できる可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-49922"
     },
     {
@@ -3794,10 +3794,10 @@
         "summary_ja": "onActivityResult の複数箇所で混乱した代理者の問題があり、保護されたプロファイルから連絡先が漏れる可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-49931"
     },
     {
@@ -3840,10 +3840,10 @@
         "summary_ja": "SettingsApplication.java の onCreate で入力検証が不適切なため、クロスプロファイル同意ダイアログにラベルを注入できる可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-28665"
     },
     {
@@ -3886,10 +3886,10 @@
         "summary_ja": "複数の箇所でタップジャッキングやオーバーレイ攻撃により、ユーザーをだまして Autofill の内容を漏えいさせる可能性があります。追加の実行権限なしでローカル権限昇格が起き、CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-22436"
     },
     {
@@ -3932,10 +3932,10 @@
         "summary_ja": "複数の箇所でタップジャッキングやオーバーレイ攻撃により、ユーザーをだまして権限を許可させる可能性があります。追加の実行権限なしでローカル権限昇格が起き、CVSS は 8.4 です。JVN の説明文では悪用にユーザー操作が必要とされています。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-26433"
     },
     {
@@ -3978,10 +3978,10 @@
         "summary_ja": "Android のユーザー間の分離が不十分で、プライマリユーザーが他のフルユーザーのセキュア NFC を無効化できる可能性があります。追加の実行権限なしでローカル権限昇格が起き、悪用にユーザー操作は不要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-0053"
     },
     {
@@ -4024,10 +4024,10 @@
         "summary_ja": "MmiUtils.java の複数の関数で入力検証が不適切なため、USSD/MMI コードを実行される可能性があります。追加の実行権限なしでローカル権限昇格が起きますが、悪用にはユーザー操作が必要です。CVSS は 7.8 です。",
         "affected_ja": "Google Android（影響バージョンは不明）",
         "action_ja": "Android のセキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-49934"
     },
     {
@@ -4070,10 +4070,10 @@
         "summary_ja": "ハードリンク保存オプションが無効でも、FLAG_HLINKED フラグ付きのファイルエントリで HLINK_BUMP 処理が動き、割り当て範囲を超えてメモリを破損できる境界外書き込みです。CVSS は 8.2 で、認証不要・ユーザー操作不要でネットワーク経由の攻撃が想定されています。",
         "affected_ja": "rsync 3.0.0 以上 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-70458"
     },
     {
@@ -4116,10 +4116,10 @@
         "summary_ja": "read_args() で、悪意のある送信者が細工した引数リストを送ると、末尾の NULL 終端が割り当て境界の1つ先に書き込まれ、隣接するヒープメモリが破損します。CVSS は 8.2 で、認証不要・ユーザー操作不要でネットワーク経由の攻撃が想定されています。",
         "affected_ja": "rsync 3.0.1 以上 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-70456"
     },
     {
@@ -4162,10 +4162,10 @@
         "summary_ja": "RSYNC_CONNECT_PROG 環境変数、デーモンフック、rsync-ssl ラッパー、リモートシェルコマンドの改行インジェクションなどから、ホスト名などの未サニタイズの入力にシェルのメタ文字や改行を注入し、任意のコマンドを実行できます。CVSS は 8.1 で、攻撃の複雑さは高いとされています。",
         "affected_ja": "rsync 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-53790"
     },
     {
@@ -4208,10 +4208,10 @@
         "summary_ja": "--partial-dir や --backup-dir を使う際、モジュールルート内のシンボリックリンクを悪用してモジュールルートの外へ出られ、任意のファイルを書き込めます。シンボリックリンクを設置できる書き込み権限、または既存の信頼されたシンボリックリンクの悪用が前提です。CVSS は 8.1 です。",
         "affected_ja": "rsync 2.3.3 以上 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-70460"
     },
     {
@@ -4254,10 +4254,10 @@
         "summary_ja": "rrsync 制限付きシェルラッパーに TOCTOU の競合状態があり、認証されたクライアントが検証後にパスをシンボリックリンクに置き換えて、ディレクトリ制限を回避できます。さらに --copy-unsafe-links、-D、--log-file などの制限されていないフラグを通じ、許可範囲外のファイルを読み書きできる可能性があります。CVSS は 8.1 です。",
         "affected_ja": "rsync 3.5.0 未満（rrsync を利用する環境）",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-53783"
     },
     {
@@ -4300,10 +4300,10 @@
         "summary_ja": "hash_search() のアルゴリズムの複雑さに関する脆弱性で、リモートの攻撃者が細工したファイルリストを送り、最悪ケースの二次時間動作を引き起こして受信側の CPU を枯渇させ、持続的なサービス拒否にできます。CVSS は 7.5 で、認証不要・ユーザー操作不要です。",
         "affected_ja": "rsync 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-70453"
     },
     {
@@ -4346,10 +4346,10 @@
         "summary_ja": "ホスト名ベースの拒否ルールで DNS 解決が失敗すると、デーモンが拒否判断をせずルールをスキップします。DNS 障害を起こせる攻撃者はモジュールレベルの IP アクセス制御を回避し、制限されたモジュールのファイルツリーに不正アクセスできます。CVSS は 7.4 です。",
         "affected_ja": "rsync 3.1.0 以上 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-70452"
     },
     {
@@ -4392,10 +4392,10 @@
         "summary_ja": "モジュールのルートに /./ 境界マーカーが含まれる場合に、リモートクライアントが chroot 境界の外へ解決されるパスを構築でき、モジュール外のファイルを不正に読み書きできます。CVSS は 7.4 で、攻撃の複雑さは高いとされています。",
         "affected_ja": "rsync 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-53793"
     },
     {
@@ -4438,10 +4438,10 @@
         "summary_ja": "--relative モードで、悪意のある送信者がシンボリックリンクを含む相対パスを細工すると、make_path() が宛先の外を指すリンクをたどり、受信側のファイルシステム上の宛先ツリー外に任意のファイルを書き込めます。CVSS は 7.1 で、ローカルの低権限での攻撃が想定されています。",
         "affected_ja": "rsync 3.5.0 未満",
         "action_ja": "rsync 3.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-53785"
     },
     {
@@ -4484,10 +4484,10 @@
         "summary_ja": "OpenSSL の QUIC サーバーが、未知の接続 ID への有効な Initial パケットごとに受信チャネルを制限なく割り当てます。アプリケーションの受け入れより速く大量に送られるとメモリが増え続け、QUIC リスナーが使えなくなります。CVSS は 7.5 で、認証不要・ユーザー操作不要です。FIPS モジュールは影響を受けません。",
         "affected_ja": "OpenSSL 3.5 以降（QUIC サーバー実装を利用する場合）",
         "action_ja": "修正版へ更新してください。修正では保留中の接続数が既定 256 に制限され、SSL_set_value_uint(3ossl) で変更できます。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-14456"
     },
     {
@@ -4528,10 +4528,10 @@
         "summary_ja": "悪意をもって細工されたファイルを処理すると、アプリが予期せず終了する可能性がある境界外読み取りです。CVSS は 7.5 で、認証不要・ユーザー操作不要でネットワーク経由の可用性への影響が想定されています。",
         "affected_ja": "iOS・iPadOS、macOS、tvOS、visionOS、watchOS（修正版: iOS/iPadOS 16.7.2・17.2、macOS 13.2・15.8.2 ほか、tvOS 17.2、visionOS 1.2、watchOS 10.2）",
         "action_ja": "各 OS の修正済みバージョンへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112546"
     },
     {
@@ -4576,10 +4576,10 @@
         "summary_ja": "配列の境界外読み取りにより、アプリが予期しないシステム終了を引き起こしたり、カーネルメモリを読み取ったりできる可能性があります。CVSS は 7.5 で、認証不要・ユーザー操作不要でネットワーク経由の可用性への影響が想定されています。",
         "affected_ja": "iOS・iPadOS、macOS（修正版: iOS/iPadOS 16.7.2・17.2、macOS 17.2・Sequoia 15.8.2 ほか）",
         "action_ja": "各 OS の修正済みバージョンへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112554"
     },
     {
@@ -4622,12 +4622,13 @@
         "summary_ja": "IBM Cloud Pak System が想定より弱い暗号アルゴリズムを使っているため、攻撃者が機密性の高い情報を復号できる可能性があります。CVSS は 7.5 で、認証不要・ユーザー操作不要でネットワーク経由の攻撃が想定されています。",
         "affected_ja": "IBM Cloud Pak System 2.3.6.0、2.3.6.1",
         "action_ja": "IBM の案内に従って修正を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-3161"
     }
   ],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

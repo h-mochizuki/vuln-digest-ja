@@ -1588,7 +1588,7 @@
         "summary_ja": "OpenEMR の Fee Sheet の薬品在庫照会（DrugSalesService::sellDrug）で、prod[N][warehouse] の POST 値が ORDER BY 句にそのまま挿入される SQL インジェクションがあります。低権限の認証済みユーザーが時間差を利用したブラインド攻撃を行い、患者データなどを取得できます。CVSS は 9.9 で、攻撃には認証が必要です。",
         "affected_ja": "OpenEMR 8.3.0 より前",
         "action_ja": "OpenEMR 8.3.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1642,7 +1642,7 @@
         "summary_ja": "OpenEMR の oe-module-faxsms にある RingCentral RCFaxClient の disposeDocument() にパストラバーサルがあり、認証済み攻撃者が file_path で任意のファイルを読み書きできます。action=download で認証情報やソースコードを読み取り、action=setup と base64 コンテンツで書き込みもできます。攻撃には高い権限が必要です。",
         "affected_ja": "OpenEMR 8.3.0 より前",
         "action_ja": "OpenEMR 8.3.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1696,7 +1696,7 @@
         "summary_ja": "OpenEMR で、patient_list.php・amc_full_report.php・dated_reminders_add.php・batch_reminders.php などのエンドポイントに AclMain::aclCheckCore() のチェックがなく、認証済みの低権限ユーザーが直接アクセスできます。患者情報の閲覧やリマインダーの操作が可能になります。",
         "affected_ja": "OpenEMR 8.5.0 より前",
         "action_ja": "OpenEMR 8.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1750,7 +1750,7 @@
         "summary_ja": "OpenEMR のクラシックドキュメントコントローラーに認可の欠如があり、低権限の認証済みユーザーが他の患者の文書を再分類できます。move_action_process で文書を patients|demo カテゴリへ移し、空の patient_id で取得することで PHI を持ち出し、チャートを改ざんできます。",
         "affected_ja": "OpenEMR 8.3.0 より前",
         "action_ja": "OpenEMR 8.3.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1804,7 +1804,7 @@
         "summary_ja": "OpenEMR のレポート・ポータル・取引・予防接種コンポーネントに、複数の認可欠如と SQL インジェクションがあります。権限の低いフロントオフィスクラークがこれらを連鎖させ、users_secure のハッシュを含む任意の DB テーブルの読み取り、患者ポータル ID の乗っ取り、承認済み臨床記録の偽造ができます。",
         "affected_ja": "OpenEMR 8.5.0 より前",
         "action_ja": "OpenEMR 8.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1858,7 +1858,7 @@
         "summary_ja": "OpenEMR の OAuth2 で oauth_clients.grant_types が強制されず、クライアントが未登録のグラントタイプを使えます。認証なしのリモート攻撃者が grant_type=password を指定してトークンを要求し、ユーザー同意画面を回避できます。無効化されたクライアントが JWT クライアントアサーションで認可コードを交換することも可能です。",
         "affected_ja": "OpenEMR 8.5.0 より前",
         "action_ja": "OpenEMR 8.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1912,7 +1912,7 @@
         "summary_ja": "OpenEMR の SLEOB::slInvoiceNumber() で、アップロードされた X12 835 ERA ファイルの CLP01 請求制御番号がエスケープされずにクエリへ連結され、持続的な SQL インジェクションになります。請求の書き込み権限を持つ攻撃者が sl_eob_search.php から細工した .edi ファイルをアップロードして悪用できます。",
         "affected_ja": "OpenEMR 8.5.0 未満",
         "action_ja": "OpenEMR 8.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1966,7 +1966,7 @@
         "summary_ja": "OpenEMR の immunizations.php・diagnosis_full.php・billing_process.php に認可の欠如があり、権限の低いユーザーが ACL チェックを回避できます。認証済みのフロントオフィスユーザーが自分のセッションの CSRF トークンを使い、予防接種の追加・削除、診療請求コードの記入、請求処理を実行できます。",
         "affected_ja": "OpenEMR 8.5.0 以前",
         "action_ja": "OpenEMR を最新版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2344,7 +2344,7 @@
         "summary_ja": "zsh も読み込む virtualenv の bash 用 activate スクリプトが、環境名のエスケープを行っていません（21.13.0 まで）。21.13.0〜21.14.4 では BASH_VERSION 設定時の一部文字しかエスケープしないため、zsh に生の値が渡り PS1 経由で意図しないコマンドが実行されます。",
         "affected_ja": "virtualenv 21.14.4 以前（記載のある範囲）",
         "action_ja": "virtualenv を最新版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2398,7 +2398,7 @@
         "summary_ja": "virtualenv の ViaTemplateActivator.instantiate_template() は、アクティベーションテンプレート全体に対して一度に1つのキーずつプレースホルダーを置換します。そのため __VIRTUAL_NAME__ などのトリガー名が値に含まれると、意図しない置換が起き、コード注入につながるおそれがあります。",
         "affected_ja": "virtualenv 20.26.6〜21.14.2",
         "action_ja": "virtualenv を最新版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2452,7 +2452,7 @@
         "summary_ja": "virtualenv の bash 用 activate スクリプトは、PS1 に対する bash の2回のパスのうち1回しか環境名をエスケープしません。環境名にバックスラッシュと \\$(...) が含まれていると、bash がプロンプトを表示するたびにユーザーのシェルでコマンドとして実行されます。",
         "affected_ja": "virtualenv 21.14.7 より前",
         "action_ja": "virtualenv 21.14.7 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2506,7 +2506,7 @@
         "summary_ja": "virtualenv の FishActivator は POSIX の shlex.quote() を継承していますが、fish はバックスラッシュやシングルクォートの解釈が異なります。そのため、攻撃者が操作した環境パスや --prompt、クォート前のバックスラッシュを通じて、意図しないコマンドが実行されるおそれがあります。",
         "affected_ja": "virtualenv 21.14.2 以前",
         "action_ja": "virtualenv を最新版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2560,7 +2560,7 @@
         "summary_ja": "virtualenv の app-data コピーシーダーは、キャッシュ済みパッケージファイルを後続の環境へコピーする際に shutil.copy() を使い、キャッシュ元のモードを現在の umask で上書きします。寛容な umask で作られたキャッシュは、他のローカルアカウントが書き込める状態になり得ます。",
         "affected_ja": "virtualenv 21.14.9 より前",
         "action_ja": "virtualenv 21.14.9 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3054,7 +3054,7 @@
         "summary_ja": "ExcelJS の Worksheet._parseMergeCells に、mergeCell の範囲を制限しないメモリ枯渇があります。A1:XFD1048576 のような参照を持つ小さなブックで、xlsx.load() が数十億の Row・Cell オブジェクトを作り、プロセスが停止します。認証不要で、攻撃の自動化が可能とされています。",
         "affected_ja": "ExcelJS 4.4.0 まで",
         "action_ja": "ExcelJS の修正版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3108,7 +3108,7 @@
         "summary_ja": "ExcelJS の row-xform.js が、上限のない行番号属性（row r）を処理するため、Excel の上限を大きく超える行番号を持つ XLSX で DoS になります。getSheetValues()、ブックの書き込み、CSV エクスポートが行番号に比例した時間を消費し、イベントループが塞がれます。認証不要で攻撃の自動化が可能とされています。",
         "affected_ja": "ExcelJS 4.4.0 まで",
         "action_ja": "ExcelJS の修正版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3162,7 +3162,7 @@
         "summary_ja": "ExcelJS のストリーミング WorkbookWriter に任意ファイル読み取りがあります。ユーザーが制御できる画像パスに ../ を含めると、Node.js プロセスが読み取れる任意のファイルが、生成されるブックの xl/media フォルダに取り込まれます。認証不要で攻撃の自動化が可能とされています。",
         "affected_ja": "ExcelJS 4.4.0 まで",
         "action_ja": "ExcelJS の修正版へ更新してください（修正バージョンは記載なし）。画像パスにユーザー入力を使わないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3322,7 +3322,7 @@
         "summary_ja": "宮内庁が提供する Android アプリ「宮内庁参観音声ガイド- 宮内庁公式アプリ」に、重要な情報の平文送信（CWE-319）と OS コマンドインジェクション（CWE-78、CVE-2026-118900）の脆弱性があります。JPCERT/CC が開発者と調整して公開した情報で、国内の利用者に関係します。端末上のユーザー操作が前提の攻撃です。",
         "affected_ja": "宮内庁「宮内庁参観音声ガイド- 宮内庁公式アプリ」（Android）。影響を受けるバージョンは不明",
         "action_ja": "JVN の情報を確認し、開発者が提供する修正版へアプリを更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3375,7 +3375,7 @@
         "summary_ja": "OpenAM に、通知用 WebSocket からライブセッショントークンを読み取れる情報漏洩があります。認証なしの攻撃者がレガシーな Liberty ID-FF エンドポイントの検証されない内部転送でエージェント専用のチェックを回避し、iPlanetDirectoryPro トークンを集めて、ユーザーや管理者のセッションを乗っ取れます。CVSS は 10.0 で、攻撃の自動化が可能とされています。",
         "affected_ja": "OpenAM 14.0.0 から 16.1.4 の前まで",
         "action_ja": "OpenAM を 16.1.4 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3429,7 +3429,7 @@
         "summary_ja": "OpenAM の SAML v2.0 サービスプロバイダーが、WantAssertionsSigned が false のとき、ECP（PAOS）と HTTP-Artifact バインディングで署名されていないアサーションを受け入れます。認証なしのリモート攻撃者が偽造アサーションで、管理者を含む任意のマッピング済みユーザーのセッションを取得できます。CVSS は 9.8 です。",
         "affected_ja": "OpenAM 16.1.4 以前",
         "action_ja": "OpenAM を 16.1.4 より新しい修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3483,7 +3483,7 @@
         "summary_ja": "OpenAM は自己登録時に「有効な作成属性」リストを適用しないため、匿名の攻撃者がグループメンバーシップなどの制限された属性を設定できます。レガシーなセルフサービス REST エンドポイントやユーザーセルフサービスのフローから登録して管理グループに入り、OpenAM の完全な管理権限を得られます。CVSS は 9.8 です。",
         "affected_ja": "OpenAM 16.1.4 より前",
         "action_ja": "OpenAM を 16.1.4 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3537,7 +3537,7 @@
         "summary_ja": "OpenAM に、サイズや構造の制限なくシリアライズされた Java データを受け付ける DoS があります。認証なしの攻撃者がリモート SDK エンドポイント、従来のログインページ、管理コンソールに細工した小さなリクエストを送り、サーバーのリソースを枯渇させて認証・セッション検証・ポリシー決定を妨害できます。",
         "affected_ja": "OpenAM 16.1.4 以前",
         "action_ja": "OpenAM を 16.1.4 より新しい修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3591,7 +3591,7 @@
         "summary_ja": "OpenAM は署名された SAML 1.x のアサーションやレスポンスについて、発行者として名前が挙がったパートナーの署名であるかを検証しません。OpenAM のキーストア内の任意の証明書による署名を受け入れます。信頼されたパートナーなどの秘密鍵を持つ攻撃者が、他のパートナーのユーザーになりすませます。攻撃には高い権限が必要です。",
         "affected_ja": "OpenAM 16.1.4 より前",
         "action_ja": "OpenAM を 16.1.4 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3645,7 +3645,7 @@
         "summary_ja": "OpenAM の OAuth 2.0 デバイス認可フローに CSRF があります。暗黙の同意クライアントで同意がスキップされる場合に、攻撃者がデバイスコードを承認できます。攻撃者はデバイス認可を開始し、ログイン中のユーザーを細工したページへ誘導することで、そのユーザーとして API を呼ぶアクセストークンと ID トークンを得られます。",
         "affected_ja": "OpenAM 14.5.1 から 16.1.4 の前まで",
         "action_ja": "OpenAM を 16.1.4 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3707,7 +3707,7 @@
         "summary_ja": "arize-phoenix の applyChatTemplate GraphQL エンドポイントに書式文字列インジェクションがあります。認証なしの攻撃者が API から、サーバー側の環境変数・暗号鍵・内部モジュールの属性を直接読み取れます。CVSS は 10.0 で、攻撃の自動化が可能とされています。",
         "affected_ja": "arize-phoenix（pip）13.0.0 以上 15.7.0 未満",
         "action_ja": "15.7.0 以降へ更新してください。漏洩した可能性のある環境変数・秘密鍵は再発行を検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -3760,7 +3760,7 @@
         "summary_ja": "IBM API Connect で、ユーザー入力が適切に無害化されずに OS へ渡され、認証済みのリモート攻撃者が基盤ホスト上で任意のコマンドを実行できる可能性があります。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3814,7 +3814,7 @@
         "summary_ja": "IBM API Connect で、コード生成の制御が不適切なため、認証済みのリモート攻撃者が任意のコードを実行できる可能性があります。ユーザーの入力値が製品の生成するコードに影響します。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3868,7 +3868,7 @@
         "summary_ja": "IBM API Connect で、コード生成の制御が不適切なため、認証済みのリモート攻撃者が任意のコードを実行できる可能性があります。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3922,7 +3922,7 @@
         "summary_ja": "IBM API Connect で、アップロードされた内容が処理前に十分検証されず、認証済みのリモート攻撃者がサーバー上で任意のコードを実行できる可能性があります。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3976,7 +3976,7 @@
         "summary_ja": "IBM API Connect 12.1 系で、パストラバーサルにより、認証済みのリモート攻撃者が任意のファイルを書き込める可能性があります。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4030,7 +4030,7 @@
         "summary_ja": "IBM API Connect で、ユーザー入力がディレクトリクエリで無害化されず、認証済みのリモート攻撃者が自分のテナントを超えて、他のテナントの管理アクセスを取得できる可能性があります。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4084,7 +4084,7 @@
         "summary_ja": "IBM API Connect 12.1 系で、SQL コマンド内の特殊要素が無害化されず、認証済みのリモート攻撃者が任意の SQL コマンドを実行できる可能性があります。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4138,7 +4138,7 @@
         "summary_ja": "IBM API Connect で、OS コマンド内の特殊要素が無害化されず、認証なしのリモート攻撃者が任意のコードを実行できる可能性があります。CVSS は 9.8 で、攻撃の自動化が可能とされています。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -4192,7 +4192,7 @@
         "summary_ja": "IBM API Connect 12.1 系にパストラバーサルがあり、認証なしのリモート攻撃者が任意のコードを実行できる可能性があります。CVSS は 9.8 で、攻撃の自動化が可能とされています。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -4246,7 +4246,7 @@
         "summary_ja": "IBM API Connect 12.1 系で、リモートの攻撃者が代替の経路で認証を回避し、機密情報を取得したり、ゲートウェイの設定を制御したりできる可能性があります。認証不要で CVSS は 9.8、攻撃の自動化が可能とされています。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -4300,7 +4300,7 @@
         "summary_ja": "IBM API Connect で、動的に決まるオブジェクト属性の変更が適切に制御されず、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。ユーザーの値が、本来システムが管理するアクセス関連の設定を変更します。CVSS は 9.6 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4354,7 +4354,7 @@
         "summary_ja": "IBM API Connect で SQL インジェクションがあり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 9.6 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4408,7 +4408,7 @@
         "summary_ja": "IBM API Connect 12.1 系にサーバーサイドリクエストフォージェリがあり、認証済みのリモート攻撃者が機密情報を取得したり、セキュリティ制限を回避したりできる可能性があります。CVSS は 9.6 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4462,7 +4462,7 @@
         "summary_ja": "IBM API Connect が、正規表現によるサービス拒否（ReDoS）と、ワイルドカードクエリ演算子の不適切な無効化に対して脆弱です。認証済みの攻撃者によるサービス停止や情報の露出が懸念されます。CVSS は 9.6 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4516,7 +4516,7 @@
         "summary_ja": "IBM API Connect で、大文字小文字の扱いが不適切なため、アクセス制御がリクエストのすべての表記に一貫して適用されません。認証なしのリモート攻撃者が許可のない管理操作を実行し、機密情報を取得できる可能性があります。CVSS は 9.4 で、攻撃の自動化が可能とされています。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -4570,7 +4570,7 @@
         "summary_ja": "IBM API Connect で、影響を受けるコンポーネントが意図しない宛先へリクエストを送り、その応答を攻撃者に返す SSRF があります。認証なしのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 9.3 で、攻撃の自動化が可能とされています。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -4624,7 +4624,7 @@
         "summary_ja": "IBM API Connect 12.1 系で、パストラバーサルにより、認証済みのリモート攻撃者が他のテナントのリソースにアクセスしたり、削除したりできる可能性があります。CVSS は 9.1 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4678,7 +4678,7 @@
         "summary_ja": "IBM API Connect 12.1 系で、オブジェクトレベルの認可が破られ、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 9.1 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4732,7 +4732,7 @@
         "summary_ja": "IBM API Connect 12.1 系で、証明書の検証が不適切なため、認証なしのリモート攻撃者が機密の資格情報を取得し、ツールの応答を操作できる可能性があります。CVSS は 9.1 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -4786,7 +4786,7 @@
         "summary_ja": "IBM API Connect にハードコードされた認証情報が使われており、認証なしのリモート攻撃者が完全な管理者権限を取得できる可能性があります。CVSS は 9.0 です。攻撃条件は複雑とされています。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -4840,7 +4840,7 @@
         "summary_ja": "IBM API Connect で、パストラバーサルにより、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4894,7 +4894,7 @@
         "summary_ja": "IBM API Connect で、リクエスト内のパス値の検証が不十分なため、認証済みのリモート攻撃者が他のテナントに属する機密情報にアクセスできる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4948,7 +4948,7 @@
         "summary_ja": "IBM API Connect で SSRF があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5002,7 +5002,7 @@
         "summary_ja": "IBM API Connect で SSRF があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5056,7 +5056,7 @@
         "summary_ja": "IBM API Connect で、オブジェクトレベルの認可に欠陥があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5110,7 +5110,7 @@
         "summary_ja": "IBM API Connect で SSRF があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5164,7 +5164,7 @@
         "summary_ja": "IBM API Connect で、ユーザーが制御するキーを使った認可検証が不適切なため、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5218,7 +5218,7 @@
         "summary_ja": "IBM API Connect で SSRF があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5272,7 +5272,7 @@
         "summary_ja": "IBM API Connect 10.0.8 系で SSRF があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5326,7 +5326,7 @@
         "summary_ja": "IBM API Connect 12.1 系で SSRF があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5380,7 +5380,7 @@
         "summary_ja": "IBM API Connect で、認証チェックがテナント間で十分に分離されておらず、あるテナントのユーザーが別のテナントでも認証を通過できる可能性があります。認証済みのリモート攻撃者が対象で、CVSS は 8.2 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5434,7 +5434,7 @@
         "summary_ja": "IBM API Connect 12.1 系で、送信リクエストの宛先チェックが回避され、認証済みのリモート攻撃者が、本来ブロックされるべき内部システムから機密情報を取得できる可能性があります。CVSS は 8.2 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5488,7 +5488,7 @@
         "summary_ja": "IBM API Connect 10.0.8 系で、暗号学的に弱い疑似乱数生成器が使われており、リモートの攻撃者が完全な管理者権限を取得できる可能性があります。認証は不要ですが、攻撃条件は複雑とされています。CVSS は 8.1 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5542,7 +5542,7 @@
         "summary_ja": "IBM API Connect 12.1 系で、不適切な認可により、認証済みのリモート攻撃者が認可チェックを回避し、機密情報へアクセスしたり変更したりできる可能性があります。CVSS は 8.1 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5596,7 +5596,7 @@
         "summary_ja": "IBM API Connect 12.1 系に安全でない直接オブジェクト参照があり、認証済みのリモート攻撃者が任意のコントロールプレーン資産を削除または上書きできる可能性があります。CVSS は 8.1 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5643,7 +5643,7 @@
         "summary_ja": "Linux カーネルの xfrm: iptfs で、iptfs_skb_add_frags() がフラグメント参照をコピーする際の SKBFL_SHARED_FRAG の伝播に問題があり、境界外書き込みが起こります。JVN iPedia の CVSS は 9.8（ネットワーク経由・認証不要）です。",
         "affected_ja": "Linux Kernel（影響を受けるバージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -5696,7 +5696,7 @@
         "summary_ja": "Google Chrome の Skia にバッファオーバーフローがあり、リモートの攻撃者が細工した HTML ページからサンドボックス外で任意のコードを実行できる可能性があります。認証は不要で、ページの閲覧などのユーザー操作が必要です。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.78 以前",
         "action_ja": "Chrome を 157.0.8103.78 より新しいバージョンへ更新してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5750,7 +5750,7 @@
         "summary_ja": "Android 版 Google Chrome の Skia に use after free があり、リモートの攻撃者が細工した HTML ページからサンドボックス外で任意のコードを実行できる可能性があります。認証は不要で、ユーザー操作が必要です。",
         "affected_ja": "Android 版 Google Chrome 157.0.8103.78 より前",
         "action_ja": "Android 版 Chrome を 157.0.8103.78 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5804,7 +5804,7 @@
         "summary_ja": "Google Chrome のパスワード機能に use after free があり、攻撃者がソーシャルエンジニアリングを併用して、細工した HTML ページからサンドボックス外で任意のコードを実行できる可能性があります。認証は不要で、ユーザー操作が必要です。",
         "affected_ja": "Google Chrome 157.0.8103.78 より前",
         "action_ja": "Chrome を 157.0.8103.78 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5858,7 +5858,7 @@
         "summary_ja": "Google Chrome の ANGLE に use after free があり、リモートの攻撃者が細工した HTML ページからサンドボックス外で任意のコードを実行できる可能性があります。認証は不要で、ユーザー操作が必要です。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.78 より前",
         "action_ja": "Chrome を 157.0.8103.78 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -13555,10 +13555,10 @@
         "summary_ja": "OpenEMR の Fee Sheet の薬品在庫照会（DrugSalesService::sellDrug）で、prod[N][warehouse] の POST 値が ORDER BY 句にそのまま挿入される SQL インジェクションがあります。低権限の認証済みユーザーが時間差を利用したブラインド攻撃を行い、患者データなどを取得できます。CVSS は 9.9 で、攻撃には認証が必要です。",
         "affected_ja": "OpenEMR 8.3.0 より前",
         "action_ja": "OpenEMR 8.3.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124469"
     },
     {
@@ -13601,10 +13601,10 @@
         "summary_ja": "OpenEMR の oe-module-faxsms にある RingCentral RCFaxClient の disposeDocument() にパストラバーサルがあり、認証済み攻撃者が file_path で任意のファイルを読み書きできます。action=download で認証情報やソースコードを読み取り、action=setup と base64 コンテンツで書き込みもできます。攻撃には高い権限が必要です。",
         "affected_ja": "OpenEMR 8.3.0 より前",
         "action_ja": "OpenEMR 8.3.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124490"
     },
     {
@@ -13647,10 +13647,10 @@
         "summary_ja": "OpenEMR で、patient_list.php・amc_full_report.php・dated_reminders_add.php・batch_reminders.php などのエンドポイントに AclMain::aclCheckCore() のチェックがなく、認証済みの低権限ユーザーが直接アクセスできます。患者情報の閲覧やリマインダーの操作が可能になります。",
         "affected_ja": "OpenEMR 8.5.0 より前",
         "action_ja": "OpenEMR 8.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126468"
     },
     {
@@ -13693,10 +13693,10 @@
         "summary_ja": "OpenEMR のクラシックドキュメントコントローラーに認可の欠如があり、低権限の認証済みユーザーが他の患者の文書を再分類できます。move_action_process で文書を patients|demo カテゴリへ移し、空の patient_id で取得することで PHI を持ち出し、チャートを改ざんできます。",
         "affected_ja": "OpenEMR 8.3.0 より前",
         "action_ja": "OpenEMR 8.3.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124486"
     },
     {
@@ -13739,10 +13739,10 @@
         "summary_ja": "OpenEMR のレポート・ポータル・取引・予防接種コンポーネントに、複数の認可欠如と SQL インジェクションがあります。権限の低いフロントオフィスクラークがこれらを連鎖させ、users_secure のハッシュを含む任意の DB テーブルの読み取り、患者ポータル ID の乗っ取り、承認済み臨床記録の偽造ができます。",
         "affected_ja": "OpenEMR 8.5.0 より前",
         "action_ja": "OpenEMR 8.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126455"
     },
     {
@@ -13785,10 +13785,10 @@
         "summary_ja": "OpenEMR の OAuth2 で oauth_clients.grant_types が強制されず、クライアントが未登録のグラントタイプを使えます。認証なしのリモート攻撃者が grant_type=password を指定してトークンを要求し、ユーザー同意画面を回避できます。無効化されたクライアントが JWT クライアントアサーションで認可コードを交換することも可能です。",
         "affected_ja": "OpenEMR 8.5.0 より前",
         "action_ja": "OpenEMR 8.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126436"
     },
     {
@@ -13831,10 +13831,10 @@
         "summary_ja": "OpenEMR の SLEOB::slInvoiceNumber() で、アップロードされた X12 835 ERA ファイルの CLP01 請求制御番号がエスケープされずにクエリへ連結され、持続的な SQL インジェクションになります。請求の書き込み権限を持つ攻撃者が sl_eob_search.php から細工した .edi ファイルをアップロードして悪用できます。",
         "affected_ja": "OpenEMR 8.5.0 未満",
         "action_ja": "OpenEMR 8.5.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126460"
     },
     {
@@ -13877,10 +13877,10 @@
         "summary_ja": "OpenEMR の immunizations.php・diagnosis_full.php・billing_process.php に認可の欠如があり、権限の低いユーザーが ACL チェックを回避できます。認証済みのフロントオフィスユーザーが自分のセッションの CSRF トークンを使い、予防接種の追加・削除、診療請求コードの記入、請求処理を実行できます。",
         "affected_ja": "OpenEMR 8.5.0 以前",
         "action_ja": "OpenEMR を最新版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126449"
     },
     {
@@ -14199,10 +14199,10 @@
         "summary_ja": "zsh も読み込む virtualenv の bash 用 activate スクリプトが、環境名のエスケープを行っていません（21.13.0 まで）。21.13.0〜21.14.4 では BASH_VERSION 設定時の一部文字しかエスケープしないため、zsh に生の値が渡り PS1 経由で意図しないコマンドが実行されます。",
         "affected_ja": "virtualenv 21.14.4 以前（記載のある範囲）",
         "action_ja": "virtualenv を最新版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113726"
     },
     {
@@ -14245,10 +14245,10 @@
         "summary_ja": "virtualenv の ViaTemplateActivator.instantiate_template() は、アクティベーションテンプレート全体に対して一度に1つのキーずつプレースホルダーを置換します。そのため __VIRTUAL_NAME__ などのトリガー名が値に含まれると、意図しない置換が起き、コード注入につながるおそれがあります。",
         "affected_ja": "virtualenv 20.26.6〜21.14.2",
         "action_ja": "virtualenv を最新版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113776"
     },
     {
@@ -14291,10 +14291,10 @@
         "summary_ja": "virtualenv の bash 用 activate スクリプトは、PS1 に対する bash の2回のパスのうち1回しか環境名をエスケープしません。環境名にバックスラッシュと \\$(...) が含まれていると、bash がプロンプトを表示するたびにユーザーのシェルでコマンドとして実行されます。",
         "affected_ja": "virtualenv 21.14.7 より前",
         "action_ja": "virtualenv 21.14.7 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113725"
     },
     {
@@ -14337,10 +14337,10 @@
         "summary_ja": "virtualenv の FishActivator は POSIX の shlex.quote() を継承していますが、fish はバックスラッシュやシングルクォートの解釈が異なります。そのため、攻撃者が操作した環境パスや --prompt、クォート前のバックスラッシュを通じて、意図しないコマンドが実行されるおそれがあります。",
         "affected_ja": "virtualenv 21.14.2 以前",
         "action_ja": "virtualenv を最新版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113732"
     },
     {
@@ -14383,10 +14383,10 @@
         "summary_ja": "virtualenv の app-data コピーシーダーは、キャッシュ済みパッケージファイルを後続の環境へコピーする際に shutil.copy() を使い、キャッシュ元のモードを現在の umask で上書きします。寛容な umask で作られたキャッシュは、他のローカルアカウントが書き込める状態になり得ます。",
         "affected_ja": "virtualenv 21.14.9 より前",
         "action_ja": "virtualenv 21.14.9 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113720"
     },
     {
@@ -14806,10 +14806,10 @@
         "summary_ja": "ExcelJS の Worksheet._parseMergeCells に、mergeCell の範囲を制限しないメモリ枯渇があります。A1:XFD1048576 のような参照を持つ小さなブックで、xlsx.load() が数十億の Row・Cell オブジェクトを作り、プロセスが停止します。認証不要で、攻撃の自動化が可能とされています。",
         "affected_ja": "ExcelJS 4.4.0 まで",
         "action_ja": "ExcelJS の修正版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128339"
     },
     {
@@ -14852,10 +14852,10 @@
         "summary_ja": "ExcelJS の row-xform.js が、上限のない行番号属性（row r）を処理するため、Excel の上限を大きく超える行番号を持つ XLSX で DoS になります。getSheetValues()、ブックの書き込み、CSV エクスポートが行番号に比例した時間を消費し、イベントループが塞がれます。認証不要で攻撃の自動化が可能とされています。",
         "affected_ja": "ExcelJS 4.4.0 まで",
         "action_ja": "ExcelJS の修正版へ更新してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128343"
     },
     {
@@ -14898,10 +14898,10 @@
         "summary_ja": "ExcelJS のストリーミング WorkbookWriter に任意ファイル読み取りがあります。ユーザーが制御できる画像パスに ../ を含めると、Node.js プロセスが読み取れる任意のファイルが、生成されるブックの xl/media フォルダに取り込まれます。認証不要で攻撃の自動化が可能とされています。",
         "affected_ja": "ExcelJS 4.4.0 まで",
         "action_ja": "ExcelJS の修正版へ更新してください（修正バージョンは記載なし）。画像パスにユーザー入力を使わないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128347"
     },
     {
@@ -15035,10 +15035,10 @@
         "summary_ja": "宮内庁が提供する Android アプリ「宮内庁参観音声ガイド- 宮内庁公式アプリ」に、重要な情報の平文送信（CWE-319）と OS コマンドインジェクション（CWE-78、CVE-2026-118900）の脆弱性があります。JPCERT/CC が開発者と調整して公開した情報で、国内の利用者に関係します。端末上のユーザー操作が前提の攻撃です。",
         "affected_ja": "宮内庁「宮内庁参観音声ガイド- 宮内庁公式アプリ」（Android）。影響を受けるバージョンは不明",
         "action_ja": "JVN の情報を確認し、開発者が提供する修正版へアプリを更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-117657"
     },
     {
@@ -15081,10 +15081,10 @@
         "summary_ja": "OpenAM に、通知用 WebSocket からライブセッショントークンを読み取れる情報漏洩があります。認証なしの攻撃者がレガシーな Liberty ID-FF エンドポイントの検証されない内部転送でエージェント専用のチェックを回避し、iPlanetDirectoryPro トークンを集めて、ユーザーや管理者のセッションを乗っ取れます。CVSS は 10.0 で、攻撃の自動化が可能とされています。",
         "affected_ja": "OpenAM 14.0.0 から 16.1.4 の前まで",
         "action_ja": "OpenAM を 16.1.4 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-123551"
     },
     {
@@ -15127,10 +15127,10 @@
         "summary_ja": "OpenAM の SAML v2.0 サービスプロバイダーが、WantAssertionsSigned が false のとき、ECP（PAOS）と HTTP-Artifact バインディングで署名されていないアサーションを受け入れます。認証なしのリモート攻撃者が偽造アサーションで、管理者を含む任意のマッピング済みユーザーのセッションを取得できます。CVSS は 9.8 です。",
         "affected_ja": "OpenAM 16.1.4 以前",
         "action_ja": "OpenAM を 16.1.4 より新しい修正版へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-123550"
     },
     {
@@ -15173,10 +15173,10 @@
         "summary_ja": "OpenAM は自己登録時に「有効な作成属性」リストを適用しないため、匿名の攻撃者がグループメンバーシップなどの制限された属性を設定できます。レガシーなセルフサービス REST エンドポイントやユーザーセルフサービスのフローから登録して管理グループに入り、OpenAM の完全な管理権限を得られます。CVSS は 9.8 です。",
         "affected_ja": "OpenAM 16.1.4 より前",
         "action_ja": "OpenAM を 16.1.4 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-123549"
     },
     {
@@ -15219,10 +15219,10 @@
         "summary_ja": "OpenAM に、サイズや構造の制限なくシリアライズされた Java データを受け付ける DoS があります。認証なしの攻撃者がリモート SDK エンドポイント、従来のログインページ、管理コンソールに細工した小さなリクエストを送り、サーバーのリソースを枯渇させて認証・セッション検証・ポリシー決定を妨害できます。",
         "affected_ja": "OpenAM 16.1.4 以前",
         "action_ja": "OpenAM を 16.1.4 より新しい修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123543"
     },
     {
@@ -15265,10 +15265,10 @@
         "summary_ja": "OpenAM は署名された SAML 1.x のアサーションやレスポンスについて、発行者として名前が挙がったパートナーの署名であるかを検証しません。OpenAM のキーストア内の任意の証明書による署名を受け入れます。信頼されたパートナーなどの秘密鍵を持つ攻撃者が、他のパートナーのユーザーになりすませます。攻撃には高い権限が必要です。",
         "affected_ja": "OpenAM 16.1.4 より前",
         "action_ja": "OpenAM を 16.1.4 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123538"
     },
     {
@@ -15311,10 +15311,10 @@
         "summary_ja": "OpenAM の OAuth 2.0 デバイス認可フローに CSRF があります。暗黙の同意クライアントで同意がスキップされる場合に、攻撃者がデバイスコードを承認できます。攻撃者はデバイス認可を開始し、ログイン中のユーザーを細工したページへ誘導することで、そのユーザーとして API を呼ぶアクセストークンと ID トークンを得られます。",
         "affected_ja": "OpenAM 14.5.1 から 16.1.4 の前まで",
         "action_ja": "OpenAM を 16.1.4 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123545"
     },
     {
@@ -15365,10 +15365,10 @@
         "summary_ja": "arize-phoenix の applyChatTemplate GraphQL エンドポイントに書式文字列インジェクションがあります。認証なしの攻撃者が API から、サーバー側の環境変数・暗号鍵・内部モジュールの属性を直接読み取れます。CVSS は 10.0 で、攻撃の自動化が可能とされています。",
         "affected_ja": "arize-phoenix（pip）13.0.0 以上 15.7.0 未満",
         "action_ja": "15.7.0 以降へ更新してください。漏洩した可能性のある環境変数・秘密鍵は再発行を検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-53998"
     },
     {
@@ -15411,10 +15411,10 @@
         "summary_ja": "IBM API Connect で、ユーザー入力が適切に無害化されずに OS へ渡され、認証済みのリモート攻撃者が基盤ホスト上で任意のコマンドを実行できる可能性があります。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17402"
     },
     {
@@ -15457,10 +15457,10 @@
         "summary_ja": "IBM API Connect で、コード生成の制御が不適切なため、認証済みのリモート攻撃者が任意のコードを実行できる可能性があります。ユーザーの入力値が製品の生成するコードに影響します。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17359"
     },
     {
@@ -15503,10 +15503,10 @@
         "summary_ja": "IBM API Connect で、コード生成の制御が不適切なため、認証済みのリモート攻撃者が任意のコードを実行できる可能性があります。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17342"
     },
     {
@@ -15549,10 +15549,10 @@
         "summary_ja": "IBM API Connect で、アップロードされた内容が処理前に十分検証されず、認証済みのリモート攻撃者がサーバー上で任意のコードを実行できる可能性があります。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17399"
     },
     {
@@ -15595,10 +15595,10 @@
         "summary_ja": "IBM API Connect 12.1 系で、パストラバーサルにより、認証済みのリモート攻撃者が任意のファイルを書き込める可能性があります。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17354"
     },
     {
@@ -15641,10 +15641,10 @@
         "summary_ja": "IBM API Connect で、ユーザー入力がディレクトリクエリで無害化されず、認証済みのリモート攻撃者が自分のテナントを超えて、他のテナントの管理アクセスを取得できる可能性があります。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17392"
     },
     {
@@ -15687,10 +15687,10 @@
         "summary_ja": "IBM API Connect 12.1 系で、SQL コマンド内の特殊要素が無害化されず、認証済みのリモート攻撃者が任意の SQL コマンドを実行できる可能性があります。CVSS は 9.9 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17336"
     },
     {
@@ -15733,10 +15733,10 @@
         "summary_ja": "IBM API Connect で、OS コマンド内の特殊要素が無害化されず、認証なしのリモート攻撃者が任意のコードを実行できる可能性があります。CVSS は 9.8 で、攻撃の自動化が可能とされています。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-17408"
     },
     {
@@ -15779,10 +15779,10 @@
         "summary_ja": "IBM API Connect 12.1 系にパストラバーサルがあり、認証なしのリモート攻撃者が任意のコードを実行できる可能性があります。CVSS は 9.8 で、攻撃の自動化が可能とされています。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-17340"
     },
     {
@@ -15825,10 +15825,10 @@
         "summary_ja": "IBM API Connect 12.1 系で、リモートの攻撃者が代替の経路で認証を回避し、機密情報を取得したり、ゲートウェイの設定を制御したりできる可能性があります。認証不要で CVSS は 9.8、攻撃の自動化が可能とされています。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-17313"
     },
     {
@@ -15871,10 +15871,10 @@
         "summary_ja": "IBM API Connect で、動的に決まるオブジェクト属性の変更が適切に制御されず、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。ユーザーの値が、本来システムが管理するアクセス関連の設定を変更します。CVSS は 9.6 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17394"
     },
     {
@@ -15917,10 +15917,10 @@
         "summary_ja": "IBM API Connect で SQL インジェクションがあり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 9.6 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17396"
     },
     {
@@ -15963,10 +15963,10 @@
         "summary_ja": "IBM API Connect 12.1 系にサーバーサイドリクエストフォージェリがあり、認証済みのリモート攻撃者が機密情報を取得したり、セキュリティ制限を回避したりできる可能性があります。CVSS は 9.6 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17353"
     },
     {
@@ -16009,10 +16009,10 @@
         "summary_ja": "IBM API Connect が、正規表現によるサービス拒否（ReDoS）と、ワイルドカードクエリ演算子の不適切な無効化に対して脆弱です。認証済みの攻撃者によるサービス停止や情報の露出が懸念されます。CVSS は 9.6 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-18535"
     },
     {
@@ -16055,10 +16055,10 @@
         "summary_ja": "IBM API Connect で、大文字小文字の扱いが不適切なため、アクセス制御がリクエストのすべての表記に一貫して適用されません。認証なしのリモート攻撃者が許可のない管理操作を実行し、機密情報を取得できる可能性があります。CVSS は 9.4 で、攻撃の自動化が可能とされています。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-17409"
     },
     {
@@ -16101,10 +16101,10 @@
         "summary_ja": "IBM API Connect で、影響を受けるコンポーネントが意図しない宛先へリクエストを送り、その応答を攻撃者に返す SSRF があります。認証なしのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 9.3 で、攻撃の自動化が可能とされています。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-18836"
     },
     {
@@ -16147,10 +16147,10 @@
         "summary_ja": "IBM API Connect 12.1 系で、パストラバーサルにより、認証済みのリモート攻撃者が他のテナントのリソースにアクセスしたり、削除したりできる可能性があります。CVSS は 9.1 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17339"
     },
     {
@@ -16193,10 +16193,10 @@
         "summary_ja": "IBM API Connect 12.1 系で、オブジェクトレベルの認可が破られ、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 9.1 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17338"
     },
     {
@@ -16239,10 +16239,10 @@
         "summary_ja": "IBM API Connect 12.1 系で、証明書の検証が不適切なため、認証なしのリモート攻撃者が機密の資格情報を取得し、ツールの応答を操作できる可能性があります。CVSS は 9.1 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-17308"
     },
     {
@@ -16285,10 +16285,10 @@
         "summary_ja": "IBM API Connect にハードコードされた認証情報が使われており、認証なしのリモート攻撃者が完全な管理者権限を取得できる可能性があります。CVSS は 9.0 です。攻撃条件は複雑とされています。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-17403"
     },
     {
@@ -16331,10 +16331,10 @@
         "summary_ja": "IBM API Connect で、パストラバーサルにより、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17382"
     },
     {
@@ -16377,10 +16377,10 @@
         "summary_ja": "IBM API Connect で、リクエスト内のパス値の検証が不十分なため、認証済みのリモート攻撃者が他のテナントに属する機密情報にアクセスできる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17380"
     },
     {
@@ -16423,10 +16423,10 @@
         "summary_ja": "IBM API Connect で SSRF があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17404"
     },
     {
@@ -16469,10 +16469,10 @@
         "summary_ja": "IBM API Connect で SSRF があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17398"
     },
     {
@@ -16515,10 +16515,10 @@
         "summary_ja": "IBM API Connect で、オブジェクトレベルの認可に欠陥があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17388"
     },
     {
@@ -16561,10 +16561,10 @@
         "summary_ja": "IBM API Connect で SSRF があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17385"
     },
     {
@@ -16607,10 +16607,10 @@
         "summary_ja": "IBM API Connect で、ユーザーが制御するキーを使った認可検証が不適切なため、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17381"
     },
     {
@@ -16653,10 +16653,10 @@
         "summary_ja": "IBM API Connect で SSRF があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17365"
     },
     {
@@ -16699,10 +16699,10 @@
         "summary_ja": "IBM API Connect 10.0.8 系で SSRF があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17384"
     },
     {
@@ -16745,10 +16745,10 @@
         "summary_ja": "IBM API Connect 12.1 系で SSRF があり、認証済みのリモート攻撃者が機密情報を取得できる可能性があります。CVSS は 8.5 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17352"
     },
     {
@@ -16791,10 +16791,10 @@
         "summary_ja": "IBM API Connect で、認証チェックがテナント間で十分に分離されておらず、あるテナントのユーザーが別のテナントでも認証を通過できる可能性があります。認証済みのリモート攻撃者が対象で、CVSS は 8.2 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12、12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17358"
     },
     {
@@ -16837,10 +16837,10 @@
         "summary_ja": "IBM API Connect 12.1 系で、送信リクエストの宛先チェックが回避され、認証済みのリモート攻撃者が、本来ブロックされるべき内部システムから機密情報を取得できる可能性があります。CVSS は 8.2 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17355"
     },
     {
@@ -16883,10 +16883,10 @@
         "summary_ja": "IBM API Connect 10.0.8 系で、暗号学的に弱い疑似乱数生成器が使われており、リモートの攻撃者が完全な管理者権限を取得できる可能性があります。認証は不要ですが、攻撃条件は複雑とされています。CVSS は 8.1 です。",
         "affected_ja": "IBM API Connect 10.0.8.0〜10.0.8.12",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17386"
     },
     {
@@ -16929,10 +16929,10 @@
         "summary_ja": "IBM API Connect 12.1 系で、不適切な認可により、認証済みのリモート攻撃者が認可チェックを回避し、機密情報へアクセスしたり変更したりできる可能性があります。CVSS は 8.1 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17343"
     },
     {
@@ -16975,10 +16975,10 @@
         "summary_ja": "IBM API Connect 12.1 系に安全でない直接オブジェクト参照があり、認証済みのリモート攻撃者が任意のコントロールプレーン資産を削除または上書きできる可能性があります。CVSS は 8.1 です。",
         "affected_ja": "IBM API Connect 12.1.0.0〜12.1.1.2",
         "action_ja": "IBM のセキュリティ情報に従い修正を適用してください（修正バージョンは記載なし）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17321"
     },
     {
@@ -17014,10 +17014,10 @@
         "summary_ja": "Linux カーネルの xfrm: iptfs で、iptfs_skb_add_frags() がフラグメント参照をコピーする際の SKBFL_SHARED_FRAG の伝播に問題があり、境界外書き込みが起こります。JVN iPedia の CVSS は 9.8（ネットワーク経由・認証不要）です。",
         "affected_ja": "Linux Kernel（影響を受けるバージョンは不明）",
         "action_ja": "ディストリビューションが提供する修正済みカーネルへ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-64566"
     },
     {
@@ -17060,10 +17060,10 @@
         "summary_ja": "Google Chrome の Skia にバッファオーバーフローがあり、リモートの攻撃者が細工した HTML ページからサンドボックス外で任意のコードを実行できる可能性があります。認証は不要で、ページの閲覧などのユーザー操作が必要です。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.78 以前",
         "action_ja": "Chrome を 157.0.8103.78 より新しいバージョンへ更新してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-126912"
     },
     {
@@ -17106,10 +17106,10 @@
         "summary_ja": "Android 版 Google Chrome の Skia に use after free があり、リモートの攻撃者が細工した HTML ページからサンドボックス外で任意のコードを実行できる可能性があります。認証は不要で、ユーザー操作が必要です。",
         "affected_ja": "Android 版 Google Chrome 157.0.8103.78 より前",
         "action_ja": "Android 版 Chrome を 157.0.8103.78 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-126846"
     },
     {
@@ -17152,10 +17152,10 @@
         "summary_ja": "Google Chrome のパスワード機能に use after free があり、攻撃者がソーシャルエンジニアリングを併用して、細工した HTML ページからサンドボックス外で任意のコードを実行できる可能性があります。認証は不要で、ユーザー操作が必要です。",
         "affected_ja": "Google Chrome 157.0.8103.78 より前",
         "action_ja": "Chrome を 157.0.8103.78 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-126909"
     },
     {
@@ -17198,10 +17198,10 @@
         "summary_ja": "Google Chrome の ANGLE に use after free があり、リモートの攻撃者が細工した HTML ページからサンドボックス外で任意のコードを実行できる可能性があります。認証は不要で、ユーザー操作が必要です。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 157.0.8103.78 より前",
         "action_ja": "Chrome を 157.0.8103.78 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "中",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "中",
       "_entry": "CVE-2026-126842"
     },
     {
@@ -17249,10 +17249,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "緊急",
         "title_ja": "Apache Axis Unsafe Reflection Vulnerability"
       },
-      "priority": "高",
+      "priority": "緊急",
       "_followup": {
         "date": "2026-11-07",
         "key": "CVE-2026-90436",
@@ -17354,7 +17354,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17319"
     },
     {
@@ -17392,7 +17392,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17357"
     },
     {
@@ -17430,7 +17430,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17323"
     },
     {
@@ -17468,7 +17468,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-19128"
     },
     {
@@ -17506,7 +17506,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17379"
     },
     {
@@ -17544,7 +17544,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17337"
     },
     {
@@ -17582,7 +17582,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17401"
     },
     {
@@ -17620,7 +17620,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17322"
     },
     {
@@ -17651,7 +17651,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64555"
     },
     {
@@ -17682,7 +17682,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64520"
     },
     {
@@ -17713,7 +17713,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64517"
     },
     {
@@ -17744,7 +17744,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64565"
     },
     {
@@ -17775,7 +17775,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-98103"
     },
     {
@@ -17806,7 +17806,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64568"
     },
     {
@@ -17837,7 +17837,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64550"
     },
     {
@@ -17868,7 +17868,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-98077"
     },
     {
@@ -17906,7 +17906,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64571"
     },
     {
@@ -17944,7 +17944,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64549"
     },
     {
@@ -17982,7 +17982,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64544"
     },
     {
@@ -18013,7 +18013,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-98088"
     },
     {
@@ -18044,7 +18044,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64518"
     },
     {
@@ -18082,7 +18082,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126897"
     },
     {
@@ -18120,7 +18120,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126910"
     },
     {
@@ -18158,7 +18158,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126900"
     },
     {
@@ -18196,7 +18196,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126917"
     },
     {
@@ -18234,7 +18234,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126911"
     },
     {
@@ -18272,7 +18272,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126908"
     },
     {
@@ -18310,7 +18310,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126905"
     },
     {
@@ -18348,7 +18348,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126843"
     },
     {
@@ -18386,7 +18386,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126918"
     },
     {
@@ -18424,7 +18424,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126916"
     },
     {
@@ -18462,7 +18462,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126901"
     },
     {
@@ -18500,7 +18500,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126899"
     },
     {
@@ -18538,7 +18538,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126851"
     },
     {
@@ -18576,7 +18576,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126852"
     },
     {
@@ -18614,7 +18614,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126896"
     },
     {
@@ -18652,7 +18652,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126904"
     },
     {
@@ -18692,7 +18692,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-111309"
     },
     {
@@ -18733,7 +18733,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110068"
     },
     {
@@ -18773,7 +18773,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-110043"
     },
     {
@@ -18823,7 +18823,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-108401"
     },
     {
@@ -18864,7 +18864,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112741"
     },
     {
@@ -18905,7 +18905,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112739"
     },
     {
@@ -18946,7 +18946,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112733"
     },
     {
@@ -18987,7 +18987,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112730"
     },
     {
@@ -19028,7 +19028,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112729"
     },
     {
@@ -19069,7 +19069,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112726"
     },
     {
@@ -19110,7 +19110,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112724"
     },
     {
@@ -19151,7 +19151,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112722"
     },
     {
@@ -19192,7 +19192,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112721"
     },
     {
@@ -19233,7 +19233,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112719"
     },
     {
@@ -19274,7 +19274,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112718"
     },
     {
@@ -19315,7 +19315,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112735"
     },
     {
@@ -19355,7 +19355,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109496"
     },
     {
@@ -19395,7 +19395,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109493"
     },
     {
@@ -19435,7 +19435,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123394"
     },
     {
@@ -19475,7 +19475,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123384"
     },
     {
@@ -19515,7 +19515,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123380"
     },
     {
@@ -19556,7 +19556,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112728"
     },
     {
@@ -19597,7 +19597,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112723"
     },
     {
@@ -19638,7 +19638,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-112717"
     },
     {
@@ -19678,7 +19678,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109494"
     },
     {
@@ -19718,7 +19718,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124228"
     },
     {
@@ -19758,7 +19758,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123383"
     },
     {
@@ -19798,7 +19798,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123382"
     },
     {
@@ -19838,7 +19838,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123381"
     },
     {
@@ -19878,7 +19878,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123377"
     },
     {
@@ -19918,7 +19918,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123376"
     },
     {
@@ -19958,7 +19958,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123375"
     },
     {
@@ -19998,7 +19998,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119997"
     },
     {
@@ -20039,7 +20039,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113759"
     },
     {
@@ -20089,7 +20089,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105580"
     },
     {
@@ -20139,7 +20139,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-108403"
     },
     {
@@ -20186,7 +20186,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105575"
     },
     {
@@ -20236,7 +20236,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-108407"
     },
     {
@@ -20286,7 +20286,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-108405"
     },
     {
@@ -20327,7 +20327,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105579"
     },
     {
@@ -20367,7 +20367,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119996"
     },
     {
@@ -20407,7 +20407,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119995"
     },
     {
@@ -20448,7 +20448,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109487"
     },
     {
@@ -20489,7 +20489,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-108421"
     },
     {
@@ -20529,7 +20529,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124185"
     },
     {
@@ -20569,7 +20569,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124227"
     },
     {
@@ -20609,7 +20609,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123379"
     },
     {
@@ -20649,7 +20649,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123378"
     },
     {
@@ -20690,7 +20690,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105560"
     },
     {
@@ -20740,7 +20740,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105587"
     },
     {
@@ -20790,7 +20790,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-108406"
     },
     {
@@ -20831,7 +20831,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105574"
     },
     {
@@ -20873,7 +20873,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105567"
     },
     {
@@ -20923,7 +20923,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105589"
     },
     {
@@ -20973,7 +20973,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105586"
     },
     {
@@ -21014,7 +21014,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105565"
     },
     {
@@ -21064,7 +21064,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-105566"
     },
     {
@@ -21102,7 +21102,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-76306"
     },
     {
@@ -21140,7 +21140,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-76307"
     },
     {
@@ -21179,7 +21179,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20558"
     },
     {
@@ -21218,7 +21218,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20559"
     },
     {
@@ -21330,7 +21330,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20549"
     },
     {
@@ -21444,7 +21444,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20548"
     },
     {
@@ -21558,7 +21558,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20547"
     },
     {
@@ -21672,7 +21672,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20546"
     },
     {
@@ -21786,7 +21786,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20545"
     },
     {
@@ -21905,7 +21905,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20499"
     },
     {
@@ -21967,7 +21967,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20557"
     },
     {
@@ -22081,7 +22081,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-20554"
     },
     {
@@ -22119,7 +22119,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101758"
     },
     {
@@ -22157,7 +22157,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101705"
     },
     {
@@ -22202,7 +22202,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-14265"
     },
     {
@@ -22240,7 +22240,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-18065"
     },
     {
@@ -22278,7 +22278,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-18251"
     },
     {
@@ -22316,7 +22316,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101699"
     },
     {
@@ -22354,7 +22354,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101698"
     },
     {
@@ -22392,7 +22392,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101707"
     },
     {
@@ -22426,7 +22426,7 @@
           "date": "2026-11-18"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101113"
     },
     {
@@ -22466,7 +22466,7 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-107901"
     },
     {
@@ -22514,8 +22514,9 @@
           "date": "2026-11-17"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-62336"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

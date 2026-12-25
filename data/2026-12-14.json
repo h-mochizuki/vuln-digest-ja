@@ -213,7 +213,7 @@
         "summary_ja": "権限が制限された管理者が、より高権限の非スーパーユーザーアカウントを変更できる認可欠落です。管理者またはユーザーの ACL を持つ攻撃者が、被害者の ID・自身の adminPass・新しい clearPass を含む更新 POST を送ると、医師などのアカウントのパスワードをリセットして乗っ取れます。",
         "affected_ja": "OpenEMR 8.6.0 以前のバージョン",
         "action_ja": "OpenEMR を最新版に更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -267,7 +267,7 @@
         "summary_ja": "messages/save.php の認可欠如により、認証済みのスタッフユーザーが患者グループの制限を回避できます。sms_search、new_recall、delete_Recall の各アクションを直接呼び出すと、制限された患者の人口統計情報の閲覧や他の患者のリコール削除が可能です。",
         "affected_ja": "OpenEMR 8.6.0 より前のバージョン",
         "action_ja": "OpenEMR を 8.6.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -304,7 +304,7 @@
         "summary_ja": "サイボウズ リモートサービスに、重要な機能に対する認証の欠如（CWE-306）があります。CVSS ベクタ上は認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、影響は可用性（サービス停止）です。JPCERT/CC が開発者と調整して公開した情報です。",
         "affected_ja": "サイボウズ リモートサービス（対象バージョンは不明）",
         "action_ja": "サイボウズ社の案内に従い、修正版へアップデートしてください。詳細は JVN の情報を確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -353,7 +353,7 @@
         "summary_ja": "みずほファクターの決済ナビ EC-CUBE 決済モジュールに、不適切な所有権の割り当て（CVE-2026-133573）と重要な情報の平文保存（CVE-2026-142370）があります。CVSS ベクタ上は高い権限が必要で、影響は機密性の侵害です。JPCERT/CC が開発者と調整して公開しました。",
         "affected_ja": "みずほファクター株式会社 決済ナビEC-CUBE決済モジュール（対象バージョンは不明）",
         "action_ja": "開発者の案内に従い、修正版へ更新してください。EC-CUBE で本モジュールを使う事業者は確認してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
       "previous": []
@@ -406,7 +406,7 @@
         "summary_ja": "Chrome に Use after free があり、細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」で、CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 159.0.8154.58 未満",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -460,7 +460,7 @@
         "summary_ja": "Android 版 Chrome の Payments に Use after free があります。ソーシャルエンジニアリングで細工された HTML ページを開かせると、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Android 版 Google Chrome 159.0.8154.58 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 より後）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -514,7 +514,7 @@
         "summary_ja": "Chrome の USB 機能に Use after free があります。ソーシャルエンジニアリングで細工された HTML ページを開かせると、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -568,7 +568,7 @@
         "summary_ja": "Chrome の Images コンポーネントに Use after free があります。ソーシャルエンジニアリングで細工された Chrome 拡張機能をインストールさせると、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 未満",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -622,7 +622,7 @@
         "summary_ja": "Chrome の Cast に Use after free があります。隣接ネットワークの攻撃者が、ソーシャルエンジニアリングを併用して細工されたネットワークトラフィックを送ると、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -676,7 +676,7 @@
         "summary_ja": "Android 版 Chrome の ShapeDetection にヒープベースのバッファオーバーフローがあります。細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「クリティカル」です。",
         "affected_ja": "Android 版 Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -730,7 +730,7 @@
         "summary_ja": "Chrome の FileSystem で入力検証が不適切なため、ソーシャルエンジニアリングで細工された HTML ページを開かせると、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 より後）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -784,7 +784,7 @@
         "summary_ja": "Chrome の Bluetooth に Use after free があります。細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版に更新してください（159.0.8154.58 以降を推奨）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -838,7 +838,7 @@
         "summary_ja": "Chrome の OptimizationGuide に不要な特権での実行に関する問題があり、細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 より後）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -892,7 +892,7 @@
         "summary_ja": "Windows 版 Chrome の Tint に境界外書き込みがあり、細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Windows 版 Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -946,7 +946,7 @@
         "summary_ja": "Chrome のネットワーク処理に Use after free があります。細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1000,7 +1000,7 @@
         "summary_ja": "Chrome の拡張機能に Use after free があります。ソーシャルエンジニアリングで細工された拡張機能をインストールさせると、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1054,7 +1054,7 @@
         "summary_ja": "Chrome の WebCodecs にヒープベースのバッファオーバーフローがあり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1108,7 +1108,7 @@
         "summary_ja": "Chrome の V8 にヒープベースのバッファオーバーフローがあり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1162,7 +1162,7 @@
         "summary_ja": "Chrome の V8 に型混同の脆弱性があり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1216,7 +1216,7 @@
         "summary_ja": "Chrome の V8 に型混同の問題があり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1270,7 +1270,7 @@
         "summary_ja": "Chrome の Forms に Use after free があります。ソーシャルエンジニアリングで細工された HTML ページを開かせると、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1324,7 +1324,7 @@
         "summary_ja": "Chrome の Safebrowsing に Use after free があり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1378,7 +1378,7 @@
         "summary_ja": "Chrome の V8 に境界外書き込みがあり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1432,7 +1432,7 @@
         "summary_ja": "Chrome の V8 に境界外書き込みがあり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1486,7 +1486,7 @@
         "summary_ja": "Chrome の V8 に境界外書き込みがあり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1540,7 +1540,7 @@
         "summary_ja": "デスクトップ版 Chrome に Use after free があり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "デスクトップ版 Google Chrome 159.0.8154.58 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 より後）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1594,7 +1594,7 @@
         "summary_ja": "Chrome の PDFium に Use after free があり、細工された PDF ファイルを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「低」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1648,7 +1648,7 @@
         "summary_ja": "Chrome の V8 で共有リソースの同期が不適切なため競合状態が発生し、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1702,7 +1702,7 @@
         "summary_ja": "Chrome の DevTools にヒープベースのバッファオーバーフローがあります。ソーシャルエンジニアリングで細工された HTML ページを開かせると、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1756,7 +1756,7 @@
         "summary_ja": "Chrome の V8 に型混同の脆弱性があり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1810,7 +1810,7 @@
         "summary_ja": "Chrome の Blink に境界外読み取りがあり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「クリティカル」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1875,7 +1875,7 @@
         "summary_ja": "Windows Fax and Scan サービスにヒープベースのバッファオーバーフローがあります。認証不要の攻撃者がネットワーク越しにコードを実行できる可能性があります。ただし攻撃の複雑さは高です。",
         "affected_ja": "Windows 10（1607〜22H2）、Windows 11（24H2・25H2・26H1・26H2）、Windows Server 2016/2019/2022/2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。Fax and Scan サービスを使っていない場合は無効化も検討してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1940,7 +1940,7 @@
         "summary_ja": "Windows 分散ファイルシステム（DFS）にヒープベースのバッファオーバーフローがあります。認証済みのローカル攻撃者が権限を昇格できます。",
         "affected_ja": "Windows 10（1607〜22H2）、Windows 11（24H2・25H2・26H1・26H2）、Windows Server 2016/2019/2022/2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2005,7 +2005,7 @@
         "summary_ja": "BranchCache にヒープベースのバッファオーバーフローがあります。認証済みのローカル攻撃者が権限を昇格できます。",
         "affected_ja": "Windows 10（1607〜22H2）、Windows 11（24H2・25H2・26H1・26H2）、Windows Server 2016/2019/2022/2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2070,7 +2070,7 @@
         "summary_ja": "Windows フェールオーバークラスターにヒープベースのバッファオーバーフローがあります。認証済みのローカル攻撃者が権限を昇格できます。攻撃の複雑さは高です。",
         "affected_ja": "Windows 10（1607〜22H2）、Windows 11（24H2・25H2・26H1・26H2）、Windows Server 2016/2019/2022/2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2135,7 +2135,7 @@
         "summary_ja": "Windows USB ドライバーに Use after free があります。権限を持つローカル攻撃者が権限を昇格できます。攻撃の複雑さは高です。",
         "affected_ja": "Windows 10（1607〜22H2）、Windows 11（24H2・25H2・26H1・26H2）、Windows Server 2016/2019/2022/2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2189,7 +2189,7 @@
         "summary_ja": "Dell Secure Connect Gateway - Virtual Edition に、コマンド内の引数区切り文字の無害化が不適切な「引数インジェクション」があります。権限の低いローカル攻撃者が悪用すると、リモートでの実行につながる恐れがあります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2243,7 +2243,7 @@
         "summary_ja": "Dell Secure Connect Gateway - Virtual Edition に不適切な証明書検証があります。権限の低いローカル攻撃者が悪用すると、サービス拒否や情報漏洩を引き起こす恐れがあります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16 より前",
         "action_ja": "5.36.00.16 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2297,7 +2297,7 @@
         "summary_ja": "llama.cpp の llm_tokenizer_plamo2::build にヒープの範囲外書き込みがあります。BYTE 型トークンに「<0x-1>」のような値を含む細工された GGUF モデルを読み込ませると、ヒープが破損し、クラッシュや潜在的なコード実行につながります。モデルの読み込みというユーザー操作が必要です。",
         "affected_ja": "llama.cpp b5899 から b10261 以前",
         "action_ja": "b10261 より新しいバージョンへ更新してください。信頼できない GGUF モデルは読み込まないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2350,7 +2350,7 @@
         "summary_ja": "iframe からの hid・usb の許可チェックで、要求元フレームではなくトップレベルフレームのオリジンが setPermissionCheckHandler に渡されていました。オリジンベースの判定でデバイスアクセスを許可しているアプリでは、信頼できないクロスオリジン iframe にも本来トップレベルページ向けのアクセスが与えられる可能性があります。",
         "affected_ja": "Electron 42.11.3、43.7.0、44.3.0、45.0.0-alpha.5 より前のバージョン",
         "action_ja": "42.11.3、43.7.0、44.3.0、45.0.0-alpha.5 以降のうち、利用中の系列の修正版に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2403,7 +2403,7 @@
         "summary_ja": "MongoDB の SBE における $setWindowFields のウィンドウ関数アキュムレータに Use-After-Free があり、ヒープの範囲外読み取りが起こります。readWrite 権限を持つ認証済みユーザーが特定の集約パイプラインを作ると、隣接するヒープ内容が露出したり、mongod がクラッシュしたりする恐れがあります。",
         "affected_ja": "MongoDB（SBE を使う $setWindowFields。対象バージョンは不明）",
         "action_ja": "MongoDB の公式アドバイザリを確認し、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2456,7 +2456,7 @@
         "summary_ja": "MongoDB C Driver はクエリ応答の namespace フィールドの型や形式を検証しません。認証なしで接続できる不正なエンドポイントが不正な値を返すと、クライアントプロセスが終了し、続くコマンドで初期化されていないヒープメモリの一部がエンドポイントへ送られることがあります。影響はドライバーを組み込んだプロセスに限られます。",
         "affected_ja": "MongoDB C Driver（対象バージョンは不明）",
         "action_ja": "MongoDB の公式アドバイザリを確認し、修正版へ更新してください。信頼できないエンドポイントへの接続は避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2511,7 +2511,7 @@
         "summary_ja": "Windows Common Log File System Driver にチェック時刻と使用時刻の競合状態（TOCTOU）があります。権限を持つローカル攻撃者が特権を昇格できます。攻撃の複雑さは高です。",
         "affected_ja": "Windows 11 24H2、25H2、26H2",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2568,7 +2568,7 @@
         "summary_ja": "Windows Failover Cluster にヒープベースのバッファオーバーフローがあります。認可された攻撃者がローカルでコードを実行できます。攻撃の複雑さは高です。",
         "affected_ja": "Windows 11 24H2、25H2、26H1、26H2、Windows Server 2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3951,10 +3951,10 @@
         "summary_ja": "権限が制限された管理者が、より高権限の非スーパーユーザーアカウントを変更できる認可欠落です。管理者またはユーザーの ACL を持つ攻撃者が、被害者の ID・自身の adminPass・新しい clearPass を含む更新 POST を送ると、医師などのアカウントのパスワードをリセットして乗っ取れます。",
         "affected_ja": "OpenEMR 8.6.0 以前のバージョン",
         "action_ja": "OpenEMR を最新版に更新してください。修正バージョンの詳細は不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148869"
     },
     {
@@ -3997,10 +3997,10 @@
         "summary_ja": "messages/save.php の認可欠如により、認証済みのスタッフユーザーが患者グループの制限を回避できます。sms_search、new_recall、delete_Recall の各アクションを直接呼び出すと、制限された患者の人口統計情報の閲覧や他の患者のリコール削除が可能です。",
         "affected_ja": "OpenEMR 8.6.0 より前のバージョン",
         "action_ja": "OpenEMR を 8.6.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148860"
     },
     {
@@ -4026,10 +4026,10 @@
         "summary_ja": "サイボウズ リモートサービスに、重要な機能に対する認証の欠如（CWE-306）があります。CVSS ベクタ上は認証不要・ユーザー操作不要でネットワーク経由の攻撃が可能で、影響は可用性（サービス停止）です。JPCERT/CC が開発者と調整して公開した情報です。",
         "affected_ja": "サイボウズ リモートサービス（対象バージョンは不明）",
         "action_ja": "サイボウズ社の案内に従い、修正版へアップデートしてください。詳細は JVN の情報を確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-138572"
     },
     {
@@ -4067,10 +4067,10 @@
         "summary_ja": "みずほファクターの決済ナビ EC-CUBE 決済モジュールに、不適切な所有権の割り当て（CVE-2026-133573）と重要な情報の平文保存（CVE-2026-142370）があります。CVSS ベクタ上は高い権限が必要で、影響は機密性の侵害です。JPCERT/CC が開発者と調整して公開しました。",
         "affected_ja": "みずほファクター株式会社 決済ナビEC-CUBE決済モジュール（対象バージョンは不明）",
         "action_ja": "開発者の案内に従い、修正版へ更新してください。EC-CUBE で本モジュールを使う事業者は確認してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
-      "priority": "中",
+      "priority": "低",
       "_entry": "CVE-2026-133573"
     },
     {
@@ -4113,10 +4113,10 @@
         "summary_ja": "Chrome に Use after free があり、細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」で、CVSS は 9.6 です。",
         "affected_ja": "Google Chrome 159.0.8154.58 未満",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147982"
     },
     {
@@ -4159,10 +4159,10 @@
         "summary_ja": "Android 版 Chrome の Payments に Use after free があります。ソーシャルエンジニアリングで細工された HTML ページを開かせると、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Android 版 Google Chrome 159.0.8154.58 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 より後）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148036"
     },
     {
@@ -4205,10 +4205,10 @@
         "summary_ja": "Chrome の USB 機能に Use after free があります。ソーシャルエンジニアリングで細工された HTML ページを開かせると、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147890"
     },
     {
@@ -4251,10 +4251,10 @@
         "summary_ja": "Chrome の Images コンポーネントに Use after free があります。ソーシャルエンジニアリングで細工された Chrome 拡張機能をインストールさせると、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 未満",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147870"
     },
     {
@@ -4297,10 +4297,10 @@
         "summary_ja": "Chrome の Cast に Use after free があります。隣接ネットワークの攻撃者が、ソーシャルエンジニアリングを併用して細工されたネットワークトラフィックを送ると、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147880"
     },
     {
@@ -4343,10 +4343,10 @@
         "summary_ja": "Android 版 Chrome の ShapeDetection にヒープベースのバッファオーバーフローがあります。細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「クリティカル」です。",
         "affected_ja": "Android 版 Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147970"
     },
     {
@@ -4389,10 +4389,10 @@
         "summary_ja": "Chrome の FileSystem で入力検証が不適切なため、ソーシャルエンジニアリングで細工された HTML ページを開かせると、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 より後）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147852"
     },
     {
@@ -4435,10 +4435,10 @@
         "summary_ja": "Chrome の Bluetooth に Use after free があります。細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 以前",
         "action_ja": "Chrome を最新版に更新してください（159.0.8154.58 以降を推奨）。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141782"
     },
     {
@@ -4481,10 +4481,10 @@
         "summary_ja": "Chrome の OptimizationGuide に不要な特権での実行に関する問題があり、細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 より後）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147973"
     },
     {
@@ -4527,10 +4527,10 @@
         "summary_ja": "Windows 版 Chrome の Tint に境界外書き込みがあり、細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Windows 版 Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147965"
     },
     {
@@ -4573,10 +4573,10 @@
         "summary_ja": "Chrome のネットワーク処理に Use after free があります。細工された HTML ページを開くと、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141766"
     },
     {
@@ -4619,10 +4619,10 @@
         "summary_ja": "Chrome の拡張機能に Use after free があります。ソーシャルエンジニアリングで細工された拡張機能をインストールさせると、サンドボックス外で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141783"
     },
     {
@@ -4665,10 +4665,10 @@
         "summary_ja": "Chrome の WebCodecs にヒープベースのバッファオーバーフローがあり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141761"
     },
     {
@@ -4711,10 +4711,10 @@
         "summary_ja": "Chrome の V8 にヒープベースのバッファオーバーフローがあり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141798"
     },
     {
@@ -4757,10 +4757,10 @@
         "summary_ja": "Chrome の V8 に型混同の脆弱性があり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141780"
     },
     {
@@ -4803,10 +4803,10 @@
         "summary_ja": "Chrome の V8 に型混同の問題があり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141795"
     },
     {
@@ -4849,10 +4849,10 @@
         "summary_ja": "Chrome の Forms に Use after free があります。ソーシャルエンジニアリングで細工された HTML ページを開かせると、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141765"
     },
     {
@@ -4895,10 +4895,10 @@
         "summary_ja": "Chrome の Safebrowsing に Use after free があり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141774"
     },
     {
@@ -4941,10 +4941,10 @@
         "summary_ja": "Chrome の V8 に境界外書き込みがあり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141789"
     },
     {
@@ -4987,10 +4987,10 @@
         "summary_ja": "Chrome の V8 に境界外書き込みがあり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141773"
     },
     {
@@ -5033,10 +5033,10 @@
         "summary_ja": "Chrome の V8 に境界外書き込みがあり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141767"
     },
     {
@@ -5079,10 +5079,10 @@
         "summary_ja": "デスクトップ版 Chrome に Use after free があり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "デスクトップ版 Google Chrome 159.0.8154.58 以前",
         "action_ja": "Chrome を最新版（159.0.8154.58 より後）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147963"
     },
     {
@@ -5125,10 +5125,10 @@
         "summary_ja": "Chrome の PDFium に Use after free があり、細工された PDF ファイルを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「低」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147868"
     },
     {
@@ -5171,10 +5171,10 @@
         "summary_ja": "Chrome の V8 で共有リソースの同期が不適切なため競合状態が発生し、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141770"
     },
     {
@@ -5217,10 +5217,10 @@
         "summary_ja": "Chrome の DevTools にヒープベースのバッファオーバーフローがあります。ソーシャルエンジニアリングで細工された HTML ページを開かせると、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「中」です。",
         "affected_ja": "Google Chrome 159.0.8154.58 より前",
         "action_ja": "Chrome を 159.0.8154.58 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147879"
     },
     {
@@ -5263,10 +5263,10 @@
         "summary_ja": "Chrome の V8 に型混同の脆弱性があり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 より前",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141776"
     },
     {
@@ -5309,10 +5309,10 @@
         "summary_ja": "Chrome の Blink に境界外読み取りがあり、細工された HTML ページを開くと、サンドボックス内で任意のコードを実行される可能性があります。Chromium の重大度は「クリティカル」です。",
         "affected_ja": "Google Chrome 158.0.8127.107 未満",
         "action_ja": "Chrome を 158.0.8127.107 以降（159.0.8154.58 以降を推奨）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141764"
     },
     {
@@ -5366,10 +5366,10 @@
         "summary_ja": "Windows Fax and Scan サービスにヒープベースのバッファオーバーフローがあります。認証不要の攻撃者がネットワーク越しにコードを実行できる可能性があります。ただし攻撃の複雑さは高です。",
         "affected_ja": "Windows 10（1607〜22H2）、Windows 11（24H2・25H2・26H1・26H2）、Windows Server 2016/2019/2022/2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。Fax and Scan サービスを使っていない場合は無効化も検討してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128304"
     },
     {
@@ -5423,10 +5423,10 @@
         "summary_ja": "Windows 分散ファイルシステム（DFS）にヒープベースのバッファオーバーフローがあります。認証済みのローカル攻撃者が権限を昇格できます。",
         "affected_ja": "Windows 10（1607〜22H2）、Windows 11（24H2・25H2・26H1・26H2）、Windows Server 2016/2019/2022/2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128307"
     },
     {
@@ -5480,10 +5480,10 @@
         "summary_ja": "BranchCache にヒープベースのバッファオーバーフローがあります。認証済みのローカル攻撃者が権限を昇格できます。",
         "affected_ja": "Windows 10（1607〜22H2）、Windows 11（24H2・25H2・26H1・26H2）、Windows Server 2016/2019/2022/2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128311"
     },
     {
@@ -5537,10 +5537,10 @@
         "summary_ja": "Windows フェールオーバークラスターにヒープベースのバッファオーバーフローがあります。認証済みのローカル攻撃者が権限を昇格できます。攻撃の複雑さは高です。",
         "affected_ja": "Windows 10（1607〜22H2）、Windows 11（24H2・25H2・26H1・26H2）、Windows Server 2016/2019/2022/2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128314"
     },
     {
@@ -5594,10 +5594,10 @@
         "summary_ja": "Windows USB ドライバーに Use after free があります。権限を持つローカル攻撃者が権限を昇格できます。攻撃の複雑さは高です。",
         "affected_ja": "Windows 10（1607〜22H2）、Windows 11（24H2・25H2・26H1・26H2）、Windows Server 2016/2019/2022/2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145263"
     },
     {
@@ -5640,10 +5640,10 @@
         "summary_ja": "Dell Secure Connect Gateway - Virtual Edition に、コマンド内の引数区切り文字の無害化が不適切な「引数インジェクション」があります。権限の低いローカル攻撃者が悪用すると、リモートでの実行につながる恐れがあります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16 未満",
         "action_ja": "5.36.00.16 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81147"
     },
     {
@@ -5686,10 +5686,10 @@
         "summary_ja": "Dell Secure Connect Gateway - Virtual Edition に不適切な証明書検証があります。権限の低いローカル攻撃者が悪用すると、サービス拒否や情報漏洩を引き起こす恐れがあります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16 より前",
         "action_ja": "5.36.00.16 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81149"
     },
     {
@@ -5732,10 +5732,10 @@
         "summary_ja": "llama.cpp の llm_tokenizer_plamo2::build にヒープの範囲外書き込みがあります。BYTE 型トークンに「<0x-1>」のような値を含む細工された GGUF モデルを読み込ませると、ヒープが破損し、クラッシュや潜在的なコード実行につながります。モデルの読み込みというユーザー操作が必要です。",
         "affected_ja": "llama.cpp b5899 から b10261 以前",
         "action_ja": "b10261 より新しいバージョンへ更新してください。信頼できない GGUF モデルは読み込まないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116816"
     },
     {
@@ -5778,10 +5778,10 @@
         "summary_ja": "iframe からの hid・usb の許可チェックで、要求元フレームではなくトップレベルフレームのオリジンが setPermissionCheckHandler に渡されていました。オリジンベースの判定でデバイスアクセスを許可しているアプリでは、信頼できないクロスオリジン iframe にも本来トップレベルページ向けのアクセスが与えられる可能性があります。",
         "affected_ja": "Electron 42.11.3、43.7.0、44.3.0、45.0.0-alpha.5 より前のバージョン",
         "action_ja": "42.11.3、43.7.0、44.3.0、45.0.0-alpha.5 以降のうち、利用中の系列の修正版に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113800"
     },
     {
@@ -5824,10 +5824,10 @@
         "summary_ja": "MongoDB の SBE における $setWindowFields のウィンドウ関数アキュムレータに Use-After-Free があり、ヒープの範囲外読み取りが起こります。readWrite 権限を持つ認証済みユーザーが特定の集約パイプラインを作ると、隣接するヒープ内容が露出したり、mongod がクラッシュしたりする恐れがあります。",
         "affected_ja": "MongoDB（SBE を使う $setWindowFields。対象バージョンは不明）",
         "action_ja": "MongoDB の公式アドバイザリを確認し、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120803"
     },
     {
@@ -5870,10 +5870,10 @@
         "summary_ja": "MongoDB C Driver はクエリ応答の namespace フィールドの型や形式を検証しません。認証なしで接続できる不正なエンドポイントが不正な値を返すと、クライアントプロセスが終了し、続くコマンドで初期化されていないヒープメモリの一部がエンドポイントへ送られることがあります。影響はドライバーを組み込んだプロセスに限られます。",
         "affected_ja": "MongoDB C Driver（対象バージョンは不明）",
         "action_ja": "MongoDB の公式アドバイザリを確認し、修正版へ更新してください。信頼できないエンドポイントへの接続は避けてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120956"
     },
     {
@@ -5918,10 +5918,10 @@
         "summary_ja": "Windows Common Log File System Driver にチェック時刻と使用時刻の競合状態（TOCTOU）があります。権限を持つローカル攻撃者が特権を昇格できます。攻撃の複雑さは高です。",
         "affected_ja": "Windows 11 24H2、25H2、26H2",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128303"
     },
     {
@@ -5968,10 +5968,10 @@
         "summary_ja": "Windows Failover Cluster にヒープベースのバッファオーバーフローがあります。認可された攻撃者がローカルでコードを実行できます。攻撃の複雑さは高です。",
         "affected_ja": "Windows 11 24H2、25H2、26H1、26H2、Windows Server 2025",
         "action_ja": "Microsoft の更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128315"
     },
     {
@@ -6196,7 +6196,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141760"
     },
     {
@@ -6234,7 +6234,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141781"
     },
     {
@@ -6272,7 +6272,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147966"
     },
     {
@@ -6310,7 +6310,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147967"
     },
     {
@@ -6348,7 +6348,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147960"
     },
     {
@@ -6386,7 +6386,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148091"
     },
     {
@@ -6424,7 +6424,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141797"
     },
     {
@@ -6462,7 +6462,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141794"
     },
     {
@@ -6500,7 +6500,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147964"
     },
     {
@@ -6538,7 +6538,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141786"
     },
     {
@@ -6576,7 +6576,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141768"
     },
     {
@@ -6614,7 +6614,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147885"
     },
     {
@@ -6652,7 +6652,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147855"
     },
     {
@@ -6690,7 +6690,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147862"
     },
     {
@@ -6728,7 +6728,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141772"
     },
     {
@@ -6766,7 +6766,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141769"
     },
     {
@@ -6804,7 +6804,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141759"
     },
     {
@@ -6842,7 +6842,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147888"
     },
     {
@@ -6880,7 +6880,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147857"
     },
     {
@@ -6918,7 +6918,7 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141775"
     },
     {
@@ -6956,8 +6956,9 @@
           "date": "2026-12-13"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147975"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

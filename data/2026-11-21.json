@@ -167,7 +167,7 @@
         "summary_ja": "セルフホストの単一テナント構成の Budibase で、初期化用の公開エンドポイント POST /api/global/users/init が、構築後も悪用できます。攻撃者が未使用のテナント名を指定すると「初期化済み」の確認をすり抜け、認証も CSRF トークンもなしで新しいデータベースとグローバル管理者ユーザーを作成できます。大量のデータベース作成によるリソース枯渇（DoS）も可能で、攻撃の自動化も可能とされています。",
         "affected_ja": "npm の @budibase/server 3.38.1 以下（セルフホストの単一テナント構成: multiTenancy:false）",
         "action_ja": "修正バージョンはまだ示されていません。ベンダーの情報を確認して更新してください。それまでは、このエンドポイントへ外部からアクセスできないよう制限することを検討してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -346,7 +346,7 @@
         "summary_ja": "Contao の core-bundle で、5.7.3 のテンプレートエディタ対策が themes フィールドの theme_import 権限を対象にしていませんでした。そのため、ユーザーやグループを管理できる非管理者が、自身のアカウントに theme_import を付与できます。その結果、サーバー上で任意の PHP を実行され、システム全体が侵害されるおそれがあります。攻撃には高い権限（PR:H）が必要です。",
         "affected_ja": "composer の contao/core-bundle 5.0.0 以上 5.3.50 未満、および 5.4.0-RC1 以上 5.7.12 未満",
         "action_ja": "5.3 系は 5.3.50、5.4 以降は 5.7.12 に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -517,10 +517,10 @@
         "summary_ja": "セルフホストの単一テナント構成の Budibase で、初期化用の公開エンドポイント POST /api/global/users/init が、構築後も悪用できます。攻撃者が未使用のテナント名を指定すると「初期化済み」の確認をすり抜け、認証も CSRF トークンもなしで新しいデータベースとグローバル管理者ユーザーを作成できます。大量のデータベース作成によるリソース枯渇（DoS）も可能で、攻撃の自動化も可能とされています。",
         "affected_ja": "npm の @budibase/server 3.38.1 以下（セルフホストの単一テナント構成: multiTenancy:false）",
         "action_ja": "修正バージョンはまだ示されていません。ベンダーの情報を確認して更新してください。それまでは、このエンドポイントへ外部からアクセスできないよう制限することを検討してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122247"
     },
     {
@@ -674,12 +674,13 @@
         "summary_ja": "Contao の core-bundle で、5.7.3 のテンプレートエディタ対策が themes フィールドの theme_import 権限を対象にしていませんでした。そのため、ユーザーやグループを管理できる非管理者が、自身のアカウントに theme_import を付与できます。その結果、サーバー上で任意の PHP を実行され、システム全体が侵害されるおそれがあります。攻撃には高い権限（PR:H）が必要です。",
         "affected_ja": "composer の contao/core-bundle 5.0.0 以上 5.3.50 未満、および 5.4.0-RC1 以上 5.7.12 未満",
         "action_ja": "5.3 系は 5.3.50、5.4 以降は 5.7.12 に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-104883"
     }
   ],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

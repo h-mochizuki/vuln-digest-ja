@@ -59,7 +59,7 @@
         "summary_ja": "URL の接頭辞による認可判定が大文字小文字を区別する一方、実際のファイル解決は区別しないため、Windows（NTFS）や macOS（既定）では /Admin/secret.lua のようなパスで /admin・/repo・/data の認可を回避できます。認証なしで保護されたコンテンツを読み取れ、Lua ファイルは実行もできます。既定設定でも影響を受け、PoC が公開されています。",
         "affected_ja": "github.com/xyproto/algernon 1.17.10 未満（大文字小文字を区別しないファイルシステム上で動かす場合）",
         "action_ja": "1.17.10 以降に更新してください。更新までは、保護対象のパスを外部に公開しない構成にしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -392,7 +392,7 @@
         "summary_ja": "SAN の解析がタグ番号しか見ないため、URI SAN 以外の項目に入れた spiffe:// 値が ID として扱われます。外部の証明書署名者を使うと、署名者の認可では見えない追加の ID が leaf 証明書に入り、istiod の認証がそれを受け入れて別のワークロードになりすませます。Istio 組み込みの CA と cacerts には影響しません。悪用の報告は書かれていません。",
         "affected_ja": "istio.io/istio で外部の証明書署名者を使う環境（1.30.9、1.31.5、1.32.1 より前）",
         "action_ja": "1.30.9、1.31.5 または 1.32.1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -447,7 +447,7 @@
         "summary_ja": "ambient モードで、waypoint に登録された DNS 型の ServiceEntry がエンドポイントを持たないと、waypoint 用クラスタの生成中に nil ポインタ参照が起き、istiod がクラッシュループになります。ServiceEntry を作成できる名前空間レベルの権限で実行でき、その ServiceEntry を削除するまで続きます。悪用の報告は書かれていません。",
         "affected_ja": "istio.io/istio の ambient モード（0.0.0-20260112152740 以降、0.0.0-20261203004151-e22a6713da06 より前）",
         "action_ja": "修正済みのリリースに更新してください（パッチ版は 0.0.0-20261203004151-e22a6713da06）。ServiceEntry の作成権限を絞り、問題の ServiceEntry は削除してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -495,7 +495,7 @@
         "summary_ja": "istiod が JWKS や OpenID discovery の応答を大きさの制限なしに読み込むため、RequestAuthentication を作成できる利用者が巨大な応答を返す URL を指定すると、istiod が OOMKilled されます。バックグラウンドの再取得で再起動のたびに繰り返され、メッシュ全体の設定配布が止まります。既定の設定が対象です。",
         "affected_ja": "istio.io/istio（0.0.0-20260112152740 以降、0.0.0-20261202224451-323fcd3afbb9 より前）",
         "action_ja": "修正済みのリリースに更新してください（パッチ版は 0.0.0-20261202224451-323fcd3afbb9）。RequestAuthentication の作成権限を絞り、外部の JWKS 提供元の信頼性も確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -550,7 +550,7 @@
         "summary_ja": "ambient モードで、IP アドレス指定の waypoint と同じアドレスを持つ ServiceEntry を作ると、サービスが重複して panic が起き、istiod がメッシュ全体でクラッシュループになります。名前空間は問われず、ServiceEntry を削除するまで続きます。悪用の報告は書かれていません。",
         "affected_ja": "istio.io/istio の ambient モード（IP 指定の waypoint 利用時、1.29.9、1.30.6、1.31.2 より前）",
         "action_ja": "1.29.9、1.30.6 または 1.31.2 以降に更新してください。回避策は、衝突する ServiceEntry の削除、ServiceEntry の作成権限の制限、IP 指定の waypoint を避けることです。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -605,7 +605,7 @@
         "summary_ja": "AuthorizationPolicy の methods による DENY（または notMethods による ALLOW）は大文字小文字を区別して照合されます。HTTP/2 では post のように小文字にしたメソッドが一致せず、ワークロードに転送されて認可が回避されます。HTTP/1.1 は影響を受けません。悪用の報告は書かれていません。",
         "affected_ja": "istio.io/istio（1.29.9、1.30.6、1.31.2 より前）",
         "action_ja": "1.29.9、1.30.6 または 1.31.2 以降に更新してください。回避策は、DENY や notMethods をやめ、methods で許可を列挙する ALLOW ポリシーにすることです。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1092,7 +1092,7 @@
         "summary_ja": "Windows でバッチファイルを cmd.exe 経由で実行する際の、引数のエスケープが必要な場面の検出を回避できます。コマンド名に二重引用符、空白、カンマ、セミコロン、イコールが含まれる、末尾が空白で終わる、env の PATHEXT が異なる、といった場合に、引数に \"&calc のような値を渡すと任意のコマンドを実行されます。Windows で、上記の形式のコマンド名と、信頼できない入力の引数を使うアプリが対象です。",
         "affected_ja": "npm の cross-spawn 7.0.0 以上 7.1.1 未満、および 6.0.8 未満",
         "action_ja": "7.1.1（7.x の場合）または 6.0.8（6.x の場合）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -1152,7 +1152,7 @@
         "summary_ja": "polling の POST リクエストで、本文を多数の小さなチャンクに分けて送ると、サーバーが無制限に文字列を溜め込んでメモリ不足になります。Nginx などのリバースプロキシはチャンクを連結して転送するため、主にサーバーへの直接接続が影響を受けます。認証なしで攻撃でき、自動化が可能です。",
         "affected_ja": "npm の engine.io 6.6.13 未満（Socket.IO のサーバー）",
         "action_ja": "6.6.13 以降に更新してください。リバースプロキシ経由の構成にすることも有効です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -1212,7 +1212,7 @@
         "summary_ja": "HTML/CSS を PDF に変換する際、counters() の展開に上限がなく、攻撃者が指定する区切り文字と要素数 N に対して N² に比例して膨らみます。数 KB の入力で CPU とメモリを使い尽くせるため、複数の利用者の入力を受けるサーバーで特に危険です。認証なしでネットワーク経由で攻撃でき、自動化が可能です。",
         "affected_ja": "rust の fulgur 0.15.0 以上 0.27.0 未満",
         "action_ja": "0.27.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -1322,7 +1322,7 @@
         "summary_ja": "mergeLocaleMessage()、mergeDateTimeFormat()、mergeNumberFormat() に locale として __proto__ や constructor を渡すと、Object.prototype や組み込みオブジェクトに書き込まれます。URL パラメータ、Cookie、Accept-Language など、信頼できない値を locale に使うアプリでは、グローバルな汚染や内蔵関数の書き換えが起こり得ます。",
         "affected_ja": "npm の vue-i18n 9.0.0 以上 11.4.14 未満（7.x〜8.x と vue-i18n-bridge 10.0.0-alpha.1 以下は修正版なし）、petite-vue-i18n と @intlify/vue-i18n-core の 11.4.13 以下、12.0.0-alpha.4 以下",
         "action_ja": "vue-i18n、petite-vue-i18n、@intlify/vue-i18n-core は 11.4.14（12 系は 12.0.0-alpha.5）以降に更新してください。修正版のないバージョンでは、locale に信頼できない値を渡さないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -1543,7 +1543,7 @@
         "summary_ja": "escapeParameter が有効なとき、sanitizeTranslatedHtml() は閉じ引用符がない属性値の javascript: URL を書き換えません。SSR では未終端の値がページの後続部分に続き、javascript: が src や href として出力され、ユーザー操作なしでアプリのオリジンでスクリプトが実行され得ます。",
         "affected_ja": "npm の vue-i18n、petite-vue-i18n、@intlify/core-base、@intlify/core、@intlify/vue-i18n-core、@intlify/shared の 9.14.5、10.0.8、11.1.10 以上 11.4.19 未満、12.0.0-alpha.4 以上 12.0.0-alpha.10 未満",
         "action_ja": "11.4.19 または 12.0.0-alpha.10 以降に更新してください。9.14.5 と 10.0.8 には修正版がないため、11 系などへの移行を検討してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -1642,10 +1642,10 @@
         "summary_ja": "URL の接頭辞による認可判定が大文字小文字を区別する一方、実際のファイル解決は区別しないため、Windows（NTFS）や macOS（既定）では /Admin/secret.lua のようなパスで /admin・/repo・/data の認可を回避できます。認証なしで保護されたコンテンツを読み取れ、Lua ファイルは実行もできます。既定設定でも影響を受け、PoC が公開されています。",
         "affected_ja": "github.com/xyproto/algernon 1.17.10 未満（大文字小文字を区別しないファイルシステム上で動かす場合）",
         "action_ja": "1.17.10 以降に更新してください。更新までは、保護対象のパスを外部に公開しない構成にしてください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-68548"
     },
     {
@@ -1928,10 +1928,10 @@
         "summary_ja": "SAN の解析がタグ番号しか見ないため、URI SAN 以外の項目に入れた spiffe:// 値が ID として扱われます。外部の証明書署名者を使うと、署名者の認可では見えない追加の ID が leaf 証明書に入り、istiod の認証がそれを受け入れて別のワークロードになりすませます。Istio 組み込みの CA と cacerts には影響しません。悪用の報告は書かれていません。",
         "affected_ja": "istio.io/istio で外部の証明書署名者を使う環境（1.30.9、1.31.5、1.32.1 より前）",
         "action_ja": "1.30.9、1.31.5 または 1.32.1 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145366"
     },
     {
@@ -1975,10 +1975,10 @@
         "summary_ja": "ambient モードで、waypoint に登録された DNS 型の ServiceEntry がエンドポイントを持たないと、waypoint 用クラスタの生成中に nil ポインタ参照が起き、istiod がクラッシュループになります。ServiceEntry を作成できる名前空間レベルの権限で実行でき、その ServiceEntry を削除するまで続きます。悪用の報告は書かれていません。",
         "affected_ja": "istio.io/istio の ambient モード（0.0.0-20260112152740 以降、0.0.0-20261203004151-e22a6713da06 より前）",
         "action_ja": "修正済みのリリースに更新してください（パッチ版は 0.0.0-20261203004151-e22a6713da06）。ServiceEntry の作成権限を絞り、問題の ServiceEntry は削除してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145371"
     },
     {
@@ -2015,10 +2015,10 @@
         "summary_ja": "istiod が JWKS や OpenID discovery の応答を大きさの制限なしに読み込むため、RequestAuthentication を作成できる利用者が巨大な応答を返す URL を指定すると、istiod が OOMKilled されます。バックグラウンドの再取得で再起動のたびに繰り返され、メッシュ全体の設定配布が止まります。既定の設定が対象です。",
         "affected_ja": "istio.io/istio（0.0.0-20260112152740 以降、0.0.0-20261202224451-323fcd3afbb9 より前）",
         "action_ja": "修正済みのリリースに更新してください（パッチ版は 0.0.0-20261202224451-323fcd3afbb9）。RequestAuthentication の作成権限を絞り、外部の JWKS 提供元の信頼性も確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145370"
     },
     {
@@ -2062,10 +2062,10 @@
         "summary_ja": "ambient モードで、IP アドレス指定の waypoint と同じアドレスを持つ ServiceEntry を作ると、サービスが重複して panic が起き、istiod がメッシュ全体でクラッシュループになります。名前空間は問われず、ServiceEntry を削除するまで続きます。悪用の報告は書かれていません。",
         "affected_ja": "istio.io/istio の ambient モード（IP 指定の waypoint 利用時、1.29.9、1.30.6、1.31.2 より前）",
         "action_ja": "1.29.9、1.30.6 または 1.31.2 以降に更新してください。回避策は、衝突する ServiceEntry の削除、ServiceEntry の作成権限の制限、IP 指定の waypoint を避けることです。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144420"
     },
     {
@@ -2109,10 +2109,10 @@
         "summary_ja": "AuthorizationPolicy の methods による DENY（または notMethods による ALLOW）は大文字小文字を区別して照合されます。HTTP/2 では post のように小文字にしたメソッドが一致せず、ワークロードに転送されて認可が回避されます。HTTP/1.1 は影響を受けません。悪用の報告は書かれていません。",
         "affected_ja": "istio.io/istio（1.29.9、1.30.6、1.31.2 より前）",
         "action_ja": "1.29.9、1.30.6 または 1.31.2 以降に更新してください。回避策は、DENY や notMethods をやめ、methods で許可を列挙する ALLOW ポリシーにすることです。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144419"
     },
     {
@@ -2535,10 +2535,10 @@
         "summary_ja": "Windows でバッチファイルを cmd.exe 経由で実行する際の、引数のエスケープが必要な場面の検出を回避できます。コマンド名に二重引用符、空白、カンマ、セミコロン、イコールが含まれる、末尾が空白で終わる、env の PATHEXT が異なる、といった場合に、引数に \"&calc のような値を渡すと任意のコマンドを実行されます。Windows で、上記の形式のコマンド名と、信頼できない入力の引数を使うアプリが対象です。",
         "affected_ja": "npm の cross-spawn 7.0.0 以上 7.1.1 未満、および 6.0.8 未満",
         "action_ja": "7.1.1（7.x の場合）または 6.0.8（6.x の場合）に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-137197"
     },
     {
@@ -2588,10 +2588,10 @@
         "summary_ja": "polling の POST リクエストで、本文を多数の小さなチャンクに分けて送ると、サーバーが無制限に文字列を溜め込んでメモリ不足になります。Nginx などのリバースプロキシはチャンクを連結して転送するため、主にサーバーへの直接接続が影響を受けます。認証なしで攻撃でき、自動化が可能です。",
         "affected_ja": "npm の engine.io 6.6.13 未満（Socket.IO のサーバー）",
         "action_ja": "6.6.13 以降に更新してください。リバースプロキシ経由の構成にすることも有効です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144306"
     },
     {
@@ -2641,10 +2641,10 @@
         "summary_ja": "HTML/CSS を PDF に変換する際、counters() の展開に上限がなく、攻撃者が指定する区切り文字と要素数 N に対して N² に比例して膨らみます。数 KB の入力で CPU とメモリを使い尽くせるため、複数の利用者の入力を受けるサーバーで特に危険です。認証なしでネットワーク経由で攻撃でき、自動化が可能です。",
         "affected_ja": "rust の fulgur 0.15.0 以上 0.27.0 未満",
         "action_ja": "0.27.0 以降に更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68538"
     },
     {
@@ -2744,10 +2744,10 @@
         "summary_ja": "mergeLocaleMessage()、mergeDateTimeFormat()、mergeNumberFormat() に locale として __proto__ や constructor を渡すと、Object.prototype や組み込みオブジェクトに書き込まれます。URL パラメータ、Cookie、Accept-Language など、信頼できない値を locale に使うアプリでは、グローバルな汚染や内蔵関数の書き換えが起こり得ます。",
         "affected_ja": "npm の vue-i18n 9.0.0 以上 11.4.14 未満（7.x〜8.x と vue-i18n-bridge 10.0.0-alpha.1 以下は修正版なし）、petite-vue-i18n と @intlify/vue-i18n-core の 11.4.13 以下、12.0.0-alpha.4 以下",
         "action_ja": "vue-i18n、petite-vue-i18n、@intlify/vue-i18n-core は 11.4.14（12 系は 12.0.0-alpha.5）以降に更新してください。修正版のないバージョンでは、locale に信頼できない値を渡さないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144409"
     },
     {
@@ -2958,12 +2958,13 @@
         "summary_ja": "escapeParameter が有効なとき、sanitizeTranslatedHtml() は閉じ引用符がない属性値の javascript: URL を書き換えません。SSR では未終端の値がページの後続部分に続き、javascript: が src や href として出力され、ユーザー操作なしでアプリのオリジンでスクリプトが実行され得ます。",
         "affected_ja": "npm の vue-i18n、petite-vue-i18n、@intlify/core-base、@intlify/core、@intlify/vue-i18n-core、@intlify/shared の 9.14.5、10.0.8、11.1.10 以上 11.4.19 未満、12.0.0-alpha.4 以上 12.0.0-alpha.10 未満",
         "action_ja": "11.4.19 または 12.0.0-alpha.10 以降に更新してください。9.14.5 と 10.0.8 には修正版がないため、11 系などへの移行を検討してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144408"
     }
   ],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

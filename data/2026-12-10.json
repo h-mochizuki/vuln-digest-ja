@@ -370,7 +370,7 @@
         "summary_ja": "オブジェクトのプロパティアクセスの無害化が不十分で、Proxyの深さ制限（10）もFunction.prototype.bindを繰り返すことで回避できるため、サンドボックス内の信頼できないコードが制限を破れます。サンドボックス外での任意コード実行につながる可能性があり、PoCが公開されています。",
         "affected_ja": "npm @enclave-vm/core 2.15.0以前",
         "action_ja": "2.15.1以降へ更新してください。信頼できないコードの実行にenclave-vmを使っている場合は優先して対応してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -431,7 +431,7 @@
         "summary_ja": "既定設定で、スクリプトがホストレルムの関数オブジェクトを取得でき、そこからFunctionコンストラクタに到達して、enclaveを動かすプロセスでコードを実行できます。4つのセキュリティレベルすべてで確認されたとされ、PoCも公開されています。",
         "affected_ja": "npm @enclave-vm/core 2.18.0以前",
         "action_ja": "2.19.0以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -492,7 +492,7 @@
         "summary_ja": "Node.js 24（V8 13.x）で、スクリプトを新しいコンテキストで繰り返し実行するとホストプロセスがセグメンテーション違反で落ちることがあります。悪意あるスクリプトがなくても発生し、サービス停止につながります。Node.js 22は該当コードがなく、Node.js 25（V8 14.1）で修正済みと説明されています。",
         "affected_ja": "npm @enclave-vm/core 2.18.0以前（主にNode.js 24環境）",
         "action_ja": "2.19.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -828,7 +828,7 @@
         "summary_ja": "NLnet Labs Unboundに、解放済みメモリの使用（CWE-416）の脆弱性があり、サービス運用妨害（DoS）につながります。JPCERT/CCが開発者と調整して公開した情報で、国内のDNSリゾルバ運用者に関係します。攻撃条件の複雑さは高いと評価されています。",
         "affected_ja": "Stichting NLnet Labs Unbound（影響バージョンは情報源に記載なし＝不明）",
         "action_ja": "JVN（JVNDB-2026-000193）と開発元の情報を確認し、修正版へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
       "previous": []
@@ -881,7 +881,7 @@
         "summary_ja": "Azure App Serviceにおける特殊要素のサニタイズ不備により、認証なしの攻撃者がネットワーク経由で権限を昇格できます。CVSSは10.0で、認証・ユーザー操作とも不要です。",
         "affected_ja": "マイクロソフト Azure App Service（バージョンの記載なし）",
         "action_ja": "Microsoftの情報を確認してください。クラウドサービスのため、利用者側の作業が必要かを確認してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -935,7 +935,7 @@
         "summary_ja": "Azure Center for SAP Solutionsの不適切な認可により、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは9.8で、認証・ユーザー操作とも不要です。",
         "affected_ja": "マイクロソフト Azure Center for SAP Solutions（バージョンの記載なし）",
         "action_ja": "Microsoftの情報を確認し、必要な対応があれば適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -989,7 +989,7 @@
         "summary_ja": "Azure Portalの不適切な入力検証により、認証済みの攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "マイクロソフト Azure Portal（バージョンの記載なし）",
         "action_ja": "Microsoftの情報を確認してください。クラウドサービスのため、利用者側の作業が必要かを確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1047,7 +1047,7 @@
         "summary_ja": "Microsoft Office Excelのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1105,7 +1105,7 @@
         "summary_ja": "Microsoft Office Excelの解放済みメモリの使用により、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1159,7 +1159,7 @@
         "summary_ja": "Microsoft Copilotのサーバーサイドリクエストフォージェリにより、認可済みの攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "マイクロソフト Microsoft Copilot（バージョンの記載なし）",
         "action_ja": "Microsoftの情報を確認し、必要な対応があれば適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1217,7 +1217,7 @@
         "summary_ja": "Microsoft Office Excelのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1274,7 +1274,7 @@
         "summary_ja": "Microsoft Office Wordの二重解放により、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1331,7 +1331,7 @@
         "summary_ja": "Microsoft Office Wordのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1389,7 +1389,7 @@
         "summary_ja": "Microsoft Office Excelのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1446,7 +1446,7 @@
         "summary_ja": "Microsoft Office Wordのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1504,7 +1504,7 @@
         "summary_ja": "Microsoft Office Excelのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1561,7 +1561,7 @@
         "summary_ja": "Microsoft Office Wordのスタックベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1619,7 +1619,7 @@
         "summary_ja": "Microsoft Office Excelのスタックベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1675,7 +1675,7 @@
         "summary_ja": "Microsoft Office Wordの二重解放により、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1732,7 +1732,7 @@
         "summary_ja": "Microsoft Office Excelのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1790,7 +1790,7 @@
         "summary_ja": "Microsoft Office Excelの使用後解放により、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1852,7 +1852,7 @@
         "summary_ja": "戻り値のサニタイザが、信頼できない戻り値に対しホスト側コールバックを渡して.map()を呼ぶため、攻撃者のProxyがホストのFunctionを取得してコードを生成し、RCEに至ります。CVSSは10.0で、認証・ユーザー操作とも不要です。",
         "affected_ja": "npm enclave-vm 2.15.0未満",
         "action_ja": "2.15.0以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1914,7 +1914,7 @@
         "summary_ja": "createSecureProxyに関数呼び出し結果を包むapplyトラップがなく、callTool()が返すプロキシの.then()から生のホストPromiseがサンドボックスに漏れます。そこからFunctionに到達し、任意コードを実行できます。CVSSは10.0です。",
         "affected_ja": "npm enclave-vm 2.15.0未満",
         "action_ja": "2.15.0以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1968,7 +1968,7 @@
         "summary_ja": "認証されていないユーザーが、任意のテナントのキーの下にある共有Redisへ任意の書き込みを行えます。プラットフォームの資格情報の暗号化境界が崩れ、匿名の呼び出し元が他テナントのキャッシュ済みフローパラメーターを汚染できます。CVSSは10.0です。",
         "affected_ja": "IBM DataStage on Cloud Pak for Data 5.4.0.0",
         "action_ja": "IBMのセキュリティ情報を確認し、修正を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -2021,7 +2021,7 @@
         "summary_ja": "ANGLEのバッファオーバーフローにより、細工したHTMLページ経由でリモートの攻撃者がサンドボックス外で任意コードを実行できる可能性があります。ユーザー操作が必要です。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2075,7 +2075,7 @@
         "summary_ja": "Android版ChromeのANGLEにおけるバッファオーバーフローにより、細工したHTMLページ経由でサンドボックス外で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「重大」です。",
         "affected_ja": "Android版Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2129,7 +2129,7 @@
         "summary_ja": "Preloadの解放後使用により、細工したHTMLページ経由でサンドボックス外で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「重大」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2183,7 +2183,7 @@
         "summary_ja": "解放後使用の脆弱性により、ソーシャルエンジニアリングを併用した細工HTMLページ経由で、サンドボックス外で任意コードを実行される可能性があります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2237,7 +2237,7 @@
         "summary_ja": "解放後使用の脆弱性により、ソーシャルエンジニアリングを併用した細工HTMLページ経由で、サンドボックス外で任意コードを実行される可能性があります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2291,7 +2291,7 @@
         "summary_ja": "Windows上のChromeのANGLEにおける境界外書き込みにより、細工したHTMLページ経由でサンドボックス外で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「高」です。",
         "affected_ja": "Windows版Google Chrome 159.0.8154.58より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2345,7 +2345,7 @@
         "summary_ja": "V8の解放後使用により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「中」です。",
         "affected_ja": "Google Chrome 158.0.8127.107以前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2399,7 +2399,7 @@
         "summary_ja": "WebRTCの解放後使用により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 159.0.8154.58より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2453,7 +2453,7 @@
         "summary_ja": "Skiaの解放後使用により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2507,7 +2507,7 @@
         "summary_ja": "アニメーション機能の解放後使用により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「Critical」と記載されています。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2561,7 +2561,7 @@
         "summary_ja": "Paintの解放後使用により、ソーシャルエンジニアリングを併用した細工HTMLページ経由で、サンドボックス内で任意コードを実行される可能性があります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2615,7 +2615,7 @@
         "summary_ja": "Loaderの解放後使用により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2669,7 +2669,7 @@
         "summary_ja": "Mediaの解放後使用により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2723,7 +2723,7 @@
         "summary_ja": "Formsの解放後使用により、ソーシャルエンジニアリングを併用した細工HTMLページ経由で、サンドボックス内で任意コードを実行される可能性があります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2777,7 +2777,7 @@
         "summary_ja": "DOMの解放後使用により、細工したChrome拡張機能経由で、サンドボックス内で任意コードを実行される可能性があります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2831,7 +2831,7 @@
         "summary_ja": "ANGLEの解放後使用により、レンダラープロセスを乗っ取った攻撃者が細工HTMLページ経由でサンドボックス外で任意コードを実行できる可能性があります。攻撃条件の複雑さは高いと評価されています。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2885,7 +2885,7 @@
         "summary_ja": "ServiceWorkerの解放後使用により、レンダラープロセスを侵害した攻撃者が細工HTMLページ経由でサンドボックス外で任意コードを実行できる可能性があります。攻撃条件の複雑さは高いと評価されています。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2939,7 +2939,7 @@
         "summary_ja": "V8の競合状態（TOCTOU）により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。攻撃条件の複雑さは高いと評価されています。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 159.0.8154.58より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3008,7 +3008,7 @@
         "summary_ja": "管理者がREST APIで任意のディレクトリを指すImageMosaicのカバレッジストアを作成し、JSPなどの任意ファイルをアップロードできるため、Tomcatのwebappsに置いたファイルでコード実行に至ります。攻撃にはREST APIの管理者権限が必要です。",
         "affected_ja": "org.geoserver:gs-restconfig 2.27.5以前、2.28.0〜2.28.4（修正版は3.0.0、2.28.5、2.27.6）",
         "action_ja": "3.0.0、2.28.5、2.27.6のいずれか該当する版へ更新してください。ファイルシステムのサンドボックス（GEOSERVER_FILESYSTEM_SANDBOX）の設定も有効です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3068,7 +3068,7 @@
         "summary_ja": "Login V1のUIで、認証なしの攻撃者が、IdP側の認証を経ずに任意の外部IdPのIDに紐づくアカウントを作成できます。被害者の公開IDを使って事前にアカウントを作っておく攻撃が成立します。認証・ユーザー操作とも不要です。",
         "affected_ja": "go github.com/zitadel/zitadel の 1.80.0-v2.20.0.20250304110930-0c87a96e2c35 以上 1.80.0-v2.20.0.20260729035040-a17af0fe934f 未満",
         "action_ja": "1.80.0-v2.20.0.20260729035040-a17af0fe934f以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3130,7 +3130,7 @@
         "summary_ja": "Login V1とV2で、ログイン名だけを知る認証なしの攻撃者が、被害者のアカウントに攻撃者のパスキー（などの認証器）を登録でき、アカウントを乗っ取れます。認証・ユーザー操作とも不要です。",
         "affected_ja": "go github.com/zitadel/zitadel の 1.80.0-v2.20.0.20250304110930-0c87a96e2c35 以上 1.80.0-v2.20.0.20260729034556-6fa5c0e66275 未満",
         "action_ja": "1.80.0-v2.20.0.20260729034556-6fa5c0e66275以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3185,7 +3185,7 @@
         "summary_ja": "run_evaluation_testsツールが、呼び出し元の入力（promptFiles[].fileName）からCircleCIのパイプライン設定を組み立てて実行するため、認証なしでコマンドを注入でき、CircleCIランナーでRCEに至ります。",
         "affected_ja": "npm @circleci/mcp-server-circleci 0.16.1未満",
         "action_ja": "0.16.1以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3241,7 +3241,7 @@
         "summary_ja": "ローカルのMCPサーバーがHost/Originヘッダーを検証しないため、悪意あるWebページがDNSリバインディングでlocalhostの境界を突破し、サーバーが保持するPATでMCPツールを呼び出せます。攻撃にはユーザー操作が必要です。",
         "affected_ja": "npm @circleci/mcp-server-circleci 0.17.0未満",
         "action_ja": "0.17.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3296,7 +3296,7 @@
         "summary_ja": "オンデバイスの機械学習コンポーネントにおける解放後使用により、権限昇格が起こります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Mozilla Firefox、Thunderbird 162未満",
         "action_ja": "Firefox 162、Thunderbird 162以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -3349,7 +3349,7 @@
         "summary_ja": "保留中の承認に対してコンテナラベルの編集権限を持つ認証済みユーザーが、承認詳細のRESTレスポンスから本来見えない情報を取得できます。",
         "affected_ja": "Splunk SOAR 8.8.0未満",
         "action_ja": "8.8.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3403,7 +3403,7 @@
         "summary_ja": "Assetsの編集・削除権限を持つ役割で複数テナントに触れるユーザーが、REST API経由で、本来権限のない操作を行える認証不備があります。",
         "affected_ja": "Splunk SOAR 8.8.0未満",
         "action_ja": "8.8.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3457,7 +3457,7 @@
         "summary_ja": "対象コンテナの表示権限を持つ認証済みユーザーが、REST APIに問い合わせて別のユーザーの承認情報を取得できます。",
         "affected_ja": "Splunk SOAR 8.8.0未満",
         "action_ja": "8.8.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3511,7 +3511,7 @@
         "summary_ja": "システム設定の編集権限を持ち、テナントアクセスが制限されたロールのユーザーが、REST APIを通じて制限を超えた操作を行える可能性があります。攻撃には高い権限が必要です。",
         "affected_ja": "Splunk SOAR 8.8.0未満",
         "action_ja": "8.8.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3565,7 +3565,7 @@
         "summary_ja": "保留中の外部プロンプトのコンテナラベルに対する編集権限を持つユーザーが、REST API経由で本来見えない情報を取得できます。",
         "affected_ja": "Splunk SOAR 8.8.0未満",
         "action_ja": "8.8.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3619,7 +3619,7 @@
         "summary_ja": "低権限の攻撃者が脆弱なフォームフィールドに悪意あるスクリプトを注入でき、閲覧したユーザーのブラウザで実行されます。ユーザー操作が必要です。",
         "affected_ja": "Adobe Experience Manager（バージョンは不明）",
         "action_ja": "Adobeのセキュリティ情報を確認し、修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3673,7 +3673,7 @@
         "summary_ja": "テンプレートエンジンで使う特殊要素の不適切な無効化により、セキュリティ機能を回避される可能性があります。攻撃には高い権限が必要です。",
         "affected_ja": "Adobe Experience Manager（バージョンは不明）",
         "action_ja": "Adobeのセキュリティ情報を確認し、修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3727,7 +3727,7 @@
         "summary_ja": "低権限の攻撃者が脆弱なフォームフィールドに悪意あるスクリプトを注入でき、閲覧したユーザーのブラウザで実行されます。ユーザー操作が必要です。",
         "affected_ja": "Adobe Experience Manager（バージョンは不明）",
         "action_ja": "Adobeのセキュリティ情報を確認し、修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3781,7 +3781,7 @@
         "summary_ja": "mongorestoreが、信頼できないダンプ内のコレクション名のsystem.buckets.プレフィックスを一貫性なく処理します。細工したダンプを復元させることで影響が及ぶ可能性があり、ローカルでのユーザー操作が必要です。",
         "affected_ja": "MongoDB Database Tools（バージョンは不明）",
         "action_ja": "MongoDBのセキュリティ情報を確認し、修正版へ更新してください。出所不明のダンプは復元しないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3835,7 +3835,7 @@
         "summary_ja": "PyMongoにバンドルされたネイティブ拡張のBSONエンコード部で、非常に大きな呼び出しを行うと整数オーバーフローが起こります。ローカルの攻撃者が認証・操作なしで悪用でき、機密性・完全性・可用性に影響する可能性があります。",
         "affected_ja": "MongoDB Python Driver（PyMongo）（バージョンは不明）",
         "action_ja": "MongoDBのセキュリティ情報を確認し、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3889,7 +3889,7 @@
         "summary_ja": "BSONシリアライズ部の型許可リストを回避でき、多態データが緩く型付けされたメンバにデシリアライズされて、危険な型が生成される可能性があります。",
         "affected_ja": "MongoDB C# Driver（バージョンは不明）",
         "action_ja": "MongoDBのセキュリティ情報を確認し、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3943,7 +3943,7 @@
         "summary_ja": "圧縮応答の処理でメモリ管理の欠陥があり、クライアントライブラリがメモリを解放せず保持し続けます。認証なしでネットワーク経由でサービス拒否を起こせる可能性があります。",
         "affected_ja": "MongoDB C Driver（バージョンは不明）",
         "action_ja": "MongoDBのセキュリティ情報を確認し、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3997,7 +3997,7 @@
         "summary_ja": "DNSシードリストのドメイン制限を、レコード値に適用した後、接続先の解析時に別の方法で再解釈するため、制限をすり抜けて意図しない接続先に接続させられる可能性があります。攻撃条件の複雑さは高いと評価されています。",
         "affected_ja": "MongoDB Java Driver（バージョンは不明）",
         "action_ja": "MongoDBのセキュリティ情報を確認し、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4051,7 +4051,7 @@
         "summary_ja": "GitLab CE/EEに不適切な認可の問題があり、低権限のユーザーがネットワーク経由で機密性に影響を与えられます。詳細な条件は情報源の範囲では不明です。",
         "affected_ja": "GitLab CE/EE 17.6以上19.3.9未満、19.4以上19.4.8未満、19.5以上19.5.6未満",
         "action_ja": "19.3.9、19.4.8、19.5.6のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4105,7 +4105,7 @@
         "summary_ja": "GitLab CE/EEに不適切な認可の問題があり、低権限のユーザーがネットワーク経由で影響を与えられます。攻撃条件の複雑さは高いと評価されています。詳細な条件は情報源の範囲では不明です。",
         "affected_ja": "GitLab CE/EE 9.3以上19.3.9未満、19.4以上19.4.8未満、19.5以上19.5.6未満",
         "action_ja": "19.3.9、19.4.8、19.5.6のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4159,7 +4159,7 @@
         "summary_ja": "重要な機能に対する認証が欠如しており、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4213,7 +4213,7 @@
         "summary_ja": "SQLコマンドで使う特殊要素の不適切な無効化があり、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4267,7 +4267,7 @@
         "summary_ja": "重要な機能に対する認証が欠如しており、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4321,7 +4321,7 @@
         "summary_ja": "SQLコマンドで使う特殊要素の不適切な無効化があり、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4375,7 +4375,7 @@
         "summary_ja": "重要な機能に対する認証が欠如しており、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4429,7 +4429,7 @@
         "summary_ja": "不適切な認証の脆弱性があり、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4483,7 +4483,7 @@
         "summary_ja": "HTTPヘッダーにおけるCRLFシーケンスの不適切な無害化（HTTPレスポンス分割）があり、低権限のローカル攻撃者が悪用できます。影響範囲は他のコンポーネントにも及びます（Scope: Changed）。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4537,7 +4537,7 @@
         "summary_ja": "ヒープベースのバッファオーバーフローがあり、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4591,7 +4591,7 @@
         "summary_ja": "OSコマンドで使う特殊要素の不適切な無害化があり、低権限のローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4645,7 +4645,7 @@
         "summary_ja": "OSコマンドで使う特殊要素の不適切な無害化があり、低権限のローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4699,7 +4699,7 @@
         "summary_ja": "OSコマンドにおける特殊要素の不適切な無害化があり、低権限のローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4753,7 +4753,7 @@
         "summary_ja": "ユーザー制御のキーを介した認可バイパスがあり、低権限のローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4807,7 +4807,7 @@
         "summary_ja": "外部制御の書式文字列の使用があり、低権限のローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16以前",
         "action_ja": "5.36.00.16より新しい版が提供されている場合はそれへ更新してください。詳細はDellの情報を確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4861,7 +4861,7 @@
         "summary_ja": "認証バイパス（なりすまし）の脆弱性があり、低権限のローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4915,7 +4915,7 @@
         "summary_ja": "不適切な証明書検証の脆弱性があり、認証なしのローカル攻撃者が悪用できます。機密性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5011,7 +5011,7 @@
         "summary_ja": "Microsoftのセキュリティアドバイザリで、.NETに認証なしでネットワーク経由のコード実行が可能になる脆弱性が公表されました。攻撃条件の複雑さは高いと評価されています。詳細な条件は情報源の範囲では不明です。",
         "affected_ja": ".NET 10.0.0以上10.0.16未満、11.0.0",
         "action_ja": ".NET 10.0.16または11.0.1へ更新し、アプリを再ビルド・再デプロイしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5071,7 +5071,7 @@
         "summary_ja": "ray.data.read_numpy()が内部でnumpy.load()をallow_pickle=Trueで呼ぶため、細工したファイルを読み込むと任意コードが実行される可能性があります。ユーザー操作を要します。",
         "affected_ja": "Ray 2.57.0未満",
         "action_ja": "2.57.0以降へ更新してください。出所不明のNumPyファイルは読み込まないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5320,7 +5320,7 @@
         "summary_ja": "Microsoftの.NETのアドバイザリで、検証処理に起因するサービス拒否（DoS）の脆弱性が公表されました。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": ".NET 10.0.0〜10.0.15、11.0.0",
         "action_ja": ".NET 10.0.16または11.0.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5457,7 +5457,7 @@
         "summary_ja": "ASP.NET Coreの検証処理で二次的にエラーが蓄積し、細工した入力で資源を過剰に消費させてサービス拒否を起こせます。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": "ASP.NET Core（.NET）10.0.0以上10.0.16未満",
         "action_ja": "10.0.16へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5531,7 +5531,7 @@
         "summary_ja": "IISのインプロセスでホストされるSignalR接続を攻撃者が妨害でき、サービス拒否になります。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": "ASP.NET Core 11.0.0",
         "action_ja": "11.0.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5661,7 +5661,7 @@
         "summary_ja": "Blazorの静的サーバーサイドレンダリングのクライアント検証が、攻撃者の制御するデータを際限なく保持し、サービス拒否になります。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": "ASP.NET Core 11.0.0",
         "action_ja": "11.0.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5875,7 +5875,7 @@
         "summary_ja": "大文字小文字だけが異なるコレクションインデックスのMVCモデルバインドで資源を過剰に消費し、サービス拒否を起こせます。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": "ASP.NET Core 10.0.0〜10.0.15、11.0.0、2.3.0〜2.3.14",
         "action_ja": "10.0.16、11.0.1、2.3.15のうち該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -5949,7 +5949,7 @@
         "summary_ja": "Newtonsoft.JsonベースのMVC入力のデシリアライズが、モデル状態エラーの上限を超えても続行し、サービス拒否を起こせます。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": "ASP.NET Core 2.3.0〜2.3.14、10.0.0〜10.0.15、11.0.0",
         "action_ja": "2.3.15、10.0.16、11.0.1のうち該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -6018,7 +6018,7 @@
         "summary_ja": "同一ラベルのネストした@deferインラインフラグメントを含む操作で、クエリプランナーが無限再帰してスタックオーバーフローを起こします。データへのアクセスやコード実行はなく、サービス拒否のみです。認証なしで攻撃できます。",
         "affected_ja": "rust apollo-router 1.8.0以上2.10.5未満、2.11.0以上2.16.1未満",
         "action_ja": "2.10.5または2.16.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6086,7 +6086,7 @@
         "summary_ja": "クライアントが指定する負の値の@listSizeスライス引数や、32ビット整数の範囲を超えるリストサイズの設定により、設定したdemand controlのコスト上限を回避できます。認証なしで攻撃でき、サービス拒否につながります。",
         "affected_ja": "rust apollo-router 2.0.0以上2.10.5未満、2.11.0以上2.16.1未満",
         "action_ja": "2.10.5または2.16.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -6294,7 +6294,7 @@
         "summary_ja": "stored方式のZIPエントリに細工したサイズのメタデータを与えると長さチェックを回避でき、サービス拒否を起こせます。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": ".NET 10.0.0以上10.0.16未満、11.0.0",
         "action_ja": ".NET 10.0.16または11.0.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -6361,7 +6361,7 @@
         "summary_ja": "細工したCOSE_Sign1のヘッダーラベルによるハッシュフラッディングで、CPUを過剰に消費させ、サービス拒否を起こせます。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": ".NET 10.0.0以上10.0.16未満、11.0.0",
         "action_ja": ".NET 10.0.16または11.0.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -6592,8 +6592,8 @@
             "date": "2026-12-09"
           },
           "level": 1,
-          "priority_from": "緊急",
-          "priority_to": "緊急"
+          "priority_from": "高",
+          "priority_to": "高"
         }
       },
       "original": {
@@ -11607,10 +11607,10 @@
         "summary_ja": "オブジェクトのプロパティアクセスの無害化が不十分で、Proxyの深さ制限（10）もFunction.prototype.bindを繰り返すことで回避できるため、サンドボックス内の信頼できないコードが制限を破れます。サンドボックス外での任意コード実行につながる可能性があり、PoCが公開されています。",
         "affected_ja": "npm @enclave-vm/core 2.15.0以前",
         "action_ja": "2.15.1以降へ更新してください。信頼できないコードの実行にenclave-vmを使っている場合は優先して対応してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-103934"
     },
     {
@@ -11660,10 +11660,10 @@
         "summary_ja": "既定設定で、スクリプトがホストレルムの関数オブジェクトを取得でき、そこからFunctionコンストラクタに到達して、enclaveを動かすプロセスでコードを実行できます。4つのセキュリティレベルすべてで確認されたとされ、PoCも公開されています。",
         "affected_ja": "npm @enclave-vm/core 2.18.0以前",
         "action_ja": "2.19.0以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-129311"
     },
     {
@@ -11713,10 +11713,10 @@
         "summary_ja": "Node.js 24（V8 13.x）で、スクリプトを新しいコンテキストで繰り返し実行するとホストプロセスがセグメンテーション違反で落ちることがあります。悪意あるスクリプトがなくても発生し、サービス停止につながります。Node.js 22は該当コードがなく、Node.js 25（V8 14.1）で修正済みと説明されています。",
         "affected_ja": "npm @enclave-vm/core 2.18.0以前（主にNode.js 24環境）",
         "action_ja": "2.19.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129310"
     },
     {
@@ -12006,10 +12006,10 @@
         "summary_ja": "NLnet Labs Unboundに、解放済みメモリの使用（CWE-416）の脆弱性があり、サービス運用妨害（DoS）につながります。JPCERT/CCが開発者と調整して公開した情報で、国内のDNSリゾルバ運用者に関係します。攻撃条件の複雑さは高いと評価されています。",
         "affected_ja": "Stichting NLnet Labs Unbound（影響バージョンは情報源に記載なし＝不明）",
         "action_ja": "JVN（JVNDB-2026-000193）と開発元の情報を確認し、修正版へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
-      "priority": "中",
+      "priority": "低",
       "_entry": "CVE-2026-129554"
     },
     {
@@ -12052,10 +12052,10 @@
         "summary_ja": "Azure App Serviceにおける特殊要素のサニタイズ不備により、認証なしの攻撃者がネットワーク経由で権限を昇格できます。CVSSは10.0で、認証・ユーザー操作とも不要です。",
         "affected_ja": "マイクロソフト Azure App Service（バージョンの記載なし）",
         "action_ja": "Microsoftの情報を確認してください。クラウドサービスのため、利用者側の作業が必要かを確認してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-109484"
     },
     {
@@ -12098,10 +12098,10 @@
         "summary_ja": "Azure Center for SAP Solutionsの不適切な認可により、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSSは9.8で、認証・ユーザー操作とも不要です。",
         "affected_ja": "マイクロソフト Azure Center for SAP Solutions（バージョンの記載なし）",
         "action_ja": "Microsoftの情報を確認し、必要な対応があれば適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-133300"
     },
     {
@@ -12144,10 +12144,10 @@
         "summary_ja": "Azure Portalの不適切な入力検証により、認証済みの攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "マイクロソフト Azure Portal（バージョンの記載なし）",
         "action_ja": "Microsoftの情報を確認してください。クラウドサービスのため、利用者側の作業が必要かを確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-69515"
     },
     {
@@ -12194,10 +12194,10 @@
         "summary_ja": "Microsoft Office Excelのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124208"
     },
     {
@@ -12244,10 +12244,10 @@
         "summary_ja": "Microsoft Office Excelの解放済みメモリの使用により、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125555"
     },
     {
@@ -12290,10 +12290,10 @@
         "summary_ja": "Microsoft Copilotのサーバーサイドリクエストフォージェリにより、認可済みの攻撃者がネットワーク経由で権限を昇格できます。",
         "affected_ja": "マイクロソフト Microsoft Copilot（バージョンの記載なし）",
         "action_ja": "Microsoftの情報を確認し、必要な対応があれば適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118743"
     },
     {
@@ -12340,10 +12340,10 @@
         "summary_ja": "Microsoft Office Excelのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122613"
     },
     {
@@ -12389,10 +12389,10 @@
         "summary_ja": "Microsoft Office Wordの二重解放により、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141664"
     },
     {
@@ -12438,10 +12438,10 @@
         "summary_ja": "Microsoft Office Wordのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141649"
     },
     {
@@ -12488,10 +12488,10 @@
         "summary_ja": "Microsoft Office Excelのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130181"
     },
     {
@@ -12537,10 +12537,10 @@
         "summary_ja": "Microsoft Office Wordのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130142"
     },
     {
@@ -12587,10 +12587,10 @@
         "summary_ja": "Microsoft Office Excelのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130122"
     },
     {
@@ -12636,10 +12636,10 @@
         "summary_ja": "Microsoft Office Wordのスタックベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130097"
     },
     {
@@ -12686,10 +12686,10 @@
         "summary_ja": "Microsoft Office Excelのスタックベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-124139"
     },
     {
@@ -12734,10 +12734,10 @@
         "summary_ja": "Microsoft Office Wordの二重解放により、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122945"
     },
     {
@@ -12783,10 +12783,10 @@
         "summary_ja": "Microsoft Office Excelのヒープベースのバッファオーバーフローにより、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122940"
     },
     {
@@ -12833,10 +12833,10 @@
         "summary_ja": "Microsoft Office Excelの使用後解放により、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Microsoft 365 Apps、Office 2021/2024 LTSC、Office 365、Office Online Server（具体的なビルドは不明）",
         "action_ja": "Microsoftの更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122599"
     },
     {
@@ -12887,10 +12887,10 @@
         "summary_ja": "戻り値のサニタイザが、信頼できない戻り値に対しホスト側コールバックを渡して.map()を呼ぶため、攻撃者のProxyがホストのFunctionを取得してコードを生成し、RCEに至ります。CVSSは10.0で、認証・ユーザー操作とも不要です。",
         "affected_ja": "npm enclave-vm 2.15.0未満",
         "action_ja": "2.15.0以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-85283"
     },
     {
@@ -12941,10 +12941,10 @@
         "summary_ja": "createSecureProxyに関数呼び出し結果を包むapplyトラップがなく、callTool()が返すプロキシの.then()から生のホストPromiseがサンドボックスに漏れます。そこからFunctionに到達し、任意コードを実行できます。CVSSは10.0です。",
         "affected_ja": "npm enclave-vm 2.15.0未満",
         "action_ja": "2.15.0以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-85282"
     },
     {
@@ -12987,10 +12987,10 @@
         "summary_ja": "認証されていないユーザーが、任意のテナントのキーの下にある共有Redisへ任意の書き込みを行えます。プラットフォームの資格情報の暗号化境界が崩れ、匿名の呼び出し元が他テナントのキャッシュ済みフローパラメーターを汚染できます。CVSSは10.0です。",
         "affected_ja": "IBM DataStage on Cloud Pak for Data 5.4.0.0",
         "action_ja": "IBMのセキュリティ情報を確認し、修正を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-81212"
     },
     {
@@ -13033,10 +13033,10 @@
         "summary_ja": "ANGLEのバッファオーバーフローにより、細工したHTMLページ経由でリモートの攻撃者がサンドボックス外で任意コードを実行できる可能性があります。ユーザー操作が必要です。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141736"
     },
     {
@@ -13079,10 +13079,10 @@
         "summary_ja": "Android版ChromeのANGLEにおけるバッファオーバーフローにより、細工したHTMLページ経由でサンドボックス外で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「重大」です。",
         "affected_ja": "Android版Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141729"
     },
     {
@@ -13125,10 +13125,10 @@
         "summary_ja": "Preloadの解放後使用により、細工したHTMLページ経由でサンドボックス外で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「重大」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141722"
     },
     {
@@ -13171,10 +13171,10 @@
         "summary_ja": "解放後使用の脆弱性により、ソーシャルエンジニアリングを併用した細工HTMLページ経由で、サンドボックス外で任意コードを実行される可能性があります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141725"
     },
     {
@@ -13217,10 +13217,10 @@
         "summary_ja": "解放後使用の脆弱性により、ソーシャルエンジニアリングを併用した細工HTMLページ経由で、サンドボックス外で任意コードを実行される可能性があります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141719"
     },
     {
@@ -13263,10 +13263,10 @@
         "summary_ja": "Windows上のChromeのANGLEにおける境界外書き込みにより、細工したHTMLページ経由でサンドボックス外で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「高」です。",
         "affected_ja": "Windows版Google Chrome 159.0.8154.58より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148093"
     },
     {
@@ -13309,10 +13309,10 @@
         "summary_ja": "V8の解放後使用により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「中」です。",
         "affected_ja": "Google Chrome 158.0.8127.107以前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141735"
     },
     {
@@ -13355,10 +13355,10 @@
         "summary_ja": "WebRTCの解放後使用により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 159.0.8154.58より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148124"
     },
     {
@@ -13401,10 +13401,10 @@
         "summary_ja": "Skiaの解放後使用により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141732"
     },
     {
@@ -13447,10 +13447,10 @@
         "summary_ja": "アニメーション機能の解放後使用により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「Critical」と記載されています。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141728"
     },
     {
@@ -13493,10 +13493,10 @@
         "summary_ja": "Paintの解放後使用により、ソーシャルエンジニアリングを併用した細工HTMLページ経由で、サンドボックス内で任意コードを実行される可能性があります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141727"
     },
     {
@@ -13539,10 +13539,10 @@
         "summary_ja": "Loaderの解放後使用により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141721"
     },
     {
@@ -13585,10 +13585,10 @@
         "summary_ja": "Mediaの解放後使用により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。ユーザー操作が必要です。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141720"
     },
     {
@@ -13631,10 +13631,10 @@
         "summary_ja": "Formsの解放後使用により、ソーシャルエンジニアリングを併用した細工HTMLページ経由で、サンドボックス内で任意コードを実行される可能性があります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141717"
     },
     {
@@ -13677,10 +13677,10 @@
         "summary_ja": "DOMの解放後使用により、細工したChrome拡張機能経由で、サンドボックス内で任意コードを実行される可能性があります。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141724"
     },
     {
@@ -13723,10 +13723,10 @@
         "summary_ja": "ANGLEの解放後使用により、レンダラープロセスを乗っ取った攻撃者が細工HTMLページ経由でサンドボックス外で任意コードを実行できる可能性があります。攻撃条件の複雑さは高いと評価されています。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141738"
     },
     {
@@ -13769,10 +13769,10 @@
         "summary_ja": "ServiceWorkerの解放後使用により、レンダラープロセスを侵害した攻撃者が細工HTMLページ経由でサンドボックス外で任意コードを実行できる可能性があります。攻撃条件の複雑さは高いと評価されています。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 158.0.8127.107より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-141718"
     },
     {
@@ -13815,10 +13815,10 @@
         "summary_ja": "V8の競合状態（TOCTOU）により、細工したHTMLページ経由でサンドボックス内で任意コードを実行される可能性があります。攻撃条件の複雑さは高いと評価されています。Chromium側の重大度は「高」です。",
         "affected_ja": "Google Chrome 159.0.8154.58より前",
         "action_ja": "Chromeを最新版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-148125"
     },
     {
@@ -13876,10 +13876,10 @@
         "summary_ja": "管理者がREST APIで任意のディレクトリを指すImageMosaicのカバレッジストアを作成し、JSPなどの任意ファイルをアップロードできるため、Tomcatのwebappsに置いたファイルでコード実行に至ります。攻撃にはREST APIの管理者権限が必要です。",
         "affected_ja": "org.geoserver:gs-restconfig 2.27.5以前、2.28.0〜2.28.4（修正版は3.0.0、2.28.5、2.27.6）",
         "action_ja": "3.0.0、2.28.5、2.27.6のいずれか該当する版へ更新してください。ファイルシステムのサンドボックス（GEOSERVER_FILESYSTEM_SANDBOX）の設定も有効です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2024-35233"
     },
     {
@@ -13929,10 +13929,10 @@
         "summary_ja": "Login V1のUIで、認証なしの攻撃者が、IdP側の認証を経ずに任意の外部IdPのIDに紐づくアカウントを作成できます。被害者の公開IDを使って事前にアカウントを作っておく攻撃が成立します。認証・ユーザー操作とも不要です。",
         "affected_ja": "go github.com/zitadel/zitadel の 1.80.0-v2.20.0.20250304110930-0c87a96e2c35 以上 1.80.0-v2.20.0.20260729035040-a17af0fe934f 未満",
         "action_ja": "1.80.0-v2.20.0.20260729035040-a17af0fe934f以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-110801"
     },
     {
@@ -13983,10 +13983,10 @@
         "summary_ja": "Login V1とV2で、ログイン名だけを知る認証なしの攻撃者が、被害者のアカウントに攻撃者のパスキー（などの認証器）を登録でき、アカウントを乗っ取れます。認証・ユーザー操作とも不要です。",
         "affected_ja": "go github.com/zitadel/zitadel の 1.80.0-v2.20.0.20250304110930-0c87a96e2c35 以上 1.80.0-v2.20.0.20260729034556-6fa5c0e66275 未満",
         "action_ja": "1.80.0-v2.20.0.20260729034556-6fa5c0e66275以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-110796"
     },
     {
@@ -14030,10 +14030,10 @@
         "summary_ja": "run_evaluation_testsツールが、呼び出し元の入力（promptFiles[].fileName）からCircleCIのパイプライン設定を組み立てて実行するため、認証なしでコマンドを注入でき、CircleCIランナーでRCEに至ります。",
         "affected_ja": "npm @circleci/mcp-server-circleci 0.16.1未満",
         "action_ja": "0.16.1以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-95856"
     },
     {
@@ -14078,10 +14078,10 @@
         "summary_ja": "ローカルのMCPサーバーがHost/Originヘッダーを検証しないため、悪意あるWebページがDNSリバインディングでlocalhostの境界を突破し、サーバーが保持するPATでMCPツールを呼び出せます。攻撃にはユーザー操作が必要です。",
         "affected_ja": "npm @circleci/mcp-server-circleci 0.17.0未満",
         "action_ja": "0.17.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95855"
     },
     {
@@ -14125,10 +14125,10 @@
         "summary_ja": "オンデバイスの機械学習コンポーネントにおける解放後使用により、権限昇格が起こります。悪用にはユーザー操作が必要です。",
         "affected_ja": "Mozilla Firefox、Thunderbird 162未満",
         "action_ja": "Firefox 162、Thunderbird 162以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-147095"
     },
     {
@@ -14171,10 +14171,10 @@
         "summary_ja": "保留中の承認に対してコンテナラベルの編集権限を持つ認証済みユーザーが、承認詳細のRESTレスポンスから本来見えない情報を取得できます。",
         "affected_ja": "Splunk SOAR 8.8.0未満",
         "action_ja": "8.8.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131246"
     },
     {
@@ -14217,10 +14217,10 @@
         "summary_ja": "Assetsの編集・削除権限を持つ役割で複数テナントに触れるユーザーが、REST API経由で、本来権限のない操作を行える認証不備があります。",
         "affected_ja": "Splunk SOAR 8.8.0未満",
         "action_ja": "8.8.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131252"
     },
     {
@@ -14263,10 +14263,10 @@
         "summary_ja": "対象コンテナの表示権限を持つ認証済みユーザーが、REST APIに問い合わせて別のユーザーの承認情報を取得できます。",
         "affected_ja": "Splunk SOAR 8.8.0未満",
         "action_ja": "8.8.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131243"
     },
     {
@@ -14309,10 +14309,10 @@
         "summary_ja": "システム設定の編集権限を持ち、テナントアクセスが制限されたロールのユーザーが、REST APIを通じて制限を超えた操作を行える可能性があります。攻撃には高い権限が必要です。",
         "affected_ja": "Splunk SOAR 8.8.0未満",
         "action_ja": "8.8.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131248"
     },
     {
@@ -14355,10 +14355,10 @@
         "summary_ja": "保留中の外部プロンプトのコンテナラベルに対する編集権限を持つユーザーが、REST API経由で本来見えない情報を取得できます。",
         "affected_ja": "Splunk SOAR 8.8.0未満",
         "action_ja": "8.8.0以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131245"
     },
     {
@@ -14401,10 +14401,10 @@
         "summary_ja": "低権限の攻撃者が脆弱なフォームフィールドに悪意あるスクリプトを注入でき、閲覧したユーザーのブラウザで実行されます。ユーザー操作が必要です。",
         "affected_ja": "Adobe Experience Manager（バージョンは不明）",
         "action_ja": "Adobeのセキュリティ情報を確認し、修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119579"
     },
     {
@@ -14447,10 +14447,10 @@
         "summary_ja": "テンプレートエンジンで使う特殊要素の不適切な無効化により、セキュリティ機能を回避される可能性があります。攻撃には高い権限が必要です。",
         "affected_ja": "Adobe Experience Manager（バージョンは不明）",
         "action_ja": "Adobeのセキュリティ情報を確認し、修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123253"
     },
     {
@@ -14493,10 +14493,10 @@
         "summary_ja": "低権限の攻撃者が脆弱なフォームフィールドに悪意あるスクリプトを注入でき、閲覧したユーザーのブラウザで実行されます。ユーザー操作が必要です。",
         "affected_ja": "Adobe Experience Manager（バージョンは不明）",
         "action_ja": "Adobeのセキュリティ情報を確認し、修正版を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121357"
     },
     {
@@ -14539,10 +14539,10 @@
         "summary_ja": "mongorestoreが、信頼できないダンプ内のコレクション名のsystem.buckets.プレフィックスを一貫性なく処理します。細工したダンプを復元させることで影響が及ぶ可能性があり、ローカルでのユーザー操作が必要です。",
         "affected_ja": "MongoDB Database Tools（バージョンは不明）",
         "action_ja": "MongoDBのセキュリティ情報を確認し、修正版へ更新してください。出所不明のダンプは復元しないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119675"
     },
     {
@@ -14585,10 +14585,10 @@
         "summary_ja": "PyMongoにバンドルされたネイティブ拡張のBSONエンコード部で、非常に大きな呼び出しを行うと整数オーバーフローが起こります。ローカルの攻撃者が認証・操作なしで悪用でき、機密性・完全性・可用性に影響する可能性があります。",
         "affected_ja": "MongoDB Python Driver（PyMongo）（バージョンは不明）",
         "action_ja": "MongoDBのセキュリティ情報を確認し、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96749"
     },
     {
@@ -14631,10 +14631,10 @@
         "summary_ja": "BSONシリアライズ部の型許可リストを回避でき、多態データが緩く型付けされたメンバにデシリアライズされて、危険な型が生成される可能性があります。",
         "affected_ja": "MongoDB C# Driver（バージョンは不明）",
         "action_ja": "MongoDBのセキュリティ情報を確認し、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126982"
     },
     {
@@ -14677,10 +14677,10 @@
         "summary_ja": "圧縮応答の処理でメモリ管理の欠陥があり、クライアントライブラリがメモリを解放せず保持し続けます。認証なしでネットワーク経由でサービス拒否を起こせる可能性があります。",
         "affected_ja": "MongoDB C Driver（バージョンは不明）",
         "action_ja": "MongoDBのセキュリティ情報を確認し、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120678"
     },
     {
@@ -14723,10 +14723,10 @@
         "summary_ja": "DNSシードリストのドメイン制限を、レコード値に適用した後、接続先の解析時に別の方法で再解釈するため、制限をすり抜けて意図しない接続先に接続させられる可能性があります。攻撃条件の複雑さは高いと評価されています。",
         "affected_ja": "MongoDB Java Driver（バージョンは不明）",
         "action_ja": "MongoDBのセキュリティ情報を確認し、修正版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129932"
     },
     {
@@ -14769,10 +14769,10 @@
         "summary_ja": "GitLab CE/EEに不適切な認可の問題があり、低権限のユーザーがネットワーク経由で機密性に影響を与えられます。詳細な条件は情報源の範囲では不明です。",
         "affected_ja": "GitLab CE/EE 17.6以上19.3.9未満、19.4以上19.4.8未満、19.5以上19.5.6未満",
         "action_ja": "19.3.9、19.4.8、19.5.6のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-97187"
     },
     {
@@ -14815,10 +14815,10 @@
         "summary_ja": "GitLab CE/EEに不適切な認可の問題があり、低権限のユーザーがネットワーク経由で影響を与えられます。攻撃条件の複雑さは高いと評価されています。詳細な条件は情報源の範囲では不明です。",
         "affected_ja": "GitLab CE/EE 9.3以上19.3.9未満、19.4以上19.4.8未満、19.5以上19.5.6未満",
         "action_ja": "19.3.9、19.4.8、19.5.6のいずれか該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-18241"
     },
     {
@@ -14861,10 +14861,10 @@
         "summary_ja": "重要な機能に対する認証が欠如しており、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81076"
     },
     {
@@ -14907,10 +14907,10 @@
         "summary_ja": "SQLコマンドで使う特殊要素の不適切な無効化があり、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81066"
     },
     {
@@ -14953,10 +14953,10 @@
         "summary_ja": "重要な機能に対する認証が欠如しており、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81078"
     },
     {
@@ -14999,10 +14999,10 @@
         "summary_ja": "SQLコマンドで使う特殊要素の不適切な無効化があり、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81062"
     },
     {
@@ -15045,10 +15045,10 @@
         "summary_ja": "重要な機能に対する認証が欠如しており、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81061"
     },
     {
@@ -15091,10 +15091,10 @@
         "summary_ja": "不適切な認証の脆弱性があり、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81070"
     },
     {
@@ -15137,10 +15137,10 @@
         "summary_ja": "HTTPヘッダーにおけるCRLFシーケンスの不適切な無害化（HTTPレスポンス分割）があり、低権限のローカル攻撃者が悪用できます。影響範囲は他のコンポーネントにも及びます（Scope: Changed）。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81079"
     },
     {
@@ -15183,10 +15183,10 @@
         "summary_ja": "ヒープベースのバッファオーバーフローがあり、認証なしのローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80507"
     },
     {
@@ -15229,10 +15229,10 @@
         "summary_ja": "OSコマンドで使う特殊要素の不適切な無害化があり、低権限のローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81128"
     },
     {
@@ -15275,10 +15275,10 @@
         "summary_ja": "OSコマンドで使う特殊要素の不適切な無害化があり、低権限のローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81063"
     },
     {
@@ -15321,10 +15321,10 @@
         "summary_ja": "OSコマンドにおける特殊要素の不適切な無害化があり、低権限のローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81044"
     },
     {
@@ -15367,10 +15367,10 @@
         "summary_ja": "ユーザー制御のキーを介した認可バイパスがあり、低権限のローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81130"
     },
     {
@@ -15413,10 +15413,10 @@
         "summary_ja": "外部制御の書式文字列の使用があり、低権限のローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16以前",
         "action_ja": "5.36.00.16より新しい版が提供されている場合はそれへ更新してください。詳細はDellの情報を確認してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81065"
     },
     {
@@ -15459,10 +15459,10 @@
         "summary_ja": "認証バイパス（なりすまし）の脆弱性があり、低権限のローカル攻撃者が悪用できます。機密性・完全性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80511"
     },
     {
@@ -15505,10 +15505,10 @@
         "summary_ja": "不適切な証明書検証の脆弱性があり、認証なしのローカル攻撃者が悪用できます。機密性・可用性に高い影響があります。",
         "affected_ja": "Dell Secure Connect Gateway - Virtual Edition 5.36.00.16未満",
         "action_ja": "5.36.00.16以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81068"
     },
     {
@@ -15593,10 +15593,10 @@
         "summary_ja": "Microsoftのセキュリティアドバイザリで、.NETに認証なしでネットワーク経由のコード実行が可能になる脆弱性が公表されました。攻撃条件の複雑さは高いと評価されています。詳細な条件は情報源の範囲では不明です。",
         "affected_ja": ".NET 10.0.0以上10.0.16未満、11.0.0",
         "action_ja": ".NET 10.0.16または11.0.1へ更新し、アプリを再ビルド・再デプロイしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133293"
     },
     {
@@ -15646,10 +15646,10 @@
         "summary_ja": "ray.data.read_numpy()が内部でnumpy.load()をallow_pickle=Trueで呼ぶため、細工したファイルを読み込むと任意コードが実行される可能性があります。ユーザー操作を要します。",
         "affected_ja": "Ray 2.57.0未満",
         "action_ja": "2.57.0以降へ更新してください。出所不明のNumPyファイルは読み込まないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126195"
     },
     {
@@ -15888,10 +15888,10 @@
         "summary_ja": "Microsoftの.NETのアドバイザリで、検証処理に起因するサービス拒否（DoS）の脆弱性が公表されました。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": ".NET 10.0.0〜10.0.15、11.0.0",
         "action_ja": ".NET 10.0.16または11.0.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128145"
     },
     {
@@ -16018,10 +16018,10 @@
         "summary_ja": "ASP.NET Coreの検証処理で二次的にエラーが蓄積し、細工した入力で資源を過剰に消費させてサービス拒否を起こせます。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": "ASP.NET Core（.NET）10.0.0以上10.0.16未満",
         "action_ja": "10.0.16へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-136568"
     },
     {
@@ -16085,10 +16085,10 @@
         "summary_ja": "IISのインプロセスでホストされるSignalR接続を攻撃者が妨害でき、サービス拒否になります。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": "ASP.NET Core 11.0.0",
         "action_ja": "11.0.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-136580"
     },
     {
@@ -16208,10 +16208,10 @@
         "summary_ja": "Blazorの静的サーバーサイドレンダリングのクライアント検証が、攻撃者の制御するデータを際限なく保持し、サービス拒否になります。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": "ASP.NET Core 11.0.0",
         "action_ja": "11.0.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-136572"
     },
     {
@@ -16415,10 +16415,10 @@
         "summary_ja": "大文字小文字だけが異なるコレクションインデックスのMVCモデルバインドで資源を過剰に消費し、サービス拒否を起こせます。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": "ASP.NET Core 10.0.0〜10.0.15、11.0.0、2.3.0〜2.3.14",
         "action_ja": "10.0.16、11.0.1、2.3.15のうち該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133298"
     },
     {
@@ -16482,10 +16482,10 @@
         "summary_ja": "Newtonsoft.JsonベースのMVC入力のデシリアライズが、モデル状態エラーの上限を超えても続行し、サービス拒否を起こせます。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": "ASP.NET Core 2.3.0〜2.3.14、10.0.0〜10.0.15、11.0.0",
         "action_ja": "2.3.15、10.0.16、11.0.1のうち該当する版へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133292"
     },
     {
@@ -16544,10 +16544,10 @@
         "summary_ja": "同一ラベルのネストした@deferインラインフラグメントを含む操作で、クエリプランナーが無限再帰してスタックオーバーフローを起こします。データへのアクセスやコード実行はなく、サービス拒否のみです。認証なしで攻撃できます。",
         "affected_ja": "rust apollo-router 1.8.0以上2.10.5未満、2.11.0以上2.16.1未満",
         "action_ja": "2.10.5または2.16.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-102287"
     },
     {
@@ -16604,10 +16604,10 @@
         "summary_ja": "クライアントが指定する負の値の@listSizeスライス引数や、32ビット整数の範囲を超えるリストサイズの設定により、設定したdemand controlのコスト上限を回避できます。認証なしで攻撃でき、サービス拒否につながります。",
         "affected_ja": "rust apollo-router 2.0.0以上2.10.5未満、2.11.0以上2.16.1未満",
         "action_ja": "2.10.5または2.16.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-102285"
     },
     {
@@ -16804,10 +16804,10 @@
         "summary_ja": "stored方式のZIPエントリに細工したサイズのメタデータを与えると長さチェックを回避でき、サービス拒否を起こせます。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": ".NET 10.0.0以上10.0.16未満、11.0.0",
         "action_ja": ".NET 10.0.16または11.0.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133285"
     },
     {
@@ -16864,10 +16864,10 @@
         "summary_ja": "細工したCOSE_Sign1のヘッダーラベルによるハッシュフラッディングで、CPUを過剰に消費させ、サービス拒否を起こせます。認証なしでネットワーク経由で攻撃できます。",
         "affected_ja": ".NET 10.0.0以上10.0.16未満、11.0.0",
         "action_ja": ".NET 10.0.16または11.0.1へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133286"
     },
     {
@@ -16906,10 +16906,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "中",
         "title_ja": "MongoDB Inc.のNode.js Driverにおける再利用前に削除されていないリソース内重要情報に関する脆弱性"
       },
-      "priority": "高",
+      "priority": "中",
       "_followup": {
         "date": "2026-12-09",
         "key": "CVE-2026-119179",
@@ -17074,10 +17074,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "中",
         "title_ja": "MongoDB Inc.のNode.js Driverにおける動作順序 (正規化前の検証) に関する脆弱性"
       },
-      "priority": "高",
+      "priority": "中",
       "_followup": {
         "date": "2026-12-09",
         "key": "CVE-2026-126837",
@@ -17105,14 +17105,14 @@
           "date": "2026-12-09"
         },
         "level": 1,
-        "priority_from": "緊急",
-        "priority_to": "緊急"
+        "priority_from": "高",
+        "priority_to": "高"
       },
       "summary": {
-        "priority": "緊急",
+        "priority": "高",
         "title_ja": "EPSS が 10.2%（上位 4%）に上昇（10% 以上）"
       },
-      "priority": "緊急",
+      "priority": "高",
       "_followup": {
         "date": "2026-12-01",
         "key": "CVE-2026-125615",
@@ -17159,7 +17159,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130286"
     },
     {
@@ -17200,7 +17200,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130279"
     },
     {
@@ -17241,7 +17241,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130271"
     },
     {
@@ -17282,7 +17282,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130257"
     },
     {
@@ -17323,7 +17323,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130252"
     },
     {
@@ -17364,7 +17364,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130245"
     },
     {
@@ -17405,7 +17405,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130244"
     },
     {
@@ -17446,7 +17446,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130240"
     },
     {
@@ -17487,7 +17487,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130238"
     },
     {
@@ -17528,7 +17528,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130232"
     },
     {
@@ -17569,7 +17569,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130227"
     },
     {
@@ -17610,7 +17610,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130225"
     },
     {
@@ -17651,7 +17651,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130222"
     },
     {
@@ -17692,7 +17692,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130207"
     },
     {
@@ -17733,7 +17733,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130202"
     },
     {
@@ -17774,7 +17774,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130189"
     },
     {
@@ -17815,7 +17815,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130183"
     },
     {
@@ -17856,7 +17856,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130145"
     },
     {
@@ -17898,7 +17898,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130137"
     },
     {
@@ -17940,7 +17940,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130129"
     },
     {
@@ -17981,7 +17981,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130127"
     },
     {
@@ -18023,7 +18023,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130125"
     },
     {
@@ -18065,7 +18065,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130124"
     },
     {
@@ -18107,7 +18107,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130123"
     },
     {
@@ -18149,7 +18149,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130119"
     },
     {
@@ -18189,7 +18189,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130117"
     },
     {
@@ -18231,7 +18231,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130116"
     },
     {
@@ -18272,7 +18272,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130113"
     },
     {
@@ -18313,7 +18313,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130110"
     },
     {
@@ -18354,7 +18354,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130108"
     },
     {
@@ -18395,7 +18395,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130107"
     },
     {
@@ -18435,7 +18435,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130106"
     },
     {
@@ -18476,7 +18476,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130105"
     },
     {
@@ -18517,7 +18517,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130103"
     },
     {
@@ -18558,7 +18558,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130101"
     },
     {
@@ -18600,7 +18600,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129216"
     },
     {
@@ -18642,7 +18642,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129214"
     },
     {
@@ -18684,7 +18684,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129212"
     },
     {
@@ -18726,7 +18726,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129210"
     },
     {
@@ -18768,7 +18768,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129209"
     },
     {
@@ -18809,7 +18809,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129207"
     },
     {
@@ -18850,7 +18850,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129205"
     },
     {
@@ -18892,7 +18892,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125156"
     },
     {
@@ -18934,7 +18934,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-122618"
     },
     {
@@ -18985,7 +18985,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-85839"
     },
     {
@@ -19036,7 +19036,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-85838"
     },
     {
@@ -19077,7 +19077,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130246"
     },
     {
@@ -19118,7 +19118,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-131659"
     },
     {
@@ -19159,7 +19159,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130316"
     },
     {
@@ -19197,7 +19197,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-96188"
     },
     {
@@ -19235,7 +19235,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-109475"
     },
     {
@@ -19276,7 +19276,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129191"
     },
     {
@@ -19318,7 +19318,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-125153"
     },
     {
@@ -19356,7 +19356,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-85891"
     },
     {
@@ -19398,7 +19398,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130185"
     },
     {
@@ -19440,7 +19440,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130102"
     },
     {
@@ -19481,7 +19481,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130274"
     },
     {
@@ -19522,7 +19522,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130253"
     },
     {
@@ -19564,7 +19564,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130188"
     },
     {
@@ -19606,7 +19606,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130186"
     },
     {
@@ -19648,7 +19648,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130146"
     },
     {
@@ -19689,7 +19689,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130136"
     },
     {
@@ -19731,7 +19731,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130096"
     },
     {
@@ -19773,7 +19773,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129208"
     },
     {
@@ -19814,7 +19814,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-84010"
     },
     {
@@ -19856,7 +19856,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-130187"
     },
     {
@@ -19894,7 +19894,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81077"
     },
     {
@@ -19932,7 +19932,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80510"
     },
     {
@@ -19970,7 +19970,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81045"
     },
     {
@@ -20008,7 +20008,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81053"
     },
     {
@@ -20046,7 +20046,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81075"
     },
     {
@@ -20084,7 +20084,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-80509"
     },
     {
@@ -20122,7 +20122,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-81041"
     },
     {
@@ -20181,7 +20181,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120701"
     },
     {
@@ -20228,7 +20228,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-73859"
     },
     {
@@ -20273,7 +20273,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-77479"
     },
     {
@@ -20311,7 +20311,7 @@
         ],
         "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-3hmc-phch-vq53"
     },
     {
@@ -20370,7 +20370,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120704"
     },
     {
@@ -20429,7 +20429,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129242"
     },
     {
@@ -20475,7 +20475,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-144411"
     },
     {
@@ -20534,7 +20534,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129293"
     },
     {
@@ -20594,7 +20594,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120703"
     },
     {
@@ -20654,7 +20654,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120706"
     },
     {
@@ -20713,7 +20713,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-129294"
     },
     {
@@ -20773,7 +20773,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120702"
     },
     {
@@ -20834,7 +20834,7 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120708"
     },
     {
@@ -20895,8 +20895,9 @@
           "date": "2026-12-09"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-120707"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

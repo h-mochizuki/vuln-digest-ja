@@ -263,5 +263,6 @@
       "_entry": "CVE-2026-62374"
     }
   ],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

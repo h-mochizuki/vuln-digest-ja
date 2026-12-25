@@ -102,7 +102,7 @@
         "summary_ja": "総務省が提供する会計帳簿・収支報告書等作成ソフトに、クロスサイトスクリプティング（CWE-79）の脆弱性があります。JPCERT/CC が開発者と調整して公開した情報です。CVSS は 5.0（中）で、悪用にはユーザー操作が必要です。",
         "affected_ja": "総務省 会計帳簿・収支報告書等作成ソフト（対象バージョンは不明）",
         "action_ja": "総務省および JVN の情報を確認し、修正版が提供されている場合は適用してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
       "previous": []
@@ -155,7 +155,7 @@
         "summary_ja": "IBM i の Advanced Job Scheduler for i に認証の欠如があり、認証されていないリモートの攻撃者が、細工したネットワークリクエストで任意の OS コマンドを実行できる可能性があります。CVSS 9.8 で、ネットワーク経由・認証不要・ユーザー操作不要で悪用でき、SSVC では自動化可能（automatable: yes）とされています。EPSS は低めですが、公開直後のため危険度が低いとは言えません。",
         "affected_ja": "IBM i 7.3、7.4、7.5、7.6",
         "action_ja": "IBM の案内に従って修正を適用してください。修正の詳細は情報源に記載がなく不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -208,7 +208,7 @@
         "summary_ja": "Android の impeg2d_i_pic.c の impeg2d_dec_i_mb_params で論理エラーにより境界外書き込みが発生し、追加の実行権限なしにリモートコード実行につながる可能性があります。ユーザー操作は不要で、CVSS 9.8、ネットワーク経由・認証不要で悪用できます。SSVC では自動化可能とされています。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -262,7 +262,7 @@
         "summary_ja": "Android の RemoteViews.java の setCompoundButtonChecked にロジックエラーがあり、権限がバイパスされます。追加の実行権限なし、ユーザー操作なしでローカルの権限昇格が起こる可能性があります。CVSS は 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -316,7 +316,7 @@
         "summary_ja": "Android の ConnectionServiceWrapper.java の複数の関数に、混乱した代理（confused deputy）による権限バイパスがあります。追加の実行権限なしにローカルで権限昇格が起こる可能性があり、悪用にはユーザー操作が必要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -370,7 +370,7 @@
         "summary_ja": "Android の複数の箇所で、混乱した代理（confused deputy）により権限がバイパスされる可能性があります。追加の実行権限もユーザー操作もなしに、ローカルで権限昇格が起こる可能性があります。CVSS は 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -430,7 +430,7 @@
         "summary_ja": "Apple の HomeView Software や iOS・macOS などで、Use-after-free の問題が修正されました。Bluetooth の範囲内にいる攻撃者がプロセスメモリを破損させる可能性があり、CVSS は 8.8 です。",
         "affected_ja": "HomeView Software、iOS/iPadOS、macOS、tvOS、visionOS、watchOS の修正前のバージョン",
         "action_ja": "HomeView Software 27.2、iOS/iPadOS 18.7.12・26.7.3・27.2.1、macOS Sequoia 15.8.3・Tahoe 26.7.3・Golden Gate 27.2.1、tvOS/visionOS 27.2.1、watchOS 26.6.1・27.2.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -490,7 +490,7 @@
         "summary_ja": "Apple の HomeView Software や iOS・macOS などで、状態管理のロジックの問題が修正されました。同一ネットワーク上の攻撃者が、AirPlay ペアリングコードの試行回数のレート制限を回避できる可能性があります。CVSS は 7.5 で、SSVC では自動化可能とされています。",
         "affected_ja": "HomeView Software、iOS/iPadOS、macOS、tvOS、visionOS、watchOS の修正前のバージョン",
         "action_ja": "HomeView Software 27.2、iOS/iPadOS 18.7.12・26.7.3・27.2.1、macOS Sequoia 15.8.3・Tahoe 26.7.3・Golden Gate 27.2.1、tvOS/visionOS 27.2.1、watchOS 26.6.1・27.2.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -554,7 +554,7 @@
         "summary_ja": "Windows Advanced Rasterization Platform にスタックベースのバッファオーバーフローがあり、認証されたローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -618,7 +618,7 @@
         "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあり、認証されたローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -682,7 +682,7 @@
         "summary_ja": "Windows Advanced Rasterization Platform に範囲外読み取りの脆弱性があり、認可されたローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -746,7 +746,7 @@
         "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあり、認可されたローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -810,7 +810,7 @@
         "summary_ja": "Windows Advanced Rasterization Platform に境界外読み取りの脆弱性があり、認証済みのローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -874,7 +874,7 @@
         "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあり、認可されたローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -938,7 +938,7 @@
         "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあり、認証済みのローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1002,7 +1002,7 @@
         "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあり、認可されたローカルの攻撃者が特権を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1066,7 +1066,7 @@
         "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあり、認証されたローカルの攻撃者が権限を昇格できる可能性があります。攻撃の複雑さは高めで、CVSS は 7.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1120,7 +1120,7 @@
         "summary_ja": "Cisco NX-OS の DHCPv6 リレーエージェントが RELAY-REPLY メッセージの特定フィールドを不適切に処理します。認証なしのリモートの攻撃者が、設定済みの IPv6 アドレスへ細工したパケットを送ると、dhcp_snoop プロセスが繰り返しクラッシュし、デバイスのリロードによるサービス拒否が起こります。CVSS は 8.6 です。",
         "affected_ja": "Cisco NX-OS（対象バージョンは不明）",
         "action_ja": "Cisco のアドバイザリを確認し、修正済みのソフトウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1174,7 +1174,7 @@
         "summary_ja": "Cisco NX-OS の CLI で、特定コマンドの引数の検証が不十分です。認証済みで権限の低いローカルの攻撃者が、細工した入力で基盤 OS 上の任意のコマンドを、ログイン中のユーザーの権限で実行できます。CVSS は 7.8 です。",
         "affected_ja": "Cisco NX-OS（対象バージョンは不明）",
         "action_ja": "Cisco のアドバイザリを確認し、修正済みのソフトウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1228,7 +1228,7 @@
         "summary_ja": "Cisco Nexus 3000/9000 シリーズのスタンドアロン NX-OS モードで、ヘルスモニタリング診断が特定のイーサネットフレームを不適切に処理します。認証なしの隣接する攻撃者が、細工したフレームを一定のレートで送ると、デバイスが再起動してサービス拒否になります。CVSS は 7.4 です。",
         "affected_ja": "Cisco Nexus 3000/9000 シリーズ（スタンドアロン NX-OS モード）。対象バージョンは不明。",
         "action_ja": "Cisco のアドバイザリを確認し、修正済みのソフトウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1282,7 +1282,7 @@
         "summary_ja": "Cisco Nexus 3000/9000 シリーズのスタンドアロン NX-OS モードで、IS-IS 機能の着信パケットの入力検証が不十分です。レイヤ 2 で隣接する認証なしの攻撃者が、細工した IS-IS パケットで IS-IS プロセスを再起動させ、デバイスのリロードによるサービス拒否を起こせます。CVSS は 7.4 です。",
         "affected_ja": "Cisco Nexus 3000/9000 シリーズ（スタンドアロン NX-OS モード）。対象バージョンは不明。",
         "action_ja": "Cisco のアドバイザリを確認し、修正済みのソフトウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1336,7 +1336,7 @@
         "summary_ja": "Directus の GraphQL WebSocket サブスクリプションの処理で、クライアントの IP などが接続に反映されず、ip_access による制限が効きません。ip_access で制限された管理者権限のユーザーが、許可されたネットワーク外から接続して管理者権限を得られる可能性があります。その操作は IP・ユーザーエージェント・オリジンなしでログに残ります。CVSS は 8.1 です。",
         "affected_ja": "Directus 11.0.0 以上 12.4.0 未満",
         "action_ja": "Directus 12.4.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1390,7 +1390,7 @@
         "summary_ja": "Directus で CVE-2026-35412 の修正が不完全でした。TUS 再開可能アップロードが id キーにはアクセスチェックをしますが、隣接する replace_id キーにはしません。directus_files の作成・更新権限を持つ認証済みユーザーが、他ユーザーのファイルの内容とメタデータを上書きできます。TUS_ENABLED が設定されたインスタンスが対象で、CVSS は 7.1 です。",
         "affected_ja": "Directus 10.13.0 以上 12.1.0 未満（TUS_ENABLED を設定したインスタンス）",
         "action_ja": "Directus 12.1.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1446,7 +1446,7 @@
         "summary_ja": "GIMP の PSP（Paint Shop Pro）ファイルローダーで、圧縮された選択チャネルを処理する際に、確保したバッファと解凍データの大きさが一致せずヒープオーバーフローが起こります。細工した PSP ファイルを開くと、クラッシュや任意のコード実行が起こる可能性があります。CVSS は 7.8 です。",
         "affected_ja": "GIMP、Red Hat Enterprise Linux（対象バージョンは不明）",
         "action_ja": "GIMP と使用ディストリビューションの更新を適用し、出所の不明な PSP ファイルを開かないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -1502,7 +1502,7 @@
         "summary_ja": "GIMP の ICO ファイルローダーで、PNG を埋め込んだ ICO を処理する際のバッファサイズ計算に整数オーバーフローがあります。バッファが小さくなり、ヒープオーバーフローが起こります。細工した ICO ファイルを開くと、任意のコード実行やクラッシュが起こる可能性があります。CVSS は 7.8 です。",
         "affected_ja": "GIMP、Red Hat Enterprise Linux、RHEL Update Services for SAP Solutions（対象バージョンは不明）",
         "action_ja": "GIMP と使用ディストリビューションの更新を適用し、出所の不明な ICO ファイルを開かないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1559,7 +1559,7 @@
         "summary_ja": "GIMP のライティングエフェクトフィルターが、プリセットファイル内のライトソース数を適切に検証せず、境界外書き込みでメモリが破損します。細工したプリセットファイルを開くと、クラッシュや任意のコード実行が起こる可能性があります。CVSS は 7.8 です。",
         "affected_ja": "GIMP、Red Hat Enterprise Linux、RHEL Update Services for SAP Solutions（対象バージョンは不明）",
         "action_ja": "GIMP と使用ディストリビューションの更新を適用し、出所の不明なプリセットファイルを開かないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1613,7 +1613,7 @@
         "summary_ja": "IBM Db2 Mirror for i で、リクエストの検証が不適切なため、リモートの攻撃者が機密情報を取得できる可能性があります。ネットワーク経由・認証不要・ユーザー操作不要で、CVSS は 7.5 です。影響は機密性のみです。",
         "affected_ja": "IBM Db2 Mirror for i 7.4、7.5、7.6",
         "action_ja": "IBM の案内に従って修正を適用してください。修正の詳細は情報源に記載がなく不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -1667,7 +1667,7 @@
         "summary_ja": "Hugging Face Transformers の serve コマンドで、/load_model と /v1/audio/transcriptions が force_model の固定を適用していません。認証なしのクライアントが任意のモデルを読み込ませ、ホストや GPU のメモリを枯渇させられます。trust_remote_code が有効な場合は、選んだリポジトリのコードを実行させられる可能性があります。CVSS は 7.5 です。",
         "affected_ja": "pip の transformers 5.25.0 未満",
         "action_ja": "transformers を 5.25.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -1722,7 +1722,7 @@
         "summary_ja": "Cisco IOS、IOS XE、NX-OS、WLC AireOS のスイッチ統合セキュリティ機能（SISF）が、DHCPv6 パケットを不適切に処理します。認証なしの隣接する攻撃者が細工したパケットを送ると、デバイスが再起動してサービス拒否になります。CVSS は 7.4 です。",
         "affected_ja": "Cisco IOS、IOS XE、NX-OS、Wireless LAN Controller（AireOS）。対象バージョンは不明。",
         "action_ja": "Cisco のアドバイザリを確認し、修正済みのソフトウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -2079,10 +2079,10 @@
         "summary_ja": "総務省が提供する会計帳簿・収支報告書等作成ソフトに、クロスサイトスクリプティング（CWE-79）の脆弱性があります。JPCERT/CC が開発者と調整して公開した情報です。CVSS は 5.0（中）で、悪用にはユーザー操作が必要です。",
         "affected_ja": "総務省 会計帳簿・収支報告書等作成ソフト（対象バージョンは不明）",
         "action_ja": "総務省および JVN の情報を確認し、修正版が提供されている場合は適用してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
-      "priority": "中",
+      "priority": "低",
       "_entry": "CVE-2026-131907"
     },
     {
@@ -2125,10 +2125,10 @@
         "summary_ja": "IBM i の Advanced Job Scheduler for i に認証の欠如があり、認証されていないリモートの攻撃者が、細工したネットワークリクエストで任意の OS コマンドを実行できる可能性があります。CVSS 9.8 で、ネットワーク経由・認証不要・ユーザー操作不要で悪用でき、SSVC では自動化可能（automatable: yes）とされています。EPSS は低めですが、公開直後のため危険度が低いとは言えません。",
         "affected_ja": "IBM i 7.3、7.4、7.5、7.6",
         "action_ja": "IBM の案内に従って修正を適用してください。修正の詳細は情報源に記載がなく不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-108183"
     },
     {
@@ -2171,10 +2171,10 @@
         "summary_ja": "Android の impeg2d_i_pic.c の impeg2d_dec_i_mb_params で論理エラーにより境界外書き込みが発生し、追加の実行権限なしにリモートコード実行につながる可能性があります。ユーザー操作は不要で、CVSS 9.8、ネットワーク経由・認証不要で悪用できます。SSVC では自動化可能とされています。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-59024"
     },
     {
@@ -2217,10 +2217,10 @@
         "summary_ja": "Android の RemoteViews.java の setCompoundButtonChecked にロジックエラーがあり、権限がバイパスされます。追加の実行権限なし、ユーザー操作なしでローカルの権限昇格が起こる可能性があります。CVSS は 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-59038"
     },
     {
@@ -2263,10 +2263,10 @@
         "summary_ja": "Android の ConnectionServiceWrapper.java の複数の関数に、混乱した代理（confused deputy）による権限バイパスがあります。追加の実行権限なしにローカルで権限昇格が起こる可能性があり、悪用にはユーザー操作が必要です。CVSS は 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-59025"
     },
     {
@@ -2309,10 +2309,10 @@
         "summary_ja": "Android の複数の箇所で、混乱した代理（confused deputy）により権限がバイパスされる可能性があります。追加の実行権限もユーザー操作もなしに、ローカルで権限昇格が起こる可能性があります。CVSS は 8.4 です。",
         "affected_ja": "Google Android（対象バージョンは不明）",
         "action_ja": "Android のセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58999"
     },
     {
@@ -2361,10 +2361,10 @@
         "summary_ja": "Apple の HomeView Software や iOS・macOS などで、Use-after-free の問題が修正されました。Bluetooth の範囲内にいる攻撃者がプロセスメモリを破損させる可能性があり、CVSS は 8.8 です。",
         "affected_ja": "HomeView Software、iOS/iPadOS、macOS、tvOS、visionOS、watchOS の修正前のバージョン",
         "action_ja": "HomeView Software 27.2、iOS/iPadOS 18.7.12・26.7.3・27.2.1、macOS Sequoia 15.8.3・Tahoe 26.7.3・Golden Gate 27.2.1、tvOS/visionOS 27.2.1、watchOS 26.6.1・27.2.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113970"
     },
     {
@@ -2413,10 +2413,10 @@
         "summary_ja": "Apple の HomeView Software や iOS・macOS などで、状態管理のロジックの問題が修正されました。同一ネットワーク上の攻撃者が、AirPlay ペアリングコードの試行回数のレート制限を回避できる可能性があります。CVSS は 7.5 で、SSVC では自動化可能とされています。",
         "affected_ja": "HomeView Software、iOS/iPadOS、macOS、tvOS、visionOS、watchOS の修正前のバージョン",
         "action_ja": "HomeView Software 27.2、iOS/iPadOS 18.7.12・26.7.3・27.2.1、macOS Sequoia 15.8.3・Tahoe 26.7.3・Golden Gate 27.2.1、tvOS/visionOS 27.2.1、watchOS 26.6.1・27.2.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113969"
     },
     {
@@ -2469,10 +2469,10 @@
         "summary_ja": "Windows Advanced Rasterization Platform にスタックベースのバッファオーバーフローがあり、認証されたローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118283"
     },
     {
@@ -2525,10 +2525,10 @@
         "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあり、認証されたローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118279"
     },
     {
@@ -2581,10 +2581,10 @@
         "summary_ja": "Windows Advanced Rasterization Platform に範囲外読み取りの脆弱性があり、認可されたローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118278"
     },
     {
@@ -2637,10 +2637,10 @@
         "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあり、認可されたローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118277"
     },
     {
@@ -2693,10 +2693,10 @@
         "summary_ja": "Windows Advanced Rasterization Platform に境界外読み取りの脆弱性があり、認証済みのローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118232"
     },
     {
@@ -2749,10 +2749,10 @@
         "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあり、認可されたローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118229"
     },
     {
@@ -2805,10 +2805,10 @@
         "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあり、認証済みのローカルの攻撃者が権限を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118228"
     },
     {
@@ -2861,10 +2861,10 @@
         "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあり、認可されたローカルの攻撃者が特権を昇格できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118227"
     },
     {
@@ -2917,10 +2917,10 @@
         "summary_ja": "Windows Advanced Rasterization Platform にヒープベースのバッファオーバーフローがあり、認証されたローカルの攻撃者が権限を昇格できる可能性があります。攻撃の複雑さは高めで、CVSS は 7.8 です。",
         "affected_ja": "Windows 10（1809、21H2、22H2）、Windows 11（23H2〜26H2、26H1）、Windows Server 2019/2022/2025",
         "action_ja": "マイクロソフトのセキュリティ更新プログラムを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118280"
     },
     {
@@ -2963,10 +2963,10 @@
         "summary_ja": "Cisco NX-OS の DHCPv6 リレーエージェントが RELAY-REPLY メッセージの特定フィールドを不適切に処理します。認証なしのリモートの攻撃者が、設定済みの IPv6 アドレスへ細工したパケットを送ると、dhcp_snoop プロセスが繰り返しクラッシュし、デバイスのリロードによるサービス拒否が起こります。CVSS は 8.6 です。",
         "affected_ja": "Cisco NX-OS（対象バージョンは不明）",
         "action_ja": "Cisco のアドバイザリを確認し、修正済みのソフトウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2024-20446"
     },
     {
@@ -3009,10 +3009,10 @@
         "summary_ja": "Cisco NX-OS の CLI で、特定コマンドの引数の検証が不十分です。認証済みで権限の低いローカルの攻撃者が、細工した入力で基盤 OS 上の任意のコマンドを、ログイン中のユーザーの権限で実行できます。CVSS は 7.8 です。",
         "affected_ja": "Cisco NX-OS（対象バージョンは不明）",
         "action_ja": "Cisco のアドバイザリを確認し、修正済みのソフトウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2024-20289"
     },
     {
@@ -3055,10 +3055,10 @@
         "summary_ja": "Cisco Nexus 3000/9000 シリーズのスタンドアロン NX-OS モードで、ヘルスモニタリング診断が特定のイーサネットフレームを不適切に処理します。認証なしの隣接する攻撃者が、細工したフレームを一定のレートで送ると、デバイスが再起動してサービス拒否になります。CVSS は 7.4 です。",
         "affected_ja": "Cisco Nexus 3000/9000 シリーズ（スタンドアロン NX-OS モード）。対象バージョンは不明。",
         "action_ja": "Cisco のアドバイザリを確認し、修正済みのソフトウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-20111"
     },
     {
@@ -3101,10 +3101,10 @@
         "summary_ja": "Cisco Nexus 3000/9000 シリーズのスタンドアロン NX-OS モードで、IS-IS 機能の着信パケットの入力検証が不十分です。レイヤ 2 で隣接する認証なしの攻撃者が、細工した IS-IS パケットで IS-IS プロセスを再起動させ、デバイスのリロードによるサービス拒否を起こせます。CVSS は 7.4 です。",
         "affected_ja": "Cisco Nexus 3000/9000 シリーズ（スタンドアロン NX-OS モード）。対象バージョンは不明。",
         "action_ja": "Cisco のアドバイザリを確認し、修正済みのソフトウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-20241"
     },
     {
@@ -3147,10 +3147,10 @@
         "summary_ja": "Directus の GraphQL WebSocket サブスクリプションの処理で、クライアントの IP などが接続に反映されず、ip_access による制限が効きません。ip_access で制限された管理者権限のユーザーが、許可されたネットワーク外から接続して管理者権限を得られる可能性があります。その操作は IP・ユーザーエージェント・オリジンなしでログに残ります。CVSS は 8.1 です。",
         "affected_ja": "Directus 11.0.0 以上 12.4.0 未満",
         "action_ja": "Directus 12.4.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-142072"
     },
     {
@@ -3193,10 +3193,10 @@
         "summary_ja": "Directus で CVE-2026-35412 の修正が不完全でした。TUS 再開可能アップロードが id キーにはアクセスチェックをしますが、隣接する replace_id キーにはしません。directus_files の作成・更新権限を持つ認証済みユーザーが、他ユーザーのファイルの内容とメタデータを上書きできます。TUS_ENABLED が設定されたインスタンスが対象で、CVSS は 7.1 です。",
         "affected_ja": "Directus 10.13.0 以上 12.1.0 未満（TUS_ENABLED を設定したインスタンス）",
         "action_ja": "Directus 12.1.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-142071"
     },
     {
@@ -3241,10 +3241,10 @@
         "summary_ja": "GIMP の PSP（Paint Shop Pro）ファイルローダーで、圧縮された選択チャネルを処理する際に、確保したバッファと解凍データの大きさが一致せずヒープオーバーフローが起こります。細工した PSP ファイルを開くと、クラッシュや任意のコード実行が起こる可能性があります。CVSS は 7.8 です。",
         "affected_ja": "GIMP、Red Hat Enterprise Linux（対象バージョンは不明）",
         "action_ja": "GIMP と使用ディストリビューションの更新を適用し、出所の不明な PSP ファイルを開かないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-90949"
     },
     {
@@ -3290,10 +3290,10 @@
         "summary_ja": "GIMP の ICO ファイルローダーで、PNG を埋め込んだ ICO を処理する際のバッファサイズ計算に整数オーバーフローがあります。バッファが小さくなり、ヒープオーバーフローが起こります。細工した ICO ファイルを開くと、任意のコード実行やクラッシュが起こる可能性があります。CVSS は 7.8 です。",
         "affected_ja": "GIMP、Red Hat Enterprise Linux、RHEL Update Services for SAP Solutions（対象バージョンは不明）",
         "action_ja": "GIMP と使用ディストリビューションの更新を適用し、出所の不明な ICO ファイルを開かないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-90948"
     },
     {
@@ -3339,10 +3339,10 @@
         "summary_ja": "GIMP のライティングエフェクトフィルターが、プリセットファイル内のライトソース数を適切に検証せず、境界外書き込みでメモリが破損します。細工したプリセットファイルを開くと、クラッシュや任意のコード実行が起こる可能性があります。CVSS は 7.8 です。",
         "affected_ja": "GIMP、Red Hat Enterprise Linux、RHEL Update Services for SAP Solutions（対象バージョンは不明）",
         "action_ja": "GIMP と使用ディストリビューションの更新を適用し、出所の不明なプリセットファイルを開かないでください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-90947"
     },
     {
@@ -3385,10 +3385,10 @@
         "summary_ja": "IBM Db2 Mirror for i で、リクエストの検証が不適切なため、リモートの攻撃者が機密情報を取得できる可能性があります。ネットワーク経由・認証不要・ユーザー操作不要で、CVSS は 7.5 です。影響は機密性のみです。",
         "affected_ja": "IBM Db2 Mirror for i 7.4、7.5、7.6",
         "action_ja": "IBM の案内に従って修正を適用してください。修正の詳細は情報源に記載がなく不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-17047"
     },
     {
@@ -3432,10 +3432,10 @@
         "summary_ja": "Hugging Face Transformers の serve コマンドで、/load_model と /v1/audio/transcriptions が force_model の固定を適用していません。認証なしのクライアントが任意のモデルを読み込ませ、ホストや GPU のメモリを枯渇させられます。trust_remote_code が有効な場合は、選んだリポジトリのコードを実行させられる可能性があります。CVSS は 7.5 です。",
         "affected_ja": "pip の transformers 5.25.0 未満",
         "action_ja": "transformers を 5.25.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-145808"
     },
     {
@@ -3480,10 +3480,10 @@
         "summary_ja": "Cisco IOS、IOS XE、NX-OS、WLC AireOS のスイッチ統合セキュリティ機能（SISF）が、DHCPv6 パケットを不適切に処理します。認証なしの隣接する攻撃者が細工したパケットを送ると、デバイスが再起動してサービス拒否になります。CVSS は 7.4 です。",
         "affected_ja": "Cisco IOS、IOS XE、NX-OS、Wireless LAN Controller（AireOS）。対象バージョンは不明。",
         "action_ja": "Cisco のアドバイザリを確認し、修正済みのソフトウェアへ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2025-20191"
     },
     {
@@ -3581,10 +3581,10 @@
         }
       },
       "summary": {
-        "priority": "高",
+        "priority": "中",
         "title_ja": "Ping IdentityのPingIDMにおけるパーミッションの不適切な保持に関する脆弱性"
       },
-      "priority": "高",
+      "priority": "中",
       "_followup": {
         "date": "2026-12-04",
         "key": "CVE-2026-80326",
@@ -3627,10 +3627,10 @@
         }
       },
       "summary": {
-        "priority": "緊急",
+        "priority": "中",
         "title_ja": "Ping IdentityのPingIDMにおける重要なリソースに対する不適切なパーミッションの割り当てに関する脆弱性"
       },
-      "priority": "緊急",
+      "priority": "中",
       "_followup": {
         "date": "2026-12-04",
         "key": "CVE-2026-80325",
@@ -3638,5 +3638,6 @@
       }
     }
   ],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

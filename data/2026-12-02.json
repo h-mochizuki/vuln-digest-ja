@@ -51,7 +51,7 @@
         "summary_ja": "ToolJet の OAuth SSO サインイン処理が email_verified の確認や SSO サブジェクトの紐付けを行わず、プロバイダーが主張するメールアドレスだけで Google・Git の SSO ログインを認証します。認証なしの攻撃者が被害者の未検証メールを含むトークンを送ると、管理者を含む被害者のセッションを取得できます。認証不要・ユーザー操作不要でリモートから攻撃でき、PoC が公開されています（SSVC）。",
         "affected_ja": "ToolJet 3.21.94-beta 以前",
         "action_ja": "修正済みバージョンへ更新してください。具体的な修正バージョンは情報源に記載がなく不明です。更新までは SSO ログインの利用を見直してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -159,7 +159,7 @@
         "summary_ja": "Helm チャートの values.yaml で secret_key_base と lockbox_key が公開された固定値になっています。認証なしの攻撃者がその既知の鍵でセッショントークンに署名して任意のユーザーになりすまし、保存されたデータソースの認証情報も復号できます。",
         "affected_ja": "ToolJet 3.21.96-LTS より前のバージョン（Helm チャート利用時）",
         "action_ja": "3.21.96-LTS 以降へ更新し、既存の鍵とデータソースの認証情報を再生成・変更してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -213,7 +213,7 @@
         "summary_ja": "認証済みのエンドユーザーが POST /api/data-queries/:id/run を使い、他の組織のアプリのデータクエリを実行できます。対象のクエリ ID と resolvedOptions を指定すると、復号されたデータソースの資格情報でクエリが走り、他テナントの結果を読み取れます。",
         "affected_ja": "ToolJet 3.21.96-LTS 以前",
         "action_ja": "修正済みバージョンへ更新してください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -267,7 +267,7 @@
         "summary_ja": "gRPC v2 の proto_file_url オプションを使い、認証済みユーザーがサーバーに内部 URL を取得させられます。ループバック、プライベート、クラウドメタデータ、リダイレクト先のアドレスを狙えるほか、過大な応答を返してサービス拒否も起こせます。",
         "affected_ja": "ToolJet 3.21.96-LTS 以前",
         "action_ja": "修正済みバージョンへ更新してください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -329,7 +329,7 @@
         "summary_ja": "認証なしのクライアントが draft75/76 の WebSocket 接続を開始して短いバイト列を送ると、解析が誤ってメッセージの重複や破損、サービス拒否が起きます。認証不要でリモートから攻撃でき、PoC が公開されています（SSVC）。",
         "affected_ja": "RubyGems websocket-driver 0.9.0 未満",
         "action_ja": "0.9.0 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -390,7 +390,7 @@
         "summary_ja": "クライアントが close フレームを1つ送った後も接続を開いたままデータを送り続けると、サーバーがデータを無制限にメモリへ溜め込みます。認証不要でリモートからサービス拒否を起こせます。",
         "affected_ja": "RubyGems websocket-driver 0.9.1 未満",
         "action_ja": "0.9.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -606,7 +606,7 @@
         "summary_ja": "bsc_node_parse_urls() が BACnet/SC のアドレス解決 ACK のスペース区切り WebSocket URI を解析する際に3つのバグがあり、うち2つは静的な構造体への境界外書き込みを起こします。認証不要でネットワーク経由で攻撃できます。",
         "affected_ja": "BACnet Stack 1.4.5、1.5.1、1.6.0 より前のバージョン",
         "action_ja": "1.4.5、1.5.1 または 1.6.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -660,7 +660,7 @@
         "summary_ja": "サーバーが細工された Atomic-Read-File 要求のレコードアクセスモードを処理する際、過大な RecordCount を設定できてスタックバッファオーバーフローが起きます。認証不要でネットワーク経由で攻撃できます。",
         "affected_ja": "BACnet Stack 1.4.4 および 1.5.1 より前のバージョン",
         "action_ja": "1.4.4 または 1.5.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1054,7 +1054,7 @@
         "summary_ja": "draft75/76 の WebSocket 接続で短いバイト列を送ると解析が誤り、メッセージの重複や破損、サービス拒否が起きます。認証不要でリモートから攻撃できます。",
         "affected_ja": "npm websocket-driver 0.8.0 未満",
         "action_ja": "0.8.0 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1116,7 +1116,7 @@
         "summary_ja": "長さ0の断片化フレームを延々と送り続けることで、サーバーをメモリ不足にできます。認証不要でリモートからサービス拒否を起こせます。",
         "affected_ja": "npm websocket-driver 0.8.1 未満",
         "action_ja": "0.8.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1237,7 +1237,7 @@
         "summary_ja": "_LAST_NUMBER の正規表現が超二次の計算量を持ち、攻撃者が指定したバージョン文字列で bump_build() などの処理が極端に遅くなります。PoC が公開されています（SSVC）。",
         "affected_ja": "PyPI semver 3.1.2 以下",
         "action_ja": "3.1.3 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -1304,7 +1304,7 @@
         "summary_ja": "minify() が htmlmin:ignore ブロックなどを処理する正規表現で O(n²) のバックトラックを起こし、細工した入力で処理が極端に遅くなります（64KB で約3.3秒）。PoC が公開されています（SSVC）。",
         "affected_ja": "npm html-minifier-next 9.1.1 以下、html-minifier 3.1.1 以上 5.0.1 未満",
         "action_ja": "html-minifier-next は 9.1.2、html-minifier は 5.0.1 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -1358,7 +1358,7 @@
         "summary_ja": "ustar・GNU・PAX の名前を最初の NUL で切る処理が、NUL の後に改行などが続くと不完全になり、NUL が残って名前の不一致や非同期処理のクラッシュを招きます。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1414,7 +1414,7 @@
         "summary_ja": "PAX 拡張ヘッダーを長さ指定ではなく改行で分割して解析するため、値に改行を含む記録が欠落したり、偽のフィールドを注入されたりします。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 7.5.0 以上 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1470,7 +1470,7 @@
         "summary_ja": "PAX の値に埋め込んだ改行が記録の区切りとして解釈され、path や linkpath などの属性を偽造できます。表題によれば、Windows では npm の postinstall 経由のコード実行につながり得ます。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。信頼できない tar の展開は避けてください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1526,7 +1526,7 @@
         "summary_ja": "グローバル拡張ヘッダー（型 g）の linkpath が、tar.Parser の全エントリ（通常のファイルやディレクトリを含む）に注入されます。strict: true でも警告が出ず、検証をすり抜けます。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1581,7 +1581,7 @@
         "summary_ja": "PAX の size に Infinity のような有限でない値を指定すると検証をすり抜け、展開時にエントリが失われたり、再パック時に捕捉されない例外が出たりします。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 7.0.0 以上 7.5.24 未満",
         "action_ja": "7.5.24 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1637,7 +1637,7 @@
         "summary_ja": "シンボリックリンクの行き先が展開先内かどうかを、リンクを辿らずに字句だけで確認します。そのため、入れ子のリンクと .. を組み合わせると展開先の外を指すリンクが作れます。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1693,7 +1693,7 @@
         "summary_ja": "非 Windows 環境で、既定の設定のままバックスラッシュを含む細工した tar を展開すると、シンボリックリンクが展開先ディレクトリの外へ出ます。非 Windows では \"\\\" が通常のファイル名文字として扱われることが原因です。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 8.0.0 未満（非 Windows）",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1749,7 +1749,7 @@
         "summary_ja": "既定の tar.x() などで、アーカイブ内のシンボリックリンクの後に .. を使うと、展開先の外を指すシンボリックリンクを作れます。README が禁止しているはずの動作です。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1804,7 +1804,7 @@
         "summary_ja": "preservePaths: false の既定でも、まず展開先内にリンクを作り、次にそのリンクを含む行き先の2つ目のリンクを作ると、実効の行き先が展開先の外になります。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 7.5.22 以上 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1860,7 +1860,7 @@
         "summary_ja": "既定の tar.x() で、ディレクトリ1つとシンボリックリンク2つだけのアーカイブにより、展開先の外を指すリンクが作られ、警告も出ません。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 7.5.5 以上 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1916,7 +1916,7 @@
         "summary_ja": "リンクの linkpath が自身の path の祖先などの関係にある約1.5KBのアーカイブで、既定の非同期展開が永久にハングします。信頼できない入力でサービス拒否を起こせます。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 7.5.22 以上 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -1973,7 +1973,7 @@
         "summary_ja": "同期ストリーム展開（sync: true で file なし、または UnpackSync）で1つでもエントリが失敗すると、end・finish・close が発行されず処理が終わりません。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 7.5.22 以上 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2300,7 +2300,7 @@
         "summary_ja": "株式会社塚本無線のペットみまもりカメラ WTW-NEKO（みてるちゃん猫）に、ハードコードされた認証情報（CWE-798）があります。認証不要でネットワーク経由で悪用でき、CVSS は 9.8 です。JPCERT/CC が開発者と調整して公開した国内製品の情報で、家庭など一般の利用者に関わります。",
         "affected_ja": "株式会社塚本無線 WTW-NEKO（みてるちゃん猫）。対象バージョンは情報源に記載がなく不明",
         "action_ja": "JVN に記載された開発者の案内に従い、対策版へ更新してください。対策内容の詳細は情報源に記載がなく不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -2347,7 +2347,7 @@
         "summary_ja": "株式会社 GROWI の GROWI に、権限チェックの欠如（CWE-862）があります。JPCERT/CC が開発者と調整して公開した国内向けの情報で、CVSS は 5.4 です。",
         "affected_ja": "GROWI（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "JVN の記載を確認し、開発者が提供する修正版へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
       "previous": []
@@ -2447,7 +2447,7 @@
         "summary_ja": "制限ディレクトリ外の任意のファイルを読み取れるパストラバーサルです。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 10.0 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2501,7 +2501,7 @@
         "summary_ja": "CRLF の無害化不備で、現在のユーザーのコンテキストで任意のコードを実行され、アカウントやセッションの権限昇格・制御を奪われる可能性があります。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 10.0 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2555,7 +2555,7 @@
         "summary_ja": "サーバー側リクエスト偽造（SSRF）により権限昇格につながる可能性があります。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 10.0 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2609,7 +2609,7 @@
         "summary_ja": "サーバー側リクエスト偽造（SSRF）により権限昇格につながる可能性があります。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 10.0 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2663,7 +2663,7 @@
         "summary_ja": "認可の不備があり、認証不要・ユーザー操作不要でネットワーク経由で悪用できます。CVSS は 10.0 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -2717,7 +2717,7 @@
         "summary_ja": "XML 外部エンティティ参照の制限不備で、任意のファイルシステムを読み取られる恐れがあります。ユーザー操作は不要で、CVSS は 9.9 です。攻撃には低権限が必要です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2771,7 +2771,7 @@
         "summary_ja": "コード生成の制御不備により、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できます。ユーザー操作は不要で、スコープが変更され、CVSS は 9.9 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2825,7 +2825,7 @@
         "summary_ja": "制限ディレクトリ外の機密ファイルやディレクトリを読み取られる恐れがあります。ユーザー操作は不要で、CVSS は 9.9 です。攻撃には低権限が必要です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2879,7 +2879,7 @@
         "summary_ja": "SQL インジェクションにより、低権限の攻撃者が現在のユーザー権限で任意のコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2933,7 +2933,7 @@
         "summary_ja": "SQL インジェクションにより、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -2987,7 +2987,7 @@
         "summary_ja": "SQL インジェクションにより、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3041,7 +3041,7 @@
         "summary_ja": "SQL インジェクションにより、低権限の攻撃者が任意の SQL コマンドを実行し、アカウントやセッションの権限昇格・制御を奪える可能性があります。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3095,7 +3095,7 @@
         "summary_ja": "パストラバーサルにより、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行され、アカウントやセッションの権限昇格・制御を奪われる可能性があります。CVSS は 9.6 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3149,7 +3149,7 @@
         "summary_ja": "低権限の攻撃者が脆弱なフォームフィールドに悪意のあるスクリプトを注入できます。被害者がそのページを開くと、被害者のブラウザでスクリプトが実行されます。CVSS は 9.6 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3203,7 +3203,7 @@
         "summary_ja": "SQL インジェクションの脆弱性で、認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 9.4 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3257,7 +3257,7 @@
         "summary_ja": "認可の不備があり、認証不要・ユーザー操作不要でネットワーク経由で悪用できます。CVSS は 9.1 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3311,7 +3311,7 @@
         "summary_ja": "認可の不備の脆弱性です。CVSS は 8.8 です。攻撃条件の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3365,7 +3365,7 @@
         "summary_ja": "SQL インジェクションの脆弱性です。CVSS は 8.3 です。攻撃条件の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3419,7 +3419,7 @@
         "summary_ja": "パストラバーサルの脆弱性です。CVSS は 7.7 です。攻撃条件の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3473,7 +3473,7 @@
         "summary_ja": "XML 外部エンティティ参照の制限不備で、低権限の攻撃者が機密ファイルやディレクトリを読み取れる恐れがあります。CVSS は 7.7 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3527,7 +3527,7 @@
         "summary_ja": "SQL インジェクションにより、低権限の攻撃者が機密メモリの情報を漏えいさせる恐れがあります。CVSS は 7.7 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3581,7 +3581,7 @@
         "summary_ja": "コード生成の制御不備により、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できます。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Experience Manager（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3635,7 +3635,7 @@
         "summary_ja": "コード生成の制御不備により、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できます。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Experience Manager（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3689,7 +3689,7 @@
         "summary_ja": "不適切な認可により、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できます。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Experience Manager（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3743,7 +3743,7 @@
         "summary_ja": "不適切な認可により、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できます。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Experience Manager（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3797,7 +3797,7 @@
         "summary_ja": "不適切な認可により、低権限の攻撃者がセキュリティ対策を回避して不正な書き込みアクセスを得られる可能性があります。CVSS は 7.1 です。",
         "affected_ja": "Adobe Experience Manager（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3863,7 +3863,7 @@
         "summary_ja": "Windows Search コンポーネントの境界外書き込みにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 9.8 で、認証不要・ユーザー操作不要です。月例更新の中で最も危険です。",
         "affected_ja": "Windows 10 1607 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -3917,7 +3917,7 @@
         "summary_ja": "Exchange Server の不適切な入力検証により、認証された攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Microsoft Exchange Server Subscription Edition (SE)",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -3971,7 +3971,7 @@
         "summary_ja": "コード生成の制御不備により、認可された攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Microsoft Exchange Server Subscription Edition (SE)",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4025,7 +4025,7 @@
         "summary_ja": "セキュリティ判断が信頼できない入力に依存しており、認証された攻撃者がネットワーク経由で特権を昇格できます。CVSS は 8.8 です。",
         "affected_ja": "Microsoft Exchange Server Subscription Edition (SE)",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4084,7 +4084,7 @@
         "summary_ja": "信頼できないポインタの参照により、攻撃者がネットワーク経由でコードを実行できる可能性があります。情報源では「不正な攻撃者」とあり、認証要否の詳細は不明です。CVSS は 8.8 です。",
         "affected_ja": "Windows 11 23H2 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4138,7 +4138,7 @@
         "summary_ja": "ユーザーが制御できる鍵による認証バイパスにより、認可された攻撃者がネットワーク経由で権限を昇格できます。CVSS は 8.8 です。",
         "affected_ja": "Microsoft Exchange Server Subscription Edition (SE)",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4204,7 +4204,7 @@
         "summary_ja": "ヒープバッファオーバーフローにより、認可された攻撃者がローカルで権限を昇格できます。CVSS は 8.8 です。",
         "affected_ja": "Windows 10 1607 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4270,7 +4270,7 @@
         "summary_ja": "ヒープベースのバッファオーバーフローにより、認可されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.1 で、認証不要・ユーザー操作不要の条件がそろいます。",
         "affected_ja": "Windows 10 1607 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。Message Queuing を使わない環境では無効化も検討してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4327,7 +4327,7 @@
         "summary_ja": "SQL インジェクションにより、権限を持つ攻撃者がネットワーク経由で特権を昇格できます。CVSS は 8.0 です。",
         "affected_ja": "SQL Server 2017 などの複数バージョン",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4384,7 +4384,7 @@
         "summary_ja": "SQL インジェクションにより、認可された攻撃者がネットワーク経由で特権を昇格できます。CVSS は 8.0 です。",
         "affected_ja": "SQL Server 2017 などの複数バージョン",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4441,7 +4441,7 @@
         "summary_ja": "SQL インジェクションにより、認可された攻撃者がネットワーク経由で特権を昇格できます。CVSS は 8.0 です。",
         "affected_ja": "SQL Server 2017 などの複数バージョン",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4507,7 +4507,7 @@
         "summary_ja": "重要な機能に認証が欠けており、認可された攻撃者がローカルで特権を昇格できます。CVSS は 7.8 です。",
         "affected_ja": "Windows 10 1607 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4564,7 +4564,7 @@
         "summary_ja": "ヒープベースのバッファオーバーフローにより、認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
         "affected_ja": "Windows Server 2016 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4630,7 +4630,7 @@
         "summary_ja": "境界外読み取りにより、認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
         "affected_ja": "Windows 10 1607 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4687,7 +4687,7 @@
         "summary_ja": "不適切な認可により、権限を持つ攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
         "affected_ja": "Windows 10 21H2 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4754,7 +4754,7 @@
         "summary_ja": "Use after free により、認証済みの攻撃者がローカルで特権を昇格できます。CVSS は 7.8 です。",
         "affected_ja": "Windows 10 1607 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4808,7 +4808,7 @@
         "summary_ja": "Oracle Application Object Library（コンポーネント：Core）に脆弱性があります。HTTP 経由でネットワークアクセスできる認証なしの攻撃者が悪用でき、CVSS は 9.8 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Application Object Library 12.2.3〜12.2.15",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -4862,7 +4862,7 @@
         "summary_ja": "Product Quality Management コンポーネントのアクセス制御の脆弱性で、CVSS は 9.3 です。攻撃条件の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -4916,7 +4916,7 @@
         "summary_ja": "Product Quality Management コンポーネントの脆弱性です。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 9.1 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -4970,7 +4970,7 @@
         "summary_ja": "Product Quality Management コンポーネントのアクセス制御の脆弱性です。低権限の攻撃者がネットワーク経由で悪用でき、CVSS は 8.8 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5024,7 +5024,7 @@
         "summary_ja": "Product Quality Management コンポーネントのアクセス制御の脆弱性で、CVSS は 8.8 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5078,7 +5078,7 @@
         "summary_ja": "Product Quality Management コンポーネントのアクセス制御の脆弱性で、HTTP 経由で悪用できます。CVSS は 8.8 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5132,7 +5132,7 @@
         "summary_ja": "Oracle OLAP コンポーネントの脆弱性で、Oracle Net 経由でネットワークアクセスでき DBMS_AW 権限を持つ攻撃者が悪用できます。CVSS は 8.8 です。",
         "affected_ja": "Oracle Database Server 19.3〜19.32、21.3〜21.23、23.4.0〜23.26.3",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5186,7 +5186,7 @@
         "summary_ja": "Product Quality Management コンポーネントのアクセス制御の脆弱性で、CVSS は 8.8 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5240,7 +5240,7 @@
         "summary_ja": "Product Quality Management コンポーネントで、重要な機能に認証がありません。CVSS は 8.8 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5294,7 +5294,7 @@
         "summary_ja": "BI プラットフォームセキュリティコンポーネントの脆弱性で、HTTP 経由でネットワークアクセスできる攻撃者が悪用できます。CVSS は 8.8 です。",
         "affected_ja": "Oracle BI Publisher 8.2.0.0.0、12.2.1.4.0、26.01.0.0.0",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5348,7 +5348,7 @@
         "summary_ja": "Engineering Communication Interface コンポーネントの脆弱性で、悪用は困難とされていますが CVSS は 8.4 です。",
         "affected_ja": "Oracle Agile Engineering Data Management 6.2.1",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5402,7 +5402,7 @@
         "summary_ja": "Product Quality Management コンポーネントのリソース枯渇の脆弱性で、CVSS は 8.3 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5456,7 +5456,7 @@
         "summary_ja": "Product Quality Management コンポーネントで、重要な機能に認証がありません。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 8.2 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5510,7 +5510,7 @@
         "summary_ja": "Product Quality Management コンポーネントで、重要な機能に認証がありません。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 8.2 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5564,7 +5564,7 @@
         "summary_ja": "悪用は困難とされていますが、認証なしの攻撃者が HTTP 経由で MySQL Connectors に影響を与えられる可能性があります。CVSS は 8.1 です。",
         "affected_ja": "Oracle MySQL Connector/J 26.7.0",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5618,7 +5618,7 @@
         "summary_ja": "Product Quality Management コンポーネントのアクセス制御の脆弱性で、HTTP 経由でネットワークから悪用できます。CVSS は 8.0 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5672,7 +5672,7 @@
         "summary_ja": "Oracle Application Object Library（コンポーネント：DB Privileges）の、容易に悪用できる脆弱性です。CVSS は 7.8 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Application Object Library 12.2.3〜12.2.15",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5726,7 +5726,7 @@
         "summary_ja": "RDBMS コンポーネントの、容易に悪用できる脆弱性です。Create Session 権限を持ち Oracle Net 経由でアクセスできる攻撃者が悪用できます。CVSS は 7.7 です。",
         "affected_ja": "Oracle Database Server 23.4.0〜23.26.3",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -5780,7 +5780,7 @@
         "summary_ja": "サービスの HTTP エンドポイントに細工したリクエストを送ることで、リモートのユーザーが任意の OS コマンドを実行できる可能性があります。認証不要・ユーザー操作不要で、CVSS は 9.8 です。",
         "affected_ja": "ASUS GPU Tweak III（対象バージョンは情報源の抜粋では不明）",
         "action_ja": "ASUS の案内に従い、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -5833,7 +5833,7 @@
         "summary_ja": "net: gro で、flush マークされた skb が二重に集約される問題が修正されました。CVSS は 9.8 ですが、実際の悪用の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Linux Kernel（対象バージョンは情報源の抜粋では不明）",
         "action_ja": "ディストリビューションが提供するカーネル更新を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -5887,7 +5887,7 @@
         "summary_ja": "tipc_sk_create() がソケットの挿入に失敗した際のエラー経路で sock->sk のクリアが漏れ、解放済みメモリの使用が起こり得ます。CVSS は 9.8 ですが、悪用の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Linux Kernel の TIPC（対象バージョンは情報源の抜粋では不明）",
         "action_ja": "ディストリビューションが提供するカーネル更新を適用してください。TIPC を使わない環境ではモジュールの無効化も検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -5941,7 +5941,7 @@
         "summary_ja": "smb クライアントで、SMB2_close() のリプレイ時にレスポンスバッファが二重に解放される問題が修正されました。CVSS は 9.8 ですが、悪用の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Linux Kernel の SMB クライアント（対象バージョンは情報源の抜粋では不明）",
         "action_ja": "ディストリビューションが提供するカーネル更新を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -6057,8 +6057,8 @@
             "date": "2026-12-01"
           },
           "level": 1,
-          "priority_from": "緊急",
-          "priority_to": "緊急"
+          "priority_from": "高",
+          "priority_to": "高"
         }
       },
       "original": {
@@ -9225,10 +9225,10 @@
         "summary_ja": "ToolJet の OAuth SSO サインイン処理が email_verified の確認や SSO サブジェクトの紐付けを行わず、プロバイダーが主張するメールアドレスだけで Google・Git の SSO ログインを認証します。認証なしの攻撃者が被害者の未検証メールを含むトークンを送ると、管理者を含む被害者のセッションを取得できます。認証不要・ユーザー操作不要でリモートから攻撃でき、PoC が公開されています（SSVC）。",
         "affected_ja": "ToolJet 3.21.94-beta 以前",
         "action_ja": "修正済みバージョンへ更新してください。具体的な修正バージョンは情報源に記載がなく不明です。更新までは SSO ログインの利用を見直してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-137536"
     },
     {
@@ -9317,10 +9317,10 @@
         "summary_ja": "Helm チャートの values.yaml で secret_key_base と lockbox_key が公開された固定値になっています。認証なしの攻撃者がその既知の鍵でセッショントークンに署名して任意のユーザーになりすまし、保存されたデータソースの認証情報も復号できます。",
         "affected_ja": "ToolJet 3.21.96-LTS より前のバージョン（Helm チャート利用時）",
         "action_ja": "3.21.96-LTS 以降へ更新し、既存の鍵とデータソースの認証情報を再生成・変更してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-137963"
     },
     {
@@ -9363,10 +9363,10 @@
         "summary_ja": "認証済みのエンドユーザーが POST /api/data-queries/:id/run を使い、他の組織のアプリのデータクエリを実行できます。対象のクエリ ID と resolvedOptions を指定すると、復号されたデータソースの資格情報でクエリが走り、他テナントの結果を読み取れます。",
         "affected_ja": "ToolJet 3.21.96-LTS 以前",
         "action_ja": "修正済みバージョンへ更新してください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-137537"
     },
     {
@@ -9409,10 +9409,10 @@
         "summary_ja": "gRPC v2 の proto_file_url オプションを使い、認証済みユーザーがサーバーに内部 URL を取得させられます。ループバック、プライベート、クラウドメタデータ、リダイレクト先のアドレスを狙えるほか、過大な応答を返してサービス拒否も起こせます。",
         "affected_ja": "ToolJet 3.21.96-LTS 以前",
         "action_ja": "修正済みバージョンへ更新してください。具体的な修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-137967"
     },
     {
@@ -9463,10 +9463,10 @@
         "summary_ja": "認証なしのクライアントが draft75/76 の WebSocket 接続を開始して短いバイト列を送ると、解析が誤ってメッセージの重複や破損、サービス拒否が起きます。認証不要でリモートから攻撃でき、PoC が公開されています（SSVC）。",
         "affected_ja": "RubyGems websocket-driver 0.9.0 未満",
         "action_ja": "0.9.0 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-140016"
     },
     {
@@ -9516,10 +9516,10 @@
         "summary_ja": "クライアントが close フレームを1つ送った後も接続を開いたままデータを送り続けると、サーバーがデータを無制限にメモリへ溜め込みます。認証不要でリモートからサービス拒否を起こせます。",
         "affected_ja": "RubyGems websocket-driver 0.9.1 未満",
         "action_ja": "0.9.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-140015"
     },
     {
@@ -9700,10 +9700,10 @@
         "summary_ja": "bsc_node_parse_urls() が BACnet/SC のアドレス解決 ACK のスペース区切り WebSocket URI を解析する際に3つのバグがあり、うち2つは静的な構造体への境界外書き込みを起こします。認証不要でネットワーク経由で攻撃できます。",
         "affected_ja": "BACnet Stack 1.4.5、1.5.1、1.6.0 より前のバージョン",
         "action_ja": "1.4.5、1.5.1 または 1.6.0 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-52788"
     },
     {
@@ -9746,10 +9746,10 @@
         "summary_ja": "サーバーが細工された Atomic-Read-File 要求のレコードアクセスモードを処理する際、過大な RecordCount を設定できてスタックバッファオーバーフローが起きます。認証不要でネットワーク経由で攻撃できます。",
         "affected_ja": "BACnet Stack 1.4.4 および 1.5.1 より前のバージョン",
         "action_ja": "1.4.4 または 1.5.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-45265"
     },
     {
@@ -10094,10 +10094,10 @@
         "summary_ja": "draft75/76 の WebSocket 接続で短いバイト列を送ると解析が誤り、メッセージの重複や破損、サービス拒否が起きます。認証不要でリモートから攻撃できます。",
         "affected_ja": "npm websocket-driver 0.8.0 未満",
         "action_ja": "0.8.0 以降へ更新してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-140004"
     },
     {
@@ -10148,10 +10148,10 @@
         "summary_ja": "長さ0の断片化フレームを延々と送り続けることで、サーバーをメモリ不足にできます。認証不要でリモートからサービス拒否を起こせます。",
         "affected_ja": "npm websocket-driver 0.8.1 未満",
         "action_ja": "0.8.1 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-140001"
     },
     {
@@ -10254,10 +10254,10 @@
         "summary_ja": "_LAST_NUMBER の正規表現が超二次の計算量を持ち、攻撃者が指定したバージョン文字列で bump_build() などの処理が極端に遅くなります。PoC が公開されています（SSVC）。",
         "affected_ja": "PyPI semver 3.1.2 以下",
         "action_ja": "3.1.3 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140095"
     },
     {
@@ -10314,10 +10314,10 @@
         "summary_ja": "minify() が htmlmin:ignore ブロックなどを処理する正規表現で O(n²) のバックトラックを起こし、細工した入力で処理が極端に遅くなります（64KB で約3.3秒）。PoC が公開されています（SSVC）。",
         "affected_ja": "npm html-minifier-next 9.1.1 以下、html-minifier 3.1.1 以上 5.0.1 未満",
         "action_ja": "html-minifier-next は 9.1.2、html-minifier は 5.0.1 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140010"
     },
     {
@@ -10361,10 +10361,10 @@
         "summary_ja": "ustar・GNU・PAX の名前を最初の NUL で切る処理が、NUL の後に改行などが続くと不完全になり、NUL が残って名前の不一致や非同期処理のクラッシュを招きます。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140234"
     },
     {
@@ -10409,10 +10409,10 @@
         "summary_ja": "PAX 拡張ヘッダーを長さ指定ではなく改行で分割して解析するため、値に改行を含む記録が欠落したり、偽のフィールドを注入されたりします。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 7.5.0 以上 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140235"
     },
     {
@@ -10457,10 +10457,10 @@
         "summary_ja": "PAX の値に埋め込んだ改行が記録の区切りとして解釈され、path や linkpath などの属性を偽造できます。表題によれば、Windows では npm の postinstall 経由のコード実行につながり得ます。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。信頼できない tar の展開は避けてください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140238"
     },
     {
@@ -10505,10 +10505,10 @@
         "summary_ja": "グローバル拡張ヘッダー（型 g）の linkpath が、tar.Parser の全エントリ（通常のファイルやディレクトリを含む）に注入されます。strict: true でも警告が出ず、検証をすり抜けます。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140239"
     },
     {
@@ -10552,10 +10552,10 @@
         "summary_ja": "PAX の size に Infinity のような有限でない値を指定すると検証をすり抜け、展開時にエントリが失われたり、再パック時に捕捉されない例外が出たりします。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 7.0.0 以上 7.5.24 未満",
         "action_ja": "7.5.24 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140242"
     },
     {
@@ -10600,10 +10600,10 @@
         "summary_ja": "シンボリックリンクの行き先が展開先内かどうかを、リンクを辿らずに字句だけで確認します。そのため、入れ子のリンクと .. を組み合わせると展開先の外を指すリンクが作れます。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140244"
     },
     {
@@ -10648,10 +10648,10 @@
         "summary_ja": "非 Windows 環境で、既定の設定のままバックスラッシュを含む細工した tar を展開すると、シンボリックリンクが展開先ディレクトリの外へ出ます。非 Windows では \"\\\" が通常のファイル名文字として扱われることが原因です。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 8.0.0 未満（非 Windows）",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140246"
     },
     {
@@ -10696,10 +10696,10 @@
         "summary_ja": "既定の tar.x() などで、アーカイブ内のシンボリックリンクの後に .. を使うと、展開先の外を指すシンボリックリンクを作れます。README が禁止しているはずの動作です。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140247"
     },
     {
@@ -10743,10 +10743,10 @@
         "summary_ja": "preservePaths: false の既定でも、まず展開先内にリンクを作り、次にそのリンクを含む行き先の2つ目のリンクを作ると、実効の行き先が展開先の外になります。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 7.5.22 以上 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140248"
     },
     {
@@ -10791,10 +10791,10 @@
         "summary_ja": "既定の tar.x() で、ディレクトリ1つとシンボリックリンク2つだけのアーカイブにより、展開先の外を指すリンクが作られ、警告も出ません。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 7.5.5 以上 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140249"
     },
     {
@@ -10839,10 +10839,10 @@
         "summary_ja": "リンクの linkpath が自身の path の祖先などの関係にある約1.5KBのアーカイブで、既定の非同期展開が永久にハングします。信頼できない入力でサービス拒否を起こせます。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 7.5.22 以上 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140251"
     },
     {
@@ -10888,10 +10888,10 @@
         "summary_ja": "同期ストリーム展開（sync: true で file なし、または UnpackSync）で1つでもエントリが失敗すると、end・finish・close が発行されず処理が終わりません。PoC が公開されています（SSVC）。",
         "affected_ja": "npm tar 7.5.22 以上 8.0.0 未満",
         "action_ja": "8.0.0 以降へ更新してください。",
-        "priority": "中",
+        "priority": "高",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140252"
     },
     {
@@ -11167,10 +11167,10 @@
         "summary_ja": "株式会社塚本無線のペットみまもりカメラ WTW-NEKO（みてるちゃん猫）に、ハードコードされた認証情報（CWE-798）があります。認証不要でネットワーク経由で悪用でき、CVSS は 9.8 です。JPCERT/CC が開発者と調整して公開した国内製品の情報で、家庭など一般の利用者に関わります。",
         "affected_ja": "株式会社塚本無線 WTW-NEKO（みてるちゃん猫）。対象バージョンは情報源に記載がなく不明",
         "action_ja": "JVN に記載された開発者の案内に従い、対策版へ更新してください。対策内容の詳細は情報源に記載がなく不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-136666"
     },
     {
@@ -11207,10 +11207,10 @@
         "summary_ja": "株式会社 GROWI の GROWI に、権限チェックの欠如（CWE-862）があります。JPCERT/CC が開発者と調整して公開した国内向けの情報で、CVSS は 5.4 です。",
         "affected_ja": "GROWI（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "JVN の記載を確認し、開発者が提供する修正版へ更新してください。",
-        "priority": "中",
+        "priority": "低",
         "generated": true
       },
-      "priority": "中",
+      "priority": "低",
       "_entry": "CVE-2026-135774"
     },
     {
@@ -11293,10 +11293,10 @@
         "summary_ja": "制限ディレクトリ外の任意のファイルを読み取れるパストラバーサルです。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 10.0 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-121351"
     },
     {
@@ -11339,10 +11339,10 @@
         "summary_ja": "CRLF の無害化不備で、現在のユーザーのコンテキストで任意のコードを実行され、アカウントやセッションの権限昇格・制御を奪われる可能性があります。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 10.0 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-121353"
     },
     {
@@ -11385,10 +11385,10 @@
         "summary_ja": "サーバー側リクエスト偽造（SSRF）により権限昇格につながる可能性があります。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 10.0 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-121889"
     },
     {
@@ -11431,10 +11431,10 @@
         "summary_ja": "サーバー側リクエスト偽造（SSRF）により権限昇格につながる可能性があります。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 10.0 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-121356"
     },
     {
@@ -11477,10 +11477,10 @@
         "summary_ja": "認可の不備があり、認証不要・ユーザー操作不要でネットワーク経由で悪用できます。CVSS は 10.0 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-121352"
     },
     {
@@ -11523,10 +11523,10 @@
         "summary_ja": "XML 外部エンティティ参照の制限不備で、任意のファイルシステムを読み取られる恐れがあります。ユーザー操作は不要で、CVSS は 9.9 です。攻撃には低権限が必要です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121887"
     },
     {
@@ -11569,10 +11569,10 @@
         "summary_ja": "コード生成の制御不備により、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できます。ユーザー操作は不要で、スコープが変更され、CVSS は 9.9 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121892"
     },
     {
@@ -11615,10 +11615,10 @@
         "summary_ja": "制限ディレクトリ外の機密ファイルやディレクトリを読み取られる恐れがあります。ユーザー操作は不要で、CVSS は 9.9 です。攻撃には低権限が必要です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121906"
     },
     {
@@ -11661,10 +11661,10 @@
         "summary_ja": "SQL インジェクションにより、低権限の攻撃者が現在のユーザー権限で任意のコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121908"
     },
     {
@@ -11707,10 +11707,10 @@
         "summary_ja": "SQL インジェクションにより、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121898"
     },
     {
@@ -11753,10 +11753,10 @@
         "summary_ja": "SQL インジェクションにより、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できる可能性があります。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121896"
     },
     {
@@ -11799,10 +11799,10 @@
         "summary_ja": "SQL インジェクションにより、低権限の攻撃者が任意の SQL コマンドを実行し、アカウントやセッションの権限昇格・制御を奪える可能性があります。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121894"
     },
     {
@@ -11845,10 +11845,10 @@
         "summary_ja": "パストラバーサルにより、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行され、アカウントやセッションの権限昇格・制御を奪われる可能性があります。CVSS は 9.6 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121349"
     },
     {
@@ -11891,10 +11891,10 @@
         "summary_ja": "低権限の攻撃者が脆弱なフォームフィールドに悪意のあるスクリプトを注入できます。被害者がそのページを開くと、被害者のブラウザでスクリプトが実行されます。CVSS は 9.6 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121904"
     },
     {
@@ -11937,10 +11937,10 @@
         "summary_ja": "SQL インジェクションの脆弱性で、認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 9.4 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-121902"
     },
     {
@@ -11983,10 +11983,10 @@
         "summary_ja": "認可の不備があり、認証不要・ユーザー操作不要でネットワーク経由で悪用できます。CVSS は 9.1 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-121355"
     },
     {
@@ -12029,10 +12029,10 @@
         "summary_ja": "認可の不備の脆弱性です。CVSS は 8.8 です。攻撃条件の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121913"
     },
     {
@@ -12075,10 +12075,10 @@
         "summary_ja": "SQL インジェクションの脆弱性です。CVSS は 8.3 です。攻撃条件の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121900"
     },
     {
@@ -12121,10 +12121,10 @@
         "summary_ja": "パストラバーサルの脆弱性です。CVSS は 7.7 です。攻撃条件の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121354"
     },
     {
@@ -12167,10 +12167,10 @@
         "summary_ja": "XML 外部エンティティ参照の制限不備で、低権限の攻撃者が機密ファイルやディレクトリを読み取れる恐れがあります。CVSS は 7.7 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121890"
     },
     {
@@ -12213,10 +12213,10 @@
         "summary_ja": "SQL インジェクションにより、低権限の攻撃者が機密メモリの情報を漏えいさせる恐れがあります。CVSS は 7.7 です。",
         "affected_ja": "Adobe Connect（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121350"
     },
     {
@@ -12259,10 +12259,10 @@
         "summary_ja": "コード生成の制御不備により、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できます。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Experience Manager（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113580"
     },
     {
@@ -12305,10 +12305,10 @@
         "summary_ja": "コード生成の制御不備により、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できます。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Experience Manager（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113579"
     },
     {
@@ -12351,10 +12351,10 @@
         "summary_ja": "不適切な認可により、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できます。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Experience Manager（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119017"
     },
     {
@@ -12397,10 +12397,10 @@
         "summary_ja": "不適切な認可により、低権限の攻撃者が現在のユーザーのコンテキストで任意のコードを実行できます。ユーザー操作は不要で、CVSS は 9.9 です。",
         "affected_ja": "Adobe Experience Manager（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-114371"
     },
     {
@@ -12443,10 +12443,10 @@
         "summary_ja": "不適切な認可により、低権限の攻撃者がセキュリティ対策を回避して不正な書き込みアクセスを得られる可能性があります。CVSS は 7.1 です。",
         "affected_ja": "Adobe Experience Manager（対象バージョンは情報源に記載がなく不明）",
         "action_ja": "Adobe のセキュリティアップデートを適用してください。修正バージョンは不明です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-123256"
     },
     {
@@ -12501,10 +12501,10 @@
         "summary_ja": "Windows Search コンポーネントの境界外書き込みにより、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 9.8 で、認証不要・ユーザー操作不要です。月例更新の中で最も危険です。",
         "affected_ja": "Windows 10 1607 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-116928"
     },
     {
@@ -12547,10 +12547,10 @@
         "summary_ja": "Exchange Server の不適切な入力検証により、認証された攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Microsoft Exchange Server Subscription Edition (SE)",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118207"
     },
     {
@@ -12593,10 +12593,10 @@
         "summary_ja": "コード生成の制御不備により、認可された攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.8 です。",
         "affected_ja": "Microsoft Exchange Server Subscription Edition (SE)",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118149"
     },
     {
@@ -12639,10 +12639,10 @@
         "summary_ja": "セキュリティ判断が信頼できない入力に依存しており、認証された攻撃者がネットワーク経由で特権を昇格できます。CVSS は 8.8 です。",
         "affected_ja": "Microsoft Exchange Server Subscription Edition (SE)",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118154"
     },
     {
@@ -12690,10 +12690,10 @@
         "summary_ja": "信頼できないポインタの参照により、攻撃者がネットワーク経由でコードを実行できる可能性があります。情報源では「不正な攻撃者」とあり、認証要否の詳細は不明です。CVSS は 8.8 です。",
         "affected_ja": "Windows 11 23H2 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113814"
     },
     {
@@ -12736,10 +12736,10 @@
         "summary_ja": "ユーザーが制御できる鍵による認証バイパスにより、認可された攻撃者がネットワーク経由で権限を昇格できます。CVSS は 8.8 です。",
         "affected_ja": "Microsoft Exchange Server Subscription Edition (SE)",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118150"
     },
     {
@@ -12794,10 +12794,10 @@
         "summary_ja": "ヒープバッファオーバーフローにより、認可された攻撃者がローカルで権限を昇格できます。CVSS は 8.8 です。",
         "affected_ja": "Windows 10 1607 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113760"
     },
     {
@@ -12852,10 +12852,10 @@
         "summary_ja": "ヒープベースのバッファオーバーフローにより、認可されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 8.1 で、認証不要・ユーザー操作不要の条件がそろいます。",
         "affected_ja": "Windows 10 1607 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。Message Queuing を使わない環境では無効化も検討してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116710"
     },
     {
@@ -12901,10 +12901,10 @@
         "summary_ja": "SQL インジェクションにより、権限を持つ攻撃者がネットワーク経由で特権を昇格できます。CVSS は 8.0 です。",
         "affected_ja": "SQL Server 2017 などの複数バージョン",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118119"
     },
     {
@@ -12950,10 +12950,10 @@
         "summary_ja": "SQL インジェクションにより、認可された攻撃者がネットワーク経由で特権を昇格できます。CVSS は 8.0 です。",
         "affected_ja": "SQL Server 2017 などの複数バージョン",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118118"
     },
     {
@@ -12999,10 +12999,10 @@
         "summary_ja": "SQL インジェクションにより、認可された攻撃者がネットワーク経由で特権を昇格できます。CVSS は 8.0 です。",
         "affected_ja": "SQL Server 2017 などの複数バージョン",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118117"
     },
     {
@@ -13057,10 +13057,10 @@
         "summary_ja": "重要な機能に認証が欠けており、認可された攻撃者がローカルで特権を昇格できます。CVSS は 7.8 です。",
         "affected_ja": "Windows 10 1607 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119886"
     },
     {
@@ -13106,10 +13106,10 @@
         "summary_ja": "ヒープベースのバッファオーバーフローにより、認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
         "affected_ja": "Windows Server 2016 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113765"
     },
     {
@@ -13164,10 +13164,10 @@
         "summary_ja": "境界外読み取りにより、認可された攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
         "affected_ja": "Windows 10 1607 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113758"
     },
     {
@@ -13213,10 +13213,10 @@
         "summary_ja": "不適切な認可により、権限を持つ攻撃者がローカルで権限を昇格できます。CVSS は 7.8 です。",
         "affected_ja": "Windows 10 21H2 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116714"
     },
     {
@@ -13272,10 +13272,10 @@
         "summary_ja": "Use after free により、認証済みの攻撃者がローカルで特権を昇格できます。CVSS は 7.8 です。",
         "affected_ja": "Windows 10 1607 などの複数の Windows 製品",
         "action_ja": "マイクロソフトの月例セキュリティ更新を適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-114170"
     },
     {
@@ -13318,10 +13318,10 @@
         "summary_ja": "Oracle Application Object Library（コンポーネント：Core）に脆弱性があります。HTTP 経由でネットワークアクセスできる認証なしの攻撃者が悪用でき、CVSS は 9.8 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Application Object Library 12.2.3〜12.2.15",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-101767"
     },
     {
@@ -13364,10 +13364,10 @@
         "summary_ja": "Product Quality Management コンポーネントのアクセス制御の脆弱性で、CVSS は 9.3 です。攻撃条件の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91622"
     },
     {
@@ -13410,10 +13410,10 @@
         "summary_ja": "Product Quality Management コンポーネントの脆弱性です。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 9.1 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-91624"
     },
     {
@@ -13456,10 +13456,10 @@
         "summary_ja": "Product Quality Management コンポーネントのアクセス制御の脆弱性です。低権限の攻撃者がネットワーク経由で悪用でき、CVSS は 8.8 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101596"
     },
     {
@@ -13502,10 +13502,10 @@
         "summary_ja": "Product Quality Management コンポーネントのアクセス制御の脆弱性で、CVSS は 8.8 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101594"
     },
     {
@@ -13548,10 +13548,10 @@
         "summary_ja": "Product Quality Management コンポーネントのアクセス制御の脆弱性で、HTTP 経由で悪用できます。CVSS は 8.8 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91520"
     },
     {
@@ -13594,10 +13594,10 @@
         "summary_ja": "Oracle OLAP コンポーネントの脆弱性で、Oracle Net 経由でネットワークアクセスでき DBMS_AW 権限を持つ攻撃者が悪用できます。CVSS は 8.8 です。",
         "affected_ja": "Oracle Database Server 19.3〜19.32、21.3〜21.23、23.4.0〜23.26.3",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91563"
     },
     {
@@ -13640,10 +13640,10 @@
         "summary_ja": "Product Quality Management コンポーネントのアクセス制御の脆弱性で、CVSS は 8.8 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91550"
     },
     {
@@ -13686,10 +13686,10 @@
         "summary_ja": "Product Quality Management コンポーネントで、重要な機能に認証がありません。CVSS は 8.8 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91521"
     },
     {
@@ -13732,10 +13732,10 @@
         "summary_ja": "BI プラットフォームセキュリティコンポーネントの脆弱性で、HTTP 経由でネットワークアクセスできる攻撃者が悪用できます。CVSS は 8.8 です。",
         "affected_ja": "Oracle BI Publisher 8.2.0.0.0、12.2.1.4.0、26.01.0.0.0",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91579"
     },
     {
@@ -13778,10 +13778,10 @@
         "summary_ja": "Engineering Communication Interface コンポーネントの脆弱性で、悪用は困難とされていますが CVSS は 8.4 です。",
         "affected_ja": "Oracle Agile Engineering Data Management 6.2.1",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101744"
     },
     {
@@ -13824,10 +13824,10 @@
         "summary_ja": "Product Quality Management コンポーネントのリソース枯渇の脆弱性で、CVSS は 8.3 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101593"
     },
     {
@@ -13870,10 +13870,10 @@
         "summary_ja": "Product Quality Management コンポーネントで、重要な機能に認証がありません。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 8.2 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91625"
     },
     {
@@ -13916,10 +13916,10 @@
         "summary_ja": "Product Quality Management コンポーネントで、重要な機能に認証がありません。認証不要・ユーザー操作不要でネットワーク経由で攻撃でき、CVSS は 8.2 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91573"
     },
     {
@@ -13962,10 +13962,10 @@
         "summary_ja": "悪用は困難とされていますが、認証なしの攻撃者が HTTP 経由で MySQL Connectors に影響を与えられる可能性があります。CVSS は 8.1 です。",
         "affected_ja": "Oracle MySQL Connector/J 26.7.0",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101768"
     },
     {
@@ -14008,10 +14008,10 @@
         "summary_ja": "Product Quality Management コンポーネントのアクセス制御の脆弱性で、HTTP 経由でネットワークから悪用できます。CVSS は 8.0 です。",
         "affected_ja": "Oracle Agile Product Lifecycle Management for Process 6.2.4",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101602"
     },
     {
@@ -14054,10 +14054,10 @@
         "summary_ja": "Oracle Application Object Library（コンポーネント：DB Privileges）の、容易に悪用できる脆弱性です。CVSS は 7.8 です。",
         "affected_ja": "Oracle E-Business Suite の Oracle Application Object Library 12.2.3〜12.2.15",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101757"
     },
     {
@@ -14100,10 +14100,10 @@
         "summary_ja": "RDBMS コンポーネントの、容易に悪用できる脆弱性です。Create Session 権限を持ち Oracle Net 経由でアクセスできる攻撃者が悪用できます。CVSS は 7.7 です。",
         "affected_ja": "Oracle Database Server 23.4.0〜23.26.3",
         "action_ja": "オラクルのクリティカルパッチアップデートを適用してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91568"
     },
     {
@@ -14146,10 +14146,10 @@
         "summary_ja": "サービスの HTTP エンドポイントに細工したリクエストを送ることで、リモートのユーザーが任意の OS コマンドを実行できる可能性があります。認証不要・ユーザー操作不要で、CVSS は 9.8 です。",
         "affected_ja": "ASUS GPU Tweak III（対象バージョンは情報源の抜粋では不明）",
         "action_ja": "ASUS の案内に従い、修正版へ更新してください。修正バージョンは不明です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-114203"
     },
     {
@@ -14192,10 +14192,10 @@
         "summary_ja": "net: gro で、flush マークされた skb が二重に集約される問題が修正されました。CVSS は 9.8 ですが、実際の悪用の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Linux Kernel（対象バージョンは情報源の抜粋では不明）",
         "action_ja": "ディストリビューションが提供するカーネル更新を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-68136"
     },
     {
@@ -14238,10 +14238,10 @@
         "summary_ja": "tipc_sk_create() がソケットの挿入に失敗した際のエラー経路で sock->sk のクリアが漏れ、解放済みメモリの使用が起こり得ます。CVSS は 9.8 ですが、悪用の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Linux Kernel の TIPC（対象バージョンは情報源の抜粋では不明）",
         "action_ja": "ディストリビューションが提供するカーネル更新を適用してください。TIPC を使わない環境ではモジュールの無効化も検討してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-68117"
     },
     {
@@ -14284,10 +14284,10 @@
         "summary_ja": "smb クライアントで、SMB2_close() のリプレイ時にレスポンスバッファが二重に解放される問題が修正されました。CVSS は 9.8 ですが、悪用の詳細は情報源に記載がなく不明です。",
         "affected_ja": "Linux Kernel の SMB クライアント（対象バージョンは情報源の抜粋では不明）",
         "action_ja": "ディストリビューションが提供するカーネル更新を適用してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-64597"
     },
     {
@@ -14403,14 +14403,14 @@
           "date": "2026-12-01"
         },
         "level": 1,
-        "priority_from": "緊急",
-        "priority_to": "緊急"
+        "priority_from": "高",
+        "priority_to": "高"
       },
       "summary": {
-        "priority": "緊急",
+        "priority": "高",
         "title_ja": "EPSS が 36.4%（上位 1%）に上昇（10% 以上）"
       },
-      "priority": "緊急",
+      "priority": "高",
       "_followup": {
         "date": "2026-11-25",
         "key": "CVE-2026-59726",
@@ -14454,7 +14454,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118153"
     },
     {
@@ -14504,7 +14504,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116706"
     },
     {
@@ -14542,7 +14542,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118151"
     },
     {
@@ -14580,7 +14580,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118157"
     },
     {
@@ -14618,7 +14618,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118208"
     },
     {
@@ -14659,7 +14659,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118116"
     },
     {
@@ -14701,7 +14701,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113819"
     },
     {
@@ -14751,7 +14751,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-116707"
     },
     {
@@ -14796,7 +14796,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113762"
     },
     {
@@ -14846,7 +14846,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-119888"
     },
     {
@@ -14896,7 +14896,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113755"
     },
     {
@@ -14949,7 +14949,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95922"
     },
     {
@@ -14987,7 +14987,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-113761"
     },
     {
@@ -15025,7 +15025,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91608"
     },
     {
@@ -15063,7 +15063,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101719"
     },
     {
@@ -15101,7 +15101,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91604"
     },
     {
@@ -15139,7 +15139,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101736"
     },
     {
@@ -15177,7 +15177,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91623"
     },
     {
@@ -15215,7 +15215,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101746"
     },
     {
@@ -15253,7 +15253,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-91512"
     },
     {
@@ -15291,7 +15291,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101735"
     },
     {
@@ -15329,7 +15329,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-101739"
     },
     {
@@ -15367,7 +15367,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64598"
     },
     {
@@ -15405,7 +15405,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68108"
     },
     {
@@ -15443,7 +15443,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68107"
     },
     {
@@ -15481,7 +15481,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68149"
     },
     {
@@ -15512,7 +15512,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64578"
     },
     {
@@ -15550,7 +15550,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68116"
     },
     {
@@ -15588,7 +15588,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68214"
     },
     {
@@ -15626,7 +15626,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68216"
     },
     {
@@ -15664,7 +15664,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68213"
     },
     {
@@ -15695,7 +15695,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68219"
     },
     {
@@ -15726,7 +15726,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68150"
     },
     {
@@ -15757,7 +15757,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68228"
     },
     {
@@ -15788,7 +15788,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68222"
     },
     {
@@ -15826,7 +15826,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68106"
     },
     {
@@ -15864,7 +15864,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68236"
     },
     {
@@ -15895,7 +15895,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64601"
     },
     {
@@ -15926,7 +15926,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64588"
     },
     {
@@ -15964,7 +15964,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64599"
     },
     {
@@ -15995,7 +15995,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64577"
     },
     {
@@ -16026,7 +16026,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68230"
     },
     {
@@ -16057,7 +16057,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68134"
     },
     {
@@ -16088,7 +16088,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68229"
     },
     {
@@ -16119,7 +16119,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-68173"
     },
     {
@@ -16157,7 +16157,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64576"
     },
     {
@@ -16188,7 +16188,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-64587"
     },
     {
@@ -16226,7 +16226,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-133637"
     },
     {
@@ -16278,7 +16278,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-58250"
     },
     {
@@ -16309,7 +16309,7 @@
         ],
         "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N"
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-f858-585q-v7xp"
     },
     {
@@ -16376,7 +16376,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-140009"
     },
     {
@@ -16429,7 +16429,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-139998"
     },
     {
@@ -16568,7 +16568,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-140008"
     },
     {
@@ -16620,7 +16620,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63194"
     },
     {
@@ -16672,7 +16672,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-63192"
     },
     {
@@ -16767,7 +16767,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-121971"
     },
     {
@@ -16861,7 +16861,7 @@
           "date": "2026-12-01"
         }
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-118513"
     },
     {
@@ -16899,7 +16899,7 @@
         ],
         "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-jwjq-c2gw-w78m"
     },
     {
@@ -16937,8 +16937,9 @@
         ],
         "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-2cv2-jjxv-85fg"
     }
-  ]
+  ],
+  "priority_rule": 2
 }

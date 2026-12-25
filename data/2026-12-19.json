@@ -49,7 +49,7 @@
         "summary_ja": "plumber は解析対象リポジトリの .plumber.yaml などの設定を読み込みますが、信頼できないブランチ（フォークの PR など）を解析すると、攻撃者がこれらのファイルを制御できます。gitleaksPath に攻撃者がコミットした実行ファイルを指定されると、任意コードが実行されます（v0.3.86 で修正）。別の問題として任意ファイル読み取りも可能です（v0.3.87 で修正）。CI のプラットフォームやトリガーによっては、ジョブのトークンやシークレットが露出します。",
         "affected_ja": "getplumber/plumber（GitHub Actions および Go モジュール github.com/getplumber/plumber）の 0.3.86 以前",
         "action_ja": "v0.3.87 以降にアップデートしてください。それまでは、信頼できないブランチに対して plumber analyze を実行しないようにしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -93,7 +93,7 @@
         "summary_ja": "pretalx では、一般の発表提案者が提案内容に HTML を保存し、運営者やレビュアーが閲覧したときに JavaScript を実行させることができます。DOMPurify の既定設定が data-* 属性を残すため htmx 経由で HTML が挿入されること、および Resources フィールドにアップロードした任意の種類のファイルが同一オリジンから JavaScript として配信され CSP（script-src 'self'）を回避できることが原因です。運営者のログインセッション上で任意のスクリプトが実行されます。",
         "affected_ja": "pip パッケージ pretalx の 2026.2.0 未満",
         "action_ja": "pretalx 2026.2.0 以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -153,7 +153,7 @@
         "summary_ja": "zserio-runtime 2.18.1 での以前の修正が不完全で、文字列や複合構造体など可変長の要素型では配列サイズの検証が行われません。攻撃者が細工した 5 バイト程度のデータで Integer.MAX_VALUE 個の要素を宣言すると、約 16GB のヒープ確保が試みられ、信頼できない zserio データを解析するプロセスがクラッシュします。認証なしでリモートから攻撃でき、攻撃の自動化も可能と評価されています（EPSS は 0.008、SSVC の悪用状況は none）。",
         "affected_ja": "Maven パッケージ io.github.ndsev:zserio-runtime の 2.18.2 未満",
         "action_ja": "2.18.2 以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -202,7 +202,7 @@
         "summary_ja": "TerriaJS Server の blacklistedAddresses には、CGN（100.64.0.0/10）、リンクローカル、マルチキャスト、IPv4 射影 IPv6 アドレスなど一部の予約・特殊用途のアドレス範囲が含まれていません。そのため、/proxy?url= 経由で内部や非グローバルなアドレスへ、認証なしでリクエストを送らせる SSRF が可能です（例: http://[::ffff:127.0.0.1]/）。内部ネットワークの情報を読み取られるおそれがあります。",
         "affected_ja": "npm パッケージ terriajs-server の 5.0.0-alpha.2 未満",
         "action_ja": "5.0.0-alpha.2 以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -482,10 +482,10 @@
         "summary_ja": "plumber は解析対象リポジトリの .plumber.yaml などの設定を読み込みますが、信頼できないブランチ（フォークの PR など）を解析すると、攻撃者がこれらのファイルを制御できます。gitleaksPath に攻撃者がコミットした実行ファイルを指定されると、任意コードが実行されます（v0.3.86 で修正）。別の問題として任意ファイル読み取りも可能です（v0.3.87 で修正）。CI のプラットフォームやトリガーによっては、ジョブのトークンやシークレットが露出します。",
         "affected_ja": "getplumber/plumber（GitHub Actions および Go モジュール github.com/getplumber/plumber）の 0.3.86 以前",
         "action_ja": "v0.3.87 以降にアップデートしてください。それまでは、信頼できないブランチに対して plumber analyze を実行しないようにしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-w2xj-4v44-6rqr"
     },
     {
@@ -521,10 +521,10 @@
         "summary_ja": "pretalx では、一般の発表提案者が提案内容に HTML を保存し、運営者やレビュアーが閲覧したときに JavaScript を実行させることができます。DOMPurify の既定設定が data-* 属性を残すため htmx 経由で HTML が挿入されること、および Resources フィールドにアップロードした任意の種類のファイルが同一オリジンから JavaScript として配信され CSP（script-src 'self'）を回避できることが原因です。運営者のログインセッション上で任意のスクリプトが実行されます。",
         "affected_ja": "pip パッケージ pretalx の 2026.2.0 未満",
         "action_ja": "pretalx 2026.2.0 以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-5948-5q78-cvg6"
     },
     {
@@ -574,10 +574,10 @@
         "summary_ja": "zserio-runtime 2.18.1 での以前の修正が不完全で、文字列や複合構造体など可変長の要素型では配列サイズの検証が行われません。攻撃者が細工した 5 バイト程度のデータで Integer.MAX_VALUE 個の要素を宣言すると、約 16GB のヒープ確保が試みられ、信頼できない zserio データを解析するプロセスがクラッシュします。認証なしでリモートから攻撃でき、攻撃の自動化も可能と評価されています（EPSS は 0.008、SSVC の悪用状況は none）。",
         "affected_ja": "Maven パッケージ io.github.ndsev:zserio-runtime の 2.18.2 未満",
         "action_ja": "2.18.2 以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-61657"
     },
     {
@@ -616,12 +616,13 @@
         "summary_ja": "TerriaJS Server の blacklistedAddresses には、CGN（100.64.0.0/10）、リンクローカル、マルチキャスト、IPv4 射影 IPv6 アドレスなど一部の予約・特殊用途のアドレス範囲が含まれていません。そのため、/proxy?url= 経由で内部や非グローバルなアドレスへ、認証なしでリクエストを送らせる SSRF が可能です（例: http://[::ffff:127.0.0.1]/）。内部ネットワークの情報を読み取られるおそれがあります。",
         "affected_ja": "npm パッケージ terriajs-server の 5.0.0-alpha.2 未満",
         "action_ja": "5.0.0-alpha.2 以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-34583"
     }
   ],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

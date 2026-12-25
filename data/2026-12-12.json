@@ -314,7 +314,7 @@
         "summary_ja": "DNSSEC 検証が有効な sdns で、CD（Checking Disabled）ビット付きの問い合わせにより検証に失敗した応答がキャッシュされ、その後 CD なしのクライアントに NOERROR で返されます。本来は SERVFAIL となるはずで、複数クライアントが共有するリゾルバーでは DNSSEC の保護を回避できます。認証なしで攻撃でき、自動化も可能とされています。",
         "affected_ja": "sdns（Go: github.com/semihalev/sdns）1.7.3 未満（dnssec 有効時、1.7.2 で確認）",
         "action_ja": "1.7.3 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -396,7 +396,7 @@
         "summary_ja": "MsQuic の NEWCONNECTIONID の処理にユースアフター・フリーがあり、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 9.8 で、ユーザー操作も不要です。攻撃の自動化が可能と評価されていますが、悪用は確認されていません（SSVC: none）。",
         "affected_ja": "microsoft.native.quic.msquic.schannel / .openssl（NuGet）2.5.14 未満、および 2.6.0-rc 以上 2.6.5 未満",
         "action_ja": "2.5 系は 2.5.14、2.6 系は 2.6.5 にアップデートしてください。.NET 経由で利用している場合は関連アドバイザリも確認してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -478,7 +478,7 @@
         "summary_ja": "MsQuic のパス処理（path compaction）にユースアフター・フリーがあり、認証なしの攻撃者がネットワーク経由でコード実行やサービス拒否（DoS）を引き起こせる可能性があります。攻撃の難易度は高め（AC:H）で、悪用は確認されていません。",
         "affected_ja": "microsoft.native.quic.msquic.schannel / .openssl（NuGet）2.5.14 未満、および 2.6.0-rc 以上 2.6.5 未満",
         "action_ja": "2.5 系は 2.5.14、2.6 系は 2.6.5 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -557,7 +557,7 @@
         "summary_ja": "Windows 上の .NET の QUIC サポートが利用する MsQuic の脆弱性（CVE-2026-135352）に対する Microsoft のアドバイザリです。受信パスの参照処理の問題で、CVSS は 9.8、認証なしでリモートからコード実行される可能性があります。",
         "affected_ja": "Windows 上の Microsoft.NETCore.App.Runtime.win-x86/x64/arm64（NuGet）。.NET 10.0 は 10.0.15 以下、.NET 11.0 は 11.0.0",
         "action_ja": ".NET 10.0 は 10.0.16、.NET 11.0 は 11.0.1 を適用し、アプリケーションを再起動してください。自己完結型アプリは再ビルドと再配布が必要です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": [],
@@ -636,7 +636,7 @@
         "summary_ja": "Windows 上の .NET の QUIC サポートが利用する MsQuic の脆弱性（CVE-2026-139922）に対する Microsoft のアドバイザリです。CVSS は 8.1 で、認証なしでリモートからコード実行される可能性があります。",
         "affected_ja": "Windows 上の Microsoft.NETCore.App.Runtime.win-x86/x64/arm64（NuGet）。.NET 10.0 は 10.0.15 以下、.NET 11.0 は 11.0.0",
         "action_ja": ".NET 10.0 は 10.0.16、.NET 11.0 は 11.0.1 を適用し、アプリケーションを再起動してください。自己完結型アプリは再ビルドと再配布が必要です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -698,7 +698,7 @@
         "summary_ja": "リモートトランスポートの共有トークンモード（REQUIRE_REQUEST_TOKEN=false）で、既定で 0.0.0.0 にバインドされ、Host/Origin 検査も非ブラウザのクライアントなら偽装できます。同一ネットワーク上の認証なしの攻撃者が、サーバーの組織用 PAT を使って run_pipeline などを実行し、CI 上でコードを実行して秘密情報や OIDC の権限に到達できます。",
         "affected_ja": "@circleci/mcp-server-circleci 0.16.1 以上 0.19.1 以下（共有トークンのリモート運用時）",
         "action_ja": "0.19.2 にアップデートしてください。アップデートまでは、ポートを信頼できるネットワークからのみ到達可能にしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -759,7 +759,7 @@
         "summary_ja": "get_build_failure_logs などのツールが受け取る outputDir やファイル名の要素を検証せずに使うため、サーバーを実行するユーザーが書き込める任意の場所にファイルを作成・上書きできます。find_underused_resource_classes では csvFilePath により読み取り側にも同じ問題があります。LLM へのプロンプトインジェクションや HTTP トランスポート経由で悪用される可能性があります。",
         "affected_ja": "@circleci/mcp-server-circleci 0.19.1 未満",
         "action_ja": "0.19.1 以降にアップデートしてください。回避策はなく、更新できない場合は該当ツールの利用を避け、プロセスのファイル権限を制限してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -804,7 +804,7 @@
         "summary_ja": "メールや電話の認証コード（OTP ログイン、メール確認、パスワードリセット）に弱点があり、認証なしの攻撃者がブルートフォースで他のユーザーとしてログインできる場合があります。成功するとそのユーザーのデータを読み書きできます。詳細と PoC は 30 日後に公開される予定で、悪用は把握されていないとされています。",
         "affected_ja": "@convex-dev/auth 0.0.25 以上 0.0.98 未満（メール・電話の認証コードを使う構成）",
         "action_ja": "0.0.98 以降にアップデートしてください（0.0.97 はビルド成果物がなくインストールできません）。構成に関わらず全利用者に更新が推奨されています。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
       "previous": []
@@ -893,7 +893,7 @@
         "summary_ja": "非シェル系ランナー（sudo、doas、pkexec、runas など）の引数を組み立てる際に「--」が挿入されず、「-」で始まる TargetFilePath がランナーのオプションとして解釈されます。sudo に対しては -i、-s、-e などを注入でき、権限昇格の挙動を変えられます。攻撃には、攻撃者の影響を受けた TargetFilePath が渡される状況が必要です。",
         "affected_ja": "CliInvoke（NuGet）2.8.5、2.9.4、2.10.5〜2.10.7、2.11.0〜2.11.4、3.0.0-beta.2〜3.0.2、3.1.0-alpha.1〜3.1.0-beta.1。AlastairLundy.CliInvoke 2.0.2（修正版なし）",
         "action_ja": "系統ごとに 2.10.8、2.11.5、3.0.3、3.1.0-beta.2 にアップデートしてください。AlastairLundy.CliInvoke は修正版がないため CliInvoke への移行を検討してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -943,7 +943,7 @@
         "summary_ja": "認証なしの GET リクエスト 1 回で、deep クエリパラメータ経由のプロトタイプ汚染により Node.js プロセスをクラッシュさせられます。再起動するまで停止し、同じリクエストで何度でも落とせます。存在しないコレクションに対しても到達できます。上流 Directus の GHSA-gwvv-rr68-cmv6 の移植です。",
         "affected_ja": "@wbce-d9/api 12.9.0 以下、@wbce-d9/directus9 12.0.28 以下",
         "action_ja": "@wbce-d9/api 12.9.1、@wbce-d9/directus9 12.0.29 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -997,7 +997,7 @@
         "summary_ja": "/utils/hash/generate と /utils/hash/verify が認証なしで呼べ、verify は呼び出し側が指定した Argon2 ハッシュのコストパラメータをそのまま使います。巨大なコストを指定した少数のリクエストでメモリと CPU を消費させ、ログインなどの認証処理も遅延・停止させられます。検証では同時 8 リクエストで管理者ログインが約 13〜14 倍遅くなりました。",
         "affected_ja": "@wbce-d9/api 12.9.0 以下、@wbce-d9/directus9 12.0.28 以下",
         "action_ja": "@wbce-d9/api 12.9.1、@wbce-d9/directus9 12.0.29 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1049,7 +1049,7 @@
         "summary_ja": "GET /assets/ の画像変換で、変換元の寸法しか検証されず、width と height の指定値に上限がありません。小さな画像から巨大な画像を生成させ、リクエストごとにギガバイト級のメモリを消費させられます。ブランディング画像を設定している環境では認証なしで、そうでなければ files の読み取り権限を持つアカウントで悪用できます。",
         "affected_ja": "@wbce-d9/api 12.9.0 以下、@wbce-d9/directus9 12.0.28 以下",
         "action_ja": "@wbce-d9/api 12.9.1、@wbce-d9/directus9 12.0.29 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1110,7 +1110,7 @@
         "summary_ja": "ルーターのキャッシュキーを配列の長さ・最初・最後の要素だけで作るため、中間の要素だけが異なる 2 つの配列が同じキーになります。同じファクトリーで unless() を 2 回呼ぶと古いルーターが再利用され、保護すべきルートで認証ミドルウェアが呼ばれず、ネットワーク経由で認証を回避できる場合があります。攻撃は条件が限られます（AC:H）。",
         "affected_ja": "middleware-if-unless 1.6.0",
         "action_ja": "1.6.1 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -1232,7 +1232,7 @@
         "summary_ja": "Webhook の更新・削除で、対象の Webhook が URL のパスにある組織のものかを確認していません。自分の組織の管理者であれば、UUID を知っている他組織の Webhook の URL、シークレットなどを書き換えたり削除したりできます。",
         "affected_ja": "DevGuard（Go: github.com/l3montree-dev/devguard）1.9.1 未満",
         "action_ja": "1.9.1 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -1293,7 +1293,7 @@
         "summary_ja": "yamlutils.YAMLToJSON が YAML のアンカー・エイリアスを毎回展開し直すため、短いエイリアスの連鎖（いわゆる billion laughs）で大量のリソースを消費します。回復不能な fatal error となり、プロセス全体が停止します。YAML を解析する go-openapi/go-swagger の利用側も、リモートから 1 回のリクエストで落とされる可能性があります。",
         "affected_ja": "github.com/go-openapi/swag/yamlutils 0.27.0 以下",
         "action_ja": "0.27.1 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -1336,7 +1336,7 @@
         "summary_ja": "npx convex dev の匿名モードのローカルダッシュボードが任意の Host ヘッダーに応答するため、悪意あるサイトが DNS リバインディングで管理キーを読み取れます。その後ローカルのデプロイにコードを配置し、開発者の PC 上で実行できます。クラウド、セルフホスト、ログイン済みユーザーのローカル環境は対象外です。ユーザー操作（悪意あるページの閲覧）が必要です。",
         "affected_ja": "convex 1.41.0 以上 1.48.0 未満（匿名モード・エージェントモード）",
         "action_ja": "convex 1.48.0 以降にアップデートし、npx convex dev を再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1381,7 +1381,7 @@
         "summary_ja": "匿名モードの npx convex dev が、全オリジンを許可する CORS（Access-Control-Allow-Origin: *）で、匿名デプロイの URL と管理キーを返します。閲覧中の任意のサイトから fetch 一つで管理キーを読み取られ、開発者の PC 上でコードが実行される恐れがあります。1.41.0 で部分的に修正されましたが、1.47.0 までは DNS リバインディングで影響を受けます（GHSA-qw8j-4xj7-6f28）。",
         "affected_ja": "convex 1.22.0 以上 1.41.0 未満（匿名モード・エージェントモード）。1.41.0〜1.47.0 は別アドバイザリの影響を受ける",
         "action_ja": "convex 1.48.0 以降にアップデートし、npx convex dev を再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -1426,7 +1426,7 @@
         "summary_ja": "stream ヘルパーの paginate() と paginator ヘルパーが、受け取った cursor / endCursor を宣言したインデックス範囲に対して検証しない場合があります。クライアントが別のクエリ用や手作りのカーソルを渡すと、範囲（例: 特定ユーザーのデータ）を超えたデータを取得される恐れがあります。Convex クラウドには実行時の暫定修正が適用済みです。",
         "affected_ja": "convex-helpers 0.1.64 以上 0.1.127 未満",
         "action_ja": "convex-helpers 0.1.127 以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": []
@@ -1785,10 +1785,10 @@
         "summary_ja": "DNSSEC 検証が有効な sdns で、CD（Checking Disabled）ビット付きの問い合わせにより検証に失敗した応答がキャッシュされ、その後 CD なしのクライアントに NOERROR で返されます。本来は SERVFAIL となるはずで、複数クライアントが共有するリゾルバーでは DNSSEC の保護を回避できます。認証なしで攻撃でき、自動化も可能とされています。",
         "affected_ja": "sdns（Go: github.com/semihalev/sdns）1.7.3 未満（dnssec 有効時、1.7.2 で確認）",
         "action_ja": "1.7.3 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-85998"
     },
     {
@@ -1859,10 +1859,10 @@
         "summary_ja": "MsQuic の NEWCONNECTIONID の処理にユースアフター・フリーがあり、認証なしの攻撃者がネットワーク経由でコードを実行できる可能性があります。CVSS は 9.8 で、ユーザー操作も不要です。攻撃の自動化が可能と評価されていますが、悪用は確認されていません（SSVC: none）。",
         "affected_ja": "microsoft.native.quic.msquic.schannel / .openssl（NuGet）2.5.14 未満、および 2.6.0-rc 以上 2.6.5 未満",
         "action_ja": "2.5 系は 2.5.14、2.6 系は 2.6.5 にアップデートしてください。.NET 経由で利用している場合は関連アドバイザリも確認してください。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "CVE-2026-135352"
     },
     {
@@ -1933,10 +1933,10 @@
         "summary_ja": "MsQuic のパス処理（path compaction）にユースアフター・フリーがあり、認証なしの攻撃者がネットワーク経由でコード実行やサービス拒否（DoS）を引き起こせる可能性があります。攻撃の難易度は高め（AC:H）で、悪用は確認されていません。",
         "affected_ja": "microsoft.native.quic.msquic.schannel / .openssl（NuGet）2.5.14 未満、および 2.6.0-rc 以上 2.6.5 未満",
         "action_ja": "2.5 系は 2.5.14、2.6 系は 2.6.5 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-139922"
     },
     {
@@ -2006,10 +2006,10 @@
         "summary_ja": "Windows 上の .NET の QUIC サポートが利用する MsQuic の脆弱性（CVE-2026-135352）に対する Microsoft のアドバイザリです。受信パスの参照処理の問題で、CVSS は 9.8、認証なしでリモートからコード実行される可能性があります。",
         "affected_ja": "Windows 上の Microsoft.NETCore.App.Runtime.win-x86/x64/arm64（NuGet）。.NET 10.0 は 10.0.15 以下、.NET 11.0 は 11.0.0",
         "action_ja": ".NET 10.0 は 10.0.16、.NET 11.0 は 11.0.1 を適用し、アプリケーションを再起動してください。自己完結型アプリは再ビルドと再配布が必要です。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "GHSA-xgmw-vgg5-rr4v"
     },
     {
@@ -2079,10 +2079,10 @@
         "summary_ja": "Windows 上の .NET の QUIC サポートが利用する MsQuic の脆弱性（CVE-2026-139922）に対する Microsoft のアドバイザリです。CVSS は 8.1 で、認証なしでリモートからコード実行される可能性があります。",
         "affected_ja": "Windows 上の Microsoft.NETCore.App.Runtime.win-x86/x64/arm64（NuGet）。.NET 10.0 は 10.0.15 以下、.NET 11.0 は 11.0.0",
         "action_ja": ".NET 10.0 は 10.0.16、.NET 11.0 は 11.0.1 を適用し、アプリケーションを再起動してください。自己完結型アプリは再ビルドと再配布が必要です。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-g8h8-gjm6-rcx9"
     },
     {
@@ -2133,10 +2133,10 @@
         "summary_ja": "リモートトランスポートの共有トークンモード（REQUIRE_REQUEST_TOKEN=false）で、既定で 0.0.0.0 にバインドされ、Host/Origin 検査も非ブラウザのクライアントなら偽装できます。同一ネットワーク上の認証なしの攻撃者が、サーバーの組織用 PAT を使って run_pipeline などを実行し、CI 上でコードを実行して秘密情報や OIDC の権限に到達できます。",
         "affected_ja": "@circleci/mcp-server-circleci 0.16.1 以上 0.19.1 以下（共有トークンのリモート運用時）",
         "action_ja": "0.19.2 にアップデートしてください。アップデートまでは、ポートを信頼できるネットワークからのみ到達可能にしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95858"
     },
     {
@@ -2186,10 +2186,10 @@
         "summary_ja": "get_build_failure_logs などのツールが受け取る outputDir やファイル名の要素を検証せずに使うため、サーバーを実行するユーザーが書き込める任意の場所にファイルを作成・上書きできます。find_underused_resource_classes では csvFilePath により読み取り側にも同じ問題があります。LLM へのプロンプトインジェクションや HTTP トランスポート経由で悪用される可能性があります。",
         "affected_ja": "@circleci/mcp-server-circleci 0.19.1 未満",
         "action_ja": "0.19.1 以降にアップデートしてください。回避策はなく、更新できない場合は該当ツールの利用を避け、プロセスのファイル権限を制限してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-95857"
     },
     {
@@ -2225,10 +2225,10 @@
         "summary_ja": "メールや電話の認証コード（OTP ログイン、メール確認、パスワードリセット）に弱点があり、認証なしの攻撃者がブルートフォースで他のユーザーとしてログインできる場合があります。成功するとそのユーザーのデータを読み書きできます。詳細と PoC は 30 日後に公開される予定で、悪用は把握されていないとされています。",
         "affected_ja": "@convex-dev/auth 0.0.25 以上 0.0.98 未満（メール・電話の認証コードを使う構成）",
         "action_ja": "0.0.98 以降にアップデートしてください（0.0.97 はビルド成果物がなくインストールできません）。構成に関わらず全利用者に更新が推奨されています。",
-        "priority": "緊急",
+        "priority": "高",
         "generated": true
       },
-      "priority": "緊急",
+      "priority": "高",
       "_entry": "GHSA-hmvv-g278-4x95"
     },
     {
@@ -2307,10 +2307,10 @@
         "summary_ja": "非シェル系ランナー（sudo、doas、pkexec、runas など）の引数を組み立てる際に「--」が挿入されず、「-」で始まる TargetFilePath がランナーのオプションとして解釈されます。sudo に対しては -i、-s、-e などを注入でき、権限昇格の挙動を変えられます。攻撃には、攻撃者の影響を受けた TargetFilePath が渡される状況が必要です。",
         "affected_ja": "CliInvoke（NuGet）2.8.5、2.9.4、2.10.5〜2.10.7、2.11.0〜2.11.4、3.0.0-beta.2〜3.0.2、3.1.0-alpha.1〜3.1.0-beta.1。AlastairLundy.CliInvoke 2.0.2（修正版なし）",
         "action_ja": "系統ごとに 2.10.8、2.11.5、3.0.3、3.1.0-beta.2 にアップデートしてください。AlastairLundy.CliInvoke は修正版がないため CliInvoke への移行を検討してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-149199"
     },
     {
@@ -2352,10 +2352,10 @@
         "summary_ja": "認証なしの GET リクエスト 1 回で、deep クエリパラメータ経由のプロトタイプ汚染により Node.js プロセスをクラッシュさせられます。再起動するまで停止し、同じリクエストで何度でも落とせます。存在しないコレクションに対しても到達できます。上流 Directus の GHSA-gwvv-rr68-cmv6 の移植です。",
         "affected_ja": "@wbce-d9/api 12.9.0 以下、@wbce-d9/directus9 12.0.28 以下",
         "action_ja": "@wbce-d9/api 12.9.1、@wbce-d9/directus9 12.0.29 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-3422-566c-6jgv"
     },
     {
@@ -2400,10 +2400,10 @@
         "summary_ja": "/utils/hash/generate と /utils/hash/verify が認証なしで呼べ、verify は呼び出し側が指定した Argon2 ハッシュのコストパラメータをそのまま使います。巨大なコストを指定した少数のリクエストでメモリと CPU を消費させ、ログインなどの認証処理も遅延・停止させられます。検証では同時 8 リクエストで管理者ログインが約 13〜14 倍遅くなりました。",
         "affected_ja": "@wbce-d9/api 12.9.0 以下、@wbce-d9/directus9 12.0.28 以下",
         "action_ja": "@wbce-d9/api 12.9.1、@wbce-d9/directus9 12.0.29 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-vj8w-6ggc-jp53"
     },
     {
@@ -2446,10 +2446,10 @@
         "summary_ja": "GET /assets/ の画像変換で、変換元の寸法しか検証されず、width と height の指定値に上限がありません。小さな画像から巨大な画像を生成させ、リクエストごとにギガバイト級のメモリを消費させられます。ブランディング画像を設定している環境では認証なしで、そうでなければ files の読み取り権限を持つアカウントで悪用できます。",
         "affected_ja": "@wbce-d9/api 12.9.0 以下、@wbce-d9/directus9 12.0.28 以下",
         "action_ja": "@wbce-d9/api 12.9.1、@wbce-d9/directus9 12.0.29 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-x6rf-prwv-q8pp"
     },
     {
@@ -2499,10 +2499,10 @@
         "summary_ja": "ルーターのキャッシュキーを配列の長さ・最初・最後の要素だけで作るため、中間の要素だけが異なる 2 つの配列が同じキーになります。同じファクトリーで unless() を 2 回呼ぶと古いルーターが再利用され、保護すべきルートで認証ミドルウェアが呼ばれず、ネットワーク経由で認証を回避できる場合があります。攻撃は条件が限られます（AC:H）。",
         "affected_ja": "middleware-if-unless 1.6.0",
         "action_ja": "1.6.1 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-85710"
     },
     {
@@ -2607,10 +2607,10 @@
         "summary_ja": "Webhook の更新・削除で、対象の Webhook が URL のパスにある組織のものかを確認していません。自分の組織の管理者であれば、UUID を知っている他組織の Webhook の URL、シークレットなどを書き換えたり削除したりできます。",
         "affected_ja": "DevGuard（Go: github.com/l3montree-dev/devguard）1.9.1 未満",
         "action_ja": "1.9.1 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-77566"
     },
     {
@@ -2661,10 +2661,10 @@
         "summary_ja": "yamlutils.YAMLToJSON が YAML のアンカー・エイリアスを毎回展開し直すため、短いエイリアスの連鎖（いわゆる billion laughs）で大量のリソースを消費します。回復不能な fatal error となり、プロセス全体が停止します。YAML を解析する go-openapi/go-swagger の利用側も、リモートから 1 回のリクエストで落とされる可能性があります。",
         "affected_ja": "github.com/go-openapi/swag/yamlutils 0.27.0 以下",
         "action_ja": "0.27.1 にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-85280"
     },
     {
@@ -2699,10 +2699,10 @@
         "summary_ja": "npx convex dev の匿名モードのローカルダッシュボードが任意の Host ヘッダーに応答するため、悪意あるサイトが DNS リバインディングで管理キーを読み取れます。その後ローカルのデプロイにコードを配置し、開発者の PC 上で実行できます。クラウド、セルフホスト、ログイン済みユーザーのローカル環境は対象外です。ユーザー操作（悪意あるページの閲覧）が必要です。",
         "affected_ja": "convex 1.41.0 以上 1.48.0 未満（匿名モード・エージェントモード）",
         "action_ja": "convex 1.48.0 以降にアップデートし、npx convex dev を再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-qw8j-4xj7-6f28"
     },
     {
@@ -2738,10 +2738,10 @@
         "summary_ja": "匿名モードの npx convex dev が、全オリジンを許可する CORS（Access-Control-Allow-Origin: *）で、匿名デプロイの URL と管理キーを返します。閲覧中の任意のサイトから fetch 一つで管理キーを読み取られ、開発者の PC 上でコードが実行される恐れがあります。1.41.0 で部分的に修正されましたが、1.47.0 までは DNS リバインディングで影響を受けます（GHSA-qw8j-4xj7-6f28）。",
         "affected_ja": "convex 1.22.0 以上 1.41.0 未満（匿名モード・エージェントモード）。1.41.0〜1.47.0 は別アドバイザリの影響を受ける",
         "action_ja": "convex 1.48.0 以降にアップデートし、npx convex dev を再起動してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-p8mc-r577-q897"
     },
     {
@@ -2777,12 +2777,13 @@
         "summary_ja": "stream ヘルパーの paginate() と paginator ヘルパーが、受け取った cursor / endCursor を宣言したインデックス範囲に対して検証しない場合があります。クライアントが別のクエリ用や手作りのカーソルを渡すと、範囲（例: 特定ユーザーのデータ）を超えたデータを取得される恐れがあります。Convex クラウドには実行時の暫定修正が適用済みです。",
         "affected_ja": "convex-helpers 0.1.64 以上 0.1.127 未満",
         "action_ja": "convex-helpers 0.1.127 以降にアップデートしてください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "GHSA-g5c8-w9fp-h5vm"
     }
   ],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

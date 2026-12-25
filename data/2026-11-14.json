@@ -306,7 +306,7 @@
         "summary_ja": "Tree.chomsky_normal_form() の右因子分解が list.pop(0) を繰り返すため、子の多いノードで処理量が二次的に増えます。攻撃者が用意した幅の広い木を変換すると、数十秒の CPU 占有が起こり得ます。認証・ユーザー操作は不要です。CISA SSVC の悪用状況は none です。",
         "affected_ja": "pip: nltk 3.10.3 以前",
         "action_ja": "nltk 3.10.4 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -605,7 +605,7 @@
         "summary_ja": "多態マップ、object やインターフェース型のメンバー、Dictionary・ExpandoObject、再帰的な型コンバーターでは、MaxDepth が適用されません。深くネストした入力で StackOverflowException が起き、プロセスが終了します。CISA SSVC の悪用状況は none です。",
         "affected_ja": "NuGet: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
         "action_ja": "15.x 系は 15.1.4、16.x 系は 16.3.0 以降へ更新してください。修正後は、スタック不足が捕捉可能な例外になります。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
       "previous": [],
@@ -910,10 +910,10 @@
         "summary_ja": "Tree.chomsky_normal_form() の右因子分解が list.pop(0) を繰り返すため、子の多いノードで処理量が二次的に増えます。攻撃者が用意した幅の広い木を変換すると、数十秒の CPU 占有が起こり得ます。認証・ユーザー操作は不要です。CISA SSVC の悪用状況は none です。",
         "affected_ja": "pip: nltk 3.10.3 以前",
         "action_ja": "nltk 3.10.4 以降へ更新してください。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-126298"
     },
     {
@@ -1172,12 +1172,13 @@
         "summary_ja": "多態マップ、object やインターフェース型のメンバー、Dictionary・ExpandoObject、再帰的な型コンバーターでは、MaxDepth が適用されません。深くネストした入力で StackOverflowException が起き、プロセスが終了します。CISA SSVC の悪用状況は none です。",
         "affected_ja": "NuGet: AutoMapper 15.1.4 未満、および 16.0.0 以上 16.3.0 未満",
         "action_ja": "15.x 系は 15.1.4、16.x 系は 16.3.0 以降へ更新してください。修正後は、スタック不足が捕捉可能な例外になります。",
-        "priority": "高",
+        "priority": "中",
         "generated": true
       },
-      "priority": "高",
+      "priority": "中",
       "_entry": "CVE-2026-128081"
     }
   ],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }

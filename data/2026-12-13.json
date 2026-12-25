@@ -13,5 +13,6 @@
     "score_date": "2026-12-12"
   },
   "items": [],
-  "overflow_items": []
+  "overflow_items": [],
+  "priority_rule": 2
 }
