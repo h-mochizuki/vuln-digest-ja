@@ -1,0 +1,248 @@
+{
+  "version": 2,
+  "priority_rule": 2,
+  "date": "2026-12-26",
+  "overview": null,
+  "entries": [],
+  "followups": [
+    {
+      "item": {
+        "id": "SSVC:CVE-2026-140450:2026-12-26",
+        "source": "ssvc",
+        "title": "CISA の評価: 攻撃を自動化でき、影響が全面的と評価されました",
+        "description": "",
+        "severity": null,
+        "cvss": null,
+        "cves": [
+          "CVE-2026-140450"
+        ],
+        "products": [],
+        "published": "2026-12-22",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140450",
+        "extra": {
+          "ssvc": {
+            "cve": "CVE-2026-140450",
+            "exploitation": "none",
+            "automatable": "yes",
+            "technical_impact": "total",
+            "date": "2026-12-22"
+          },
+          "priority_from": "中",
+          "priority_to": "高"
+        }
+      },
+      "original": {
+        "date": "2026-12-25",
+        "key": "CVE-2026-140449",
+        "cve": "CVE-2026-140450"
+      }
+    }
+  ],
+  "overflow_entries": [],
+  "groups": {},
+  "alerts": [],
+  "news": [
+    {
+      "id": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "published": "2026-12-26T14:17:44+05:30",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "published": "2026-12-26T12:16:11+05:30",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "published": "2026-12-26T09:31:40-05:00",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+      "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+      "published": "2026-12-26T03:40:54+05:30",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+      "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+      "published": "2026-12-25T23:58:52+05:30",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "published": "2026-12-25T22:49:21+05:30",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "published": "2026-12-25T21:23:47+05:30",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "published": "2026-12-25T10:21:32-05:00",
+      "date": "2026-12-26"
+    }
+  ],
+  "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-12-25"
+  },
+  "news_topics": [
+    {
+      "key": "news-e0673355fb",
+      "title_ja": "Adminerに重大な認証前RCE、公式Dockerイメージは未修正",
+      "summary_ja": "データベース管理ツールAdminerで、アカウントを持たない訪問者がログインページ経由でWebサーバー上でコードを実行できる重大な脆弱性が修正されたと報じられている。PostgreSQL接続処理を通じた攻撃で、開発者はCVSS 9.8と評価している。修正版は6.3.4だが、公式Dockerイメージには脆弱なバージョンが含まれたままだと伝えられている。",
+      "impact_ja": "Adminerを公開環境で使っている利用者に影響する。6.3.4へ更新し、公式Dockerイメージを使っている場合は修正版が提供されるまで注意すること。",
+      "priority": "高",
+      "items": [
+        "news-e0673355fb"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-4a3ad37d1c",
+      "title_ja": "DebianのAnacronに1年前のバックドア、Googleが発見",
+      "summary_ja": "Googleのセキュリティ研究者が、1年前にDebianのAnacronパッケージへ仕込まれたバックドアを発見したと報じられている。限定的なアクセス権を持つ攻撃者が、Linuxシステムでroot権限に昇格できる可能性があるという。Debian、Ubuntu、Kali Linuxが影響を受けると伝えられている。",
+      "impact_ja": "該当ディストリビューションの利用者は、各プロジェクトの案内を確認し、修正されたパッケージへ更新すること。",
+      "priority": "高",
+      "items": [
+        "news-4a3ad37d1c"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-b9394972bc",
+      "title_ja": "イタリアのNexiで不正アクセス、カード決済データ流出",
+      "summary_ja": "イタリアの決済事業者Nexiが、12月10日に不正アクセスを検知したと公表したと報じられている。限定的な数の顧客について、決済取引データが盗まれたという。見出しでは約4万2000件の取引のカード情報が対象で、一部にCVVも含まれるとされている。",
+      "impact_ja": "Nexiの決済を利用した顧客のカード情報が悪用される恐れがある。カード明細を確認し、不審な請求があればカード会社へ連絡すること。",
+      "priority": "高",
+      "items": [
+        "news-b9394972bc"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-90da9cebf1",
+      "title_ja": "豪Supréの決済ページにスキマー、3.2万人超のカード情報",
+      "summary_ja": "オーストラリアのファッション小売Supréが、決済ページに設置されたスキマー（情報窃取コード）により、3万2000人超の顧客のクレジットカード情報が盗まれた可能性があると公表したと報じられている。スキマーは11月10日ごろから決済ページにあったとされ、WebRTCが使われたと伝えられている。",
+      "impact_ja": "同社のオンライン決済を利用した顧客は、カード明細を確認し、不審な請求があればカード会社へ連絡すること。",
+      "priority": "高",
+      "items": [
+        "news-90da9cebf1"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-89c144aa73",
+      "title_ja": "Coinbaseの入金処理のバグを悪用され自社資金が流出",
+      "summary_ja": "攻撃者がCoinbaseの入金処理のバグを悪用し、同社自身の資金を盗んだと報じられている。同社は被害を「少額」の会社資金とし、バグは修正済みで、システムやアカウントへの不正アクセスはなく、顧客資金への影響もないと説明している。",
+      "impact_ja": "同社の説明では顧客資金への影響はなく、利用者に求められる対応は示されていない。",
+      "priority": "中",
+      "items": [
+        "news-89c144aa73"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-e24ba72ff7",
+      "title_ja": "大学のFirewallを悪用、35万超のWordPressサイトを走査",
+      "summary_ja": "インドネシアの大学ネットワークに属するファイアウォールが攻撃基盤として悪用され、WordPressサイトを狙う大規模なキャンペーンが行われたと報じられている。研究者によれば35万1000超のサイトが走査されたという。",
+      "impact_ja": "WordPressサイトの運営者は、プラグインや本体を最新に保ち、不審なアクセスがないかログを確認すること。",
+      "priority": "中",
+      "items": [
+        "news-e24ba72ff7"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-c160a64b50",
+      "title_ja": "INTERPOLの詐欺対策作戦、1.4億ドル相当を押収",
+      "summary_ja": "INTERPOLが主導する国際作戦「HAECHI-VII」で、5,760人の容疑者が特定され、約1億4200万ドル相当の資産が押収されたと報じられている。作戦は7月から11月にかけて行われ、サイバー犯罪による金融犯罪への取り組みの一環とされる。",
+      "impact_ja": "利用者に直接求められる対応は示されていない。",
+      "priority": "低",
+      "items": [
+        "news-c160a64b50"
+      ],
+      "generated": true
+    }
+  ],
+  "items": [
+    {
+      "id": "SSVC:CVE-2026-140450:2026-12-26",
+      "source": "ssvc",
+      "title": "CISA の評価: 攻撃を自動化でき、影響が全面的と評価されました",
+      "description": "",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-140450"
+      ],
+      "products": [],
+      "published": "2026-12-22",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140450",
+      "extra": {
+        "ssvc": {
+          "cve": "CVE-2026-140450",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-12-22"
+        },
+        "priority_from": "中",
+        "priority_to": "高"
+      },
+      "summary": {
+        "priority": "高",
+        "title_ja": "CISA の評価: 攻撃を自動化でき、影響が全面的と評価されました"
+      },
+      "priority": "高",
+      "_followup": {
+        "date": "2026-12-25",
+        "key": "CVE-2026-140449",
+        "cve": "CVE-2026-140450"
+      }
+    }
+  ],
+  "overflow_items": []
+}

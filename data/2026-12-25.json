@@ -1881,7 +1881,23 @@
         "generated": true
       },
       "previous": [],
-      "group": "group-cve-2026-57941"
+      "group": "group-cve-2026-57941",
+      "updates": [
+        {
+          "date": "2026-12-26",
+          "kind": "ssvc",
+          "cve": "CVE-2026-140450",
+          "ssvc": {
+            "cve": "CVE-2026-140450",
+            "exploitation": "none",
+            "automatable": "yes",
+            "technical_impact": "total",
+            "date": "2026-12-22"
+          },
+          "priority_from": "中",
+          "priority_to": "高"
+        }
+      ]
     },
     {
       "key": "CVE-2026-59685",
@@ -8508,7 +8524,7 @@
         "priority": "中",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-140449"
     },
     {
