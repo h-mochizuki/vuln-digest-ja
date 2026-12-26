@@ -189,6 +189,12 @@ class ReportLayoutTest(unittest.TestCase):
         self.assertEqual(re.findall(r'<h2 id="([a-z]+)">', md), ["news"])
         self.assertEqual(re.findall(r"\]\(#([a-z]+)\)", md[md.index("| 区分 |"):md.index("<h2")]), ["news"])
 
+    def test_fixed_note_when_there_is_no_cve(self):
+        md = self.report(overview=None, entries=[], followups=[], alerts=[], overflow_entries=[])
+        self.assertIn("## 今日のポイント\n\n新規の脆弱性（CVE）はありません。インシデント・ニュースはあるので", md)
+        md = self.report(overview=None, entries=[])  # 上限を超えた項目がある日は「ない」と書かない
+        self.assertNotIn("新規の脆弱性（CVE）はありません", md)
+
 
 if __name__ == "__main__":
     unittest.main()

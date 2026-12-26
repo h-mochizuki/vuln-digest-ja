@@ -254,6 +254,14 @@ def render_report(doc: dict, flash: bool = False) -> str:
 
     if doc.get("overview"):
         lines += ["## 今日のポイント", "", esc(doc["overview"]), ""]
+    elif not entries and not overflow:
+        # CVE がない日は要約の overview がないので、固定の文を出す（「何もない日」と読まれないように）
+        note = "新規の脆弱性（CVE）はありません。"
+        others = [name for name, has in [("続報", followups), ("国内の注意喚起", doc.get("alerts")),
+                                         ("インシデント・ニュース", doc.get("news"))] if has]
+        if others:
+            note += f"{'、'.join(others)}はあるので、下の欄を確認してください。"
+        lines += ["## 今日のポイント", "", note, ""]
 
     alerts = doc.get("alerts") or []
     n_news = news_count(doc)
