@@ -1803,7 +1803,7 @@
       ],
       "summary": {
         "title_ja": "Cosminexus HTTP Server の脆弱性（HTTP/2）",
-        "summary_ja": "日立の Cosminexus HTTP Server に脆弱性があり、認証不要でネットワーク経由の攻撃が可能と評価されています（CVSS 9.8）。HTTP/2 通信機能を使っていない場合は発生しません。同サーバーを構成製品とする uCosminexus Application Server などの日立製品にも該当します。悪用の情報はありませんが、遠隔から認証なしで攻撃できる最高区分の深刻度のため、HTTP/2 を使う環境では警戒して早めに対処してください。悪用の情報はありませんが、遠隔から認証なしで攻撃できる最高区分の深刻度のため、HTTP/2 を使う環境では警戒して早めに対処してください。",
+        "summary_ja": "日立の Cosminexus HTTP Server に脆弱性があり、認証不要でネットワーク経由の攻撃が可能と評価されています（CVSS 9.8）。HTTP/2 通信機能を使っていない場合は発生しません。同サーバーを構成製品とする uCosminexus Application Server などの日立製品にも該当します。悪用の情報はありませんが、遠隔から認証なしで攻撃できる最高区分の深刻度のため、HTTP/2 を使う環境では警戒して早めに対処してください。",
         "affected_ja": "Cosminexus HTTP Server、uCosminexus Application Server、同 Service Platform などの日立製品",
         "action_ja": "日立の案内に従って修正版へ更新する。HTTP/2 を使っていなければ影響を受けない。修正バージョンは不明。",
         "priority": "高",
@@ -8463,7 +8463,7 @@
       },
       "summary": {
         "title_ja": "Cosminexus HTTP Server の脆弱性（HTTP/2）",
-        "summary_ja": "日立の Cosminexus HTTP Server に脆弱性があり、認証不要でネットワーク経由の攻撃が可能と評価されています（CVSS 9.8）。HTTP/2 通信機能を使っていない場合は発生しません。同サーバーを構成製品とする uCosminexus Application Server などの日立製品にも該当します。悪用の情報はありませんが、遠隔から認証なしで攻撃できる最高区分の深刻度のため、HTTP/2 を使う環境では警戒して早めに対処してください。悪用の情報はありませんが、遠隔から認証なしで攻撃できる最高区分の深刻度のため、HTTP/2 を使う環境では警戒して早めに対処してください。",
+        "summary_ja": "日立の Cosminexus HTTP Server に脆弱性があり、認証不要でネットワーク経由の攻撃が可能と評価されています（CVSS 9.8）。HTTP/2 通信機能を使っていない場合は発生しません。同サーバーを構成製品とする uCosminexus Application Server などの日立製品にも該当します。悪用の情報はありませんが、遠隔から認証なしで攻撃できる最高区分の深刻度のため、HTTP/2 を使う環境では警戒して早めに対処してください。",
         "affected_ja": "Cosminexus HTTP Server、uCosminexus Application Server、同 Service Platform などの日立製品",
         "action_ja": "日立の案内に従って修正版へ更新する。HTTP/2 を使っていなければ影響を受けない。修正バージョンは不明。",
         "priority": "高",

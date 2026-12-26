@@ -80,6 +80,13 @@ class ApplySummariesTest(unittest.TestCase):
         self.assertEqual(doc["groups"]["group-c"]["summary"], {"title_ja": "済み"})
 
 
+class RepeatedSentenceTest(unittest.TestCase):
+    def test_drops_only_consecutive_duplicates(self):
+        for text, want in (("A。B。B。", "A。B。"), ("A。B。A。", "A。B。A。"), ("末尾に句点なし", "末尾に句点なし"), ("", "")):
+            with self.subTest(text=text):
+                self.assertEqual(E.drop_repeated_sentences(text), want)
+
+
 class ReuseSummariesTest(unittest.TestCase):
     def doc(self, *entries, overview=None):
         return {"entries": list(entries), "groups": {}, "overview": overview}

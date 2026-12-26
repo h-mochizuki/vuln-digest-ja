@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from datetime import date as Date, timedelta
 from pathlib import Path
@@ -930,6 +931,12 @@ def final_priority(base: str, entry: dict) -> dict:
     return {"priority": prio, **({"epss_raised": True} if by_epss else {})}
 
 
+def drop_repeated_sentences(text: str) -> str:
+    """続けて同じ文が書かれていたら1つにする（要約で警戒の文が2回書かれることがある）。"""
+    parts = re.findall(r"[^。]*。|[^。]+$", text)
+    return "".join(p for i, p in enumerate(parts) if i == 0 or p != parts[i - 1])
+
+
 def finalize_doc(doc: dict) -> dict:
     """保存用に、vuln-check-local 互換の items / overflow_items を付ける（作り直しても同じ結果になる）。
 
@@ -941,6 +948,8 @@ def finalize_doc(doc: dict) -> dict:
     ruled = doc.get("priority_rule") == PRIORITY_RULE
     items = []
     for e in doc["entries"]:
+        if (e.get("summary") or {}).get("summary_ja"):
+            e["summary"]["summary_ja"] = drop_repeated_sentences(e["summary"]["summary_ja"])
         for s in e["sources"]:
             items.append({**s, "summary": e["summary"], **final_priority(base_priority(doc, e), e), "_entry": e["key"]})
     for f in doc["followups"]:
