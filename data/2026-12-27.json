@@ -1,0 +1,133 @@
+{
+  "version": 2,
+  "priority_rule": 2,
+  "date": "2026-12-27",
+  "overview": null,
+  "entries": [],
+  "followups": [
+    {
+      "item": {
+        "id": "EPSS:CVE-2026-107328:2026-12-27",
+        "source": "epss",
+        "title": "EPSS が 42.5%（上位 1%）に上昇（10% 以上）",
+        "description": "",
+        "severity": null,
+        "cvss": null,
+        "cves": [
+          "CVE-2026-107328"
+        ],
+        "products": [],
+        "published": "2026-12-26",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107328",
+        "extra": {
+          "epss": {
+            "cve": "CVE-2026-107328",
+            "score": 0.42475,
+            "percentile": 0.98774,
+            "date": "2026-12-26"
+          },
+          "level": 1,
+          "priority_from": "中",
+          "priority_to": "高"
+        }
+      },
+      "original": {
+        "date": "2026-11-02",
+        "key": "CVE-2026-107328",
+        "cve": "CVE-2026-107328"
+      }
+    }
+  ],
+  "overflow_entries": [],
+  "groups": {},
+  "alerts": [],
+  "news": [
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "published": "2026-12-26T11:49:38-05:00",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "published": "2026-12-26T10:32:34-05:00",
+      "date": "2026-12-27"
+    }
+  ],
+  "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-12-26"
+  },
+  "news_topics": [
+    {
+      "key": "news-17a9de14ad",
+      "title_ja": "米Coinbase、クリスマスの脆弱性悪用で資金流出",
+      "summary_ja": "暗号資産取引所Coinbaseは、クリスマス当日に攻撃者が同社プラットフォームの脆弱性を悪用し、会社の資金を盗んだことを認めたと報じられている。8,000万ドル超（報道では8,600万ドル超）の不審な暗号資産の引き出しがあったとされる。",
+      "impact_ja": "悪用された脆弱性の詳細や顧客資産への影響は、見出しと抜粋からは不明。利用者は同社の公式発表を確認すること。",
+      "priority": "高",
+      "items": [
+        "news-17a9de14ad"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-ada30f1d43",
+      "title_ja": "米Orlando Health、AI利用のサイバー攻撃で障害",
+      "summary_ja": "米フロリダ州の医療機関Orlando Healthは、最近のシステム障害がAIを使った「ARTEX」というサイバー攻撃によるものだと認めたと報じられている。この攻撃を受け、同組織はIT システムをオフラインにした。",
+      "impact_ja": "患者や医療サービスへの具体的な影響、情報流出の有無は不明。同組織の利用者は公式の案内を確認すること。",
+      "priority": "高",
+      "items": [
+        "news-ada30f1d43"
+      ],
+      "generated": true
+    }
+  ],
+  "items": [
+    {
+      "id": "EPSS:CVE-2026-107328:2026-12-27",
+      "source": "epss",
+      "title": "EPSS が 42.5%（上位 1%）に上昇（10% 以上）",
+      "description": "",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-107328"
+      ],
+      "products": [],
+      "published": "2026-12-26",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107328",
+      "extra": {
+        "epss": {
+          "cve": "CVE-2026-107328",
+          "score": 0.42475,
+          "percentile": 0.98774,
+          "date": "2026-12-26"
+        },
+        "level": 1,
+        "priority_from": "中",
+        "priority_to": "高"
+      },
+      "summary": {
+        "priority": "高",
+        "title_ja": "EPSS が 42.5%（上位 1%）に上昇（10% 以上）"
+      },
+      "priority": "高",
+      "_followup": {
+        "date": "2026-11-02",
+        "key": "CVE-2026-107328",
+        "cve": "CVE-2026-107328"
+      }
+    }
+  ],
+  "overflow_items": []
+}

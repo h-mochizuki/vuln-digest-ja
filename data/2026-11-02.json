@@ -2025,7 +2025,19 @@
         "generated": true
       },
       "previous": [],
-      "group": "group-cve-2026-93680"
+      "group": "group-cve-2026-93680",
+      "updates": [
+        {
+          "date": "2026-12-27",
+          "kind": "epss",
+          "cve": "CVE-2026-107328",
+          "score": 0.42475,
+          "percentile": 0.98774,
+          "level": 1,
+          "priority_from": "中",
+          "priority_to": "高"
+        }
+      ]
     },
     {
       "key": "CVE-2026-110193",
@@ -8667,7 +8679,8 @@
         "priority": "中",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
+      "epss_raised": true,
       "_entry": "CVE-2026-107328"
     },
     {
