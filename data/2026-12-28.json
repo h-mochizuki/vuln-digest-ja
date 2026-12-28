@@ -1,0 +1,2752 @@
+{
+  "version": 2,
+  "priority_rule": 2,
+  "date": "2026-12-28",
+  "overview": "CISA KEV に Rocket Terminal Emulator Web Edition（CVE-2026-155261）と SonicWall SMA1000（CVE-2026-152654）が追加され、実際に悪用が確認されています。どちらも認証なしでリモートから攻撃でき、対応期限は 2026-12-31 です。Rocket 側は CISA の評価で攻撃の自動化も可能とされています。マイクロソフトの PowerShell には CVSS 9.8 の認証不要のリモートコード実行（CVE-2026-142658）があり、あわせて SQL Server、Visual Studio、Office 系など計16件が JVN に掲載されました。国内では GROWI の権限チェック欠如（悪用が疑われる事象の報告あり）と、日立サーバの iLO ファームウェアの脆弱性も公表されています。",
+  "entries": [
+    {
+      "key": "CVE-2026-155261",
+      "cves": [
+        "CVE-2026-155261"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-155261",
+          "source": "kev",
+          "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+          "description": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-155261"
+          ],
+          "products": [
+            "Rocket Software Rocket Terminal Emulator"
+          ],
+          "published": "2026-12-28",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-12-31",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-306",
+              "CWE-441"
+            ],
+            "references": [
+              "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ],
+            "vendors": [
+              "Rocket Software"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-155261",
+              "exploitation": "active",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-12-28"
+            },
+            "epss": {
+              "cve": "CVE-2026-155261",
+              "score": 0.00584,
+              "percentile": 0.49234,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Rocket Terminal Emulator Web の認証欠如",
+        "summary_ja": "Rocket Software の Rocket Terminal Emulator Web Edition（RTE Web）に重要機能の認証欠如があり、認証なしの遠隔の攻撃者が、このアプリケーションを踏み台にして WebSocket 経由で到達可能な任意のアドレスへ TCP 接続できます。外部から到達できない内部ネットワークやホストにも接続される恐れがあります。CISA KEV に掲載され、実際に悪用が確認されており、攻撃の自動化も可能と評価されています。ランサムウェアでの利用は不明です。",
+        "affected_ja": "Rocket Software Rocket Terminal Emulator Web Edition（RTE Web）。対象バージョンは不明。",
+        "action_ja": "ベンダーの案内に従って緩和策・修正を直ちに適用してください（CISA の対応期限は 2026-12-31）。緩和策がない場合は、利用の中止が求められています。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-152654",
+      "cves": [
+        "CVE-2026-152654"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-152654",
+          "source": "kev",
+          "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+          "description": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-152654"
+          ],
+          "products": [
+            "SonicWall SMA1000 Appliances"
+          ],
+          "published": "2026-12-28",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2026-12-31",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-288"
+            ],
+            "references": [
+              "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ],
+            "vendors": [
+              "SonicWall"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-152654",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-12-18"
+            },
+            "epss": {
+              "cve": "CVE-2026-152654",
+              "score": 0.01991,
+              "percentile": 0.81847,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "SonicWall SMA1000 の認証バイパス",
+        "summary_ja": "SonicWall SMA1000 の管理コンソールの REST API に、代替パスによる認証回避の脆弱性があります。管理インターフェースに到達できる認証なしの攻撃者が、アプライアンスの設定を読み取り、セキュリティ関連の設定を変更できます。SSH に到達できる場合は、基盤の OS を乗っ取られる恐れがあります。CISA KEV に掲載され、悪用が確認されています。",
+        "affected_ja": "SonicWall SMA1000 シリーズのアプライアンス。対象バージョンは不明。",
+        "action_ja": "SonicWall のアドバイザリ（SNWLID-2026-0024）に従って対応してください。管理インターフェースを外部に公開しないことも重要です。CISA の対応期限は 2026-12-31 です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-142658",
+      "cves": [
+        "CVE-2026-142658"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049933",
+          "source": "jvn",
+          "title": "マイクロソフトのPowerShellにおける指定されたタイプの入力に対する不適切な検証に関する脆弱性",
+          "description": "Microsoft PowerShellの不適切な入力検証により、認可されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。",
+          "severity": "critical",
+          "cvss": 9.8,
+          "cves": [
+            "CVE-2026-142658"
+          ],
+          "products": [
+            "マイクロソフト PowerShell"
+          ],
+          "published": "2026-12-28T10:29:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049933.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-142658",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-142658",
+              "score": 0.01612,
+              "percentile": 0.77421,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "PowerShell の入力検証不備によるコード実行",
+        "summary_ja": "Microsoft PowerShell の入力検証が不適切なため、認証されていない攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。認証・ユーザー操作が不要で、ネットワーク経由で攻撃できます（CVSS 9.8）。現時点で悪用や PoC の情報は確認できませんが、深刻度が最も高い区分のため、公開後に攻撃が始まる場合に備えて、早めに修正の適用を検討し警戒してください。",
+        "affected_ja": "マイクロソフト PowerShell（対象バージョンの詳細は不明）。",
+        "action_ja": "マイクロソフトが提供する更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true,
+        "warned": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-142756",
+      "cves": [
+        "CVE-2026-142756"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049921",
+          "source": "jvn",
+          "title": "マイクロソフトのSQL Server 2017等の複数製品におけるSQL インジェクションの脆弱性",
+          "description": "SQL ServerにおけるSQLコマンドで使用される特殊要素が不適切に無効化される（「SQLインジェクション」）ため、認可された攻撃者がネットワークを介して権限を昇格させることが可能になります。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-142756"
+          ],
+          "products": [
+            "マイクロソフト SQL Server 2017",
+            "マイクロソフト SQL Server 2019",
+            "マイクロソフト SQL Server 2022",
+            "マイクロソフト SQL Server 2025"
+          ],
+          "published": "2026-12-28T10:28:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049921.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-142756",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-142756",
+              "score": 0.00701,
+              "percentile": 0.54866,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "SQL Server の SQL インジェクション（権限昇格）",
+        "summary_ja": "SQL Server で SQL コマンド中の特殊要素が適切に無効化されず、SQL インジェクションが可能です。認可された攻撃者がネットワーク経由で権限を昇格できます。",
+        "affected_ja": "マイクロソフト SQL Server 2017 / 2019 / 2022 / 2025",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-142755",
+      "cves": [
+        "CVE-2026-142755"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049922",
+          "source": "jvn",
+          "title": "マイクロソフトのSQL Server 2017等の複数製品におけるSQL インジェクションの脆弱性",
+          "description": "SQL ServerにおけるSQLコマンドで使用される特殊要素の不適切な無害化（『SQLインジェクション』）により、認証済みの攻撃者がネットワークを介して権限を昇格させることが可能となります。",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-142755"
+          ],
+          "products": [
+            "マイクロソフト SQL Server 2017",
+            "マイクロソフト SQL Server 2019",
+            "マイクロソフト SQL Server 2022",
+            "マイクロソフト SQL Server 2025"
+          ],
+          "published": "2026-12-28T10:28:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049922.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-142755",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-142755",
+              "score": 0.00682,
+              "percentile": 0.54092,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "SQL Server の SQL インジェクション（権限昇格）",
+        "summary_ja": "SQL Server で SQL コマンド中の特殊要素が適切に無害化されず、SQL インジェクションが可能です。認証済みの攻撃者がネットワーク経由で権限を昇格できます。",
+        "affected_ja": "マイクロソフト SQL Server 2017 / 2019 / 2022 / 2025",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-142749",
+      "cves": [
+        "CVE-2026-142749"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049928",
+          "source": "jvn",
+          "title": "マイクロソフトのvisual studio 2019等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+          "description": "Visual Studioのヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルで権限を昇格させることが可能となります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-142749"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Visual Studio 2026",
+            "マイクロソフト visual studio 2019",
+            "マイクロソフト visual studio 2022"
+          ],
+          "published": "2026-12-28T10:28:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049928.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-142749",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-142749",
+              "score": 0.00551,
+              "percentile": 0.4738,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Visual Studio のヒープオーバーフロー（権限昇格）",
+        "summary_ja": "Visual Studio にヒープベースのバッファオーバーフローがあり、認証された攻撃者がローカルで権限を昇格できます。攻撃にはローカルのアクセスが必要です。",
+        "affected_ja": "マイクロソフト Visual Studio 2019 / 2022 / 2026",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-141576",
+      "cves": [
+        "CVE-2026-141576"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049938",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft 365 Copilot等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+          "description": "Microsoftのグラフィックスコンポーネントにおけるヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルでコードを実行できる可能性があります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-141576"
+          ],
+          "products": [
+            "マイクロソフト Microsoft 365 Copilot",
+            "マイクロソフト Microsoft Office 2021 Long Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 2024 Long-Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 365"
+          ],
+          "published": "2026-12-28T10:29:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049938.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-141576",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-141576",
+              "score": 0.00534,
+              "percentile": 0.4632,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Microsoft 365 Copilot 等のヒープオーバーフロー",
+        "summary_ja": "Microsoft のグラフィックスコンポーネントにヒープベースのバッファオーバーフローがあり、認証された攻撃者がローカルでコードを実行できる可能性があります。攻撃にはローカルのアクセスが必要です。",
+        "affected_ja": "マイクロソフト Microsoft 365 Copilot、Office 2021 LTSC、Office 2024 LTSC、Office 365",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-141577",
+      "cves": [
+        "CVE-2026-141577"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049937",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft 365 Copilot等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+          "description": "Microsoft Graphics コンポーネントにおけるヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルでコードを実行できる可能性があります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-141577"
+          ],
+          "products": [
+            "マイクロソフト Microsoft 365 Copilot",
+            "マイクロソフト Microsoft Office 2021 Long Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 2024 Long-Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 365"
+          ],
+          "published": "2026-12-28T10:29:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049937.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-141577",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-141577",
+              "score": 0.00534,
+              "percentile": 0.4632,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Microsoft 365 Copilot 等のヒープオーバーフロー",
+        "summary_ja": "Microsoft Graphics コンポーネントにヒープベースのバッファオーバーフローがあり、認証された攻撃者がローカルでコードを実行できる可能性があります。攻撃にはローカルのアクセスが必要です。",
+        "affected_ja": "マイクロソフト Microsoft 365 Copilot、Office 2021 LTSC、Office 2024 LTSC、Office 365",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-141578",
+      "cves": [
+        "CVE-2026-141578"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049936",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft 365 Copilot等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+          "description": "Microsoft Graphics Componentのヒープベースのバッファオーバーフローにより、認証された攻撃者がローカル環境でコードを実行できる可能性があります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-141578"
+          ],
+          "products": [
+            "マイクロソフト Microsoft 365 Copilot",
+            "マイクロソフト Microsoft Office 2021 Long Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 2024 Long-Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 365"
+          ],
+          "published": "2026-12-28T10:29:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049936.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-141578",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-141578",
+              "score": 0.00534,
+              "percentile": 0.4632,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Microsoft 365 Copilot 等のヒープオーバーフロー",
+        "summary_ja": "Microsoft Graphics Component にヒープベースのバッファオーバーフローがあり、認証された攻撃者がローカル環境でコードを実行できる可能性があります。攻撃にはローカルのアクセスが必要です。",
+        "affected_ja": "マイクロソフト Microsoft 365 Copilot、Office 2021 LTSC、Office 2024 LTSC、Office 365",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-141674",
+      "cves": [
+        "CVE-2026-141674"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049934",
+          "source": "jvn",
+          "title": "マイクロソフトのPowerShellにおける隔離または分類に関する脆弱性",
+          "description": "Microsoft PowerShell における不適切な分離または区画化により、認可された攻撃者がローカルでセキュリティ機能を回避できる可能性があります。",
+          "severity": "high",
+          "cvss": 7.8,
+          "cves": [
+            "CVE-2026-141674"
+          ],
+          "products": [
+            "マイクロソフト PowerShell"
+          ],
+          "published": "2026-12-28T10:29:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049934.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-141674",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-10"
+            },
+            "epss": {
+              "cve": "CVE-2026-141674",
+              "score": 0.00534,
+              "percentile": 0.4632,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "PowerShell の分離不備（セキュリティ機能の回避）",
+        "summary_ja": "PowerShell の分離または区画化が不適切で、認可された攻撃者がローカルでセキュリティ機能を回避できる可能性があります。攻撃にはローカルのアクセスが必要です。",
+        "affected_ja": "マイクロソフト PowerShell（対象バージョンの詳細は不明）。",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-142659",
+      "cves": [
+        "CVE-2026-142659"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049932",
+          "source": "jvn",
+          "title": "マイクロソフトのPowerShellにおけるTime-of-check Time-of-use (TOCTOU) 競合状態の脆弱性",
+          "description": "Microsoft PowerShellにおけるチェック時と使用時の時間差（TOCTOU）レースコンディションの脆弱性により、認可された攻撃者がネットワーク経由で権限を昇格させることが可能となります。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-142659"
+          ],
+          "products": [
+            "マイクロソフト PowerShell"
+          ],
+          "published": "2026-12-28T10:29:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049932.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-142659",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-142659",
+              "score": 0.00875,
+              "percentile": 0.60817,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "PowerShell の TOCTOU 競合状態（権限昇格）",
+        "summary_ja": "PowerShell にチェック時と使用時の時間差（TOCTOU）による競合状態があり、認可された攻撃者がネットワーク経由で権限を昇格できる可能性があります。攻撃の成立には条件が必要です（攻撃条件の複雑さが高い）。",
+        "affected_ja": "マイクロソフト PowerShell（対象バージョンの詳細は不明）。",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-142733",
+      "cves": [
+        "CVE-2026-142733"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049930",
+          "source": "jvn",
+          "title": "マイクロソフトのSQL Server 2017等の複数製品における入力確認に関する脆弱性",
+          "description": "SQL Serverの不適切な入力検証により、認可された攻撃者がネットワーク経由で権限を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 7.2,
+          "cves": [
+            "CVE-2026-142733"
+          ],
+          "products": [
+            "マイクロソフト SQL Server 2017",
+            "マイクロソフト SQL Server 2019",
+            "マイクロソフト SQL Server 2022",
+            "マイクロソフト SQL Server 2025"
+          ],
+          "published": "2026-12-28T10:28:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049930.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-142733",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-142733",
+              "score": 0.00741,
+              "percentile": 0.56353,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "SQL Server の入力検証不備（権限昇格）",
+        "summary_ja": "SQL Server の入力検証が不適切で、認可された攻撃者がネットワーク経由で権限を昇格できます。攻撃には高い権限が必要です。",
+        "affected_ja": "マイクロソフト SQL Server 2017 / 2019 / 2022 / 2025",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-142752",
+      "cves": [
+        "CVE-2026-142752"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049925",
+          "source": "jvn",
+          "title": "マイクロソフトのvisual studio 2022等の複数製品における解放済みメモリの使用に関する脆弱性",
+          "description": "Visual StudioにおけるUse after freeの脆弱性により、正規の攻撃者がローカルで権限を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 7.0,
+          "cves": [
+            "CVE-2026-142752"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Visual Studio 2026",
+            "マイクロソフト visual studio 2022"
+          ],
+          "published": "2026-12-28T10:28:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049925.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-142752",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-142752",
+              "score": 0.00491,
+              "percentile": 0.43517,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Visual Studio の解放後使用（権限昇格）",
+        "summary_ja": "Visual Studio に解放済みメモリの使用（Use after free）があり、認可された攻撃者がローカルで権限を昇格できます。攻撃にはローカルのアクセスが必要で、成立条件も厳しいものです。",
+        "affected_ja": "マイクロソフト Visual Studio 2022 / 2026",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-142751",
+      "cves": [
+        "CVE-2026-142751"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049926",
+          "source": "jvn",
+          "title": "マイクロソフトのvisual studio 2019等の複数製品における解放済みメモリの使用に関する脆弱性",
+          "description": "Visual Studio における Use After Free の脆弱性により、権限を持つ攻撃者がローカル環境で権限を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 7.0,
+          "cves": [
+            "CVE-2026-142751"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Visual Studio 2026",
+            "マイクロソフト visual studio 2019",
+            "マイクロソフト visual studio 2022"
+          ],
+          "published": "2026-12-28T10:28:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049926.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-142751",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-142751",
+              "score": 0.00458,
+              "percentile": 0.41024,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Visual Studio の解放後使用（権限昇格）",
+        "summary_ja": "Visual Studio に Use After Free があり、権限を持つ攻撃者がローカル環境で権限を昇格できます。攻撃にはローカルのアクセスが必要で、成立条件も厳しいものです。",
+        "affected_ja": "マイクロソフト Visual Studio 2019 / 2022 / 2026",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-142753",
+      "cves": [
+        "CVE-2026-142753"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049924",
+          "source": "jvn",
+          "title": "マイクロソフトのvisual studio 2017等の複数製品における解放済みメモリの使用に関する脆弱性",
+          "description": "Visual StudioにおけるUse after freeの脆弱性により、認証済みの攻撃者がローカルで権限を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 7.0,
+          "cves": [
+            "CVE-2026-142753"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Visual Studio 2026",
+            "マイクロソフト visual studio 2017",
+            "マイクロソフト visual studio 2019",
+            "マイクロソフト visual studio 2022"
+          ],
+          "published": "2026-12-28T10:28:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049924.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-142753",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-142753",
+              "score": 0.00458,
+              "percentile": 0.41025,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Visual Studio の解放後使用（権限昇格）",
+        "summary_ja": "Visual Studio に解放済みメモリの使用（Use after free）があり、認証済みの攻撃者がローカルで権限を昇格できます。攻撃にはローカルのアクセスが必要で、成立条件も厳しいものです。",
+        "affected_ja": "マイクロソフト Visual Studio 2017 / 2019 / 2022 / 2026",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-142754",
+      "cves": [
+        "CVE-2026-142754"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049923",
+          "source": "jvn",
+          "title": "マイクロソフトのvisual studio 2019等の複数製品における解放済みメモリの使用に関する脆弱性",
+          "description": "Visual Studioの解放後使用（Use after free）により、認可された攻撃者がローカル環境で権限を昇格させることが可能となる。",
+          "severity": "high",
+          "cvss": 7.0,
+          "cves": [
+            "CVE-2026-142754"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Visual Studio 2026",
+            "マイクロソフト visual studio 2019",
+            "マイクロソフト visual studio 2022"
+          ],
+          "published": "2026-12-28T10:28:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049923.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-142754",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-142754",
+              "score": 0.00458,
+              "percentile": 0.41025,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Visual Studio の解放後使用（権限昇格）",
+        "summary_ja": "Visual Studio に解放後使用（Use after free）があり、認可された攻撃者がローカル環境で権限を昇格できます。攻撃にはローカルのアクセスが必要で、成立条件も厳しいものです。",
+        "affected_ja": "マイクロソフト Visual Studio 2019 / 2022 / 2026",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-141575",
+      "cves": [
+        "CVE-2026-141575"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049939",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft 365 Copilot等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+          "description": "Microsoft Graphics Componentのヒープベースのバッファオーバーフローにより、権限を持つ攻撃者がローカルでコードを実行できる可能性があります。",
+          "severity": "high",
+          "cvss": 7.0,
+          "cves": [
+            "CVE-2026-141575"
+          ],
+          "products": [
+            "マイクロソフト Microsoft 365 Copilot",
+            "マイクロソフト Microsoft Office 2021 Long Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 2024 Long-Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 365"
+          ],
+          "published": "2026-12-28T10:29:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049939.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-141575",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-141575",
+              "score": 0.00443,
+              "percentile": 0.39849,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Microsoft 365 Copilot 等のヒープオーバーフロー",
+        "summary_ja": "Microsoft Graphics Component にヒープベースのバッファオーバーフローがあり、権限を持つ攻撃者がローカルでコードを実行できる可能性があります。攻撃にはローカルのアクセスが必要で、成立条件も厳しいものです。",
+        "affected_ja": "マイクロソフト Microsoft 365 Copilot、Office 2021 LTSC、Office 2024 LTSC、Office 365",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-142750",
+      "cves": [
+        "CVE-2026-142750"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049927",
+          "source": "jvn",
+          "title": "マイクロソフトのvisual studio 2022等の複数製品における解放済みメモリの使用に関する脆弱性",
+          "description": "Visual StudioにおけるUse after freeの脆弱性により、権限を持つ攻撃者はローカル環境で特権を昇格させることが可能です。",
+          "severity": "high",
+          "cvss": 7.0,
+          "cves": [
+            "CVE-2026-142750"
+          ],
+          "products": [
+            "マイクロソフト Microsoft Visual Studio 2026",
+            "マイクロソフト visual studio 2022"
+          ],
+          "published": "2026-12-28T10:28:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049927.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-142750",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-142750",
+              "score": 0.00443,
+              "percentile": 0.39807,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Visual Studio の解放後使用（権限昇格）",
+        "summary_ja": "Visual Studio に Use after free があり、権限を持つ攻撃者がローカル環境で特権を昇格できます。攻撃にはローカルのアクセスが必要で、成立条件も厳しいものです。",
+        "affected_ja": "マイクロソフト Visual Studio 2022 / 2026",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-142658"
+    },
+    {
+      "key": "CVE-2026-158844",
+      "cves": [
+        "CVE-2026-158844"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049942",
+          "source": "jvn",
+          "title": "GROWIにおける権限チェックの欠如の脆弱性",
+          "description": "株式会社GROWIが提供するGROWIには、次の脆弱性が存在します。 招待ユーザー有効化APIにおける権限チェックの欠如（CWE-862） - CVE-2026-158844 開発者によると、現時点で本脆弱性の悪用の事実までは確認されていないものの、悪用が疑われる事象が報告されているとのことです。 この脆弱性情報は、株式会社ベルコア・コンサルティング 高橋 柊 氏が製品開発者に直接報告し、製品開発者との調整を経て、製品利用者への周知を目的にJVNでの公表に至りました。",
+          "severity": "high",
+          "cvss": 8.1,
+          "cves": [
+            "CVE-2026-158844"
+          ],
+          "products": [
+            "株式会社GROWI GROWI"
+          ],
+          "published": "2026-12-28T15:37:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049942.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+            "jpcert": false,
+            "vendors": [
+              "株式会社GROWI"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "GROWI の招待ユーザー有効化 API の権限チェック欠如",
+        "summary_ja": "株式会社GROWI の GROWI で、招待ユーザーを有効化する API に権限チェックの欠如（CWE-862）があります。ネットワーク経由で、低い権限の攻撃者が情報の漏えいや改ざんを行える可能性があります。開発者によると、悪用の事実は確認されていないものの、悪用が疑われる事象が報告されています。",
+        "affected_ja": "株式会社GROWI GROWI（対象バージョンは不明）",
+        "action_ja": "JVN と開発者の案内を確認し、修正版があれば速やかに更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-65204",
+      "cves": [
+        "CVE-2026-65204",
+        "CVE-2026-65205",
+        "CVE-2026-65206",
+        "CVE-2026-65207",
+        "CVE-2026-65208",
+        "CVE-2026-65209"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049941",
+          "source": "jvn",
+          "title": "サーバ製品におけるiLOの脆弱性(CVE-2026-65206他)による影響について",
+          "description": "iLOファームウェアの脆弱性(CVE-2026-65206他)が見つかりました。 これらの脆弱性により、サービス運用妨害(DoS)、認証回避の攻撃を受けるおそれがあります。",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-65204",
+            "CVE-2026-65205",
+            "CVE-2026-65206",
+            "CVE-2026-65207",
+            "CVE-2026-65208",
+            "CVE-2026-65209"
+          ],
+          "products": [
+            "日立 日立アドバンストサーバ HA8000V シリーズ",
+            "日立 日立高信頼サーバ RV3000"
+          ],
+          "published": "2026-12-28T15:07:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049941.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "jpcert": false,
+            "vendors": [
+              "日立"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "日立サーバの iLO ファームウェアの複数の脆弱性",
+        "summary_ja": "日立のサーバ製品に搭載された iLO ファームウェアに複数の脆弱性（CVE-2026-65204〜65209）があり、サービス運用妨害（DoS）や認証回避の攻撃を受ける恐れがあります。CVSS ベクタ上は、認証不要でネットワーク経由の DoS が可能です。",
+        "affected_ja": "日立アドバンストサーバ HA8000V シリーズ、日立高信頼サーバ RV3000",
+        "action_ja": "日立の案内に従い、iLO ファームウェアを更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [
+    {
+      "item": {
+        "id": "CVE-2026-139968",
+        "source": "kev",
+        "title": "Six Apart Movable Type Code Injection Vulnerability",
+        "description": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+        "severity": null,
+        "cvss": null,
+        "cves": [
+          "CVE-2026-139968"
+        ],
+        "products": [
+          "Six Apart Movable Type"
+        ],
+        "published": "2026-12-28",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+        "extra": {
+          "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+          "due_date": "2026-12-31",
+          "ransomware": "Unknown",
+          "cwes": [
+            "CWE-94"
+          ],
+          "references": [
+            "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+            "https://movabletype.org/news/2026/12/mt-933-released.html",
+            "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+            "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+          ],
+          "vendors": [
+            "Six Apart"
+          ],
+          "alerts": [
+            {
+              "source": "jpcert",
+              "title": "Movable Typeにおける複数の脆弱性（CVE-2026-139968、CVE-2026-144980、CVE-2026-150519、CVE-2026-154040）に関する注意喚起",
+              "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
+              "date": "2026-12-24"
+            }
+          ],
+          "ssvc": {
+            "cve": "CVE-2026-139968",
+            "exploitation": "active",
+            "automatable": "yes",
+            "technical_impact": "total",
+            "date": "2026-12-28"
+          },
+          "epss": {
+            "cve": "CVE-2026-139968",
+            "score": 0.02231,
+            "percentile": 0.83817,
+            "date": "2026-12-27"
+          }
+        }
+      },
+      "original": {
+        "date": "2026-12-22",
+        "key": "CVE-2026-139968",
+        "cve": "CVE-2026-139968"
+      }
+    },
+    {
+      "item": {
+        "id": "SSVC:CVE-2026-55560:2026-12-28",
+        "source": "ssvc",
+        "title": "CISA の評価: PoC（実証コード）が公開されました",
+        "description": "",
+        "severity": null,
+        "cvss": null,
+        "cves": [
+          "CVE-2026-55560"
+        ],
+        "products": [],
+        "published": "2026-12-28",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55560",
+        "extra": {
+          "ssvc": {
+            "cve": "CVE-2026-55560",
+            "exploitation": "poc",
+            "automatable": "no",
+            "technical_impact": "total",
+            "date": "2026-12-28"
+          },
+          "priority_from": "中",
+          "priority_to": "高"
+        }
+      },
+      "original": {
+        "date": "2026-12-24",
+        "key": "CVE-2026-55560",
+        "cve": "CVE-2026-55560"
+      }
+    }
+  ],
+  "overflow_entries": [
+    {
+      "key": "CVE-2026-141579",
+      "cves": [
+        "CVE-2026-141579"
+      ],
+      "sources": [
+        {
+          "id": "JVNDB-2026-049935",
+          "source": "jvn",
+          "title": "マイクロソフトのMicrosoft 365 Copilot等の複数製品におけるNULL ポインタデリファレンスに関する脆弱性",
+          "description": "Microsoft Graphics Componentにおけるヌルポインタデリファレンスの脆弱性により、認可された攻撃者がローカルでコードを実行できる可能性があります。",
+          "severity": "high",
+          "cvss": 7.0,
+          "cves": [
+            "CVE-2026-141579"
+          ],
+          "products": [
+            "マイクロソフト Microsoft 365 Copilot",
+            "マイクロソフト Microsoft Office 2021 Long Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 2024 Long-Term Servicing Channel Edition",
+            "マイクロソフト Microsoft Office 365"
+          ],
+          "published": "2026-12-28T10:29:00+09:00",
+          "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049935.html",
+          "extra": {
+            "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "jpcert": false,
+            "vendors": [
+              "マイクロソフト"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-141579",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-08"
+            },
+            "epss": {
+              "cve": "CVE-2026-141579",
+              "score": 0.0027,
+              "percentile": 0.19774,
+              "date": "2026-12-27"
+            }
+          }
+        }
+      ],
+      "summary": null,
+      "previous": []
+    }
+  ],
+  "groups": {
+    "group-cve-2026-142658": {
+      "product_key": "vendor:マイクロソフト",
+      "kind": "vendor",
+      "product": "マイクロソフト の製品",
+      "summary": {
+        "title_ja": "マイクロソフト製品の脆弱性（JVN 掲載分）",
+        "summary_ja": "PowerShell、SQL Server、Visual Studio、Microsoft 365 Copilot / Office 系の脆弱性が掲載されました。特に危険なのは、認証不要でリモートからコードを実行できる PowerShell の CVE-2026-142658（CVSS 9.8）です。そのほかは、SQL Server のネットワーク経由の権限昇格と、Visual Studio・Office 系のローカルでの権限昇格・コード実行が中心です。",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。まず PowerShell と SQL Server を優先して確認してください。",
+        "generated": true
+      }
+    }
+  },
+  "alerts": [],
+  "news": [
+    {
+      "id": "https://www.itmedia.co.jp/news/article/2612/28/2000004469/",
+      "source": "itmedia",
+      "source_name": "ITmedia NEWS",
+      "official": false,
+      "title": "「広告を見ただけ」でiPhoneを乗っ取られる？ 古いiOS狙う攻撃、なぜ急増 専門家に聞く",
+      "url": "https://www.itmedia.co.jp/news/article/2612/28/2000004469/",
+      "published": "2026-12-28T19:04:15+09:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.security-next.com/194806",
+      "source": "security_next",
+      "source_name": "Security NEXT",
+      "official": false,
+      "title": "イオンのネットスーパーにサイバー攻撃 - サービスを一時停止",
+      "url": "https://www.security-next.com/194806",
+      "published": "2026-12-28T12:36:48+00:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.security-next.com/194344",
+      "source": "security_next",
+      "source_name": "Security NEXT",
+      "official": false,
+      "title": "不動産査定システムから顧客情報などが流出 - 三井不動産リアルティ",
+      "url": "https://www.security-next.com/194344",
+      "published": "2026-12-28T12:20:01+00:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "published": "2026-12-28T11:16:55+05:30",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.security-next.com/194466",
+      "source": "security_next",
+      "source_name": "Security NEXT",
+      "official": false,
+      "title": "包装資材通販サイトで個人情報流出か - サイトの一部機能を悪用",
+      "url": "https://www.security-next.com/194466",
+      "published": "2026-12-28T10:40:31+00:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "published": "2026-12-28T10:04:56+05:30",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "published": "2026-12-28T09:46:20+05:30",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Microsoft to disable Exchange Online basic auth by default in January",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+      "published": "2026-12-28T09:39:18-05:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.security-next.com/194793",
+      "source": "security_next",
+      "source_name": "Security NEXT",
+      "official": false,
+      "title": "「.NET」向けDBドライバ「MySqlConnector」に複数の脆弱性",
+      "url": "https://www.security-next.com/194793",
+      "published": "2026-12-28T09:32:39+00:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "published": "2026-12-28T09:19:24+05:30",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "published": "2026-12-28T08:34:29+05:30",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Microsoft Teams now lets admins block custom file extensions",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
+      "published": "2026-12-28T08:28:56-05:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.security-next.com/194463",
+      "source": "security_next",
+      "source_name": "Security NEXT",
+      "official": false,
+      "title": "コンタクトレンズ関連の複数システムで侵害 - メニコン",
+      "url": "https://www.security-next.com/194463",
+      "published": "2026-12-28T08:27:01+00:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Academic publishing giant Springer Nature hit by cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+      "published": "2026-12-28T07:23:41-05:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.security-next.com/194785",
+      "source": "security_next",
+      "source_name": "Security NEXT",
+      "official": false,
+      "title": "「Vim」に脆弱性 - 細工ファイルを開くとコマンド実行されるおそれ",
+      "url": "https://www.security-next.com/194785",
+      "published": "2026-12-28T07:18:09+00:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.security-next.com/194727",
+      "source": "security_next",
+      "source_name": "Security NEXT",
+      "official": false,
+      "title": "委託先が測量や登記関連の書類を紛失 - 福岡県",
+      "url": "https://www.security-next.com/194727",
+      "published": "2026-12-28T02:47:42+00:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.security-next.com/194782",
+      "source": "security_next",
+      "source_name": "Security NEXT",
+      "official": false,
+      "title": "先週注目された記事（2026年12月20日〜2026年12月26日）",
+      "url": "https://www.security-next.com/194782",
+      "published": "2026-12-28T02:45:38+00:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.security-next.com/194777",
+      "source": "security_next",
+      "source_name": "Security NEXT",
+      "official": false,
+      "title": "クレカ情報流出時の対応ガイド - 初動の証拠保全を重視",
+      "url": "https://www.security-next.com/194777",
+      "published": "2026-12-28T02:41:22+00:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "published": "2026-12-27T11:40:59-05:00",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "published": "2026-12-27T10:37:46-05:00",
+      "date": "2026-12-28"
+    }
+  ],
+  "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-12-27"
+  },
+  "news_topics": [
+    {
+      "key": "news-e0e651f89c",
+      "title_ja": "HaloPSA に認証不要の RCE、PoC 公開でホスト型を停止",
+      "summary_ja": "HaloPSA に、ログイン不要でサーバー上のコードを実行できる攻撃チェーンが、動作する PoC コード付きで公開されたと報じられている。これを受け、Halo はホスト型の PSA プラットフォーム全体をオフラインにしたとされる。",
+      "impact_ja": "MSP が使う PSA を利用する組織に影響する可能性がある。自社でサーバーを運用している場合は、ベンダーの案内を確認すること。",
+      "priority": "緊急",
+      "items": [
+        "news-e0e651f89c"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-28c1c0e386",
+      "title_ja": "Apache ActiveMQ Classic に認証不要の RCE",
+      "summary_ja": "Apache ActiveMQ Classic に、WebSocket コネクタを有効にして到達可能にしている環境で、認証なしにコードを実行できる重大な脆弱性が見つかったと報じられている。修正版の 5.19.13 と 6.4.1 は、公表時点ですでに公開されていた。",
+      "impact_ja": "WebSocket コネクタを有効にしているブローカーの利用者は、修正版へ更新するか、コネクタを無効化すること。",
+      "priority": "高",
+      "items": [
+        "news-28c1c0e386"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-ebbd21dbb8",
+      "title_ja": "Cacti の認証回避で管理者アカウントを作成可能",
+      "summary_ja": "ネットワーク監視ツール Cacti に、ログインなしで恒久的な管理者アカウントを作成できる重大な欠陥があると報じられている。nginx が存在確認なしに PHP-FPM へリクエストを渡す構成でのみ成立するという。",
+      "impact_ja": "nginx と PHP-FPM で Cacti を運用している場合は、構成の確認と、公開された情報に基づく対応が必要。",
+      "priority": "高",
+      "items": [
+        "news-ebbd21dbb8"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-b8ecf05da1",
+      "title_ja": "Mistral AI の Vibe サンドボックスに不正アクセス",
+      "summary_ja": "Mistral AI は、11月上旬に未確認の侵入者が一部の Vibe サンドボックス（コーディングなどを実行する一時的なクラウド環境）にアクセスしたと、影響を受けた顧客にメールで通知したと報じられている。顧客のコードや秘密情報が流出したかどうかは、未解決とされる。",
+      "impact_ja": "影響を受けた顧客は、サンドボックスで扱った秘密情報（キーや認証情報など）の見直しを検討すること。",
+      "priority": "高",
+      "items": [
+        "news-b8ecf05da1"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-1535b36aa7",
+      "title_ja": "Vim に細工ファイルでコマンド実行される脆弱性",
+      "summary_ja": "ターミナル版 Vim に、細工されたテキストファイルを開くだけで、開いた人の権限で OS コマンドが実行される脆弱性があり、開発チームが警告した。厳格な modeline 設定でも防げないとされ、修正版が公開されている。",
+      "impact_ja": "Vim の利用者は修正版へ更新し、それまで出所の不明なファイルを開かないこと。",
+      "priority": "高",
+      "items": [
+        "news-1535b36aa7",
+        "news-dd668bd516"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-138bc533ac",
+      "title_ja": "イオンのネットスーパーがサイバー攻撃で一時停止",
+      "summary_ja": "イオンリテールの EC サイト「おうちでイオン イオンネットスーパー」がサイバー攻撃を受け、サービスを一時停止していると報じられている。詳細は不明。",
+      "impact_ja": "ネットスーパーの利用者は、サービスが停止しており、再開までは利用できない。情報流出の有無は不明。",
+      "priority": "高",
+      "items": [
+        "news-138bc533ac"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-eecdd5998d",
+      "title_ja": "三井不動産リアルティの査定システムから顧客情報が流出",
+      "summary_ja": "三井不動産リアルティは、不動産査定システムが侵害され、査定を依頼した顧客の個人情報などが流出したことを明らかにしたと報じられている。",
+      "impact_ja": "査定を依頼した顧客は、同社からの案内を確認し、不審な連絡に注意すること。",
+      "priority": "高",
+      "items": [
+        "news-eecdd5998d"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-11ebaf6336",
+      "title_ja": "メニコンの複数サービスがサイバー攻撃を受ける",
+      "summary_ja": "コンタクトレンズメーカーのメニコンは、同社の複数のサービスがサイバー攻撃を受けたことを明らかにしたと報じられている。",
+      "impact_ja": "個人情報の流出の有無などの詳細は不明。利用者は同社の案内を確認すること。",
+      "priority": "高",
+      "items": [
+        "news-11ebaf6336"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-7d9201f70a",
+      "title_ja": "通販サイト「箱マイスター」で個人情報流出の可能性",
+      "summary_ja": "包装資材の通販サイト「箱マイスター」で、サイトの一部機能が悪用され、顧客の個人情報が流出した可能性があると報じられている。",
+      "impact_ja": "同サイトの利用者は、事業者の案内を確認し、不審なメールなどに注意すること。",
+      "priority": "中",
+      "items": [
+        "news-7d9201f70a"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-c16969f7c5",
+      "title_ja": "Springer Nature がサイバー攻撃で一部システムを停止",
+      "summary_ja": "学術出版大手の Springer Nature は、クリスマスイブに検知したサイバー攻撃の調査のため、一部のシステムとデジタルプラットフォームをオフラインにしたと報じられている。",
+      "impact_ja": "同社のサービスの利用者は、一時的に利用できない可能性がある。情報流出の有無は不明。",
+      "priority": "中",
+      "items": [
+        "news-c16969f7c5"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-7159ae83f9",
+      "title_ja": "Vodafone UK で顧客情報流出、銀行口座情報も",
+      "summary_ja": "Vodafone は、英国の顧客2万5千人未満に影響する情報流出を確認したと報じられている。個人情報、銀行口座の詳細、カード情報の一部が流出した可能性がある。",
+      "impact_ja": "英国の対象顧客は、不審な請求や詐欺連絡に注意すること。",
+      "priority": "中",
+      "items": [
+        "news-7159ae83f9"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-5b681e89c9",
+      "title_ja": "カナダの Rogers で顧客情報の流出",
+      "summary_ja": "カナダの通信大手 Rogers Communications は、攻撃者が顧客情報を含む内部システムにアクセスしたとして、インターネットと TV の顧客に情報流出を通知していると報じられている。",
+      "impact_ja": "対象の顧客は、同社の通知を確認し、不審な連絡に注意すること。",
+      "priority": "中",
+      "items": [
+        "news-5b681e89c9"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-2649afe554",
+      "title_ja": "iPhone への広告経由の攻撃、古い iOS で急増と専門家",
+      "summary_ja": "三菱UFJ銀行などが、広告の表示やクリックで iPhone が不正プログラムに感染する可能性に注意を促していると報じられている。ITmedia は、古い iOS を狙う攻撃が増えている理由と備えを専門家に聞いている。",
+      "impact_ja": "iPhone の利用者は、iOS を最新の状態に更新すること。",
+      "priority": "中",
+      "items": [
+        "news-2649afe554"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-0b264a480a",
+      "title_ja": ".NET 用 MySqlConnector に認証中継の脆弱性",
+      "summary_ja": "C# からデータベースに接続するドライバ MySqlConnector に複数の脆弱性が明らかになったと報じられている。一定の条件下で認証を中継され、利用者になりすましてデータベースに接続される恐れがある。",
+      "impact_ja": "MySqlConnector の利用者は、開発元の案内を確認し、修正版へ更新すること。",
+      "priority": "中",
+      "items": [
+        "news-0b264a480a"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-f6608a40de",
+      "title_ja": "Exchange Online の SMTP 基本認証を1月下旬に既定で無効化",
+      "summary_ja": "Microsoft は、2027年1月下旬から Exchange Online の SMTP 基本認証を既定で無効にし始めると顧客に警告したと報じられている。",
+      "impact_ja": "基本認証で SMTP を使っている機器やアプリは、最新の認証方式への移行が必要になる可能性がある。",
+      "priority": "低",
+      "items": [
+        "news-f6608a40de"
+      ],
+      "generated": true
+    }
+  ],
+  "items": [
+    {
+      "id": "CVE-2026-155261",
+      "source": "kev",
+      "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "description": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-155261"
+      ],
+      "products": [
+        "Rocket Software Rocket Terminal Emulator"
+      ],
+      "published": "2026-12-28",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-12-31",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-306",
+          "CWE-441"
+        ],
+        "references": [
+          "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "Rocket Software"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-155261",
+          "exploitation": "active",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-12-28"
+        },
+        "epss": {
+          "cve": "CVE-2026-155261",
+          "score": 0.00584,
+          "percentile": 0.49234,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "Rocket Terminal Emulator Web の認証欠如",
+        "summary_ja": "Rocket Software の Rocket Terminal Emulator Web Edition（RTE Web）に重要機能の認証欠如があり、認証なしの遠隔の攻撃者が、このアプリケーションを踏み台にして WebSocket 経由で到達可能な任意のアドレスへ TCP 接続できます。外部から到達できない内部ネットワークやホストにも接続される恐れがあります。CISA KEV に掲載され、実際に悪用が確認されており、攻撃の自動化も可能と評価されています。ランサムウェアでの利用は不明です。",
+        "affected_ja": "Rocket Software Rocket Terminal Emulator Web Edition（RTE Web）。対象バージョンは不明。",
+        "action_ja": "ベンダーの案内に従って緩和策・修正を直ちに適用してください（CISA の対応期限は 2026-12-31）。緩和策がない場合は、利用の中止が求められています。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "priority": "緊急",
+      "_entry": "CVE-2026-155261"
+    },
+    {
+      "id": "CVE-2026-152654",
+      "source": "kev",
+      "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "description": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-152654"
+      ],
+      "products": [
+        "SonicWall SMA1000 Appliances"
+      ],
+      "published": "2026-12-28",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-12-31",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-288"
+        ],
+        "references": [
+          "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "SonicWall"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-152654",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-12-18"
+        },
+        "epss": {
+          "cve": "CVE-2026-152654",
+          "score": 0.01991,
+          "percentile": 0.81847,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "SonicWall SMA1000 の認証バイパス",
+        "summary_ja": "SonicWall SMA1000 の管理コンソールの REST API に、代替パスによる認証回避の脆弱性があります。管理インターフェースに到達できる認証なしの攻撃者が、アプライアンスの設定を読み取り、セキュリティ関連の設定を変更できます。SSH に到達できる場合は、基盤の OS を乗っ取られる恐れがあります。CISA KEV に掲載され、悪用が確認されています。",
+        "affected_ja": "SonicWall SMA1000 シリーズのアプライアンス。対象バージョンは不明。",
+        "action_ja": "SonicWall のアドバイザリ（SNWLID-2026-0024）に従って対応してください。管理インターフェースを外部に公開しないことも重要です。CISA の対応期限は 2026-12-31 です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "priority": "緊急",
+      "_entry": "CVE-2026-152654"
+    },
+    {
+      "id": "JVNDB-2026-049933",
+      "source": "jvn",
+      "title": "マイクロソフトのPowerShellにおける指定されたタイプの入力に対する不適切な検証に関する脆弱性",
+      "description": "Microsoft PowerShellの不適切な入力検証により、認可されていない攻撃者がネットワーク経由でコードを実行できる可能性があります。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-142658"
+      ],
+      "products": [
+        "マイクロソフト PowerShell"
+      ],
+      "published": "2026-12-28T10:29:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049933.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-142658",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-142658",
+          "score": 0.01612,
+          "percentile": 0.77421,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "PowerShell の入力検証不備によるコード実行",
+        "summary_ja": "Microsoft PowerShell の入力検証が不適切なため、認証されていない攻撃者がネットワーク経由で任意のコードを実行できる可能性があります。認証・ユーザー操作が不要で、ネットワーク経由で攻撃できます（CVSS 9.8）。現時点で悪用や PoC の情報は確認できませんが、深刻度が最も高い区分のため、公開後に攻撃が始まる場合に備えて、早めに修正の適用を検討し警戒してください。",
+        "affected_ja": "マイクロソフト PowerShell（対象バージョンの詳細は不明）。",
+        "action_ja": "マイクロソフトが提供する更新プログラムを適用してください。",
+        "priority": "高",
+        "generated": true,
+        "warned": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-142658"
+    },
+    {
+      "id": "JVNDB-2026-049921",
+      "source": "jvn",
+      "title": "マイクロソフトのSQL Server 2017等の複数製品におけるSQL インジェクションの脆弱性",
+      "description": "SQL ServerにおけるSQLコマンドで使用される特殊要素が不適切に無効化される（「SQLインジェクション」）ため、認可された攻撃者がネットワークを介して権限を昇格させることが可能になります。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-142756"
+      ],
+      "products": [
+        "マイクロソフト SQL Server 2017",
+        "マイクロソフト SQL Server 2019",
+        "マイクロソフト SQL Server 2022",
+        "マイクロソフト SQL Server 2025"
+      ],
+      "published": "2026-12-28T10:28:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049921.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-142756",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-142756",
+          "score": 0.00701,
+          "percentile": 0.54866,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "SQL Server の SQL インジェクション（権限昇格）",
+        "summary_ja": "SQL Server で SQL コマンド中の特殊要素が適切に無効化されず、SQL インジェクションが可能です。認可された攻撃者がネットワーク経由で権限を昇格できます。",
+        "affected_ja": "マイクロソフト SQL Server 2017 / 2019 / 2022 / 2025",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-142756"
+    },
+    {
+      "id": "JVNDB-2026-049922",
+      "source": "jvn",
+      "title": "マイクロソフトのSQL Server 2017等の複数製品におけるSQL インジェクションの脆弱性",
+      "description": "SQL ServerにおけるSQLコマンドで使用される特殊要素の不適切な無害化（『SQLインジェクション』）により、認証済みの攻撃者がネットワークを介して権限を昇格させることが可能となります。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-142755"
+      ],
+      "products": [
+        "マイクロソフト SQL Server 2017",
+        "マイクロソフト SQL Server 2019",
+        "マイクロソフト SQL Server 2022",
+        "マイクロソフト SQL Server 2025"
+      ],
+      "published": "2026-12-28T10:28:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049922.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-142755",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-142755",
+          "score": 0.00682,
+          "percentile": 0.54092,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "SQL Server の SQL インジェクション（権限昇格）",
+        "summary_ja": "SQL Server で SQL コマンド中の特殊要素が適切に無害化されず、SQL インジェクションが可能です。認証済みの攻撃者がネットワーク経由で権限を昇格できます。",
+        "affected_ja": "マイクロソフト SQL Server 2017 / 2019 / 2022 / 2025",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-142755"
+    },
+    {
+      "id": "JVNDB-2026-049928",
+      "source": "jvn",
+      "title": "マイクロソフトのvisual studio 2019等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+      "description": "Visual Studioのヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルで権限を昇格させることが可能となります。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-142749"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Visual Studio 2026",
+        "マイクロソフト visual studio 2019",
+        "マイクロソフト visual studio 2022"
+      ],
+      "published": "2026-12-28T10:28:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049928.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-142749",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-142749",
+          "score": 0.00551,
+          "percentile": 0.4738,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "Visual Studio のヒープオーバーフロー（権限昇格）",
+        "summary_ja": "Visual Studio にヒープベースのバッファオーバーフローがあり、認証された攻撃者がローカルで権限を昇格できます。攻撃にはローカルのアクセスが必要です。",
+        "affected_ja": "マイクロソフト Visual Studio 2019 / 2022 / 2026",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-142749"
+    },
+    {
+      "id": "JVNDB-2026-049938",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft 365 Copilot等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+      "description": "Microsoftのグラフィックスコンポーネントにおけるヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルでコードを実行できる可能性があります。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-141576"
+      ],
+      "products": [
+        "マイクロソフト Microsoft 365 Copilot",
+        "マイクロソフト Microsoft Office 2021 Long Term Servicing Channel Edition",
+        "マイクロソフト Microsoft Office 2024 Long-Term Servicing Channel Edition",
+        "マイクロソフト Microsoft Office 365"
+      ],
+      "published": "2026-12-28T10:29:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049938.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-141576",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-141576",
+          "score": 0.00534,
+          "percentile": 0.4632,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "Microsoft 365 Copilot 等のヒープオーバーフロー",
+        "summary_ja": "Microsoft のグラフィックスコンポーネントにヒープベースのバッファオーバーフローがあり、認証された攻撃者がローカルでコードを実行できる可能性があります。攻撃にはローカルのアクセスが必要です。",
+        "affected_ja": "マイクロソフト Microsoft 365 Copilot、Office 2021 LTSC、Office 2024 LTSC、Office 365",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-141576"
+    },
+    {
+      "id": "JVNDB-2026-049937",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft 365 Copilot等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+      "description": "Microsoft Graphics コンポーネントにおけるヒープベースのバッファオーバーフローにより、認証された攻撃者がローカルでコードを実行できる可能性があります。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-141577"
+      ],
+      "products": [
+        "マイクロソフト Microsoft 365 Copilot",
+        "マイクロソフト Microsoft Office 2021 Long Term Servicing Channel Edition",
+        "マイクロソフト Microsoft Office 2024 Long-Term Servicing Channel Edition",
+        "マイクロソフト Microsoft Office 365"
+      ],
+      "published": "2026-12-28T10:29:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049937.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-141577",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-141577",
+          "score": 0.00534,
+          "percentile": 0.4632,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "Microsoft 365 Copilot 等のヒープオーバーフロー",
+        "summary_ja": "Microsoft Graphics コンポーネントにヒープベースのバッファオーバーフローがあり、認証された攻撃者がローカルでコードを実行できる可能性があります。攻撃にはローカルのアクセスが必要です。",
+        "affected_ja": "マイクロソフト Microsoft 365 Copilot、Office 2021 LTSC、Office 2024 LTSC、Office 365",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-141577"
+    },
+    {
+      "id": "JVNDB-2026-049936",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft 365 Copilot等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+      "description": "Microsoft Graphics Componentのヒープベースのバッファオーバーフローにより、認証された攻撃者がローカル環境でコードを実行できる可能性があります。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-141578"
+      ],
+      "products": [
+        "マイクロソフト Microsoft 365 Copilot",
+        "マイクロソフト Microsoft Office 2021 Long Term Servicing Channel Edition",
+        "マイクロソフト Microsoft Office 2024 Long-Term Servicing Channel Edition",
+        "マイクロソフト Microsoft Office 365"
+      ],
+      "published": "2026-12-28T10:29:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049936.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-141578",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-141578",
+          "score": 0.00534,
+          "percentile": 0.4632,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "Microsoft 365 Copilot 等のヒープオーバーフロー",
+        "summary_ja": "Microsoft Graphics Component にヒープベースのバッファオーバーフローがあり、認証された攻撃者がローカル環境でコードを実行できる可能性があります。攻撃にはローカルのアクセスが必要です。",
+        "affected_ja": "マイクロソフト Microsoft 365 Copilot、Office 2021 LTSC、Office 2024 LTSC、Office 365",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-141578"
+    },
+    {
+      "id": "JVNDB-2026-049934",
+      "source": "jvn",
+      "title": "マイクロソフトのPowerShellにおける隔離または分類に関する脆弱性",
+      "description": "Microsoft PowerShell における不適切な分離または区画化により、認可された攻撃者がローカルでセキュリティ機能を回避できる可能性があります。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cves": [
+        "CVE-2026-141674"
+      ],
+      "products": [
+        "マイクロソフト PowerShell"
+      ],
+      "published": "2026-12-28T10:29:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049934.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-141674",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-10"
+        },
+        "epss": {
+          "cve": "CVE-2026-141674",
+          "score": 0.00534,
+          "percentile": 0.4632,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "PowerShell の分離不備（セキュリティ機能の回避）",
+        "summary_ja": "PowerShell の分離または区画化が不適切で、認可された攻撃者がローカルでセキュリティ機能を回避できる可能性があります。攻撃にはローカルのアクセスが必要です。",
+        "affected_ja": "マイクロソフト PowerShell（対象バージョンの詳細は不明）。",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-141674"
+    },
+    {
+      "id": "JVNDB-2026-049932",
+      "source": "jvn",
+      "title": "マイクロソフトのPowerShellにおけるTime-of-check Time-of-use (TOCTOU) 競合状態の脆弱性",
+      "description": "Microsoft PowerShellにおけるチェック時と使用時の時間差（TOCTOU）レースコンディションの脆弱性により、認可された攻撃者がネットワーク経由で権限を昇格させることが可能となります。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-142659"
+      ],
+      "products": [
+        "マイクロソフト PowerShell"
+      ],
+      "published": "2026-12-28T10:29:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049932.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-142659",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-142659",
+          "score": 0.00875,
+          "percentile": 0.60817,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "PowerShell の TOCTOU 競合状態（権限昇格）",
+        "summary_ja": "PowerShell にチェック時と使用時の時間差（TOCTOU）による競合状態があり、認可された攻撃者がネットワーク経由で権限を昇格できる可能性があります。攻撃の成立には条件が必要です（攻撃条件の複雑さが高い）。",
+        "affected_ja": "マイクロソフト PowerShell（対象バージョンの詳細は不明）。",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-142659"
+    },
+    {
+      "id": "JVNDB-2026-049930",
+      "source": "jvn",
+      "title": "マイクロソフトのSQL Server 2017等の複数製品における入力確認に関する脆弱性",
+      "description": "SQL Serverの不適切な入力検証により、認可された攻撃者がネットワーク経由で権限を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 7.2,
+      "cves": [
+        "CVE-2026-142733"
+      ],
+      "products": [
+        "マイクロソフト SQL Server 2017",
+        "マイクロソフト SQL Server 2019",
+        "マイクロソフト SQL Server 2022",
+        "マイクロソフト SQL Server 2025"
+      ],
+      "published": "2026-12-28T10:28:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049930.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-142733",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-142733",
+          "score": 0.00741,
+          "percentile": 0.56353,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "SQL Server の入力検証不備（権限昇格）",
+        "summary_ja": "SQL Server の入力検証が不適切で、認可された攻撃者がネットワーク経由で権限を昇格できます。攻撃には高い権限が必要です。",
+        "affected_ja": "マイクロソフト SQL Server 2017 / 2019 / 2022 / 2025",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-142733"
+    },
+    {
+      "id": "JVNDB-2026-049925",
+      "source": "jvn",
+      "title": "マイクロソフトのvisual studio 2022等の複数製品における解放済みメモリの使用に関する脆弱性",
+      "description": "Visual StudioにおけるUse after freeの脆弱性により、正規の攻撃者がローカルで権限を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 7.0,
+      "cves": [
+        "CVE-2026-142752"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Visual Studio 2026",
+        "マイクロソフト visual studio 2022"
+      ],
+      "published": "2026-12-28T10:28:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049925.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-142752",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-142752",
+          "score": 0.00491,
+          "percentile": 0.43517,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "Visual Studio の解放後使用（権限昇格）",
+        "summary_ja": "Visual Studio に解放済みメモリの使用（Use after free）があり、認可された攻撃者がローカルで権限を昇格できます。攻撃にはローカルのアクセスが必要で、成立条件も厳しいものです。",
+        "affected_ja": "マイクロソフト Visual Studio 2022 / 2026",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-142752"
+    },
+    {
+      "id": "JVNDB-2026-049926",
+      "source": "jvn",
+      "title": "マイクロソフトのvisual studio 2019等の複数製品における解放済みメモリの使用に関する脆弱性",
+      "description": "Visual Studio における Use After Free の脆弱性により、権限を持つ攻撃者がローカル環境で権限を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 7.0,
+      "cves": [
+        "CVE-2026-142751"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Visual Studio 2026",
+        "マイクロソフト visual studio 2019",
+        "マイクロソフト visual studio 2022"
+      ],
+      "published": "2026-12-28T10:28:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049926.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-142751",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-142751",
+          "score": 0.00458,
+          "percentile": 0.41024,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "Visual Studio の解放後使用（権限昇格）",
+        "summary_ja": "Visual Studio に Use After Free があり、権限を持つ攻撃者がローカル環境で権限を昇格できます。攻撃にはローカルのアクセスが必要で、成立条件も厳しいものです。",
+        "affected_ja": "マイクロソフト Visual Studio 2019 / 2022 / 2026",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-142751"
+    },
+    {
+      "id": "JVNDB-2026-049924",
+      "source": "jvn",
+      "title": "マイクロソフトのvisual studio 2017等の複数製品における解放済みメモリの使用に関する脆弱性",
+      "description": "Visual StudioにおけるUse after freeの脆弱性により、認証済みの攻撃者がローカルで権限を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 7.0,
+      "cves": [
+        "CVE-2026-142753"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Visual Studio 2026",
+        "マイクロソフト visual studio 2017",
+        "マイクロソフト visual studio 2019",
+        "マイクロソフト visual studio 2022"
+      ],
+      "published": "2026-12-28T10:28:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049924.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-142753",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-142753",
+          "score": 0.00458,
+          "percentile": 0.41025,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "Visual Studio の解放後使用（権限昇格）",
+        "summary_ja": "Visual Studio に解放済みメモリの使用（Use after free）があり、認証済みの攻撃者がローカルで権限を昇格できます。攻撃にはローカルのアクセスが必要で、成立条件も厳しいものです。",
+        "affected_ja": "マイクロソフト Visual Studio 2017 / 2019 / 2022 / 2026",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-142753"
+    },
+    {
+      "id": "JVNDB-2026-049923",
+      "source": "jvn",
+      "title": "マイクロソフトのvisual studio 2019等の複数製品における解放済みメモリの使用に関する脆弱性",
+      "description": "Visual Studioの解放後使用（Use after free）により、認可された攻撃者がローカル環境で権限を昇格させることが可能となる。",
+      "severity": "high",
+      "cvss": 7.0,
+      "cves": [
+        "CVE-2026-142754"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Visual Studio 2026",
+        "マイクロソフト visual studio 2019",
+        "マイクロソフト visual studio 2022"
+      ],
+      "published": "2026-12-28T10:28:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049923.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-142754",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-142754",
+          "score": 0.00458,
+          "percentile": 0.41025,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "Visual Studio の解放後使用（権限昇格）",
+        "summary_ja": "Visual Studio に解放後使用（Use after free）があり、認可された攻撃者がローカル環境で権限を昇格できます。攻撃にはローカルのアクセスが必要で、成立条件も厳しいものです。",
+        "affected_ja": "マイクロソフト Visual Studio 2019 / 2022 / 2026",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-142754"
+    },
+    {
+      "id": "JVNDB-2026-049939",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft 365 Copilot等の複数製品におけるヒープベースのバッファオーバーフローの脆弱性",
+      "description": "Microsoft Graphics Componentのヒープベースのバッファオーバーフローにより、権限を持つ攻撃者がローカルでコードを実行できる可能性があります。",
+      "severity": "high",
+      "cvss": 7.0,
+      "cves": [
+        "CVE-2026-141575"
+      ],
+      "products": [
+        "マイクロソフト Microsoft 365 Copilot",
+        "マイクロソフト Microsoft Office 2021 Long Term Servicing Channel Edition",
+        "マイクロソフト Microsoft Office 2024 Long-Term Servicing Channel Edition",
+        "マイクロソフト Microsoft Office 365"
+      ],
+      "published": "2026-12-28T10:29:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049939.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-141575",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-141575",
+          "score": 0.00443,
+          "percentile": 0.39849,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "Microsoft 365 Copilot 等のヒープオーバーフロー",
+        "summary_ja": "Microsoft Graphics Component にヒープベースのバッファオーバーフローがあり、権限を持つ攻撃者がローカルでコードを実行できる可能性があります。攻撃にはローカルのアクセスが必要で、成立条件も厳しいものです。",
+        "affected_ja": "マイクロソフト Microsoft 365 Copilot、Office 2021 LTSC、Office 2024 LTSC、Office 365",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-141575"
+    },
+    {
+      "id": "JVNDB-2026-049927",
+      "source": "jvn",
+      "title": "マイクロソフトのvisual studio 2022等の複数製品における解放済みメモリの使用に関する脆弱性",
+      "description": "Visual StudioにおけるUse after freeの脆弱性により、権限を持つ攻撃者はローカル環境で特権を昇格させることが可能です。",
+      "severity": "high",
+      "cvss": 7.0,
+      "cves": [
+        "CVE-2026-142750"
+      ],
+      "products": [
+        "マイクロソフト Microsoft Visual Studio 2026",
+        "マイクロソフト visual studio 2022"
+      ],
+      "published": "2026-12-28T10:28:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049927.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-142750",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-142750",
+          "score": 0.00443,
+          "percentile": 0.39807,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "title_ja": "Visual Studio の解放後使用（権限昇格）",
+        "summary_ja": "Visual Studio に Use after free があり、権限を持つ攻撃者がローカル環境で特権を昇格できます。攻撃にはローカルのアクセスが必要で、成立条件も厳しいものです。",
+        "affected_ja": "マイクロソフト Visual Studio 2022 / 2026",
+        "action_ja": "マイクロソフトの更新プログラムを適用してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-142750"
+    },
+    {
+      "id": "JVNDB-2026-049942",
+      "source": "jvn",
+      "title": "GROWIにおける権限チェックの欠如の脆弱性",
+      "description": "株式会社GROWIが提供するGROWIには、次の脆弱性が存在します。 招待ユーザー有効化APIにおける権限チェックの欠如（CWE-862） - CVE-2026-158844 開発者によると、現時点で本脆弱性の悪用の事実までは確認されていないものの、悪用が疑われる事象が報告されているとのことです。 この脆弱性情報は、株式会社ベルコア・コンサルティング 高橋 柊 氏が製品開発者に直接報告し、製品開発者との調整を経て、製品利用者への周知を目的にJVNでの公表に至りました。",
+      "severity": "high",
+      "cvss": 8.1,
+      "cves": [
+        "CVE-2026-158844"
+      ],
+      "products": [
+        "株式会社GROWI GROWI"
+      ],
+      "published": "2026-12-28T15:37:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049942.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "jpcert": false,
+        "vendors": [
+          "株式会社GROWI"
+        ]
+      },
+      "summary": {
+        "title_ja": "GROWI の招待ユーザー有効化 API の権限チェック欠如",
+        "summary_ja": "株式会社GROWI の GROWI で、招待ユーザーを有効化する API に権限チェックの欠如（CWE-862）があります。ネットワーク経由で、低い権限の攻撃者が情報の漏えいや改ざんを行える可能性があります。開発者によると、悪用の事実は確認されていないものの、悪用が疑われる事象が報告されています。",
+        "affected_ja": "株式会社GROWI GROWI（対象バージョンは不明）",
+        "action_ja": "JVN と開発者の案内を確認し、修正版があれば速やかに更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-158844"
+    },
+    {
+      "id": "JVNDB-2026-049941",
+      "source": "jvn",
+      "title": "サーバ製品におけるiLOの脆弱性(CVE-2026-65206他)による影響について",
+      "description": "iLOファームウェアの脆弱性(CVE-2026-65206他)が見つかりました。 これらの脆弱性により、サービス運用妨害(DoS)、認証回避の攻撃を受けるおそれがあります。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-65204",
+        "CVE-2026-65205",
+        "CVE-2026-65206",
+        "CVE-2026-65207",
+        "CVE-2026-65208",
+        "CVE-2026-65209"
+      ],
+      "products": [
+        "日立 日立アドバンストサーバ HA8000V シリーズ",
+        "日立 日立高信頼サーバ RV3000"
+      ],
+      "published": "2026-12-28T15:07:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049941.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "jpcert": false,
+        "vendors": [
+          "日立"
+        ]
+      },
+      "summary": {
+        "title_ja": "日立サーバの iLO ファームウェアの複数の脆弱性",
+        "summary_ja": "日立のサーバ製品に搭載された iLO ファームウェアに複数の脆弱性（CVE-2026-65204〜65209）があり、サービス運用妨害（DoS）や認証回避の攻撃を受ける恐れがあります。CVSS ベクタ上は、認証不要でネットワーク経由の DoS が可能です。",
+        "affected_ja": "日立アドバンストサーバ HA8000V シリーズ、日立高信頼サーバ RV3000",
+        "action_ja": "日立の案内に従い、iLO ファームウェアを更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-65204"
+    },
+    {
+      "id": "CVE-2026-139968",
+      "source": "kev",
+      "title": "Six Apart Movable Type Code Injection Vulnerability",
+      "description": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-139968"
+      ],
+      "products": [
+        "Six Apart Movable Type"
+      ],
+      "published": "2026-12-28",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2026-12-31",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-94"
+        ],
+        "references": [
+          "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+          "https://movabletype.org/news/2026/12/mt-933-released.html",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "Six Apart"
+        ],
+        "alerts": [
+          {
+            "source": "jpcert",
+            "title": "Movable Typeにおける複数の脆弱性（CVE-2026-139968、CVE-2026-144980、CVE-2026-150519、CVE-2026-154040）に関する注意喚起",
+            "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
+            "date": "2026-12-24"
+          }
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-139968",
+          "exploitation": "active",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-12-28"
+        },
+        "epss": {
+          "cve": "CVE-2026-139968",
+          "score": 0.02231,
+          "percentile": 0.83817,
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "priority": "緊急",
+        "title_ja": "Six Apart Movable Type Code Injection Vulnerability"
+      },
+      "priority": "緊急",
+      "_followup": {
+        "date": "2026-12-22",
+        "key": "CVE-2026-139968",
+        "cve": "CVE-2026-139968"
+      }
+    },
+    {
+      "id": "SSVC:CVE-2026-55560:2026-12-28",
+      "source": "ssvc",
+      "title": "CISA の評価: PoC（実証コード）が公開されました",
+      "description": "",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-55560"
+      ],
+      "products": [],
+      "published": "2026-12-28",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55560",
+      "extra": {
+        "ssvc": {
+          "cve": "CVE-2026-55560",
+          "exploitation": "poc",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-28"
+        },
+        "priority_from": "中",
+        "priority_to": "高"
+      },
+      "summary": {
+        "priority": "高",
+        "title_ja": "CISA の評価: PoC（実証コード）が公開されました"
+      },
+      "priority": "高",
+      "_followup": {
+        "date": "2026-12-24",
+        "key": "CVE-2026-55560",
+        "cve": "CVE-2026-55560"
+      }
+    }
+  ],
+  "overflow_items": [
+    {
+      "id": "JVNDB-2026-049935",
+      "source": "jvn",
+      "title": "マイクロソフトのMicrosoft 365 Copilot等の複数製品におけるNULL ポインタデリファレンスに関する脆弱性",
+      "description": "Microsoft Graphics Componentにおけるヌルポインタデリファレンスの脆弱性により、認可された攻撃者がローカルでコードを実行できる可能性があります。",
+      "severity": "high",
+      "cvss": 7.0,
+      "cves": [
+        "CVE-2026-141579"
+      ],
+      "products": [
+        "マイクロソフト Microsoft 365 Copilot",
+        "マイクロソフト Microsoft Office 2021 Long Term Servicing Channel Edition",
+        "マイクロソフト Microsoft Office 2024 Long-Term Servicing Channel Edition",
+        "マイクロソフト Microsoft Office 365"
+      ],
+      "published": "2026-12-28T10:29:00+09:00",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-049935.html",
+      "extra": {
+        "cvss_vector": "CVSS:3.0/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "jpcert": false,
+        "vendors": [
+          "マイクロソフト"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-141579",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-08"
+        },
+        "epss": {
+          "cve": "CVE-2026-141579",
+          "score": 0.0027,
+          "percentile": 0.19774,
+          "date": "2026-12-27"
+        }
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-141579"
+    }
+  ]
+}

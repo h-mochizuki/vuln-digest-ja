@@ -2405,7 +2405,23 @@
         "priority": "中",
         "generated": true
       },
-      "previous": []
+      "previous": [],
+      "updates": [
+        {
+          "date": "2026-12-28",
+          "kind": "ssvc",
+          "cve": "CVE-2026-55560",
+          "ssvc": {
+            "cve": "CVE-2026-55560",
+            "exploitation": "poc",
+            "automatable": "no",
+            "technical_impact": "total",
+            "date": "2026-12-28"
+          },
+          "priority_from": "中",
+          "priority_to": "高"
+        }
+      ]
     }
   ],
   "followups": [
@@ -8913,7 +8929,7 @@
         "priority": "中",
         "generated": true
       },
-      "priority": "中",
+      "priority": "高",
       "_entry": "CVE-2026-55560"
     },
     {
