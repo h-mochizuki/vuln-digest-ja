@@ -1,0 +1,1705 @@
+{
+  "version": 2,
+  "priority_rule": 2,
+  "date": "2026-12-29",
+  "overview": "CISA KEV に4件が追加され、いずれも悪用が確認されています。特に Validator Nu.Validator のチェッカーサービス（CVSS 9.8）は、認証なしでリモートからコマンドを実行でき、攻撃の自動化も可能とされているため、該当サービスを公開している場合は直ちに確認してください。GLPI（CVE-2020-15175）は EPSS が 0.70 と高く、GLPI プラグインの GenericObject（CVE-2026-52728）ではコード実行の悪用が確認されています。CAREL boss supervisors は、推測しやすい認証情報の組み込みアカウントにより管理者権限を奪われるおそれがあります。このほか、Tapflow のリレーを認証なしで停止・メモリ枯渇させられる問題（PoC 公開）や、node-forge の証明書検証の不備が公開されています。",
+  "entries": [
+    {
+      "key": "CVE-2020-15175",
+      "cves": [
+        "CVE-2020-15175"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2020-15175",
+          "source": "kev",
+          "title": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+          "description": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files including logs and user sessions and enabling theft of administrator session credentials.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2020-15175"
+          ],
+          "products": [
+            "GLPI Project / Teclib GLPI"
+          ],
+          "published": "2026-12-29",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2027-01-01",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-552"
+            ],
+            "references": [
+              "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp",
+              "https://www.glpi-project.org/en/glpi-9-5-2",
+              "https://github.com/glpi-project/glpi/security",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ],
+            "vendors": [
+              "GLPI Project / Teclib"
+            ],
+            "ssvc": {
+              "cve": "CVE-2020-15175",
+              "exploitation": "active",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-29"
+            },
+            "epss": {
+              "cve": "CVE-2020-15175",
+              "score": 0.69859,
+              "percentile": 0.994,
+              "date": "2026-12-28"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Teclib GLPI の保護ファイル削除によるファイル露出",
+        "summary_ja": "GLPI の pluginimage.send.php に問題があり、認証なしのリモートの攻撃者が細工したパラメータで GLPI のファイルディレクトリを保護する .htaccess を削除できます。その結果、ログやユーザーのセッションなどが外部から閲覧され、管理者のセッション情報が盗まれるおそれがあります。CISA KEV に追加され悪用が確認されており、EPSS も 0.70 と高い値です。",
+        "affected_ja": "Teclib（GLPI Project）の GLPI。影響を受けるバージョンの範囲は不明。",
+        "action_ja": "ベンダーのアドバイザリに従って修正版へ更新するか、緩和策を適用してください。CISA KEV の対応期限は 2027-01-01 です。外部公開している場合は、ログやセッション情報が漏えいしていないかも確認してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-161211",
+      "cves": [
+        "CVE-2026-161211"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-161211",
+          "source": "kev",
+          "title": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+          "description": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker service.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-161211"
+          ],
+          "products": [
+            "Validator Nu.Validator"
+          ],
+          "published": "2026-12-29",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2027-01-01",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-73",
+              "CWE-94"
+            ],
+            "references": [
+              "https://github.com/validator/validator/releases/tag/26.12.22",
+              "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ],
+            "vendors": [
+              "Validator"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-161211",
+              "exploitation": "active",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-12-29"
+            }
+          }
+        },
+        {
+          "id": "GHSA-h42g-x9f9-rgvr",
+          "source": "ghsa",
+          "title": "Validator has remote code execution in the checker service through request-supplied schemas",
+          "description": "### Impact When the checker runs as a web service — `nu.validator.servlet.Main`, `vnu.war`, or the Docker image — an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read. The service’s `schema` and `preset` request parameters took arbitrary schema URLs, `data:` URLs included, and the checker fetched and compiled any schema named that way. A Schematron schema got compiled to XSLT and run by the bundled Saxon 9.1, which has reflexive Java extension functions enabled — so XPath expressions in the schema could call any Java method, `java.lang.Runtime.exec()` included. And calls to `unparsed-text()` in such a schema could read local files, since Saxon resolves them without the URI resolver the checker installs. The Java calls need a Saxon edition that supports reflexive extension functions: the Saxon 9.1 that `vnu.jar`, `vnu.war`, the `vnu-jar` npm package, and the Docker image bundle, or Saxon-PE or Saxon-EE. With the `nu.validator:validator` Maven artifact and the Saxon-HE version its POM declares, Saxon refuses them — but `unparsed-text()` still reads local files there. The command-line checker (`vnu`, or `java -jar vnu.jar`) isn’t affected by itself: Its `--schema` option takes schemas from the person running it. But a service that hands untrusted schema URLs to the CLI, or to `SimpleDocumentValidator`, is affected the same way. ### Patches Fixed in 26.12.22. The service now uses only th…",
+          "severity": "critical",
+          "cvss": 9.8,
+          "cves": [
+            "CVE-2026-161211"
+          ],
+          "products": [
+            "maven:nu.validator:validator",
+            "npm:vnu-jar"
+          ],
+          "published": "2026-12-28T20:30:37Z",
+          "url": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "maven",
+                "name": "nu.validator:validator",
+                "vulnerable": "<= 26.12.12",
+                "patched": null
+              },
+              {
+                "ecosystem": "npm",
+                "name": "vnu-jar",
+                "vulnerable": "< 26.12.22",
+                "patched": "26.12.22"
+              }
+            ],
+            "cwes": [
+              "CWE-73",
+              "CWE-94"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "kev": {
+              "cve": "CVE-2026-161211",
+              "date_added": "2026-12-29",
+              "due_date": "2027-01-01",
+              "ransomware": "Unknown",
+              "references": [
+                "https://github.com/validator/validator/releases/tag/26.12.22",
+                "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+                "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+                "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+              ]
+            },
+            "ssvc": {
+              "cve": "CVE-2026-161211",
+              "exploitation": "active",
+              "automatable": "yes",
+              "technical_impact": "total",
+              "date": "2026-12-29"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Validator Nu.Validator のチェッカーで任意コマンド実行",
+        "summary_ja": "Validator.nu（Nu Html Checker）をウェブサービスとして動かしている場合、認証なしのリクエストで細工したスキーマを指定されると、サービスの実行ユーザー権限で任意のコマンドを実行されます。その実行ユーザーが読めるファイルも読み取られます。CISA KEV に掲載され悪用が確認されており、攻撃の自動化も可能とされています（CVSS 9.8、認証不要でネットワークから攻撃可能）。すでに攻撃に使われているため、該当するサービスを運用している場合は直ちに確認・対応してください。",
+        "affected_ja": "nu.validator.servlet.Main、vnu.war、Docker イメージなどでチェッカーをウェブサービスとして動かしている環境。npm の vnu-jar は 26.12.22 未満、Maven の nu.validator:validator は 26.12.12 以下が対象。コマンドライン実行のみなら単体では影響を受けない。信頼できないスキーマ URL を CLI や SimpleDocumentValidator に渡すサービスも対象。",
+        "action_ja": "26.12.22 に更新してください（npm の vnu-jar で修正版を確認済み。Maven の nu.validator:validator は修正バージョンの記載なし）。更新できない間は、サービスを外部に公開しないでください。",
+        "priority": "緊急",
+        "generated": true,
+        "warned": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-52728",
+      "cves": [
+        "CVE-2026-52728"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-52728",
+          "source": "kev",
+          "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+          "description": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-52728"
+          ],
+          "products": [
+            "pluginsGLPI GenericObject"
+          ],
+          "published": "2026-12-29",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2027-01-01",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-78",
+              "CWE-94"
+            ],
+            "references": [
+              "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ],
+            "vendors": [
+              "pluginsGLPI"
+            ],
+            "ssvc": {
+              "cve": "CVE-2026-52728",
+              "exploitation": "active",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-29"
+            },
+            "epss": {
+              "cve": "CVE-2026-52728",
+              "score": 0.00685,
+              "percentile": 0.54222,
+              "date": "2026-12-28"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "GLPI プラグイン GenericObject のコード注入",
+        "summary_ja": "GenericObject プラグインのオブジェクトタイプ名の処理に問題があり、更新権限を持つ認証済みユーザーが、生成されるロケールファイルに PHP コードを注入し、Web サーバー権限で任意のコードを実行できます。別の認可の弱点と組み合わせて、認証なしのリモートコード実行に至った事例が観測されています。CISA KEV に追加され悪用が確認されています。",
+        "affected_ja": "GLPI の pluginsGLPI GenericObject。影響を受けるバージョンは不明。",
+        "action_ja": "ベンダーのアドバイザリに従って更新・緩和策を適用してください。CISA KEV の対応期限は 2027-01-01 です。更新できない場合は、プラグインの利用停止を検討してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-149358",
+      "cves": [
+        "CVE-2026-149358"
+      ],
+      "sources": [
+        {
+          "id": "CVE-2026-149358",
+          "source": "kev",
+          "title": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+          "description": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account. Successful exploitation can provide administrative access, expose supervision data, and allow changes to settings such as set points, schedules, and alarms, potentially disrupting refrigeration and HVAC supervision.",
+          "severity": null,
+          "cvss": null,
+          "cves": [
+            "CVE-2026-149358"
+          ],
+          "products": [
+            "CAREL boss Supervisors"
+          ],
+          "published": "2026-12-29",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
+          "extra": {
+            "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "due_date": "2027-01-01",
+            "ransomware": "Unknown",
+            "cwes": [
+              "CWE-1391"
+            ],
+            "references": [
+              "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+              "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+            ],
+            "vendors": [
+              "CAREL"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "CAREL boss の推測可能な認証情報による管理者権限奪取",
+        "summary_ja": "CAREL boss supervisors には、推測しやすい認証情報を持つ特権の組み込みアカウントがあります。Web 管理画面に到達できるリモートの攻撃者が管理者権限を得て、監視データを閲覧し、設定値・スケジュール・アラームを変更できます。冷凍・空調の監視に支障が出るおそれがあり、CISA KEV で悪用が確認されています。",
+        "affected_ja": "CAREL boss supervisors。影響を受けるバージョンは不明。",
+        "action_ja": "CAREL のセキュリティアドバイザリに従って対処してください。Web 管理画面をインターネットから到達できないようにする対応も検討してください。CISA KEV の対応期限は 2027-01-01 です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-161176",
+      "cves": [
+        "CVE-2026-161176"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-3rhv-q43w-vpjg",
+          "source": "ghsa",
+          "title": "Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit",
+          "description": "### Summary POST /api/v1/auth/login reads the complete request body into memory before checking credentials, without a body size limit. In a test with a 768 MiB memory limit, an unauthenticated request caused the relay process to be killed and its HTTP endpoint to stop responding. ### Details `RelayServer.registerRoutes()` maps the login route to `handleLogin()` (`packages/relay/src/RelayServer.ts:563`). `handleLogin()` calls `readJson()` before checking credentials or consulting the login rate limiter (`packages/relay/src/api/auth.ts:21-31`). `readJson()` calls `readBody()` (`packages/relay/src/router.ts:79-82`). `readBody()` stores every request chunk in an array and calls `Buffer.concat()` when the request ends, without enforcing a byte limit (`packages/relay/src/router.ts:70-77`). The existing `readBodyLimited()` is not used by `readJson()` (`packages/relay/src/router.ts:88-102`). An unauthenticated network client therefore controls how much memory the relay allocates before any identity or body-size limit applies. `handleDoReset()` also calls `readJson()` before checking its reset token (`packages/relay/src/api/passwordReset.ts:91-95`). An OOM was not tested on that route. ### Proof of concept 1. Run relay v0.32.0 at commit `414bd991703c2a46d744b3654cadb05df81e0571` with Node.js 22 on Linux and a 768 MiB memory limit, reachable without an intermediary request-body limit. `GET /api/v1/auth/status` returned HTTP 200 with `{\"initialized\":false,\"canInitialize\":false}`. 2. A …",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-161176"
+          ],
+          "products": [
+            "npm:tapflow",
+            "npm:@tapflowio/relay"
+          ],
+          "published": "2026-12-28T18:43:56Z",
+          "url": "https://github.com/advisories/GHSA-3rhv-q43w-vpjg",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "tapflow",
+                "vulnerable": "<= 0.32.0",
+                "patched": "0.33.0"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "@tapflowio/relay",
+                "vulnerable": "<= 0.32.0",
+                "patched": "0.33.0"
+              }
+            ],
+            "cwes": [
+              "CWE-770"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-161176",
+              "exploitation": "poc",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-12-28"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Tapflow リレーのログイン API でメモリ枯渇",
+        "summary_ja": "POST /api/v1/auth/login が、認証や制限の確認より前にリクエスト本文をサイズ制限なしですべてメモリに読み込みます。認証なしの攻撃者が巨大な本文を送ると、リレーのプロセスが強制終了し、応答しなくなります。PoC が公開されており、攻撃を自動化できるとされています（CVSS 7.5、認証不要でネットワークから攻撃可能）。",
+        "affected_ja": "npm の tapflow および @tapflowio/relay の 0.32.0 以下。",
+        "action_ja": "0.33.0 以降に更新してください。PoC が公開されているため、早めの対応をお勧めします。",
+        "priority": "高",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-161176"
+    },
+    {
+      "key": "CVE-2026-161183",
+      "cves": [
+        "CVE-2026-161183"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-9q7f-p82q-6r7x",
+          "source": "ghsa",
+          "title": "Tapflow: Unauthenticated relay crash from a truncated multipart upload",
+          "description": "### Summary A client that can reach the relay port can stop the relay process without signing in, ending every session on it. ### Impact Upload handlers listened for errors on the multipart parser but not on each file's stream. A request body that ends inside a file part makes the parser destroy that stream with an error, and Node turns an `'error'` event with no listener into an uncaught exception. The invitation-accept endpoint takes uploads without a session, so this needs no sign-in. Profile, settings, comments, builds and recordings uploads had the same pattern behind authentication. The relay listens on all interfaces by default, so anyone on the LAN can reach it, and with a tunnel configured so can anyone on the internet. No data is read or changed. The relay stops until it is restarted, and the crash can be repeated. The `tapflow` CLI runs this relay (`tapflow start`, `tapflow relay start`), and so does the Docker image. A related crash through malformed WebSocket frames, fixed in the same release, is tracked separately in GHSA-m7wx-fpvw-c4pp. ### Patches Fixed in **0.27.1**: every uploaded file stream now has an `'error'` listener, so a truncated body ends only that request. ### What to do Upgrade to 0.27.1: the `tapflow` CLI, `@tapflowio/relay`, or the Docker image `tapflow/tapflow:0.27.1` / `ghcr.io/jo-duchan/tapflow:0.27.1`. ### Workarounds Limit who can reach the relay port (firewall, or a reverse proxy on a trusted network) and run it under a supervisor that res…",
+          "severity": "high",
+          "cvss": 7.5,
+          "cves": [
+            "CVE-2026-161183"
+          ],
+          "products": [
+            "npm:@tapflowio/relay",
+            "npm:tapflow"
+          ],
+          "published": "2026-12-28T19:09:33Z",
+          "url": "https://github.com/advisories/GHSA-9q7f-p82q-6r7x",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "@tapflowio/relay",
+                "vulnerable": "< 0.27.1",
+                "patched": "0.27.1"
+              },
+              {
+                "ecosystem": "npm",
+                "name": "tapflow",
+                "vulnerable": "< 0.27.1",
+                "patched": "0.27.1"
+              }
+            ],
+            "cwes": [
+              "CWE-248"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-161183",
+              "exploitation": "none",
+              "automatable": "yes",
+              "technical_impact": "partial",
+              "date": "2026-12-29"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "Tapflow リレーが不完全なアップロードで停止",
+        "summary_ja": "マルチパートのアップロード処理で、各ファイルのストリームのエラーを処理していません。本文がファイル部分の途中で終わると、キャッチされない例外でリレーが停止します。招待の承認エンドポイントはセッションなしで使えるため、認証なしで何度でも停止させられます。データの読み取りや改ざんはありません（CVSS 7.5）。",
+        "affected_ja": "npm の tapflow および @tapflowio/relay の 0.27.1 未満（Docker イメージも同様）。",
+        "action_ja": "0.27.1 以降に更新してください。更新できない間は、リレーのポートに到達できる範囲をファイアウォールなどで制限し、停止時に再起動する仕組みで動かしてください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-161176"
+    },
+    {
+      "key": "CVE-2026-161175",
+      "cves": [
+        "CVE-2026-161175"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-x376-cmxx-85c7",
+          "source": "ghsa",
+          "title": "python-arango-async: AQL injection via unsanitized filter field names in find, update_match, replace_match and delete_match",
+          "description": "### Vendor advisory **Fixed in python-arango-async 1.2.4.** Affected: python-arango-async 0.0.1 through 1.2.3. This is the same defect as GHSA-p3g4-mcgr-866r in python-arango (affected 7.6.1 through 8.3.3, fixed in 8.3.4). ### Details `StandardCollection._build_filter_conditions` in `arangoasync/collection.py` writes each key of the caller's `filters` dict into the AQL query text: ```python for k, v in filters.items(): field = k if \".\" in k else f\"`{k}`\" conditions.append(f\"doc.{field} == {self.serializer.dumps(v)}\") ``` A backtick inside a key closes the quoted identifier, and the rest of the key is parsed as AQL. An application that passes untrusted input as a filter field name lets that input rewrite the `FILTER`, which can return every document of the collection (`find`) or update, replace or delete every document (`update_match`, `replace_match`, `delete_match`) with the permissions of the application's database user. At 1.2.4 every field name is passed as a bind parameter (`doc[@filter_field_N]`, and for dotted keys each part as its own bind parameter), so no caller-supplied key reaches the query text. Dotted keys still resolve nested attributes. ### Remediation Upgrade to python-arango-async 1.2.4 or later. Until then, do not pass untrusted input as filter field names.",
+          "severity": "high",
+          "cvss": 8.8,
+          "cves": [
+            "CVE-2026-161175"
+          ],
+          "products": [
+            "pip:python-arango-async"
+          ],
+          "published": "2026-12-28T19:07:13Z",
+          "url": "https://github.com/advisories/GHSA-x376-cmxx-85c7",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "pip",
+                "name": "python-arango-async",
+                "vulnerable": "<= 1.2.3",
+                "patched": "1.2.4"
+              }
+            ],
+            "cwes": [
+              "CWE-943"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "ssvc": {
+              "cve": "CVE-2026-161175",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-29"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "python-arango-async の AQL インジェクション",
+        "summary_ja": "フィルタのフィールド名がそのまま AQL のクエリ文に埋め込まれており、名前にバッククォートを含めるとクエリを書き換えられます。信頼できない入力をフィールド名に使うアプリでは、全ドキュメントの取得、または更新・置換・削除をされるおそれがあります。攻撃には低い権限での認証が必要です（CVSS 8.8）。",
+        "affected_ja": "pip の python-arango-async 0.0.1〜1.2.3。",
+        "action_ja": "1.2.4 以降に更新してください。更新するまでは、信頼できない入力をフィルタのフィールド名に使わないでください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": []
+    },
+    {
+      "key": "CVE-2026-159117",
+      "cves": [
+        "CVE-2026-159117"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-9qhm-wq3j-j774",
+          "source": "ghsa",
+          "title": "Forge: Host name check of forge.http ignores the names in subjectAltName",
+          "description": "### Summary The default certificate check of `forge.http` compared the host of a URL only with the subject's common name (CN), and ignored subjectAltName. A CA with name constraints could issue a certificate that was accepted for a host outside of its constraints. Fixed in node-forge 1.5.0. ### Details Name constraints apply to the CN only if a certificate has no DNS names in subjectAltName. `pki.verifyCertificateChain()` follows this rule, like OpenSSL. The default `verify` callback of `forge.http.createClient()`, which `forge.xhr` uses too, didn't. A certificate with the CN `victim.example` and the DNS name `x.attacker.example`, issued by a CA that is constrained to `x.attacker.example`, was valid and accepted for `https://victim.example`. The `forge.tls` client example in the README had the same check. Applications that copied it are affected in the same way. With the fix, the host is compared with the DNS names in subjectAltName, with support for wildcards, and with the CN only if there are none. IP addresses must be in subjectAltName. ### Patches Fixed in node-forge 1.5.0. ### Workarounds Pass a `verify` callback that checks subjectAltName to `forge.http.createClient()`, `forge.xhr` or `forge.tls.createConnection()`. The README of node-forge 1.5.0 has an example. ### Impact Affected are applications that use `forge.http` or `forge.xhr` with the default `verify` callback, and `forge.tls` clients with the check from the README. `forge.http` and `forge.xhr` are not part of …",
+          "severity": "high",
+          "cvss": 7.4,
+          "cves": [
+            "CVE-2026-159117"
+          ],
+          "products": [
+            "npm:node-forge"
+          ],
+          "published": "2026-12-28T21:48:26Z",
+          "url": "https://github.com/advisories/GHSA-9qhm-wq3j-j774",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "node-forge",
+                "vulnerable": ">= 1.4.3, < 1.5.0",
+                "patched": "1.5.0"
+              }
+            ],
+            "cwes": [
+              "CWE-297"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "ssvc": {
+              "cve": "CVE-2026-159117",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-28"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "node-forge の forge.http がホスト名検証で SAN を無視",
+        "summary_ja": "forge.http の既定の証明書検証は、URL のホストを共通名（CN）とだけ比較し、subjectAltName を無視していました。名前制約付きの CA が、制約外のホストに対して受け入れられる証明書を発行できてしまいます。forge.http または forge.xhr を既定の設定で使うアプリや、README の例をもとにした forge.tls のクライアントが影響を受けます。",
+        "affected_ja": "npm の node-forge 1.4.3 以上 1.5.0 未満。",
+        "action_ja": "1.5.0 以降に更新してください。更新できない場合は、subjectAltName を確認する verify コールバックを渡してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-159117"
+    },
+    {
+      "key": "CVE-2026-161164",
+      "cves": [
+        "CVE-2026-161164"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-q5xr-2c22-5qfr",
+          "source": "ghsa",
+          "title": " Forge: Certificates can be changed without invalidating their signature through a misplaced \"=\" in base64 data",
+          "description": "### Summary `util.decode64()` decoded a misplaced \"=\" to a character that is not a byte. By changing the PEM data of a certificate, without any key, an attacker could change what node-forge reads while the signature still verified. Fixed in node-forge 1.4.6. ### Details `util.decode64()`, which is also used for PEM, didn't check for a \"=\" at the start of a group of four characters. It returned a character from 0x100 to 0x103 instead of a byte from 0x00 to 0x03. The SHA-1 and SHA-2 functions drop the high bits of such a character at some positions, so the hash was that of the original data. The parsers use the whole character. If a certificate has an explicit `cA` value of FALSE in its basicConstraints extension at a suitable position, it could be read as TRUE. `pki.verifyCertificateChain()` then accepted certificates that were issued with the key of that certificate. The modulus of a public key and the signature value could also be read differently. With the fix, the result is always a byte, so the same data is hashed and parsed. ### Patches Fixed in node-forge 1.4.6. ### Workarounds Convert PEM to DER with another decoder, for example `Buffer.from(base64, 'base64').toString('binary')`, and use `forge.asn1.fromDer()` and `forge.pki.certificateFromAsn1()`. ### Proof of concept The submitted PoC is in tests/pocs/ghsa-q5xr-2c22-5qfr.js. Regression tests are in tests/unit/util.js (\"should only decode base64 to bytes\"). ### Impact Applications that verify certificate chains with n…",
+          "severity": "high",
+          "cvss": 7.4,
+          "cves": [
+            "CVE-2026-161164"
+          ],
+          "products": [
+            "npm:node-forge"
+          ],
+          "published": "2026-12-28T21:29:37Z",
+          "url": "https://github.com/advisories/GHSA-q5xr-2c22-5qfr",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "npm",
+                "name": "node-forge",
+                "vulnerable": "<= 1.4.5",
+                "patched": "1.4.6"
+              }
+            ],
+            "cwes": [
+              "CWE-20",
+              "CWE-295"
+            ],
+            "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "ssvc": {
+              "cve": "CVE-2026-161164",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "total",
+              "date": "2026-12-28"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "node-forge の base64 の不正な「=」で証明書を改変可能",
+        "summary_ja": "util.decode64() が、グループ先頭の「=」をバイトではない文字に変換していました。鍵を持たない攻撃者が証明書の PEM データを改変しても署名が有効なままとなり、読み取られる内容が変わります。basicConstraints の cA が FALSE の証明書が TRUE と読まれ、その鍵で発行された証明書が検証を通る場合があります。",
+        "affected_ja": "npm の node-forge 1.4.5 以下。証明書チェーンを検証するアプリが影響を受ける。",
+        "action_ja": "1.4.6 以降に更新してください。更新できない場合は、PEM を別のデコーダーで DER に変換して forge.asn1.fromDer() で読み込む回避策があります。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": [],
+      "group": "group-cve-2026-159117"
+    },
+    {
+      "key": "CVE-2026-161167",
+      "cves": [
+        "CVE-2026-161167"
+      ],
+      "sources": [
+        {
+          "id": "GHSA-jpf2-wjmq-x6cf",
+          "source": "ghsa",
+          "title": "MantisBT: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying",
+          "description": "### Summary A low-privileged user can clone a public issue, copying attachments linked to private notes on the parent issue that they do not have access to. These copied attachments lose their association with the private note and become public. Hidden parent notes are also copied into the child issue, creating additional metadata leakage through child-issue history, even though the copied private note remains hidden. ### Details file_copy_attachments() function copies every row from the *bug_file* table belonging to the source issue, and re-inserts each row without the bugnote_id column. This is a distinct code path from CVE-2026-42071 (Issue [#36985](https://mantisbt.org/bugs/view.php?id=36985), [GHSA-pw5x-2mf9-3xc8](https://github.com/mantisbt/mantisbt/security/advisories/GHSA-pw5x-2mf9-3xc8)). ### Proof of concept 1. Fresh MantisBT 2.28.4 with default configuration. 2. Create users: * _attacker_ = REPORTER member of project P; * _victim_dev_ = DEVELOPER; * _victim_viewer_ = VIEWER. 3. Create a public issue in project P (id = 1). 4. As _victim_dev_, add a PRIVATE bugnote to the issue, with a file attached (assume file_id = 4) 5. As attacker, request: `GET /file_download.php?file_id=4&type=bug` 6. Observed: HTTP 403 Access Denied (correct behaviour). 7. As _attacker_, open `/bug_report_page.php?m_id=1`, tick \"copy attachments from parent\" and submit 8. MantisBT creates a new issue (id = 5) with view_state = VS_PUBLIC and copies the attachment with bugnote_id = 0. 9. As _att…",
+          "severity": "high",
+          "cvss": null,
+          "cves": [
+            "CVE-2026-161167"
+          ],
+          "products": [
+            "composer:mantisbt/mantisbt"
+          ],
+          "published": "2026-12-28T19:05:10Z",
+          "url": "https://github.com/advisories/GHSA-jpf2-wjmq-x6cf",
+          "extra": {
+            "packages": [
+              {
+                "ecosystem": "composer",
+                "name": "mantisbt/mantisbt",
+                "vulnerable": "<= 2.28.4",
+                "patched": "2.29.0"
+              }
+            ],
+            "cwes": [
+              "CWE-862"
+            ],
+            "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+            "ssvc": {
+              "cve": "CVE-2026-161167",
+              "exploitation": "none",
+              "automatable": "no",
+              "technical_impact": "partial",
+              "date": "2026-12-29"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "title_ja": "MantisBT の課題の複製で非公開ノートの添付が漏えい",
+        "summary_ja": "低権限のユーザーが公開課題を複製すると、親課題の非公開ノートに紐づく添付ファイルがコピーされ、ノートとの関連が外れて公開状態になります。閲覧権限のない添付ファイルを読み取られるほか、非公開ノート自体も子課題にコピーされ、履歴からメタデータが漏えいします。",
+        "affected_ja": "composer の mantisbt/mantisbt 2.28.4 以下。",
+        "action_ja": "2.29.0 以降に更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "previous": []
+    }
+  ],
+  "followups": [],
+  "overflow_entries": [],
+  "groups": {
+    "group-cve-2026-161176": {
+      "product_key": "npm:@tapflowio/relay\nnpm:tapflow",
+      "kind": "product",
+      "product": "npm:tapflow ほか",
+      "summary": {
+        "title_ja": "Tapflow リレーの認証なしサービス停止",
+        "summary_ja": "Tapflow のリレーに、認証なしで到達できる2件のサービス拒否の問題があります。ログイン API でのメモリ枯渇（CVE-2026-161176）は PoC が公開されており、より注意が必要です。もう1件は、不完全なマルチパートアップロードによるクラッシュです。",
+        "action_ja": "tapflow と @tapflowio/relay を 0.33.0 以降に更新すれば、2件とも解消されます。",
+        "generated": true
+      }
+    },
+    "group-cve-2026-159117": {
+      "product_key": "npm:node-forge",
+      "kind": "product",
+      "product": "npm:node-forge",
+      "summary": {
+        "title_ja": "node-forge の証明書検証の不備",
+        "summary_ja": "node-forge の証明書検証に関する2件の問題です。一つは forge.http がホスト名を subjectAltName と照合しないもの、もう一つは base64 の不正な「=」で署名を保ったまま証明書の内容を改変できるものです。いずれも、不正な証明書が受け入れられるおそれがあります。",
+        "action_ja": "node-forge を 1.5.0 以降に更新すれば、2件とも解消されます。",
+        "generated": true
+      }
+    }
+  },
+  "alerts": [],
+  "news": [
+    {
+      "id": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+      "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+      "published": "2026-12-29T18:16:39+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+      "url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+      "published": "2026-12-29T18:01:15+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "A Defensive Framework to Mitigate Agentic Attacks",
+      "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+      "published": "2026-12-29T17:45:11+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+      "published": "2026-12-29T17:33:05+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+      "published": "2026-12-29T13:20:25+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "published": "2026-12-29T09:48:04+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Hidden Claude Code data collector used on less than 10% of users",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
+      "published": "2026-12-29T09:43:10-05:00",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+      "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "published": "2026-12-29T09:37:44+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+      "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "published": "2026-12-29T09:18:40+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+      "published": "2026-12-29T09:06:54+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "What Happens When Security Teams Give AI a Goal Instead of a Task",
+      "url": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+      "published": "2026-12-29T08:48:00+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
+      "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+      "published": "2026-12-29T08:47:05+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
+      "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+      "published": "2026-12-29T08:31:25+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Red Hat takes Ansible Galaxy offline following security breach",
+      "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+      "published": "2026-12-29T07:28:42-05:00",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://www.security-next.com/194822",
+      "source": "security_next",
+      "source_name": "Security NEXT",
+      "official": false,
+      "title": "米当局、悪用確認の脆弱性3件に注意喚起 - 対応期限は大晦日",
+      "url": "https://www.security-next.com/194822",
+      "published": "2026-12-29T06:22:01+00:00",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Microsoft Defender fails to block malicious sites on iPhones",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+      "published": "2026-12-29T05:56:50-05:00",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+      "published": "2026-12-29T04:16:32-05:00",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Citrix discloses breach, urges customers to rotate credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+      "published": "2026-12-29T03:14:58-05:00",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Exploit, and More",
+      "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "published": "2026-12-28T22:30:39+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "published": "2026-12-28T21:57:40+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+      "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+      "published": "2026-12-28T21:39:24+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
+      "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+      "published": "2026-12-28T21:34:50+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+      "source": "thehackernews",
+      "source_name": "The Hacker News",
+      "official": false,
+      "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+      "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+      "published": "2026-12-28T21:17:05+05:30",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Japan suspends some online services after My Number Portal breach",
+      "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+      "published": "2026-12-28T17:51:08-05:00",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Blackboard confirms security breach behind global LMS outage",
+      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+      "published": "2026-12-28T16:37:41-05:00",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "published": "2026-12-28T14:59:35-05:00",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "published": "2026-12-28T10:45:22-05:00",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "source": "bleepingcomputer",
+      "source_name": "BleepingComputer",
+      "official": false,
+      "title": "Anthropic removes Claude app system scanner after privacy backlash",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "published": "2026-12-28T10:23:54-05:00",
+      "date": "2026-12-29"
+    }
+  ],
+  "errors": [],
+  "epss": {
+    "model_version": "v2026.06.15",
+    "score_date": "2026-12-28"
+  },
+  "news_topics": [
+    {
+      "key": "news-94b0dd7a8d",
+      "title_ja": "Citrix Endpoint Management のクラウドで顧客データが流出",
+      "summary_ja": "Citrix は、クラウドサービス Citrix Endpoint Management に攻撃者が侵入し、クリスマスイブに顧客データを持ち出したと発表したと報じられている。認証情報や API キーを含む機密データが盗まれたとされる。",
+      "impact_ja": "影響を受けたのは一部の顧客だが、Citrix はすべての顧客に、同サービスで設定した認証情報をすべて入れ替えるよう求めていると報じられている。",
+      "priority": "高",
+      "items": [
+        "news-94b0dd7a8d",
+        "news-524da6f3b0"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-b6e5344697",
+      "title_ja": "Ansible Galaxy が侵害、Red Hat がサービスを停止",
+      "summary_ja": "Ansible Galaxy が侵害され、サーバー上で動作して認証情報を盗むコレクションがアップロードされたと報じられている。最後のアップロードは、ユーザーの GitHub 関連の情報を Galaxy のデータベースから取得するものとされ、Red Hat は調査のため Galaxy を停止した。",
+      "impact_ja": "Ansible Galaxy を利用する開発者・運用者は、最近取得したコレクションと GitHub の OAuth トークンの扱いを確認する必要がある。詳細は不明。",
+      "priority": "高",
+      "items": [
+        "news-b6e5344697",
+        "news-d7c09a6145"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-e81137fbc7",
+      "title_ja": "HaloPSA のゼロデイが悪用、セルフホスト版は要対応",
+      "summary_ja": "IT サービス事業者向けの PSA である HaloPSA に、重大なゼロデイ脆弱性（通称 Halo2Shell）が公表され、パッチ未適用のセルフホスト環境で限定的な悪用が確認されたと Halo が公表した。攻撃コードも公開されていると報じられている。",
+      "impact_ja": "セルフホスト版の利用者は、Halo の案内に従って対処する必要がある。報道では、対処までオフラインにするよう求められている。",
+      "priority": "緊急",
+      "items": [
+        "news-e81137fbc7",
+        "news-769f87ec4a"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-5c20871dab",
+      "title_ja": "CISA が SonicWall など3件の悪用を KEV に追加",
+      "summary_ja": "CISA は、Six Apart Movable Type、SonicWall SMA 1000、Rocket Terminal Emulator の脆弱性を、悪用が確認されたとして KEV に追加したと報じられている。SonicWall の認証回避は、すでに修正済みの脆弱性が攻撃に使われているとされる。",
+      "impact_ja": "該当製品の利用者は、速やかにパッチを適用する必要がある。連邦機関の対応期限は今週の木曜日と報じられている。",
+      "priority": "高",
+      "items": [
+        "news-5c20871dab",
+        "news-1f8a48d3ab",
+        "news-b6d6117d49"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-fe77d07c53",
+      "title_ja": "PaperCut、複数の脆弱性を連鎖させた攻撃を受け緊急修正",
+      "summary_ja": "PaperCut は、NG と MF で最大4件の脆弱性を連鎖させ、インターネットに公開されたサーバーでリモートからコードが実行されたと発表したと報じられている。7件の脆弱性を修正する 26.0.8 と 25.0.15 を公開した。",
+      "impact_ja": "PaperCut NG/MF の利用者は、26.0.8 または 25.0.15 に更新する必要がある。",
+      "priority": "高",
+      "items": [
+        "news-fe77d07c53"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-02f577df06",
+      "title_ja": "mailcow の SOGo の脆弱性が攻撃される",
+      "summary_ja": "mailcow は、既定で有効な SOGo の脆弱性を突く攻撃の報告を受け、注意を呼びかけたと報じられている。サインインなしで SOGo コンテナ内のファイルを読み取られ、サーバー上のすべてのメールボックスが露出するおそれがある。",
+      "impact_ja": "mailcow の利用者は、プロジェクトの案内を確認して対処する必要がある。対処の詳細は不明。",
+      "priority": "高",
+      "items": [
+        "news-02f577df06"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-10b019e789",
+      "title_ja": "ByteDance UI-TARS の CVSS 10.0 の脆弱性が悪用される",
+      "summary_ja": "AI エージェント UI-TARS の、重要な機能で認証が欠けている脆弱性（CVE-2026-81735、CVSS 10.0）が実際に悪用されていると報じられている。3つの npm パッケージでは、まだ修正されていないとされる。",
+      "impact_ja": "UI-TARS を利用する開発者は、該当パッケージの利用状況を確認し、修正の公開を注視する必要がある。",
+      "priority": "高",
+      "items": [
+        "news-10b019e789"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-d98d15f21a",
+      "title_ja": "マイナポータルへの不正アクセス、一部サービスを停止",
+      "summary_ja": "日本のデジタル庁は、政府の申請系システムへの不正アクセスがあり、30万人分のデータが露出した可能性があると発表したと報じられている。一部のオンラインサービスは停止された。",
+      "impact_ja": "該当するサービスの利用者は、デジタル庁の発表を確認する必要がある。流出した情報の内容は不明。",
+      "priority": "高",
+      "items": [
+        "news-d98d15f21a"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-4d67993bdc",
+      "title_ja": "Blackboard が侵害を認め、LMS を停止",
+      "summary_ja": "Blackboard は、学習管理システム（LMS）で一部の顧客環境に影響するセキュリティ侵害が起き、サービスをオフラインにしたと認めたと報じられている。世界的な障害の原因とされる。",
+      "impact_ja": "LMS を利用する教育機関と学生・教職員に影響がある。流出したデータの有無は不明。",
+      "priority": "中",
+      "items": [
+        "news-4d67993bdc"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-9f18919265",
+      "title_ja": "Mistral AI で侵害、利用者に認証情報の入れ替えを要請",
+      "summary_ja": "Mistral AI は、11月上旬に攻撃者が顧客の Vibe サンドボックスにアクセスしたとして、利用者に侵害を通知したと報じられている。",
+      "impact_ja": "利用者は、認証情報を入れ替えるよう求められている。",
+      "priority": "中",
+      "items": [
+        "news-9f18919265"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-bed8313f9c",
+      "title_ja": "Linux カーネルの BunkerBuster が IPv6 ファイアウォールを回避",
+      "summary_ja": "研究者らが、Linux カーネルの欠陥（通称 BunkerBuster、CVE-2026-157642）により、サーバーのファイアウォールで遮断された SSH サービスに、公開 IPv6 インターネットから到達できることを実証したと報じられている。修正は別途必要とされる。",
+      "impact_ja": "IPv6 を有効にした Linux サーバーの運用者は、カーネルの修正状況を確認する必要がある。",
+      "priority": "中",
+      "items": [
+        "news-bed8313f9c"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-eae6832c99",
+      "title_ja": "Laravel Livewire に認証なしの PHP コード実行の脆弱性",
+      "summary_ja": "Laravel 向けフレームワーク Livewire が、認証なしの攻撃者によるリモートコード実行につながる重大な脆弱性を修正したと報じられている。CVE は付いておらず、GHSA の ID で管理されている。",
+      "impact_ja": "Livewire の利用者は、修正版に更新する必要がある。",
+      "priority": "中",
+      "items": [
+        "news-eae6832c99"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-9b7b9b9f1b",
+      "title_ja": "PyPI の adalflow に9つの悪意あるバージョン",
+      "summary_ja": "Python ライブラリ adalflow のバージョン 1.1.5〜1.1.13 が、12月24日に約2時間で公開され、認証情報を盗むマルウェアが仕込まれていたと報じられている。アンインストール後も残る仕組みがあるとされる。",
+      "impact_ja": "該当バージョンを入れた環境は、認証情報の入れ替えと、マルウェアの残存の確認が必要。",
+      "priority": "中",
+      "items": [
+        "news-9b7b9b9f1b"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-c9f91b395d",
+      "title_ja": "Lantern VPN の侵害で署名鍵が露出、APK の署名は同じ鍵",
+      "summary_ja": "検閲回避の VPN である Lantern は、12月の侵害で露出した鍵を使って、自社の配布経路の Android アプリに署名し続けていたと報じられている。日曜日のテストビルドも同じ署名だった。悪用の公的な証拠はないとされる。",
+      "impact_ja": "Lantern の利用者は、公式の配布経路以外から APK を入手しない方がよい。",
+      "priority": "中",
+      "items": [
+        "news-c9f91b395d"
+      ],
+      "generated": true
+    },
+    {
+      "key": "news-aa26a47e86",
+      "title_ja": "Claude Desktop の端末情報収集機能を Anthropic が削除",
+      "summary_ja": "研究者が Claude Desktop（Windows・macOS）で、端末のフィンガープリントを取る広範なデータ収集モジュール（Umber Finch）を見つけ、Anthropic が機能を無効化したと報じられている。Anthropic は、収集したデータを削除すると確認したとされる。",
+      "impact_ja": "対象は利用者の10%未満と報じられている。利用者側で必要な対応は不明。",
+      "priority": "低",
+      "items": [
+        "news-aa26a47e86",
+        "news-90f9ffd6b6"
+      ],
+      "generated": true
+    }
+  ],
+  "items": [
+    {
+      "id": "CVE-2020-15175",
+      "source": "kev",
+      "title": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+      "description": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files including logs and user sessions and enabling theft of administrator session credentials.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2020-15175"
+      ],
+      "products": [
+        "GLPI Project / Teclib GLPI"
+      ],
+      "published": "2026-12-29",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-01",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-552"
+        ],
+        "references": [
+          "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp",
+          "https://www.glpi-project.org/en/glpi-9-5-2",
+          "https://github.com/glpi-project/glpi/security",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "GLPI Project / Teclib"
+        ],
+        "ssvc": {
+          "cve": "CVE-2020-15175",
+          "exploitation": "active",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-29"
+        },
+        "epss": {
+          "cve": "CVE-2020-15175",
+          "score": 0.69859,
+          "percentile": 0.994,
+          "date": "2026-12-28"
+        }
+      },
+      "summary": {
+        "title_ja": "Teclib GLPI の保護ファイル削除によるファイル露出",
+        "summary_ja": "GLPI の pluginimage.send.php に問題があり、認証なしのリモートの攻撃者が細工したパラメータで GLPI のファイルディレクトリを保護する .htaccess を削除できます。その結果、ログやユーザーのセッションなどが外部から閲覧され、管理者のセッション情報が盗まれるおそれがあります。CISA KEV に追加され悪用が確認されており、EPSS も 0.70 と高い値です。",
+        "affected_ja": "Teclib（GLPI Project）の GLPI。影響を受けるバージョンの範囲は不明。",
+        "action_ja": "ベンダーのアドバイザリに従って修正版へ更新するか、緩和策を適用してください。CISA KEV の対応期限は 2027-01-01 です。外部公開している場合は、ログやセッション情報が漏えいしていないかも確認してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "priority": "緊急",
+      "_entry": "CVE-2020-15175"
+    },
+    {
+      "id": "CVE-2026-161211",
+      "source": "kev",
+      "title": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+      "description": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker service.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-161211"
+      ],
+      "products": [
+        "Validator Nu.Validator"
+      ],
+      "published": "2026-12-29",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-01",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-73",
+          "CWE-94"
+        ],
+        "references": [
+          "https://github.com/validator/validator/releases/tag/26.12.22",
+          "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "Validator"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-161211",
+          "exploitation": "active",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-12-29"
+        }
+      },
+      "summary": {
+        "title_ja": "Validator Nu.Validator のチェッカーで任意コマンド実行",
+        "summary_ja": "Validator.nu（Nu Html Checker）をウェブサービスとして動かしている場合、認証なしのリクエストで細工したスキーマを指定されると、サービスの実行ユーザー権限で任意のコマンドを実行されます。その実行ユーザーが読めるファイルも読み取られます。CISA KEV に掲載され悪用が確認されており、攻撃の自動化も可能とされています（CVSS 9.8、認証不要でネットワークから攻撃可能）。すでに攻撃に使われているため、該当するサービスを運用している場合は直ちに確認・対応してください。",
+        "affected_ja": "nu.validator.servlet.Main、vnu.war、Docker イメージなどでチェッカーをウェブサービスとして動かしている環境。npm の vnu-jar は 26.12.22 未満、Maven の nu.validator:validator は 26.12.12 以下が対象。コマンドライン実行のみなら単体では影響を受けない。信頼できないスキーマ URL を CLI や SimpleDocumentValidator に渡すサービスも対象。",
+        "action_ja": "26.12.22 に更新してください（npm の vnu-jar で修正版を確認済み。Maven の nu.validator:validator は修正バージョンの記載なし）。更新できない間は、サービスを外部に公開しないでください。",
+        "priority": "緊急",
+        "generated": true,
+        "warned": true
+      },
+      "priority": "緊急",
+      "_entry": "CVE-2026-161211"
+    },
+    {
+      "id": "GHSA-h42g-x9f9-rgvr",
+      "source": "ghsa",
+      "title": "Validator has remote code execution in the checker service through request-supplied schemas",
+      "description": "### Impact When the checker runs as a web service — `nu.validator.servlet.Main`, `vnu.war`, or the Docker image — an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read. The service’s `schema` and `preset` request parameters took arbitrary schema URLs, `data:` URLs included, and the checker fetched and compiled any schema named that way. A Schematron schema got compiled to XSLT and run by the bundled Saxon 9.1, which has reflexive Java extension functions enabled — so XPath expressions in the schema could call any Java method, `java.lang.Runtime.exec()` included. And calls to `unparsed-text()` in such a schema could read local files, since Saxon resolves them without the URI resolver the checker installs. The Java calls need a Saxon edition that supports reflexive extension functions: the Saxon 9.1 that `vnu.jar`, `vnu.war`, the `vnu-jar` npm package, and the Docker image bundle, or Saxon-PE or Saxon-EE. With the `nu.validator:validator` Maven artifact and the Saxon-HE version its POM declares, Saxon refuses them — but `unparsed-text()` still reads local files there. The command-line checker (`vnu`, or `java -jar vnu.jar`) isn’t affected by itself: Its `--schema` option takes schemas from the person running it. But a service that hands untrusted schema URLs to the CLI, or to `SimpleDocumentValidator`, is affected the same way. ### Patches Fixed in 26.12.22. The service now uses only th…",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cves": [
+        "CVE-2026-161211"
+      ],
+      "products": [
+        "maven:nu.validator:validator",
+        "npm:vnu-jar"
+      ],
+      "published": "2026-12-28T20:30:37Z",
+      "url": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "maven",
+            "name": "nu.validator:validator",
+            "vulnerable": "<= 26.12.12",
+            "patched": null
+          },
+          {
+            "ecosystem": "npm",
+            "name": "vnu-jar",
+            "vulnerable": "< 26.12.22",
+            "patched": "26.12.22"
+          }
+        ],
+        "cwes": [
+          "CWE-73",
+          "CWE-94"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "kev": {
+          "cve": "CVE-2026-161211",
+          "date_added": "2026-12-29",
+          "due_date": "2027-01-01",
+          "ransomware": "Unknown",
+          "references": [
+            "https://github.com/validator/validator/releases/tag/26.12.22",
+            "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+            "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+            "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+          ]
+        },
+        "ssvc": {
+          "cve": "CVE-2026-161211",
+          "exploitation": "active",
+          "automatable": "yes",
+          "technical_impact": "total",
+          "date": "2026-12-29"
+        }
+      },
+      "summary": {
+        "title_ja": "Validator Nu.Validator のチェッカーで任意コマンド実行",
+        "summary_ja": "Validator.nu（Nu Html Checker）をウェブサービスとして動かしている場合、認証なしのリクエストで細工したスキーマを指定されると、サービスの実行ユーザー権限で任意のコマンドを実行されます。その実行ユーザーが読めるファイルも読み取られます。CISA KEV に掲載され悪用が確認されており、攻撃の自動化も可能とされています（CVSS 9.8、認証不要でネットワークから攻撃可能）。すでに攻撃に使われているため、該当するサービスを運用している場合は直ちに確認・対応してください。",
+        "affected_ja": "nu.validator.servlet.Main、vnu.war、Docker イメージなどでチェッカーをウェブサービスとして動かしている環境。npm の vnu-jar は 26.12.22 未満、Maven の nu.validator:validator は 26.12.12 以下が対象。コマンドライン実行のみなら単体では影響を受けない。信頼できないスキーマ URL を CLI や SimpleDocumentValidator に渡すサービスも対象。",
+        "action_ja": "26.12.22 に更新してください（npm の vnu-jar で修正版を確認済み。Maven の nu.validator:validator は修正バージョンの記載なし）。更新できない間は、サービスを外部に公開しないでください。",
+        "priority": "緊急",
+        "generated": true,
+        "warned": true
+      },
+      "priority": "緊急",
+      "_entry": "CVE-2026-161211"
+    },
+    {
+      "id": "CVE-2026-52728",
+      "source": "kev",
+      "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+      "description": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-52728"
+      ],
+      "products": [
+        "pluginsGLPI GenericObject"
+      ],
+      "published": "2026-12-29",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-01",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-78",
+          "CWE-94"
+        ],
+        "references": [
+          "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "pluginsGLPI"
+        ],
+        "ssvc": {
+          "cve": "CVE-2026-52728",
+          "exploitation": "active",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-29"
+        },
+        "epss": {
+          "cve": "CVE-2026-52728",
+          "score": 0.00685,
+          "percentile": 0.54222,
+          "date": "2026-12-28"
+        }
+      },
+      "summary": {
+        "title_ja": "GLPI プラグイン GenericObject のコード注入",
+        "summary_ja": "GenericObject プラグインのオブジェクトタイプ名の処理に問題があり、更新権限を持つ認証済みユーザーが、生成されるロケールファイルに PHP コードを注入し、Web サーバー権限で任意のコードを実行できます。別の認可の弱点と組み合わせて、認証なしのリモートコード実行に至った事例が観測されています。CISA KEV に追加され悪用が確認されています。",
+        "affected_ja": "GLPI の pluginsGLPI GenericObject。影響を受けるバージョンは不明。",
+        "action_ja": "ベンダーのアドバイザリに従って更新・緩和策を適用してください。CISA KEV の対応期限は 2027-01-01 です。更新できない場合は、プラグインの利用停止を検討してください。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "priority": "緊急",
+      "_entry": "CVE-2026-52728"
+    },
+    {
+      "id": "CVE-2026-149358",
+      "source": "kev",
+      "title": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+      "description": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account. Successful exploitation can provide administrative access, expose supervision data, and allow changes to settings such as set points, schedules, and alarms, potentially disrupting refrigeration and HVAC supervision.",
+      "severity": null,
+      "cvss": null,
+      "cves": [
+        "CVE-2026-149358"
+      ],
+      "products": [
+        "CAREL boss Supervisors"
+      ],
+      "published": "2026-12-29",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
+      "extra": {
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-01",
+        "ransomware": "Unknown",
+        "cwes": [
+          "CWE-1391"
+        ],
+        "references": [
+          "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+          "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+        ],
+        "vendors": [
+          "CAREL"
+        ]
+      },
+      "summary": {
+        "title_ja": "CAREL boss の推測可能な認証情報による管理者権限奪取",
+        "summary_ja": "CAREL boss supervisors には、推測しやすい認証情報を持つ特権の組み込みアカウントがあります。Web 管理画面に到達できるリモートの攻撃者が管理者権限を得て、監視データを閲覧し、設定値・スケジュール・アラームを変更できます。冷凍・空調の監視に支障が出るおそれがあり、CISA KEV で悪用が確認されています。",
+        "affected_ja": "CAREL boss supervisors。影響を受けるバージョンは不明。",
+        "action_ja": "CAREL のセキュリティアドバイザリに従って対処してください。Web 管理画面をインターネットから到達できないようにする対応も検討してください。CISA KEV の対応期限は 2027-01-01 です。",
+        "priority": "緊急",
+        "generated": true
+      },
+      "priority": "緊急",
+      "_entry": "CVE-2026-149358"
+    },
+    {
+      "id": "GHSA-3rhv-q43w-vpjg",
+      "source": "ghsa",
+      "title": "Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit",
+      "description": "### Summary POST /api/v1/auth/login reads the complete request body into memory before checking credentials, without a body size limit. In a test with a 768 MiB memory limit, an unauthenticated request caused the relay process to be killed and its HTTP endpoint to stop responding. ### Details `RelayServer.registerRoutes()` maps the login route to `handleLogin()` (`packages/relay/src/RelayServer.ts:563`). `handleLogin()` calls `readJson()` before checking credentials or consulting the login rate limiter (`packages/relay/src/api/auth.ts:21-31`). `readJson()` calls `readBody()` (`packages/relay/src/router.ts:79-82`). `readBody()` stores every request chunk in an array and calls `Buffer.concat()` when the request ends, without enforcing a byte limit (`packages/relay/src/router.ts:70-77`). The existing `readBodyLimited()` is not used by `readJson()` (`packages/relay/src/router.ts:88-102`). An unauthenticated network client therefore controls how much memory the relay allocates before any identity or body-size limit applies. `handleDoReset()` also calls `readJson()` before checking its reset token (`packages/relay/src/api/passwordReset.ts:91-95`). An OOM was not tested on that route. ### Proof of concept 1. Run relay v0.32.0 at commit `414bd991703c2a46d744b3654cadb05df81e0571` with Node.js 22 on Linux and a 768 MiB memory limit, reachable without an intermediary request-body limit. `GET /api/v1/auth/status` returned HTTP 200 with `{\"initialized\":false,\"canInitialize\":false}`. 2. A …",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-161176"
+      ],
+      "products": [
+        "npm:tapflow",
+        "npm:@tapflowio/relay"
+      ],
+      "published": "2026-12-28T18:43:56Z",
+      "url": "https://github.com/advisories/GHSA-3rhv-q43w-vpjg",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "tapflow",
+            "vulnerable": "<= 0.32.0",
+            "patched": "0.33.0"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@tapflowio/relay",
+            "vulnerable": "<= 0.32.0",
+            "patched": "0.33.0"
+          }
+        ],
+        "cwes": [
+          "CWE-770"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-161176",
+          "exploitation": "poc",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-12-28"
+        }
+      },
+      "summary": {
+        "title_ja": "Tapflow リレーのログイン API でメモリ枯渇",
+        "summary_ja": "POST /api/v1/auth/login が、認証や制限の確認より前にリクエスト本文をサイズ制限なしですべてメモリに読み込みます。認証なしの攻撃者が巨大な本文を送ると、リレーのプロセスが強制終了し、応答しなくなります。PoC が公開されており、攻撃を自動化できるとされています（CVSS 7.5、認証不要でネットワークから攻撃可能）。",
+        "affected_ja": "npm の tapflow および @tapflowio/relay の 0.32.0 以下。",
+        "action_ja": "0.33.0 以降に更新してください。PoC が公開されているため、早めの対応をお勧めします。",
+        "priority": "高",
+        "generated": true
+      },
+      "priority": "高",
+      "_entry": "CVE-2026-161176"
+    },
+    {
+      "id": "GHSA-9q7f-p82q-6r7x",
+      "source": "ghsa",
+      "title": "Tapflow: Unauthenticated relay crash from a truncated multipart upload",
+      "description": "### Summary A client that can reach the relay port can stop the relay process without signing in, ending every session on it. ### Impact Upload handlers listened for errors on the multipart parser but not on each file's stream. A request body that ends inside a file part makes the parser destroy that stream with an error, and Node turns an `'error'` event with no listener into an uncaught exception. The invitation-accept endpoint takes uploads without a session, so this needs no sign-in. Profile, settings, comments, builds and recordings uploads had the same pattern behind authentication. The relay listens on all interfaces by default, so anyone on the LAN can reach it, and with a tunnel configured so can anyone on the internet. No data is read or changed. The relay stops until it is restarted, and the crash can be repeated. The `tapflow` CLI runs this relay (`tapflow start`, `tapflow relay start`), and so does the Docker image. A related crash through malformed WebSocket frames, fixed in the same release, is tracked separately in GHSA-m7wx-fpvw-c4pp. ### Patches Fixed in **0.27.1**: every uploaded file stream now has an `'error'` listener, so a truncated body ends only that request. ### What to do Upgrade to 0.27.1: the `tapflow` CLI, `@tapflowio/relay`, or the Docker image `tapflow/tapflow:0.27.1` / `ghcr.io/jo-duchan/tapflow:0.27.1`. ### Workarounds Limit who can reach the relay port (firewall, or a reverse proxy on a trusted network) and run it under a supervisor that res…",
+      "severity": "high",
+      "cvss": 7.5,
+      "cves": [
+        "CVE-2026-161183"
+      ],
+      "products": [
+        "npm:@tapflowio/relay",
+        "npm:tapflow"
+      ],
+      "published": "2026-12-28T19:09:33Z",
+      "url": "https://github.com/advisories/GHSA-9q7f-p82q-6r7x",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "@tapflowio/relay",
+            "vulnerable": "< 0.27.1",
+            "patched": "0.27.1"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "tapflow",
+            "vulnerable": "< 0.27.1",
+            "patched": "0.27.1"
+          }
+        ],
+        "cwes": [
+          "CWE-248"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-161183",
+          "exploitation": "none",
+          "automatable": "yes",
+          "technical_impact": "partial",
+          "date": "2026-12-29"
+        }
+      },
+      "summary": {
+        "title_ja": "Tapflow リレーが不完全なアップロードで停止",
+        "summary_ja": "マルチパートのアップロード処理で、各ファイルのストリームのエラーを処理していません。本文がファイル部分の途中で終わると、キャッチされない例外でリレーが停止します。招待の承認エンドポイントはセッションなしで使えるため、認証なしで何度でも停止させられます。データの読み取りや改ざんはありません（CVSS 7.5）。",
+        "affected_ja": "npm の tapflow および @tapflowio/relay の 0.27.1 未満（Docker イメージも同様）。",
+        "action_ja": "0.27.1 以降に更新してください。更新できない間は、リレーのポートに到達できる範囲をファイアウォールなどで制限し、停止時に再起動する仕組みで動かしてください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-161183"
+    },
+    {
+      "id": "GHSA-x376-cmxx-85c7",
+      "source": "ghsa",
+      "title": "python-arango-async: AQL injection via unsanitized filter field names in find, update_match, replace_match and delete_match",
+      "description": "### Vendor advisory **Fixed in python-arango-async 1.2.4.** Affected: python-arango-async 0.0.1 through 1.2.3. This is the same defect as GHSA-p3g4-mcgr-866r in python-arango (affected 7.6.1 through 8.3.3, fixed in 8.3.4). ### Details `StandardCollection._build_filter_conditions` in `arangoasync/collection.py` writes each key of the caller's `filters` dict into the AQL query text: ```python for k, v in filters.items(): field = k if \".\" in k else f\"`{k}`\" conditions.append(f\"doc.{field} == {self.serializer.dumps(v)}\") ``` A backtick inside a key closes the quoted identifier, and the rest of the key is parsed as AQL. An application that passes untrusted input as a filter field name lets that input rewrite the `FILTER`, which can return every document of the collection (`find`) or update, replace or delete every document (`update_match`, `replace_match`, `delete_match`) with the permissions of the application's database user. At 1.2.4 every field name is passed as a bind parameter (`doc[@filter_field_N]`, and for dotted keys each part as its own bind parameter), so no caller-supplied key reaches the query text. Dotted keys still resolve nested attributes. ### Remediation Upgrade to python-arango-async 1.2.4 or later. Until then, do not pass untrusted input as filter field names.",
+      "severity": "high",
+      "cvss": 8.8,
+      "cves": [
+        "CVE-2026-161175"
+      ],
+      "products": [
+        "pip:python-arango-async"
+      ],
+      "published": "2026-12-28T19:07:13Z",
+      "url": "https://github.com/advisories/GHSA-x376-cmxx-85c7",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "pip",
+            "name": "python-arango-async",
+            "vulnerable": "<= 1.2.3",
+            "patched": "1.2.4"
+          }
+        ],
+        "cwes": [
+          "CWE-943"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "ssvc": {
+          "cve": "CVE-2026-161175",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-29"
+        }
+      },
+      "summary": {
+        "title_ja": "python-arango-async の AQL インジェクション",
+        "summary_ja": "フィルタのフィールド名がそのまま AQL のクエリ文に埋め込まれており、名前にバッククォートを含めるとクエリを書き換えられます。信頼できない入力をフィールド名に使うアプリでは、全ドキュメントの取得、または更新・置換・削除をされるおそれがあります。攻撃には低い権限での認証が必要です（CVSS 8.8）。",
+        "affected_ja": "pip の python-arango-async 0.0.1〜1.2.3。",
+        "action_ja": "1.2.4 以降に更新してください。更新するまでは、信頼できない入力をフィルタのフィールド名に使わないでください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-161175"
+    },
+    {
+      "id": "GHSA-9qhm-wq3j-j774",
+      "source": "ghsa",
+      "title": "Forge: Host name check of forge.http ignores the names in subjectAltName",
+      "description": "### Summary The default certificate check of `forge.http` compared the host of a URL only with the subject's common name (CN), and ignored subjectAltName. A CA with name constraints could issue a certificate that was accepted for a host outside of its constraints. Fixed in node-forge 1.5.0. ### Details Name constraints apply to the CN only if a certificate has no DNS names in subjectAltName. `pki.verifyCertificateChain()` follows this rule, like OpenSSL. The default `verify` callback of `forge.http.createClient()`, which `forge.xhr` uses too, didn't. A certificate with the CN `victim.example` and the DNS name `x.attacker.example`, issued by a CA that is constrained to `x.attacker.example`, was valid and accepted for `https://victim.example`. The `forge.tls` client example in the README had the same check. Applications that copied it are affected in the same way. With the fix, the host is compared with the DNS names in subjectAltName, with support for wildcards, and with the CN only if there are none. IP addresses must be in subjectAltName. ### Patches Fixed in node-forge 1.5.0. ### Workarounds Pass a `verify` callback that checks subjectAltName to `forge.http.createClient()`, `forge.xhr` or `forge.tls.createConnection()`. The README of node-forge 1.5.0 has an example. ### Impact Affected are applications that use `forge.http` or `forge.xhr` with the default `verify` callback, and `forge.tls` clients with the check from the README. `forge.http` and `forge.xhr` are not part of …",
+      "severity": "high",
+      "cvss": 7.4,
+      "cves": [
+        "CVE-2026-159117"
+      ],
+      "products": [
+        "npm:node-forge"
+      ],
+      "published": "2026-12-28T21:48:26Z",
+      "url": "https://github.com/advisories/GHSA-9qhm-wq3j-j774",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "node-forge",
+            "vulnerable": ">= 1.4.3, < 1.5.0",
+            "patched": "1.5.0"
+          }
+        ],
+        "cwes": [
+          "CWE-297"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "ssvc": {
+          "cve": "CVE-2026-159117",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-28"
+        }
+      },
+      "summary": {
+        "title_ja": "node-forge の forge.http がホスト名検証で SAN を無視",
+        "summary_ja": "forge.http の既定の証明書検証は、URL のホストを共通名（CN）とだけ比較し、subjectAltName を無視していました。名前制約付きの CA が、制約外のホストに対して受け入れられる証明書を発行できてしまいます。forge.http または forge.xhr を既定の設定で使うアプリや、README の例をもとにした forge.tls のクライアントが影響を受けます。",
+        "affected_ja": "npm の node-forge 1.4.3 以上 1.5.0 未満。",
+        "action_ja": "1.5.0 以降に更新してください。更新できない場合は、subjectAltName を確認する verify コールバックを渡してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-159117"
+    },
+    {
+      "id": "GHSA-q5xr-2c22-5qfr",
+      "source": "ghsa",
+      "title": " Forge: Certificates can be changed without invalidating their signature through a misplaced \"=\" in base64 data",
+      "description": "### Summary `util.decode64()` decoded a misplaced \"=\" to a character that is not a byte. By changing the PEM data of a certificate, without any key, an attacker could change what node-forge reads while the signature still verified. Fixed in node-forge 1.4.6. ### Details `util.decode64()`, which is also used for PEM, didn't check for a \"=\" at the start of a group of four characters. It returned a character from 0x100 to 0x103 instead of a byte from 0x00 to 0x03. The SHA-1 and SHA-2 functions drop the high bits of such a character at some positions, so the hash was that of the original data. The parsers use the whole character. If a certificate has an explicit `cA` value of FALSE in its basicConstraints extension at a suitable position, it could be read as TRUE. `pki.verifyCertificateChain()` then accepted certificates that were issued with the key of that certificate. The modulus of a public key and the signature value could also be read differently. With the fix, the result is always a byte, so the same data is hashed and parsed. ### Patches Fixed in node-forge 1.4.6. ### Workarounds Convert PEM to DER with another decoder, for example `Buffer.from(base64, 'base64').toString('binary')`, and use `forge.asn1.fromDer()` and `forge.pki.certificateFromAsn1()`. ### Proof of concept The submitted PoC is in tests/pocs/ghsa-q5xr-2c22-5qfr.js. Regression tests are in tests/unit/util.js (\"should only decode base64 to bytes\"). ### Impact Applications that verify certificate chains with n…",
+      "severity": "high",
+      "cvss": 7.4,
+      "cves": [
+        "CVE-2026-161164"
+      ],
+      "products": [
+        "npm:node-forge"
+      ],
+      "published": "2026-12-28T21:29:37Z",
+      "url": "https://github.com/advisories/GHSA-q5xr-2c22-5qfr",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "npm",
+            "name": "node-forge",
+            "vulnerable": "<= 1.4.5",
+            "patched": "1.4.6"
+          }
+        ],
+        "cwes": [
+          "CWE-20",
+          "CWE-295"
+        ],
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "ssvc": {
+          "cve": "CVE-2026-161164",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "total",
+          "date": "2026-12-28"
+        }
+      },
+      "summary": {
+        "title_ja": "node-forge の base64 の不正な「=」で証明書を改変可能",
+        "summary_ja": "util.decode64() が、グループ先頭の「=」をバイトではない文字に変換していました。鍵を持たない攻撃者が証明書の PEM データを改変しても署名が有効なままとなり、読み取られる内容が変わります。basicConstraints の cA が FALSE の証明書が TRUE と読まれ、その鍵で発行された証明書が検証を通る場合があります。",
+        "affected_ja": "npm の node-forge 1.4.5 以下。証明書チェーンを検証するアプリが影響を受ける。",
+        "action_ja": "1.4.6 以降に更新してください。更新できない場合は、PEM を別のデコーダーで DER に変換して forge.asn1.fromDer() で読み込む回避策があります。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-161164"
+    },
+    {
+      "id": "GHSA-jpf2-wjmq-x6cf",
+      "source": "ghsa",
+      "title": "MantisBT: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying",
+      "description": "### Summary A low-privileged user can clone a public issue, copying attachments linked to private notes on the parent issue that they do not have access to. These copied attachments lose their association with the private note and become public. Hidden parent notes are also copied into the child issue, creating additional metadata leakage through child-issue history, even though the copied private note remains hidden. ### Details file_copy_attachments() function copies every row from the *bug_file* table belonging to the source issue, and re-inserts each row without the bugnote_id column. This is a distinct code path from CVE-2026-42071 (Issue [#36985](https://mantisbt.org/bugs/view.php?id=36985), [GHSA-pw5x-2mf9-3xc8](https://github.com/mantisbt/mantisbt/security/advisories/GHSA-pw5x-2mf9-3xc8)). ### Proof of concept 1. Fresh MantisBT 2.28.4 with default configuration. 2. Create users: * _attacker_ = REPORTER member of project P; * _victim_dev_ = DEVELOPER; * _victim_viewer_ = VIEWER. 3. Create a public issue in project P (id = 1). 4. As _victim_dev_, add a PRIVATE bugnote to the issue, with a file attached (assume file_id = 4) 5. As attacker, request: `GET /file_download.php?file_id=4&type=bug` 6. Observed: HTTP 403 Access Denied (correct behaviour). 7. As _attacker_, open `/bug_report_page.php?m_id=1`, tick \"copy attachments from parent\" and submit 8. MantisBT creates a new issue (id = 5) with view_state = VS_PUBLIC and copies the attachment with bugnote_id = 0. 9. As _att…",
+      "severity": "high",
+      "cvss": null,
+      "cves": [
+        "CVE-2026-161167"
+      ],
+      "products": [
+        "composer:mantisbt/mantisbt"
+      ],
+      "published": "2026-12-28T19:05:10Z",
+      "url": "https://github.com/advisories/GHSA-jpf2-wjmq-x6cf",
+      "extra": {
+        "packages": [
+          {
+            "ecosystem": "composer",
+            "name": "mantisbt/mantisbt",
+            "vulnerable": "<= 2.28.4",
+            "patched": "2.29.0"
+          }
+        ],
+        "cwes": [
+          "CWE-862"
+        ],
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "ssvc": {
+          "cve": "CVE-2026-161167",
+          "exploitation": "none",
+          "automatable": "no",
+          "technical_impact": "partial",
+          "date": "2026-12-29"
+        }
+      },
+      "summary": {
+        "title_ja": "MantisBT の課題の複製で非公開ノートの添付が漏えい",
+        "summary_ja": "低権限のユーザーが公開課題を複製すると、親課題の非公開ノートに紐づく添付ファイルがコピーされ、ノートとの関連が外れて公開状態になります。閲覧権限のない添付ファイルを読み取られるほか、非公開ノート自体も子課題にコピーされ、履歴からメタデータが漏えいします。",
+        "affected_ja": "composer の mantisbt/mantisbt 2.28.4 以下。",
+        "action_ja": "2.29.0 以降に更新してください。",
+        "priority": "中",
+        "generated": true
+      },
+      "priority": "中",
+      "_entry": "CVE-2026-161167"
+    }
+  ],
+  "overflow_items": []
+}
